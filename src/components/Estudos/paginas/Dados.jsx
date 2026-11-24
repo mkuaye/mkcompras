@@ -55,7 +55,7 @@ export default function Dados() {
     ['Anotações', store.notas.length],
     ['Aulas e materiais', store.materiais.length],
     ['Questões da sala de estudo', store.exercicios.length],
-    ['Dúvidas com o tutor', store.duvidas.length],
+    ['Dúvidas (tutor antigo)', store.duvidas.length],
   ]
 
   return (

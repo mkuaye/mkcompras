@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useEstudosStore, pct, corDesempenho } from '../../../store/estudosStore'
-import { lerArquivo } from '../../../store/estudosArquivos'
-import { banco, estiloPadrao, exercicioDoBanco, iaJson, useIA } from '../ia'
+import { banco, estiloPadrao, exercicioDoBanco, ocultarQuestao } from '../banco'
 import Markdown from '../Markdown'
 import { Abas, Badge, Botao, Card, Select, Vazio, confirmar, cx } from '../ui'
-import { AvisoIA, Carregando, ModalNovoFlashcard, salvarNoCaderno } from './comum'
+import { ModalNovoFlashcard, salvarNoCaderno } from './comum'
 
 const LETRAS = 'ABCDE'
 const DIFS = { facil: { label: 'Fácil', cor: 'var(--success)' }, media: { label: 'Média', cor: '#fbbf24' }, dificil: { label: 'Difícil', cor: 'var(--error)' } }
@@ -72,19 +71,15 @@ function Questao({ q, numero, topico, onAviso, onNovoCard }) {
                 tamanho="sm"
                 variante="fantasma"
                 className="hover:!text-error ml-auto"
-                title="Tira a questão do banco para ninguém mais recebê-la"
-                onClick={async () => {
-                  if (!confirmar('Esta questão tem erro (gabarito ou explicação)? Ela será removida do banco e daqui.')) return
-                  try {
-                    await banco('reportar', { id: q.bancoId })
-                    remove('exercicios', q.id)
-                    onAviso('Questão removida do banco. Obrigado!')
-                  } catch (e) {
-                    onAviso(`Não foi possível reportar: ${e.message}`)
-                  }
+                title="Esconde a questão neste navegador: ela não volta nas salas nem nos simulados"
+                onClick={() => {
+                  if (!confirmar('Esta questão tem erro (gabarito ou explicação)? Ela será escondida e não aparecerá mais para você.')) return
+                  ocultarQuestao(q.bancoId)
+                  remove('exercicios', q.id)
+                  onAviso('Questão escondida. Para corrigi-la de vez, edite o arquivo em data/questoes.')
                 }}
               >
-                ⚑ Reportar erro
+                ⚑ Tem erro
               </Botao>
             )}
           </div>
@@ -94,44 +89,41 @@ function Questao({ q, numero, topico, onAviso, onNovoCard }) {
   )
 }
 
-export default function AbaQuestoes({ topico, ctx, concurso, materiais, exercicios }) {
+export default function AbaQuestoes({ topico, ctx, concurso, exercicios }) {
   const { addMuitos } = useEstudosStore()
   const iniciarTopico = useEstudosStore((s) => s.iniciarTopico)
   const [qtd, setQtd] = useState(10)
   const [estilo, setEstilo] = useState(estiloPadrao(concurso?.banca))
-  const [dificuldade, setDificuldade] = useState('')
-  const [gerando, setGerando] = useState(false)
   const [erro, setErro] = useState(null)
   const [filtro, setFiltro] = useState('todas')
   const [aviso, setAviso] = useState(null)
   const [novoCard, setNovoCard] = useState(null)
-  const abortar = useRef(null)
-  const aula = materiais.find((m) => m.tipo === 'aula')
-  const senha = useIA((s) => s.senha)
   const [disponiveis, setDisponiveis] = useState(null) // questões no banco que você ainda não tem
   const [puxando, setPuxando] = useState(false)
   const idsBanco = exercicios.map((e) => e.bancoId).filter(Boolean)
   const chaveIds = idsBanco.join(',')
 
-  useEffect(() => () => abortar.current?.abort(), [])
-
-  // Quantas questões do banco servem para este tópico (consulta grátis)
+  // Quantas questões do banco servem para este tópico
   useEffect(() => {
-    if (!senha) return
     const ctl = new AbortController()
+    setErro(null)
     banco('contar', { disciplina: ctx.disciplina, caminho: ctx.caminho, estilo, excluir: idsBanco }, ctl.signal)
       .then((r) => setDisponiveis(r.total ?? null))
-      .catch(() => setDisponiveis(null))
+      .catch((e) => {
+        if (e.name === 'AbortError') return
+        setDisponiveis(null)
+        setErro(e.message)
+      })
     return () => ctl.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [senha, estilo, chaveIds, ctx.disciplina, ctx.caminho.join('›')])
+  }, [estilo, chaveIds, ctx.disciplina, ctx.caminho.join('›')])
 
   const puxarDoBanco = async () => {
     setErro(null)
     setPuxando(true)
     try {
       const { questoes } = await banco('buscar', { disciplina: ctx.disciplina, caminho: ctx.caminho, estilo, excluir: idsBanco, quantidade: qtd })
-      if (!questoes.length) throw new Error('Não há mais questões deste tópico no banco. Gere novas com a IA.')
+      if (!questoes.length) throw new Error('Não há mais questões deste tópico no banco neste formato.')
       addMuitos('exercicios', questoes.map((q) => exercicioDoBanco(q, topico)))
       iniciarTopico(topico.id)
       setFiltro('pendentes')
@@ -146,33 +138,6 @@ export default function AbaQuestoes({ topico, ctx, concurso, materiais, exercici
     const t = setTimeout(() => setAviso(null), 2500)
     return () => clearTimeout(t)
   }, [aviso])
-
-  const gerar = async () => {
-    setErro(null)
-    setGerando(true)
-    abortar.current = new AbortController()
-    try {
-      const textoAula = aula ? await lerArquivo(aula.id) : ''
-      const { questoes, aviso } = await iaJson(
-        'questoes',
-        { ...ctx, quantidade: qtd, estilo, dificuldade, aula: typeof textoAula === 'string' ? textoAula : '', evitar: exercicios.map((e) => e.enunciado) },
-        abortar.current.signal
-      )
-      if (!questoes?.length) throw new Error('A IA não devolveu questões válidas. Tente de novo.')
-      // O servidor já guardou as questões no banco (bancoId) para reaproveitar depois
-      addMuitos(
-        'exercicios',
-        questoes.map((q) => ({ ...q, disciplinaId: topico.disciplinaId, topicoId: topico.id, resposta: null, acertou: null, origem: 'ia' }))
-      )
-      if (aviso) setAviso(aviso)
-      iniciarTopico(topico.id)
-      setFiltro('pendentes')
-    } catch (e) {
-      if (e.name !== 'AbortError') setErro(e.message)
-    } finally {
-      setGerando(false)
-    }
-  }
 
   const respondidas = exercicios.filter((e) => e.resposta != null)
   const acertos = respondidas.filter((e) => e.acertou).length
@@ -211,33 +176,19 @@ export default function AbaQuestoes({ topico, ctx, concurso, materiais, exercici
               <option value="certo_errado">Certo ou errado</option>
             </Select>
           </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-muted">Dificuldade</span>
-            <Select value={dificuldade} onChange={(e) => setDificuldade(e.target.value)} className="!w-auto">
-              <option value="">Misturada</option>
-              <option value="facil">Fácil</option>
-              <option value="media">Média</option>
-              <option value="dificil">Difícil</option>
-            </Select>
-          </label>
-          {disponiveis > 0 && (
-            <Botao onClick={puxarDoBanco} disabled={puxando || gerando}>
-              📚 {puxando ? 'Buscando…' : `Puxar ${Math.min(qtd, disponiveis)} do banco (grátis)`}
-            </Botao>
-          )}
-          <Botao variante={disponiveis > 0 ? 'secundario' : 'primario'} onClick={gerar} disabled={gerando || puxando}>
-            ✦ {exercicios.length ? 'Gerar novas com IA' : 'Gerar questões com IA'}
+          <Botao onClick={puxarDoBanco} disabled={puxando || !disponiveis}>
+            📚 {puxando ? 'Buscando…' : `Puxar ${Math.min(qtd, disponiveis || qtd)} questões`}
           </Botao>
-          {gerando && <Botao variante="fantasma" onClick={() => abortar.current?.abort()}>Cancelar</Botao>}
         </div>
         {disponiveis !== null && (
           <p className="text-xs text-muted -mt-1">
             {disponiveis > 0
-              ? `${disponiveis} questões deste tópico no banco que você ainda não fez. Puxar do banco não gasta créditos; gerar com IA gasta, e as novas também ficam salvas no banco.`
-              : 'O banco ainda não tem questões novas deste tópico neste formato. As que a IA gerar ficam salvas para reaproveitar depois.'}
+              ? `${disponiveis} questões deste tópico no banco que você ainda não fez.`
+              : exercicios.length
+                ? 'Você já puxou todas as questões deste tópico neste formato. Troque o formato ou use "Refazer" nas questões abaixo.'
+                : 'O banco não tem questões deste tópico neste formato. Troque o formato ou confira se o nome da disciplina no edital é parecido com o do banco (veja em Banco de questões).'}
           </p>
         )}
-        {gerando && <Carregando texto={`Criando ${qtd} questões no estilo ${concurso?.banca ? `da ${concurso.banca}` : 'da sua banca'}${aula ? ' a partir da aula' : ''}… (pode levar um minuto)`} />}
         {erro && <p className="text-sm text-error">{erro}</p>}
         {respondidas.length > 0 && (
           <div className="flex items-center gap-4 text-sm pt-3 border-t border-border">
@@ -250,12 +201,7 @@ export default function AbaQuestoes({ topico, ctx, concurso, materiais, exercici
       </Card>
 
       {exercicios.length === 0 ? (
-        !gerando && (
-          <Vazio
-            titulo="Nenhuma questão ainda"
-            texto={aula ? 'Gere questões inéditas baseadas na aula deste tópico, com gabarito comentado.' : 'Dica: gere a aula primeiro para que as questões cubram exatamente o que você estudou.'}
-          />
-        )
+        <Vazio titulo="Nenhuma questão ainda" texto="Puxe questões do banco para resolver. Cada uma tem gabarito comentado." />
       ) : (
         <>
           <Abas
@@ -273,7 +219,6 @@ export default function AbaQuestoes({ topico, ctx, concurso, materiais, exercici
           ) : (
             visiveis.map(({ q, n }) => <Questao key={q.id} q={q} numero={n} topico={topico} onAviso={setAviso} onNovoCard={setNovoCard} />)
           )}
-          <AvisoIA />
         </>
       )}
 

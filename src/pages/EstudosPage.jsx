@@ -17,7 +17,6 @@ import Estatisticas from '../components/Estudos/paginas/Estatisticas'
 import Dados from '../components/Estudos/paginas/Dados'
 import Conteudo from '../components/Estudos/paginas/Conteudo'
 import BancoQuestoes from '../components/Estudos/paginas/BancoQuestoes'
-import { ModalConfigIA } from '../components/Estudos/sala/comum'
 
 const SECOES = [
   {
@@ -203,7 +202,6 @@ export default function EstudosPage() {
       </section>
 
       <TimerFlutuante />
-      <ModalConfigIA />
     </div>
   )
 }

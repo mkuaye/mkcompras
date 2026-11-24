@@ -169,9 +169,9 @@ export const parseEdital = (texto, permitirDisciplinas = false) => {
 /* ───────────────────────── Estado inicial ───────────────────────── */
 
 /**
- * materiais:  aulas (IA ou próprias), textos, PDFs, vídeos e links de cada tópico — o conteúdo pesado fica no IndexedDB
- * exercicios: questões resolvidas dentro da sala de estudo (geradas pela IA)
- * duvidas:    perguntas feitas ao tutor de IA em cada tópico
+ * materiais:  aulas, textos, PDFs, vídeos e links de cada tópico — o conteúdo pesado fica no IndexedDB
+ * exercicios: questões do banco resolvidas dentro da sala de estudo
+ * duvidas:    perguntas ao antigo tutor de IA (mantidas só para não perder o histórico dos backups)
  */
 const COLECOES = ['disciplinas', 'topicos', 'sessoes', 'questoes', 'revisoes', 'simulados', 'flashcards', 'notas', 'materiais', 'exercicios', 'duvidas']
 

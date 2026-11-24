@@ -1,13 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import { useConcurso, STATUS_TOPICO, achatarArvore, formatDataHora, pct, corDesempenho } from '../../../store/estudosStore'
-import { useIA } from '../ia'
 import { Abas, Badge, Barra, Botao, Card, Input, PageHeader, Ponto, SelectDisciplina, Vazio, cx } from '../ui'
 import SalaEstudo from '../sala/SalaEstudo'
 
 function Biblioteca() {
-  const { disciplinas, topicos, topicoPorId, disciplinaPorId, materiais, exercicios, flashcards, duvidas } = useConcurso()
-  const { senha, abrirConfig } = useIA()
+  const { disciplinas, topicos, topicoPorId, disciplinaPorId, materiais, exercicios, flashcards } = useConcurso()
   const navigate = useNavigate()
   const [disc, setDisc] = useState('')
   const [busca, setBusca] = useState('')
@@ -16,7 +14,7 @@ function Biblioteca() {
 
   const porTopico = useMemo(() => {
     const m = {}
-    const g = (id) => (m[id] ||= { aula: null, mats: 0, ex: 0, resp: 0, ok: 0, cards: 0, duv: 0 })
+    const g = (id) => (m[id] ||= { aula: null, mats: 0, ex: 0, resp: 0, ok: 0, cards: 0 })
     materiais.forEach((x) => (x.tipo === 'aula' ? (g(x.topicoId).aula = x) : g(x.topicoId).mats++))
     exercicios.forEach((e) => {
       const o = g(e.topicoId)
@@ -27,9 +25,8 @@ function Biblioteca() {
       }
     })
     flashcards.forEach((f) => f.topicoId && g(f.topicoId).cards++)
-    duvidas.forEach((d) => g(d.topicoId).duv++)
     return m
-  }, [materiais, exercicios, flashcards, duvidas])
+  }, [materiais, exercicios, flashcards])
 
   const ultimo = useMemo(
     () => topicos.filter((t) => t.ultimoAcesso).sort((a, b) => b.ultimoAcesso.localeCompare(a.ultimoAcesso))[0],
@@ -69,7 +66,7 @@ function Biblioteca() {
     <div>
       <PageHeader
         titulo="Conteúdo"
-        descricao="Cada tópico do edital tem uma sala de estudo: aula, seus materiais (PDF, vídeo, textos), questões com gabarito comentado, flashcards e um tutor para tirar dúvidas. Tudo ligado ao cronômetro, às revisões e às estatísticas."
+        descricao="Cada tópico do edital tem uma sala de estudo: questões do banco com gabarito comentado, sua aula, seus materiais (PDF, vídeo, textos), flashcards e anotações. Tudo ligado ao cronômetro, às revisões e às estatísticas."
       />
 
       <div className="grid md:grid-cols-3 gap-4 mb-5">
@@ -98,15 +95,11 @@ function Biblioteca() {
           </div>
         </Card>
         <Card className="p-5 flex flex-col gap-2">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">IA de estudos</div>
-          {senha ? (
-            <p className="text-sm"><span className="text-success font-semibold">● Configurada.</span> Gere aulas, questões e flashcards em qualquer tópico.</p>
-          ) : (
-            <p className="text-sm">Informe a senha para liberar a geração de aulas, questões, flashcards e o tutor.</p>
-          )}
-          <Botao tamanho="sm" variante={senha ? 'secundario' : 'primario'} className="self-start mt-auto" onClick={abrirConfig}>
-            {senha ? 'Alterar senha' : 'Configurar IA'}
-          </Botao>
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">Banco de questões</div>
+          <p className="text-sm">Em cada tópico, puxe questões prontas com gabarito comentado. Para treinar várias disciplinas de uma vez, monte um simulado.</p>
+          <Link to="/estudos/simulados" className="self-start mt-auto">
+            <Botao tamanho="sm" variante="secundario">Fazer simulado</Botao>
+          </Link>
         </Card>
       </div>
 

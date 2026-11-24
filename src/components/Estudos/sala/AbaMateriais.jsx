@@ -166,7 +166,7 @@ function ModalNovo({ tipo, topico, onFechar }) {
         </Campo>
         {tipo === 'texto' && (
           <Campo label="Conteúdo (aceita Markdown)">
-            <Textarea rows={16} value={f.texto} onChange={(e) => setF({ ...f, texto: e.target.value })} className="font-mono text-xs" placeholder="Cole aqui o texto do seu material (PDF, apostila, lei seca…). Ele pode servir de base para a IA gerar a aula." />
+            <Textarea rows={16} value={f.texto} onChange={(e) => setF({ ...f, texto: e.target.value })} className="font-mono text-xs" placeholder="Cole aqui o texto do seu material (PDF, apostila, lei seca…)." />
           </Campo>
         )}
         {erro && <p className="text-sm text-error">{erro}</p>}

@@ -97,7 +97,7 @@ export default function Painel() {
                 {ultimoTopico.nome}
               </>
             ) : (
-              'Aulas, materiais, questões e tutor de IA para cada tópico do edital'
+              'Questões comentadas, aulas, materiais e flashcards para cada tópico do edital'
             )}
           </div>
         </div>

@@ -1,21 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   useConcurso, useEstudosStore, STATUS_TOPICO, INTERVALOS_REVISAO,
   achatarArvore, diaKey, formatDia, formatMinutos, pct, corDesempenho,
 } from '../../../store/estudosStore'
 import { useTimer, formatRelogio } from '../useTimer'
-import { contextoTopico } from '../ia'
+import { contextoTopico } from '../banco'
 import { ModalFinalizar } from '../paginas/Cronometro'
 import { Abas, Botao, Card, Ponto, Vazio, cx } from '../ui'
 import AbaAula from './AbaAula'
 import AbaMateriais from './AbaMateriais'
 import AbaQuestoes from './AbaQuestoes'
 import AbaFlashcards from './AbaFlashcards'
-import AbaDuvidas from './AbaDuvidas'
 import AbaAnotacoes from './AbaAnotacoes'
 
-const TIPO_POR_ABA = { aula: 'teoria', materiais: 'teoria', questoes: 'questoes', flashcards: 'revisao', duvidas: 'teoria', anotacoes: 'resumo' }
+const TIPO_POR_ABA = { aula: 'teoria', materiais: 'teoria', questoes: 'questoes', flashcards: 'revisao', anotacoes: 'resumo' }
 
 function Cronometro({ topico, aba }) {
   const { timer, rodando, segundos, atingiuMeta, restante } = useTimer()
@@ -130,26 +129,20 @@ function PainelLateral({ topico, aba, anterior, proximo }) {
 export default function SalaEstudo() {
   const { topicoId } = useParams()
   const dados = useConcurso()
-  const { concurso, disciplinas, topicos, topicoPorId, disciplinaPorId, materiais, exercicios, flashcards, duvidas, notas } = dados
+  const { concurso, disciplinas, topicos, topicoPorId, disciplinaPorId, materiais, exercicios, flashcards, notas } = dados
   const { update, setStatusTopico } = useEstudosStore()
-  const [aba, setAba] = useState('aula')
-  const [pergunta, setPergunta] = useState(null)
+  const [aba, setAba] = useState('questoes')
   const topico = topicoPorId[topicoId]
 
   useEffect(() => {
-    setAba('aula')
+    setAba('questoes')
     if (topicoPorId[topicoId]) update('topicos', topicoId, { ultimoAcesso: new Date().toISOString() })
     window.scrollTo({ top: 0 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topicoId])
 
   const ordem = useMemo(() => disciplinas.flatMap((d) => achatarArvore(topicos, d.id)), [disciplinas, topicos])
-  const ctx = useMemo(() => (topico ? contextoTopico(topico, { concurso, disciplinaPorId, topicoPorId, topicos }) : null), [topico, concurso, disciplinaPorId, topicoPorId, topicos])
-  const perguntar = useCallback((texto) => {
-    setPergunta(texto)
-    setAba('duvidas')
-  }, [])
-  const limparPergunta = useCallback(() => setPergunta(null), [])
+  const ctx = useMemo(() => (topico ? contextoTopico(topico, { disciplinaPorId, topicoPorId }) : null), [topico, disciplinaPorId, topicoPorId])
 
   if (!topico) {
     return <Vazio titulo="Tópico não encontrado" texto="Ele pode ter sido excluído ou pertence a outro concurso." acao={<Link to="/estudos/conteudo"><Botao>Voltar ao conteúdo</Botao></Link>} />
@@ -166,21 +159,19 @@ export default function SalaEstudo() {
   const mats = doTopico(materiais)
   const exs = doTopico(exercicios)
   const cards = doTopico(flashcards)
-  const duvs = doTopico(duvidas)
   const nts = doTopico(notas)
   const aula = mats.find((m) => m.tipo === 'aula')
   const exResp = exs.filter((e) => e.resposta != null).length
 
   const abas = [
+    { id: 'questoes', label: 'Questões', contador: exs.length ? `${exResp}/${exs.length}` : undefined },
     { id: 'aula', label: aula ? (aula.lido ? 'Aula ✓' : 'Aula') : 'Aula' },
     { id: 'materiais', label: 'Materiais', contador: mats.length - (aula ? 1 : 0) || undefined },
-    { id: 'questoes', label: 'Questões', contador: exs.length ? `${exResp}/${exs.length}` : undefined },
     { id: 'flashcards', label: 'Flashcards', contador: cards.length || undefined },
-    { id: 'duvidas', label: 'Tirar dúvidas', contador: duvs.length || undefined },
     { id: 'anotacoes', label: 'Anotações', contador: nts.length || undefined },
   ]
 
-  const props = { topico, ctx, concurso, materiais: mats }
+  const props = { topico, ctx, concurso }
 
   return (
     <div>
@@ -216,11 +207,10 @@ export default function SalaEstudo() {
         <div className="min-w-0">
           <Abas abas={abas} valor={aba} onChange={setAba} />
           <div key={topico.id}>
-            {aba === 'aula' && <AbaAula {...props} onPerguntar={perguntar} onIrPara={setAba} />}
-            {aba === 'materiais' && <AbaMateriais {...props} />}
+            {aba === 'aula' && <AbaAula {...props} materiais={mats} onIrPara={setAba} />}
+            {aba === 'materiais' && <AbaMateriais {...props} materiais={mats} />}
             {aba === 'questoes' && <AbaQuestoes {...props} exercicios={exs} />}
             {aba === 'flashcards' && <AbaFlashcards {...props} flashcards={cards} />}
-            {aba === 'duvidas' && <AbaDuvidas {...props} duvidas={duvs} perguntaInicial={pergunta} onPerguntaUsada={limparPergunta} />}
             {aba === 'anotacoes' && <AbaAnotacoes topico={topico} notas={nts} />}
           </div>
         </div>

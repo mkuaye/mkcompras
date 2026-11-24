@@ -1,51 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useEstudosStore, diaKey } from '../../../store/estudosStore'
-import { useIA } from '../ia'
-import { Botao, Campo, Input, Modal, Textarea } from '../ui'
+import { Botao, Campo, Modal, Textarea } from '../ui'
 
-/** Modal global para informar a senha da IA (fica neste navegador) */
-export function ModalConfigIA() {
-  const { senha, configurando, setSenha, fecharConfig } = useIA()
-  const [valor, setValor] = useState(senha)
-  useEffect(() => setValor(senha), [senha, configurando])
-
-  return (
-    <Modal aberto={configurando} onFechar={fecharConfig} titulo="Configurar IA de estudos">
-      <form
-        className="flex flex-col gap-4"
-        onSubmit={(e) => {
-          e.preventDefault()
-          setSenha(valor.trim())
-        }}
-      >
-        <p className="text-sm text-muted">
-          A IA gera aulas, questões e flashcards e tira suas dúvidas. Ela roda no servidor do site com a sua chave da Anthropic,
-          então é protegida por senha para ninguém mais gastar seus créditos.
-        </p>
-        <Campo label="Senha da IA">
-          <Input type="password" autoFocus value={valor} onChange={(e) => setValor(e.target.value)} placeholder="Valor de ESTUDOS_PASSWORD" />
-        </Campo>
-        <details className="text-xs text-muted">
-          <summary className="cursor-pointer hover:text-text">Como configurar o servidor</summary>
-          <div className="mt-2 flex flex-col gap-1.5 leading-relaxed">
-            <p>Nas variáveis de ambiente da Vercel (e no <code>.env.local</code> para rodar local), defina:</p>
-            <p><code className="text-accent">ANTHROPIC_API_KEY</code>: sua chave da API (console.anthropic.com)</p>
-            <p><code className="text-accent">ESTUDOS_PASSWORD</code>: a senha que você vai digitar aqui (se não existir, vale a ADMIN_PASSWORD)</p>
-          </div>
-        </details>
-        <div className="flex justify-between gap-2">
-          {senha ? <Botao variante="fantasma" onClick={() => setSenha('')}>Remover senha</Botao> : <span />}
-          <div className="flex gap-2">
-            <Botao variante="secundario" onClick={fecharConfig}>Cancelar</Botao>
-            <Botao type="submit" disabled={!valor.trim()}>Salvar</Botao>
-          </div>
-        </div>
-      </form>
-    </Modal>
-  )
-}
-
-/** Cria um flashcard do tópico (usado a partir de trechos da aula, dúvidas e questões) */
+/** Cria um flashcard do tópico (usado a partir de trechos da aula e de questões) */
 export function ModalNovoFlashcard({ inicial, topico, onFechar }) {
   const { add } = useEstudosStore()
   const [f, setF] = useState({ frente: '', verso: '', ...inicial })
@@ -141,15 +98,6 @@ export function BarraSelecao({ sel, acoes, onFechar }) {
         </button>
       ))}
     </div>
-  )
-}
-
-/** Aviso fixo sobre conteúdo gerado por IA */
-export function AvisoIA({ className = '' }) {
-  return (
-    <p className={`text-[11px] text-muted ${className}`}>
-      Conteúdo gerado por IA: pode conter imprecisões. Confira artigos de lei, prazos e súmulas na fonte oficial antes da prova.
-    </p>
   )
 }
 

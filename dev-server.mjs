@@ -10,7 +10,6 @@ import productsHandler  from './src/server/handlers/productsHandler.js'
 import convertHandler   from './src/server/handlers/convertHandler.js'
 import previewHandler   from './src/server/handlers/previewHandler.js'
 import analyticsHandler from './src/server/handlers/analyticsHandler.js'
-import estudosIaHandler from './src/server/handlers/estudosIaHandler.js'
 import estudosBancoHandler from './src/server/handlers/estudosBancoHandler.js'
 
 const ROUTES = {
@@ -18,7 +17,6 @@ const ROUTES = {
   '/api/convert':    convertHandler,
   '/api/preview':    previewHandler,
   '/api/analytics':  analyticsHandler,
-  '/api/estudos-ia': estudosIaHandler,
   '/api/estudos-banco': estudosBancoHandler,
 }
 
@@ -47,15 +45,6 @@ function buildRes(res) {
     json(data) {
       res.writeHead(this.statusCode, { 'Content-Type': 'application/json', ...headers })
       res.end(JSON.stringify(data))
-    },
-    // Streaming (usado pela IA de estudos)
-    write(chunk) {
-      if (!res.headersSent) res.writeHead(this.statusCode, headers)
-      return res.write(chunk)
-    },
-    end() {
-      if (!res.headersSent) res.writeHead(this.statusCode, headers)
-      res.end()
     },
   }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useConcurso, useEstudosStore, diaKey, pct, corDesempenho } from '../../../store/estudosStore'
-import { banco, estiloPadrao } from '../ia'
+import { banco, estiloPadrao, ocultarQuestao } from '../banco'
 import Markdown from '../Markdown'
 import { Abas, Badge, Barra, Botao, Card, CardTitulo, Input, PageHeader, Ponto, Select, Vazio, confirmar, cx } from '../ui'
 import { Carregando, salvarNoCaderno } from '../sala/comum'
@@ -80,8 +80,8 @@ function Configurar({ onComecar, onCancelar }) {
         ))}
         {faltando.length > 0 && (
           <p className="text-xs text-muted border-t border-border pt-3">
-            O banco ainda não tem questões suficientes em {faltando.map((f) => f.disciplina).join(', ')}.{' '}
-            <Link to="/estudos/banco" className="text-accent">Gere mais no Banco de questões</Link> (em lote, pela metade do preço) ou pelas salas de estudo.
+            O banco não tem questões suficientes neste formato em {faltando.map((f) => f.disciplina).join(', ')}.{' '}
+            Troque o formato ou confira no <Link to="/estudos/banco" className="text-accent">Banco de questões</Link> quantas existem e se o nome da disciplina no edital é parecido com o do banco.
           </p>
         )}
         <div className="flex gap-2 justify-end">
@@ -143,7 +143,7 @@ function Configurar({ onComecar, onCancelar }) {
         </Select>
         <span className="text-muted text-xs">{totalPedido} questões{minPorQuestao ? ` · ${Math.round(totalPedido * minPorQuestao)} min de prova` : ''}</span>
       </label>
-      <p className="text-xs text-muted">As questões vêm do banco de questões salvo (sem gastar créditos de IA), priorizando as que você ainda não fez.</p>
+      <p className="text-xs text-muted">As questões vêm do banco de questões prontas, priorizando as que você ainda não fez.</p>
       {erro && <p className="text-sm text-error">{erro}</p>}
       <div className="flex gap-2 justify-end">
         <Botao variante="secundario" onClick={onCancelar}>Cancelar</Botao>
@@ -283,7 +283,7 @@ function QuestaoCorrigida({ q, numero, onCaderno, noCaderno, onReportar }) {
       )}
       <div className="flex gap-2 mt-3 flex-wrap">
         {!acertou && (noCaderno ? <span className="text-xs text-muted">✓ no caderno de erros</span> : <Botao tamanho="sm" variante="perigo" onClick={onCaderno}>✎ Caderno de erros</Botao>)}
-        <Botao tamanho="sm" variante="fantasma" className="ml-auto hover:!text-error" onClick={onReportar}>⚑ Reportar erro</Botao>
+        <Botao tamanho="sm" variante="fantasma" className="ml-auto hover:!text-error" onClick={onReportar} title="Esconde a questão neste navegador">⚑ Tem erro</Botao>
       </div>
     </Card>
   )
@@ -339,14 +339,10 @@ export function CorrecaoSimulado({ simulado, questoesIniciais }) {
     setAviso(`${novos.length} questão(ões) no caderno de erros.`)
   }
 
-  const reportar = async (q) => {
-    if (!confirmar('Esta questão tem erro (gabarito ou explicação)? Ela sai do banco e não volta em simulados.')) return
-    try {
-      await banco('reportar', { id: q.id })
-      setAviso('Questão removida do banco. Obrigado!')
-    } catch (e) {
-      setAviso(`Não foi possível reportar: ${e.message}`)
-    }
+  const reportar = (q) => {
+    if (!confirmar('Esta questão tem erro (gabarito ou explicação)? Ela será escondida e não volta nas salas nem nos simulados.')) return
+    ocultarQuestao(q.id)
+    setAviso('Questão escondida. Para corrigi-la de vez, edite o arquivo em data/questoes.')
   }
 
   return (

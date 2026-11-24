@@ -48,7 +48,7 @@ export default function AbaAnotacoes({ topico, notas }) {
       <Card className="p-5 self-start">
         <CardTitulo acao={<Link to="/estudos/caderno" className="text-xs text-accent">abrir caderno →</Link>}>No caderno · {notas.length}</CardTitulo>
         {lista.length === 0 ? (
-          <p className="text-sm text-muted">Nada ainda. Selecione trechos da aula, salve respostas do tutor ou mande questões erradas para o caderno de erros.</p>
+          <p className="text-sm text-muted">Nada ainda. Selecione trechos da aula ou mande questões erradas para o caderno de erros.</p>
         ) : (
           lista.map((n) => {
             const t = tipoPorId[n.tipo]
