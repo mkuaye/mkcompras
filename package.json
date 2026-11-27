@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "questoes:validar": "node scripts/validar-questoes.mjs",
-    "questoes:gerar-calculo": "node scripts/gerar-questoes-calculo.mjs"
+    "questoes:gerar-calculo": "node scripts/gerar-questoes-calculo.mjs",
+    "conteudo:validar": "node scripts/validar-conteudo.mjs",
+    "pdf:texto": "node scripts/pdf-texto.mjs",
+    "prova:montar": "node scripts/montar-prova.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -31,6 +34,7 @@
     "@electric-sql/pglite": "^0.5.16",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.16",
+    "pdfjs-dist": "^4.10.38",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.4.1",
     "vite": "^5.0.8"

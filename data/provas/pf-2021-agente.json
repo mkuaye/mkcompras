@@ -1,0 +1,394 @@
+{
+  "id": "pf-2021-agente",
+  "titulo": "Polícia Federal 2021 · Agente de Polícia Federal",
+  "orgao": "Polícia Federal (PF)",
+  "cargo": "Agente de Polícia Federal",
+  "banca": "Cebraspe",
+  "ano": 2021,
+  "edital": "Edital nº 1 – DGP/PF, de 15 de janeiro de 2021",
+  "estilo": "certo_errado",
+  "correcao": "Cada item certo vale 1 ponto e cada item errado desconta 1 ponto; item em branco não pontua. Itens anulados não entram na conta deste simulado.",
+  "fontes": [
+    { "rotulo": "Caderno de provas (Cebraspe)", "url": "https://cdn.cebraspe.org.br/concursos/pf_21/arquivos/CARGO_2_AGENTE_DE_POLCIA_FEDERAL.PDF" },
+    { "rotulo": "Gabarito definitivo (Polícia Federal)", "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/agente-de-policia-federal/gab_definitivo_apf.pdf/@@download/file" },
+    { "rotulo": "Justificativas de alteração de gabarito (Polícia Federal)", "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/pf_21_justificativas_de_alterao_de_gabarito.pdf" }
+  ],
+  "direitos": "Questões reproduzidas do caderno oficial, que informa: “É permitida a reprodução deste material apenas para fins didáticos, desde que citada a fonte.” Fonte: Cebraspe – PF – Aplicação: 2021. Os comentários são do site, não da banca.",
+  "textos": {
+    "2A1-I": "**Texto 2A1-I**\n\nTinha de deixar aquela casa. Não sentia saudades. Era uma casa escura, com um cheiro doce e enjoado que nunca passou. Não tinha vista a não ser a da janela que dava para o edifício ao lado. E só via as cozinhas. Quando anoitecia, toda aquela vizinhança começava, ao mesmo tempo, a fazer bife, e o ar ficava cheirando a cebola e alho. Ia-se embora, com alegria até, porque o outro apartamento tinha uma janela de onde era possível ver o mar, não todo, mas um pedacinho que, lá um dia, talvez lhe mostrasse um navio passando. Claro, arejado.\n\nMas era preciso levar suas poucas coisas. Uma calça, duas camisas, um rádio de cabeceira, talcos, dentifrícios, uma lavanda, quatro ou cinco toalhas. Cabia tudo em uma mala só. Mas tinha a gaveta. Tinha de desocupar aquela gaveta. Cinco ou seis cartas guardadas ali.\n\nResolveu ler, a começar pela primeira, pondo-as em ordem pelas datas. Ela dizia tanto “te amo, te amo”... e contava que andara chorando na rua, que o fora esperar na estação, que a parenta já andava desconfiada de sua tristeza. No fundo de um envelope, o raminho de cabelo. Havia escurecido com o tempo, mas era um pedacinho de sua beleza e, de qualquer forma, um pouco de presença a querer bem.\n\n*Antônio Maria. Com vocês, Antônio Maria. Rio de Janeiro, Paz e Terra, 1994, p. 83-84 (com adaptações).*",
+    "2A1-II": "**Texto 2A1-II**\n\nCresce rapidamente, em quase todos os países, o número de pessoas na prisão ou que esperam prováveis sentenças de prisão. Em quase toda parte, a rede de prisões está se ampliando intensamente. Os gastos orçamentários do Estado com as forças da lei e da ordem, principalmente os efetivos policiais e os serviços penitenciários, crescem em todo o planeta. Mais importante, a proporção da população em conflito direto com a lei e sujeita à prisão cresce em ritmo que indica uma mudança mais que meramente quantitativa e sugere uma “significação muito ampliada da solução institucional como componente da política criminal” — e assinala, além disso, que muitos governos alimentam a pressuposição, que goza de amplo apoio na opinião pública, de que “há uma crescente necessidade de disciplinar importantes grupos e segmentos populacionais”.\n\nA proporção da população que cumpre sentenças de prisão é distinta em cada país, refletindo idiossincrasias de tradições culturais e histórias de pensamento e de práticas penais, mas o rápido crescimento parece ser um fenômeno universal em toda a ponta “mais desenvolvida” do mundo.\n\n*Zygmunt Bauman. Globalização: as consequências humanas. Tradução: Marcus Penchel. Rio de Janeiro, Zahar, 1999, p. 122-123 (com adaptações).*"
+  },
+  "grupos": [
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "2A1-I",
+      "comando": "Com referência às ideias e aos aspectos linguísticos do texto 2A1-I, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 1, "assunto": "Interpretação de textos", "gabarito": "E", "enunciado": "Infere-se do texto que a personagem, ao longo de toda a narrativa, está sendo tomada por um tipo de nostalgia que não está relacionada ao espaço físico, mas, sim, a uma saudade de um estado — o da primeira paixão.", "explicacao": "A personagem afirma logo no início que “Não sentia saudades” e que ia embora “com alegria até”. A lembrança afetiva só aparece no último parágrafo, ao reler as cartas. Não há nostalgia “ao longo de toda a narrativa”, e o texto não fala em “primeira paixão”." },
+        { "numero": 2, "assunto": "Semântica e reescrita", "gabarito": "C", "enunciado": "O vocábulo “até” (sétimo período do primeiro parágrafo), empregado no sentido de inclusive, poderia ser deslocado para o início do trecho “com alegria até”.", "explicacao": "Com valor de inclusão (“inclusive”), “até” pode anteceder o termo que intensifica: “Ia-se embora, até com alegria, porque...”. A troca de posição mantém a correção e o sentido." },
+        { "numero": 3, "assunto": "Coesão e referenciação", "gabarito": "E", "enunciado": "O termo “ali” (quinto período do segundo parágrafo) refere-se a “aquela casa” (primeiro período do texto).", "explicacao": "“Cinco ou seis cartas guardadas ali”: o advérbio retoma “aquela gaveta”, citada no período imediatamente anterior, e não a casa." },
+        { "numero": 4, "assunto": "Coesão e referenciação", "gabarito": "E", "enunciado": "Os vocábulos “Claro” e “arejado” (ao final do primeiro parágrafo) fazem referência a “navio”, vocábulo que os antecede no período anterior.", "explicacao": "“Claro, arejado” caracteriza o outro apartamento, em oposição à casa “escura”, de “cheiro doce e enjoado”, descrita no início. Não se refere ao navio." },
+        { "numero": 5, "assunto": "Reescrita e crase", "gabarito": "E", "enunciado": "Sem prejuízo para o sentido original do texto, o período “Quando anoitecia, toda aquela vizinhança começava, ao mesmo tempo, a fazer bife, e o ar ficava cheirando a cebola e alho” poderia ser reescrito da seguinte maneira: Ao anoitecer, toda aquela vizinhança começava a fazer bife e o ar ficava cheirando à cebola e alho ao mesmo tempo.", "explicacao": "No original, “ao mesmo tempo” indica que os vizinhos começavam a cozinhar simultaneamente. Deslocada para o fim, a expressão passa a se ligar ao cheiro, o que altera o sentido. Além disso, “cebola e alho” estão em sentido genérico, sem artigo (como em “cheirando a alho”), então o acento grave em “à cebola” é indevido." }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "2A1-I",
+      "comando": "Ainda com relação aos aspectos linguísticos do texto 2A1-I, julgue os itens subsequentes.",
+      "itens": [
+        { "numero": 6, "assunto": "Sintaxe e coesão", "gabarito": "C", "enunciado": "No sétimo período do primeiro parágrafo, a forma “lhe” desempenha a função de complemento indireto da forma verbal “mostrasse” e funciona como elemento de coesão ao retomar o personagem da narrativa.", "explicacao": "Mostrar algo a alguém: “um navio” é o objeto direto e “lhe” (= a ele) é o objeto indireto. O pronome retoma a personagem, funcionando como elemento coesivo." },
+        { "numero": 7, "assunto": "Semântica: sentido de verbos", "gabarito": "E", "enunciado": "A forma verbal “tinha” foi empregada com o mesmo sentido nas duas ocorrências nos seguintes períodos do segundo parágrafo: “Mas tinha a gaveta. Tinha de desocupar aquela gaveta.”.", "explicacao": "Em “Mas tinha a gaveta”, “tinha” equivale a “havia/existia”. Em “Tinha de desocupar”, forma locução verbal que indica obrigação (“precisava”). Os sentidos são diferentes." },
+        { "numero": 8, "assunto": "Sintaxe: termos da oração", "gabarito": "C", "enunciado": "Na oração “Cabia tudo em uma mala só”, o vocábulo “tudo” exerce a função de sujeito.", "explicacao": "Ordem direta: “Tudo cabia em uma mala só”. O pronome indefinido “tudo” é o sujeito posposto do verbo intransitivo “caber”." }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "2A1-II",
+      "comando": "No que se refere às ideias e aos aspectos linguísticos do texto 2A1-II, julgue os itens que seguem.",
+      "itens": [
+        { "numero": 9, "assunto": "Interpretação de textos", "gabarito": "C", "enunciado": "Conclui-se das ideias do texto que, apesar de existirem peculiaridades culturais e históricas sobre o estabelecimento das penas em cada país, o crescimento do encarceramento apresenta-se como um fenômeno universal que, chancelado pela opinião pública, tem sido adotado como política de segurança por muitos governos, principalmente os das regiões mais desenvolvidas do mundo.", "explicacao": "O item resume corretamente o texto: a proporção de presos varia por “idiossincrasias” de cada país, mas o crescimento é “fenômeno universal” na ponta “mais desenvolvida”, e muitos governos agem com base numa pressuposição que “goza de amplo apoio na opinião pública”." },
+        { "numero": 10, "assunto": "Pontuação", "gabarito": "E", "enunciado": "Seriam preservados a correção gramatical e os sentidos do texto caso a vírgula empregada imediatamente após o vocábulo “rapidamente” (primeiro período do texto) fosse suprimida.", "explicacao": "Essa vírgula abre o par que isola o adjunto adverbial deslocado “em quase todos os países”. Termos intercalados são isolados por duas vírgulas: suprimir apenas a primeira deixaria a pontuação incorreta." },
+        { "numero": 11, "assunto": "Classes de palavras: o “se”", "gabarito": "E", "enunciado": "No segundo período do texto, a partícula “se” classifica-se como partícula apassivadora.", "explicacao": "Em “a rede de prisões está se ampliando”, o “se” é parte integrante do verbo pronominal “ampliar-se”. Não há agente da passiva nem ideia de alguém que amplie a rede.", "justificativaBanca": "O gabarito do item deve ser alterado para ERRADO, pois, no período “a rede de prisões está se ampliando intensamente”, nota-se que a partícula “se” não é apassivadora e, sim, parte integrante do verbo. Não há, no período, a ideia de passividade por parte do sujeito ou necessidade de um agente que faça “a rede de prisões” sofrer a ação de se ampliar. (Gabarito preliminar: C; definitivo: E.)" },
+        { "numero": 12, "assunto": "Interpretação de textos", "gabarito": "E", "enunciado": "Conclui-se do trecho ‘há uma crescente necessidade de disciplinar importantes grupos e segmentos populacionais’ que os grupos populacionais a serem disciplinados são compostos por pessoas que têm autoridade e gozam de prestígio na sociedade, do que se infere que tais grupos têm adotado comportamentos indesejáveis.", "explicacao": "“Importantes”, no trecho, indica grupos numerosos ou relevantes em tamanho, não pessoas com autoridade ou prestígio. O texto trata da população “em conflito direto com a lei”; a inferência do item não tem apoio no texto." },
+        { "numero": 13, "assunto": "Concordância verbal", "gabarito": "E", "enunciado": "A forma verbal “crescem” (terceiro período do primeiro parágrafo) está flexionada no plural para concordar com o sujeito composto cujos núcleos são “gastos”, “efetivos” e “serviços”.", "explicacao": "O sujeito é simples: “Os gastos orçamentários do Estado com as forças da lei e da ordem”, de núcleo “gastos”. O trecho “principalmente os efetivos policiais e os serviços penitenciários” especifica “as forças da lei e da ordem”; não é núcleo do sujeito." },
+        { "numero": 14, "assunto": "Pontuação: travessão", "gabarito": "C", "enunciado": "O travessão empregado no último período do primeiro parágrafo confere ao trecho final do período, por ele isolado, um destaque, mas sua supressão manteria a correção gramatical do texto.", "explicacao": "O travessão realça a segunda informação (“e assinala, além disso...”). Sem ele, a coordenação “sugere uma ‘significação...’ e assinala” continua correta, pois as orações têm o mesmo sujeito e são ligadas por “e”." }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "2A1-II",
+      "comando": "Ainda com relação ao texto 2A1-II, julgue os itens subsecutivos.",
+      "itens": [
+        { "numero": 15, "assunto": "Concordância verbal", "gabarito": "C", "enunciado": "Seria mantida a correção gramatical do texto caso a forma verbal “esperam” (primeiro período do texto) fosse substituída por espera.", "explicacao": "Na expressão “o número de pessoas ... que esperam”, o verbo da oração adjetiva pode concordar com “pessoas” (plural) ou com o núcleo “número” (singular). A gramática aceita as duas concordâncias com expressões desse tipo, e o item só pergunta pela correção gramatical." },
+        { "numero": 16, "assunto": "Interpretação de textos", "gabarito": "C", "enunciado": "Na argumentação desenvolvida no texto, a informação presente em “Cresce rapidamente em quase todos os países o número de pessoas na prisão” (primeiro período do texto) coaduna-se com a informação presente em “o rápido crescimento parece ser um fenômeno universal em toda a ponta ‘mais desenvolvida’ do mundo” (final do último parágrafo do texto).", "explicacao": "As duas passagens afirmam a mesma ideia: o encarceramento cresce rápido em quase todo o mundo. O fim do texto retoma e reforça a abertura." },
+        { "numero": 17, "assunto": "Semântica: sinonímia", "gabarito": "E", "enunciado": "A palavra “idiossincrasias” (segundo parágrafo) poderia ser substituída por compatibilidades sem prejuízo para a correção gramatical e para os sentidos do texto.", "explicacao": "“Idiossincrasias” são particularidades, traços próprios de cada um, o que justifica a proporção “distinta em cada país”. “Compatibilidades” indica o oposto (semelhança, harmonia) e altera o sentido." },
+        { "numero": 18, "assunto": "Sintaxe: termos da oração", "gabarito": "E", "enunciado": "As palavras “intensamente”, em “Em quase toda parte, a rede de prisões está se ampliando intensamente”, e “ampliada”, em “e sugere uma ‘significação muito ampliada da solução institucional como componente da política criminal’” desempenham a mesma função sintática nos períodos em que ocorrem.", "explicacao": "“Intensamente” é adjunto adverbial de modo da locução verbal “está se ampliando”. “Ampliada” é adjunto adnominal (particípio com valor de adjetivo) do substantivo “significação”. As funções são diferentes." }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "comando": "Considerando o Manual de Redação da Presidência da República, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 19, "assunto": "Redação oficial", "gabarito": "C", "enunciado": "Quando da redação de e-mail que possa ser considerado um documento oficial, devem-se usar os mesmos parâmetros de redação dos demais documentos oficiais, o que inclui linguagem adequada.", "explicacao": "O Manual de Redação da Presidência da República (3ª ed., 2018) diz que o e-mail, quando usado como comunicação oficial, segue os mesmos princípios da redação oficial: clareza, concisão, formalidade e linguagem adequada." },
+        { "numero": 20, "assunto": "Redação oficial", "gabarito": "C", "enunciado": "A exposição de motivos é modalidade de comunicação dirigida pelos ministros ao Presidente da República e, em determinadas circunstâncias, poderá ser encaminhada cópia do documento ao Congresso Nacional ou ao Poder Judiciário.", "explicacao": "Segundo o Manual, a exposição de motivos é a principal modalidade de comunicação dirigida ao Presidente da República pelos ministros. Em certos casos, pode-se encaminhar cópia ao Congresso Nacional ou ao Poder Judiciário." },
+        { "numero": 21, "assunto": "Redação oficial: pronomes de tratamento", "gabarito": "E", "enunciado": "No endereçamento das comunicações dirigidas às autoridades superiores, devem-se empregar os seguintes pronomes de tratamento: “A Vossa Excelência o Senhor” ou “A Vossa Excelência a Senhora”.", "explicacao": "No endereçamento, fala-se da autoridade em terceira pessoa: “A Sua Excelência o Senhor”. “Vossa Excelência” é usado quando se fala diretamente com a autoridade, no corpo do texto." },
+        { "numero": 22, "assunto": "Redação oficial: datas", "gabarito": "E", "enunciado": "Na grafia de datas em um documento oficial, o conteúdo deve constar conforme exemplificado a seguir: Brasília, 02/04/ 2021.", "explicacao": "O Manual determina a data por extenso, sem zero à esquerda no dia: “Brasília, 2 de abril de 2021.”." },
+        { "numero": 23, "assunto": "Redação oficial: vocativos", "gabarito": "C", "enunciado": "Nas comunicações oficiais, aboliu-se o uso dos vocativos Digníssimo (DD) e de Ilustríssimo (Ilmo.).", "explicacao": "O Manual aboliu os tratamentos “Digníssimo” e “Ilustríssimo”: a dignidade é pressuposto do cargo, e para particulares basta “Senhor/Senhora”." },
+        { "numero": 24, "assunto": "Redação oficial: padrão ofício", "gabarito": "E", "enunciado": "No padrão ofício, o cabeçalho deve estar centralizado na área determinada pela formatação e constar em todas as páginas do documento.", "explicacao": "O cabeçalho (brasão e nome do órgão) é centralizado, mas aparece apenas na primeira página do documento." }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "contexto": "Determinado agente da Polícia Federal revelou um segredo sobre uma operação policial que seria realizada para deter uma quadrilha de traficantes. Ele havia se apropriado desse segredo em razão do seu cargo. Tendo a operação fracassado, a administração da Polícia recebeu uma denúncia sobre o ocorrido e abriu processo administrativo disciplinar contra o referido servidor.",
+      "comando": "Considerando essa situação hipotética, julgue os itens subsequentes.",
+      "itens": [
+        { "numero": 25, "assunto": "Regime disciplinar (Lei 8.112/1990)", "gabarito": "C", "enunciado": "O servidor, em razão do seu ato, está sujeito à pena de demissão.", "explicacao": "A Lei 8.112/1990, art. 132, IX, prevê demissão para a “revelação de segredo do qual se apropriou em razão do cargo”." },
+        { "numero": 26, "assunto": "Poderes administrativos", "gabarito": "E", "enunciado": "O processo aberto contra o servidor caracteriza poder de polícia administrativo.", "explicacao": "Apurar e punir infrações de quem tem vínculo especial com a Administração (servidores) é manifestação do poder disciplinar. O poder de polícia limita a liberdade e a propriedade dos particulares em geral." },
+        { "numero": 27, "assunto": "Controle da Administração", "gabarito": "E", "enunciado": "A abertura do processo contra o servidor em questão é considerada controle externo e posterior.", "explicacao": "É a própria Administração (a Polícia Federal) fiscalizando seus agentes: controle interno, decorrente da autotutela. Controle externo é o exercido por outro Poder ou órgão, como o Legislativo com o TCU." }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "contexto": "A polícia foi acionada para atender a um chamado de suspeita de ocorrência de tráfico ilícito de entorpecentes no interior de determinada sociedade de economia mista federal. Ao chegar ao local, os policiais verificaram que um dos traficantes era um brasileiro naturalizado.",
+      "comando": "Considerando essa situação hipotética, julgue os itens subsecutivos.",
+      "itens": [
+        { "numero": 28, "assunto": "Segurança pública: Polícia Federal", "gabarito": "X", "enunciado": "A competência para a apuração do referido delito é da Polícia Federal, uma vez que lhe cabe apurar infrações penais que envolvam bens e interesses da União, suas autarquias, fundações, empresas públicas e sociedades de economia mistas.", "explicacao": "Item anulado. A justificativa do item é incorreta: o art. 144, §1º, I, da CF não inclui as sociedades de economia mista (só União, autarquias e empresas públicas). Mas a PF também apura o tráfico de drogas (art. 144, §1º, II), o que tornou o item ambíguo.", "justificativaBanca": "Embora o item trate especificamente de apuração de infrações em sociedade de economia mista, o que não atrairia a atuação da polícia federal, o enunciado da questão trata de tráfico de entorpecente, que poderia atrair sua atribuição em face do art. 144, §1º, II, da CF. Diante de possível interpretação ambígua, anula-se o item. (Gabarito preliminar: E; definitivo: anulado.)" },
+        { "numero": 29, "assunto": "Direitos e garantias fundamentais", "gabarito": "C", "enunciado": "O tráfico ilícito de entorpecentes é crime inafiançável.", "explicacao": "CF, art. 5º, XLIII: são inafiançáveis e insuscetíveis de graça ou anistia a tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os crimes hediondos." },
+        { "numero": 30, "assunto": "Nacionalidade e extradição", "gabarito": "E", "enunciado": "O traficante naturalizado brasileiro não poderá ser extraditado porque o crime foi praticado depois da naturalização.", "explicacao": "CF, art. 5º, LI: o naturalizado pode ser extraditado por crime comum praticado antes da naturalização ou, a qualquer tempo, por comprovado envolvimento em tráfico ilícito de entorpecentes. Tráfico depois da naturalização não impede a extradição." }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Penal",
+      "comando": "Com relação ao direito penal e ao direito processual penal, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 31, "assunto": "Cadeia de custódia", "gabarito": "E", "enunciado": "Armazenamento consiste no procedimento de embalar, de forma individualizada, cada vestígio coletado, de acordo com suas características físicas, químicas e biológicas, para análise posterior.", "explicacao": "Pelo CPP, art. 158-B, essa é a definição de acondicionamento (inciso V). Armazenamento (inciso VIII) é a guarda do material em condições adequadas, vinculada ao número do laudo." },
+        { "numero": 32, "assunto": "Crimes contra a Administração: descaminho", "gabarito": "C", "enunciado": "A consumação do delito de descaminho independe do esgotamento da via administrativa.", "explicacao": "O descaminho (CP, art. 334) é crime formal: consuma-se com a ilusão do tributo devido, sem depender da constituição definitiva do crédito na via administrativa. É o entendimento do STF e do STJ; a Súmula Vinculante 24 não se aplica a ele." },
+        { "numero": 33, "assunto": "Prisão em flagrante", "gabarito": "C", "enunciado": "Caracteriza-se como flagrante preparado a situação em que os policiais provocam ou induzem o cometimento do crime pelo agente.", "explicacao": "No flagrante preparado (ou provocado), o agente é induzido a praticar o crime enquanto a polícia já impede a consumação. Pela Súmula 145 do STF, há crime impossível." }
+      ]
+    },
+    {
+      "disciplina": "Legislação Penal Especial",
+      "comando": "Cada um dos itens a seguir apresenta uma situação hipotética seguida de uma assertiva a ser julgada. Julgue-os com base na legislação especial.",
+      "itens": [
+        { "numero": 34, "assunto": "Lei de Drogas", "gabarito": "E", "enunciado": "Determinada pessoa foi presa em flagrante delito, porque estava, no território brasileiro, próximo à região de fronteira com determinado país da América do Sul, transportando uma grande quantidade de drogas. Nessa situação, a configuração do tráfico transnacional depende da comprovação da transposição da fronteira, hipótese em que a pena poderá aumentar.", "explicacao": "Súmula 607 do STJ: a majorante da transnacionalidade (art. 40, I, da Lei 11.343/2006) configura-se com a prova da destinação internacional da droga, ainda que não consumada a transposição de fronteiras." },
+        { "numero": 35, "assunto": "Lei de Migração", "gabarito": "E", "enunciado": "No ano de 2020, um estrangeiro considerado um indivíduo nocivo e perigoso foi expulso do Brasil por ter cometido um crime comum doloso com pena privativa de liberdade. Nessa situação, ele estará impedido de reingressar no Brasil por prazo indeterminado.", "explicacao": "Lei 13.445/2017, art. 54, §4º: o impedimento de reingresso é por prazo determinado, proporcional à pena aplicada e nunca superior ao dobro dela." },
+        { "numero": 36, "assunto": "Crimes ambientais", "gabarito": "C", "enunciado": "Uma pessoa apanhou à noite, em uma unidade da conservação, um espécime da fauna silvestre brasileira sem a devida permissão. Nessa situação, a pena deverá aumentar.", "explicacao": "Lei 9.605/1998, art. 29, §4º: a pena aumenta de metade se o crime contra a fauna é praticado durante a noite (inciso III) ou em unidade de conservação (inciso V)." }
+      ]
+    },
+    {
+      "disciplina": "Estatística",
+      "contexto": "Considerando que o horário de ocorrência de certo tipo de crime em determinado local seja representado por uma variável aleatória contínua X, cuja função de densidade é escrita como\n\nf(x) = γ(x − 12)²,\n\nem que 0 ≤ x < 24 e γ é uma constante de normalização (γ > 0), julgue os itens subsequentes.",
+      "comando": "",
+      "itens": [
+        { "numero": 37, "assunto": "Variáveis aleatórias contínuas", "gabarito": "C", "enunciado": "O valor da constante γ é inferior a 0,01.", "explicacao": "A área sob a densidade vale 1: γ·∫₀²⁴ (x − 12)² dx = γ·[(x − 12)³/3]₀²⁴ = γ·(1728 + 1728)/3 = 1152γ = 1. Logo, γ = 1/1152 ≈ 0,00087 < 0,01." },
+        { "numero": 38, "assunto": "Esperança matemática", "gabarito": "C", "enunciado": "O valor esperado de X é igual a 12.", "explicacao": "A densidade (x − 12)² é simétrica em torno de x = 12 no intervalo [0, 24). Pela simetria, E(X) = 12." },
+        { "numero": 39, "assunto": "Variáveis aleatórias contínuas", "gabarito": "E", "enunciado": "P(X = 5) > γ.", "explicacao": "Para variável contínua, a probabilidade de um valor exato é zero: P(X = 5) = 0. Como γ > 0, a desigualdade é falsa." }
+      ]
+    },
+    {
+      "disciplina": "Estatística",
+      "contexto": "Considere que X e Y sejam variáveis aleatórias contínuas que se distribuem conjuntamente conforme a função de densidade\n\nf(x, y) = x + y,\n\nna qual 0 < x < 1 e 0 < y < 1.",
+      "comando": "Com base nessas informações, julgue os itens seguintes.",
+      "itens": [
+        { "numero": 40, "assunto": "Distribuição conjunta e marginal", "gabarito": "E", "enunciado": "Y é uma variável aleatória uniforme no intervalo (0,1).", "explicacao": "A marginal de Y é f(y) = ∫₀¹ (x + y) dx = 1/2 + y, que não é constante. Logo, Y não é uniforme." },
+        { "numero": 41, "assunto": "Independência", "gabarito": "E", "enunciado": "X e Y são variáveis aleatórias independentes.", "explicacao": "As marginais são f(x) = x + 1/2 e f(y) = y + 1/2, cujo produto, xy + x/2 + y/2 + 1/4, é diferente de x + y. Como a conjunta não é o produto das marginais, X e Y não são independentes." },
+        { "numero": 42, "assunto": "Esperança condicional", "gabarito": "E", "enunciado": "E[X + Y | X = 1/2] = 14/12.", "explicacao": "Dado X = 1/2, f(y | x = 1/2) = (1/2 + y)/(1/2 + 1/2) = 1/2 + y. Então E[Y | X = 1/2] = ∫₀¹ y(1/2 + y) dy = 1/4 + 1/3 = 7/12, e E[X + Y | X = 1/2] = 6/12 + 7/12 = 13/12, não 14/12.", "justificativaBanca": "O gabarito do item deve ser alterado para ERRADO, pois não é correto afirmar que E[X + Y|X = 1/2] = 14/12. Como E[X|X=1/2] = 1/2 e E[Y|X = 1/2] = 7/12, conclui-se que E[X + Y|X = 1/2] = 6/12 + 7/12 = 13/12, o que, de fato, diverge da afirmação apresentada no item em tela. (Gabarito preliminar: C; definitivo: E.)" }
+      ]
+    },
+    {
+      "disciplina": "Estatística",
+      "contexto": "| 3,5 | 5,3 | 3,8 | 3,1 | 3,5 |\n|---|---|---|---|---|\n\nConsiderando que o conjunto de dados apresentado represente uma realização de uma amostra aleatória simples de tamanho n = 5 retirada de uma população X, cuja função de probabilidade acumulada é escrita como\n\nP(X ≤ x) = 1 − (β/x)², se x ≥ β; e P(X ≤ x) = 0, se x < β,\n\nem que β é o parâmetro desconhecido, julgue os itens que se seguem.",
+      "comando": "",
+      "itens": [
+        { "numero": 43, "assunto": "Estimação: máxima verossimilhança", "gabarito": "E", "enunciado": "A estimativa de máxima verossimilhança para o parâmetro β é igual ou superior a 3,5.", "explicacao": "A densidade é f(x) = 2β²/x³ para x ≥ β, e a verossimilhança, proporcional a β¹⁰, cresce com β. Mas β não pode superar nenhuma observação. O máximo ocorre em β = mínimo da amostra = 3,1, que é menor que 3,5." },
+        { "numero": 44, "assunto": "Estimação: mínimos quadrados", "gabarito": "C", "enunciado": "Pelo método dos mínimos quadrados ordinários, a estimativa da média populacional é igual ou superior a 3,5.", "explicacao": "Por mínimos quadrados, a estimativa da média é a média amostral: (3,5 + 5,3 + 3,8 + 3,1 + 3,5)/5 = 19,2/5 = 3,84 ≥ 3,5." },
+        { "numero": 45, "assunto": "Estatística suficiente", "gabarito": "E", "enunciado": "A média amostral é uma estatística suficiente para a estimação do parâmetro β.", "explicacao": "O suporte depende de β (x ≥ β). Pela fatoração da verossimilhança, a estatística suficiente é o mínimo da amostra, X₍₁₎, e não a média." }
+      ]
+    },
+    {
+      "disciplina": "Estatística",
+      "contexto": "Um estudo objetivou avaliar a evolução do número mensal Y de milhares de ocorrências de certo tipo de crime em determinado ano. Com base no método dos mínimos quadrados ordinários, esse estudo apresentou um modelo de regressão linear simples da forma\n\nŶ = 5 − 0,1 × T,\n\nem que Ŷ representa a reta ajustada em função da variável regressora T, tal que 1 ≤ T ≤ 12.\n\nOs erros padrão das estimativas dos coeficientes desse modelo, as razões t e seus respectivos p-valores encontram-se na tabela a seguir.\n\n| | erro padrão | razão t | p-valor |\n|---|---|---|---|\n| intercepto | 0,584 | 8,547 | 0,00 |\n| coeficiente angular | 0,064 | 1,563 | 0,15 |\n\nOs desvios padrão amostrais das variáveis Y e T foram, respectivamente, 1 e 3,6.",
+      "comando": "Com base nessas informações, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 46, "assunto": "Correlação e regressão", "gabarito": "E", "enunciado": "A correlação linear entre as variáveis Y e T foi igual a −0,1.", "explicacao": "Na regressão simples, b = r·(s_Y/s_T). Logo, r = b·(s_T/s_Y) = −0,1 × 3,6/1 = −0,36, e não −0,1 (−0,1 é a inclinação)." },
+        { "numero": 47, "assunto": "Teste de hipóteses", "gabarito": "C", "enunciado": "Considere que a denote o coeficiente angular do modelo de regressão linear simples e considere, ainda, que o teste de hipóteses H₀: a = 0 versus H₁: a ≠ 0. Nessa situação, com referência a esse teste, caso o nível de significância escolhido seja igual a 5%, os resultados do estudo em questão indicarão que não há evidências estatísticas contra a hipótese nula H₀: a = 0.", "explicacao": "O p-valor do coeficiente angular é 0,15, maior que 0,05. Não se rejeita H₀ a 5%: não há evidência estatística de que a inclinação seja diferente de zero." },
+        { "numero": 48, "assunto": "Regressão linear", "gabarito": "C", "enunciado": "Se a média amostral da variável T for igual a 6,5, então a média amostral da variável Y será igual a 4,35 mil ocorrências.", "explicacao": "A reta de mínimos quadrados passa pelo ponto médio: Ȳ = 5 − 0,1 × 6,5 = 5 − 0,65 = 4,35 (mil ocorrências)." }
+      ]
+    },
+    {
+      "disciplina": "Raciocínio Lógico",
+      "contexto": "Para realizar uma operação de busca e apreensão, em duas localidades diferentes, devem ser deslocadas duas equipes, cada uma delas composta por 1 delegado, 1 escrivão e 2 agentes.",
+      "comando": "Tendo como base essas informações, julgue os itens seguintes.",
+      "itens": [
+        { "numero": 49, "assunto": "Análise combinatória", "gabarito": "C", "enunciado": "Se estiverem disponíveis, no momento de formação das equipes, exatamente, 2 delegados, 2 escrivães e 4 agentes, o número de maneiras distintas de se montar as duas equipes seria igual ao número de maneiras de se montar, escolhendo-se entre esses mesmos profissionais, uma única equipe para a realização de uma busca em uma única localidade.", "explicacao": "Duas equipes para localidades distintas: delegados 2 × 1 = 2; escrivães 2 × 1 = 2; agentes C(4,2) × C(2,2) = 6, total 2 × 2 × 6 = 24. Uma única equipe: C(2,1) × C(2,1) × C(4,2) = 2 × 2 × 6 = 24. Os valores são iguais: escolher a equipe da primeira localidade já define a outra." },
+        { "numero": 50, "assunto": "Análise combinatória", "gabarito": "C", "enunciado": "Se estiverem disponíveis, no momento de formação das equipes, exatamente, 2 delegados, 2 escrivães e 4 agentes, o número de maneiras distintas de se montar as duas equipes é igual a 4!.", "explicacao": "Como calculado no item anterior, são 24 maneiras, e 4! = 4 × 3 × 2 × 1 = 24." },
+        { "numero": 51, "assunto": "Análise combinatória", "gabarito": "E", "enunciado": "Se estiverem disponíveis, no momento de formação das equipes, 3 delegados, 4 escrivães e 6 agentes, o número de maneiras distintas de se montar as duas equipes é superior a 6.500.", "explicacao": "Delegados: 3 × 2 = 6 (um para cada localidade). Escrivães: 4 × 3 = 12. Agentes: C(6,2) × C(4,2) = 15 × 6 = 90. Total: 6 × 12 × 90 = 6.480, que é menor que 6.500." }
+      ]
+    },
+    {
+      "disciplina": "Raciocínio Lógico",
+      "contexto": "P1: Se a fiscalização foi deficiente, as falhas construtivas não foram corrigidas.\n\nP2: Se as falhas construtivas foram corrigidas, os mutuários não tiveram prejuízos.\n\nP3: A fiscalização foi deficiente.\n\nC: Os mutuários tiveram prejuízos.",
+      "comando": "Considerando um argumento formado pelas proposições precedentes, em que C é a conclusão, e P1 a P3 são as premissas, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 52, "assunto": "Equivalências lógicas", "gabarito": "E", "enunciado": "A proposição P2 é equivalente a “Se as falhas construtivas não foram corrigidas, os mutuários tiveram prejuízos”.", "explicacao": "P2 é p → ¬q. A frase proposta, ¬p → q, é a inversa, que não equivale à original. Equivalentes de P2 seriam a contrapositiva (“Se os mutuários tiveram prejuízos, as falhas não foram corrigidas”) ou “As falhas não foram corrigidas ou os mutuários não tiveram prejuízos”." },
+        { "numero": 53, "assunto": "Negação de proposições", "gabarito": "E", "enunciado": "Uma negação correta da proposição P1 pode ser expressa por: “Se a fiscalização não foi deficiente, as falhas construtivas foram corrigidas”.", "explicacao": "A negação de p → q é p ∧ ¬q: “A fiscalização foi deficiente e as falhas construtivas foram corrigidas”. A negação de uma condicional nunca é outra condicional." },
+        { "numero": 54, "assunto": "Tabela-verdade", "gabarito": "C", "enunciado": "A tabela verdade da proposição condicional associada ao argumento tem menos de dez linhas.", "explicacao": "A condicional associada, (P1 ∧ P2 ∧ P3) → C, envolve 3 proposições simples (fiscalização deficiente, falhas corrigidas, mutuários com prejuízo). A tabela tem 2³ = 8 linhas." },
+        { "numero": 55, "assunto": "Equivalências lógicas", "gabarito": "C", "enunciado": "A proposição P1 é equivalente a “Não é verdade que a fiscalização foi deficiente e que as falhas construtivas foram corrigidas”.", "explicacao": "P1 é p → ¬q, que equivale a ¬p ∨ ¬q, que pela lei de De Morgan equivale a ¬(p ∧ q). É exatamente “Não é verdade que a fiscalização foi deficiente e que as falhas foram corrigidas”." },
+        { "numero": 56, "assunto": "Validade de argumentos", "gabarito": "E", "enunciado": "Caso o argumento apresentado seja válido, a proposição C será verdadeira.", "explicacao": "Validade é uma questão de forma: se as premissas forem verdadeiras, a conclusão também será. Um argumento válido pode ter conclusão falsa quando alguma premissa é falsa, então validade sozinha não garante C verdadeira." },
+        { "numero": 57, "assunto": "Validade de argumentos", "gabarito": "C", "enunciado": "O argumento apresentado não é válido.", "explicacao": "De P3 e P1, conclui-se que as falhas não foram corrigidas. P2 só diz algo quando as falhas foram corrigidas, então nada se conclui sobre os prejuízos. Contraexemplo: fiscalização deficiente (V), falhas corrigidas (F), mutuários com prejuízo (F) torna todas as premissas verdadeiras e C falsa. O argumento é inválido." }
+      ]
+    },
+    {
+      "disciplina": "Raciocínio Lógico",
+      "contexto": "Considere os seguintes conjuntos:\n\nP = {todos os policiais federais em efetivo exercício no país}\n\nP1 = {policiais federais em efetivo exercício no país e que têm até 1 ano de experiência no exercício do cargo}\n\nP2 = {policiais federais em efetivo exercício no país e que têm até 2 anos de experiência no exercício do cargo}\n\nP3 = {policiais federais em efetivo exercício no país e que têm até 3 anos de experiência no exercício do cargo}\n\ne, assim, sucessivamente.",
+      "comando": "Com base nessas informações, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 58, "assunto": "Conjuntos", "gabarito": "C", "enunciado": "O conjunto P é igual à união infinita dos conjuntos P1, P2, P3, ...", "explicacao": "Todo policial em exercício tem uma experiência finita de n anos e, portanto, está em algum Pn. Cada Pn está contido em P. A união de todos os Pn é exatamente P." },
+        { "numero": 59, "assunto": "Conjuntos", "gabarito": "E", "enunciado": "P2 é subconjunto de P1.", "explicacao": "É o contrário: quem tem até 1 ano também tem até 2 anos, então P1 ⊂ P2. P2 inclui pessoas com 1 a 2 anos de experiência que não estão em P1." },
+        { "numero": 60, "assunto": "Conjuntos e probabilidade", "gabarito": "E", "enunciado": "Escolhendo-se aleatoriamente um integrante do conjunto P, a probabilidade de ele ter entre dois e três anos de experiência no exercício do cargo é dada por n(P2 – P3)/n(P3), em que n(X) indica o número de elementos do conjunto X e P2 – P3 é o conjunto formado pelos indivíduos que estão em P2, mas não estão em P3.", "explicacao": "Como P2 ⊂ P3, a diferença P2 – P3 é vazia. Quem tem entre 2 e 3 anos está em P3 – P2. E, como a escolha é feita em P, o denominador é n(P): a probabilidade correta é n(P3 – P2)/n(P)." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "A respeito de Internet e de intranet, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 61, "assunto": "Internet: buscadores", "gabarito": "E", "enunciado": "A forma correta para pesquisar no Google a correspondência exata da frase “crime organizado”, exclusivamente no sítio pf.gov.br, é \"crime organizado\" in pf.gov.br.", "explicacao": "O operador que restringe a busca a um site é site:, e as aspas garantem a frase exata. A forma correta é \"crime organizado\" site:pf.gov.br; “in” não é operador do Google." },
+        { "numero": 62, "assunto": "Navegadores", "gabarito": "C", "enunciado": "A versão atual do Google Chrome dispõe de recurso que permite avisar o usuário sobre a possibilidade de ele estar utilizando uma combinação de senha e de nome de usuário comprometida em um vazamento de dados em um sítio ou em um aplicativo de terceiros.", "explicacao": "O Chrome tem a verificação de senhas (Password Checkup), que avisa quando uma senha salva aparece em vazamentos de dados conhecidos." },
+        { "numero": 63, "assunto": "Navegadores e segurança", "gabarito": "E", "enunciado": "Se, quando do acesso ao sítio https://www.gov.br/pf/pt-br na versão mais recente do Google Chrome, for visualizado o ícone de um cadeado cinza ao lado da URL, o símbolo em questão estará sinalizando que esse ambiente refere-se à intranet da Polícia Federal.", "explicacao": "O cadeado indica conexão segura (HTTPS, com certificado válido), não intranet. O sítio gov.br é público, na Internet." },
+        { "numero": 64, "assunto": "Linux", "gabarito": "E", "enunciado": "No Linux, o comando pwd é utilizado para realizar a troca de senha das contas de usuários do sistema, ação que somente pode ser realizada por usuário que tenha determinados privilégios no ambiente para executá-la.", "explicacao": "pwd (print working directory) mostra o diretório atual. Quem troca senhas é o passwd; qualquer usuário pode mudar a própria senha, e só o root pode mudar a de outros." },
+        { "numero": 65, "assunto": "Planilhas: Excel", "gabarito": "C", "enunciado": "Se um usuário recebesse a planilha Excel a seguir somente com os dados contidos nas colunas A e B e necessitasse preencher a coluna C, em vez de digitar manualmente os dados, ele poderia, para fazer o referido preenchimento, digitar o conteúdo “Acre - AC” na célula C1; selecionar a célula C1; e acionar o botão [ícone do Preenchimento Relâmpago] na guia dados.", "observacao": "Na prova original, a planilha e o botão aparecem como imagens. As colunas A e B trazem nomes de estados e siglas, e a coluna C deve combinar os dois, como em “Acre - AC”.", "explicacao": "É o Preenchimento Relâmpago (Flash Fill), da guia Dados (atalho Ctrl+E). A partir de um exemplo digitado, o Excel reconhece o padrão e preenche o restante da coluna." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "No que se refere a redes de computadores, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 66, "assunto": "Redes: protocolos", "gabarito": "C", "enunciado": "Na comunicação entre dois dispositivos na Internet, o protocolo IP especifica o formato dos pacotes que trafegam entre roteadores e sistemas finais.", "explicacao": "O IP, da camada de rede, define o formato do datagrama (cabeçalho com endereços de origem e destino etc.) que roteadores e hospedeiros processam." },
+        { "numero": 67, "assunto": "Redes: modelos OSI e TCP/IP", "gabarito": "C", "enunciado": "A pilha de protocolos TCP/IP de cinco camadas e a pilha do modelo de referência OSI têm, em comum, as camadas física, de enlace, de rede, de transporte e de aplicação.", "explicacao": "O modelo híbrido TCP/IP de cinco camadas tem física, enlace, rede, transporte e aplicação, todas também presentes no OSI. O OSI acrescenta as camadas de sessão e de apresentação." },
+        { "numero": 68, "assunto": "Redes: protocolos", "gabarito": "E", "enunciado": "O SMTP é o protocolo indicado para prover o serviço confiável de transferência de dados em formulários de dados no caso de o usuário estar trafegando em sítios da Internet, por exemplo.", "explicacao": "O SMTP serve para enviar e-mails. O envio de formulários na web usa HTTP/HTTPS, sobre TCP, que é o protocolo que garante a entrega confiável." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Com referência a conceitos de proteção e de segurança, julgue os itens subsecutivos.",
+      "itens": [
+        { "numero": 69, "assunto": "Segurança: ferramentas", "gabarito": "E", "enunciado": "Caso o usuário tenha recebido um conjunto de arquivos com trojan em seu conteúdo e esses arquivos estejam em uma mídia de armazenamento local em sua estação de trabalho, recomenda-se a utilização de IDS (intrusion detection system) para a realização da limpeza dos arquivos.", "explicacao": "O IDS monitora o tráfego e detecta tentativas de intrusão; ele não remove malware de arquivos. Para limpar arquivos infectados, usa-se o antivírus/antimalware." },
+        { "numero": 70, "assunto": "Segurança: malware", "gabarito": "E", "enunciado": "Denomina-se backdoor a situação em que um usuário sofre um ataque, seus dados são criptografados, ficam inacessíveis e, então, exige-se desse usuário o pagamento de resgate para o restabelecimento do acesso a seus dados.", "explicacao": "Isso é ransomware. Backdoor é a porta dos fundos que permite ao invasor voltar ao sistema comprometido sem repetir a invasão." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Acerca de computação na nuvem (cloud computing), julgue os itens subsequentes.",
+      "itens": [
+        { "numero": 71, "assunto": "Computação em nuvem", "gabarito": "E", "enunciado": "A PaaS (plataforma como um serviço) contém os componentes básicos da IT na nuvem e oferece o mais alto nível de flexibilidade e de controle de gerenciamento sobre os recursos de tecnologia da informação no que diz respeito a cloud computing.", "explicacao": "Essa é a descrição da IaaS (infraestrutura como serviço): componentes básicos (servidores, rede, armazenamento) e o maior controle. A PaaS entrega uma plataforma pronta para desenvolver e implantar aplicações, com menos controle sobre a infraestrutura." },
+        { "numero": 72, "assunto": "Computação em nuvem", "gabarito": "E", "enunciado": "As desvantagens da cloud computing incluem a inflexibilidade relativa ao provisionamento de recursos computacionais: é necessário estabelecê-los no momento da contratação e não há possibilidade de ajustes de escala, de acordo com a evolução das necessidades, no mesmo contrato.", "explicacao": "Uma das principais vantagens da nuvem é a elasticidade: os recursos podem ser aumentados ou reduzidos sob demanda, pagando-se pelo uso." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Considerando a teoria geral de sistemas e sistemas de informação, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 73, "assunto": "Teoria geral de sistemas", "gabarito": "C", "enunciado": "À medida que os sistemas sofrem mudanças, o ajustamento sistemático ocorre de forma contínua; dessas mudanças e dos ajustamentos decorrem fenômenos como, por exemplo, a entropia e a homeostasia.", "explicacao": "Na teoria geral de sistemas, os sistemas se ajustam continuamente. A entropia é a tendência à desorganização e a homeostasia é a busca do equilíbrio dinâmico; ambas decorrem dessas mudanças e ajustes." },
+        { "numero": 74, "assunto": "Teoria geral de sistemas", "gabarito": "C", "enunciado": "Cada sistema existe dentro de um meio ambiente constituído por outros sistemas e, nesse contexto, os sistemas abertos caracterizam-se por consistirem em um processo infinito de intercâmbio com o seu ambiente para a realização da troca de informações.", "explicacao": "Sistemas abertos trocam continuamente matéria, energia e informação com o ambiente, que é formado por outros sistemas." },
+        { "numero": 75, "assunto": "Desenvolvimento de sistemas", "gabarito": "E", "enunciado": "Embora não seja dirigido a riscos, o modelo de desenvolvimento de sistemas espiral de Boehm inclui, em seu framework, a etapa de análise e validação dos requisitos.", "explicacao": "O modelo espiral de Boehm é justamente orientado a riscos: em cada volta da espiral, há uma etapa de análise de riscos." },
+        { "numero": 76, "assunto": "Desenvolvimento de sistemas", "gabarito": "C", "enunciado": "Uma das etapas descritas em um método de desenvolvimento de sistema clássico é a de análise e definição de requisitos, etapa em que as restrições e as metas do sistema são obtidas por meio de consulta a usuários, com o objetivo de realizar a especificação do sistema.", "explicacao": "No modelo clássico (cascata), a primeira etapa é a análise e definição de requisitos: serviços, restrições e metas são levantados com os usuários e viram a especificação do sistema." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "contexto": "Considere que a Polícia Federal tenha registrado, em determinado período, a prisão de 1.789 traficantes de drogas pertencentes a facções criminosas, conforme faixas etárias mostradas no gráfico.\n\n*(Na prova original, há um gráfico de setores intitulado “Idade dos traficantes”, com as faixas 15 a 19 anos, 20 a 29 anos, 30 a 39 anos, 40 a 49 anos, 50 a 59 anos e 60 anos ou mais.)*",
+      "comando": "Com referência às informações e ao gráfico precedentes, julgue os itens subsecutivos.",
+      "itens": [
+        { "numero": 77, "assunto": "Dados, informação e conhecimento", "gabarito": "E", "enunciado": "Considerando-se a classificação dados, informação, conhecimento e inteligência, é correto afirmar que o gráfico representa, por si só, a inteligência.", "explicacao": "O gráfico organiza dados com significado, o que o torna informação. Conhecimento e inteligência exigem interpretação, experiência e uso da informação para decidir ou agir." },
+        { "numero": 78, "assunto": "Dados, informação e conhecimento", "gabarito": "E", "enunciado": "O número 1.789 sozinho caracteriza uma informação, independentemente do contexto.", "explicacao": "Sem contexto, 1.789 é apenas um dado. Torna-se informação quando contextualizado (por exemplo, “1.789 traficantes presos no período”)." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Com referência aos conceitos de rede de computadores, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 79, "assunto": "Redes: equipamentos", "gabarito": "C", "enunciado": "Os roteadores operam na camada de rede do modelo ISO/OSI.", "explicacao": "Roteadores encaminham pacotes com base no endereço IP, que pertence à camada 3 (rede)." },
+        { "numero": 80, "assunto": "Redes: modelos OSI e TCP/IP", "gabarito": "C", "enunciado": "UDP (user datagram protocol) e TCP (transmission control protocol) são protocolos da camada de transporte do modelo ISO/OSI.", "explicacao": "TCP (orientado à conexão e confiável) e UDP (sem conexão) são os protocolos clássicos da camada 4 (transporte)." },
+        { "numero": 81, "assunto": "Redes: modelos OSI e TCP/IP", "gabarito": "E", "enunciado": "Os bits são empacotados em quadros (dataframes) em camada de transporte do modelo de rede.", "explicacao": "Quadros (frames) são a unidade da camada de enlace (camada 2). Na camada de transporte, a unidade é o segmento (TCP) ou o datagrama (UDP)." },
+        { "numero": 82, "assunto": "Redes: tipos", "gabarito": "E", "enunciado": "Uma LAN (local area network) fornece conectividade em tempo integral para os serviços de conexão da Internet.", "explicacao": "A LAN é uma rede local, que interliga dispositivos numa área pequena. O acesso à Internet depende de um provedor e de equipamentos de borda; a LAN, por si só, não o garante." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Julgue o próximo item, relativo a conceitos de metadados de arquivos.",
+      "itens": [
+        { "numero": 83, "assunto": "Metadados", "gabarito": "E", "enunciado": "A função do metadado de arquivo é descrever o destino final do arquivo definido pelo emissor da mensagem e proprietário do arquivo.", "explicacao": "Metadados são “dados sobre dados”: descrevem o arquivo (autor, data de criação, tamanho, formato etc.), e não o destino definido pelo emissor." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Com relação a conceitos de programação Python e R, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 84, "assunto": "Programação: Python", "gabarito": "E", "enunciado": "O código Python a seguir apresenta como resultado \"True\".\n\n```python\nx = bool(-3)\ny = bool(\"True\"*x)\nz = bool(\"False\")\nprint (x and y and z)\n```", "explicacao": "x = bool(−3) = True (número diferente de zero). \"True\"*True repete a string uma vez (True vale 1), resultando em \"True\", então y = True. z = bool(\"False\") = True, porque toda string não vazia é verdadeira. O print exibe True, o valor booleano. A banca considerou o item errado porque o resultado é True, e não a string \"True\".", "justificativaBanca": "O resultado que deveria ser True, e não \"True\". (Gabarito preliminar: C; definitivo: E.)" },
+        { "numero": 85, "assunto": "Programação: R", "gabarito": "E", "enunciado": "O resultado do código R seguinte será \"12\".\n\n```r\nf<- function(x) {\n  g <- function(y) {\n    y + z\n  }\n  z <- 4\n  x + g(x)\n}\nz <- 10\nf (4)\n```", "explicacao": "Pelo escopo léxico do R, g enxerga o z definido dentro de f (z = 4), e não o global (10). g(4) = 8 e f(4) = 4 + 8 = 12. O resultado é o número 12, e não o texto \"12\", por isso a banca considerou o item errado.", "justificativaBanca": "O resultado que deveria ser 12, e não \"12\". (Gabarito preliminar: C; definitivo: E.)" }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Acerca dos conceitos de mineração de dados, aprendizado de máquina e bigdata, julgue os próximos itens.",
+      "itens": [
+        { "numero": 86, "assunto": "Mineração de dados", "gabarito": "C", "enunciado": "A análise de clustering é uma tarefa que consiste em agrupar um conjunto de objetos de tal forma que estes, juntos no mesmo grupo, sejam mais semelhantes entre si que em outros grupos.", "explicacao": "Essa é a definição de agrupamento (clustering), tarefa de aprendizado não supervisionado: máxima semelhança dentro de cada grupo e máxima diferença entre os grupos." },
+        { "numero": 87, "assunto": "Aprendizado de máquina", "gabarito": "E", "enunciado": "Entropia da informação é uma medida de certeza de que o intervalo contém um parâmetro da população.", "explicacao": "A entropia mede a incerteza (ou impureza) de um conjunto de dados; é usada, por exemplo, em árvores de decisão. A “certeza de que o intervalo contém o parâmetro” é o nível de confiança de um intervalo de confiança." },
+        { "numero": 88, "assunto": "Big data", "gabarito": "E", "enunciado": "As aplicações de bigdata caracterizam-se exclusivamente pelo grande volume de dados armazenados em tabelas relacionais.", "explicacao": "Big data é caracterizado por vários “Vs”: volume, velocidade, variedade (inclusive dados não estruturados), veracidade e valor. Não se limita a volume nem a tabelas relacionais." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "No que diz respeito a modelagem conceitual, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 89, "assunto": "Banco de dados", "gabarito": "E", "enunciado": "Se uma tabela de banco de dados tiver 205 atributos, então isso significa que ela tem 205 registros.", "explicacao": "Atributos são as colunas; registros (tuplas) são as linhas. O número de colunas não determina o de linhas." },
+        { "numero": 90, "assunto": "Banco de dados: modelo ER", "gabarito": "C", "enunciado": "No modelo de entidade-relacionamento, entidade normalmente representa um objeto do mundo real.", "explicacao": "Entidade é um objeto do mundo real, concreto (pessoa, veículo) ou abstrato (inquérito, contrato), sobre o qual se guardam dados." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Julgue os itens a seguir relativos a conceitos de base de dados, documentação e prototipação.",
+      "itens": [
+        { "numero": 91, "assunto": "Banco de dados", "gabarito": "C", "enunciado": "Em um sistema gerenciado de banco de dados, as restrições de integridade garantem que os dados possam ser armazenados, consultados e utilizados com confiabilidade.", "explicacao": "Restrições de integridade (chave primária, chave estrangeira, domínio, NOT NULL etc.) mantêm os dados consistentes e confiáveis." },
+        { "numero": 92, "assunto": "Banco de dados: transações", "gabarito": "X", "enunciado": "Atomicidade refere-se à propriedade de um sistema gerenciador de banco de dados (SGBD) que garante que os dados armazenados sejam indivisíveis.", "explicacao": "Item anulado. Na definição usual (ACID), a atomicidade se refere às transações, que são executadas por inteiro ou não são executadas, e não aos dados. A banca reconheceu que a literatura define o conceito de formas diferentes.", "justificativaBanca": "O conceito de atomicidade é registrado de diferentes formas pela literatura, o que acaba por prejudicar o julgamento objetivo do item. (Gabarito preliminar: E; definitivo: anulado.)" }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Considerando os conceitos de chaves e relacionamentos, julgue o item seguinte.",
+      "itens": [
+        { "numero": 93, "assunto": "Banco de dados: chaves", "gabarito": "E", "enunciado": "Uma hiperchave é uma tupla que permite recuperar uma relação de uma tabela.", "explicacao": "O conceito usual é superchave: um conjunto de atributos que identifica de forma única cada tupla (linha) de uma relação. Uma chave identifica tuplas, e não “recupera uma relação”." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "No que se refere aos conceitos de dados estruturados e não estruturados, julgue o próximo item.",
+      "itens": [
+        { "numero": 94, "assunto": "Dados estruturados", "gabarito": "C", "enunciado": "Os dados estruturados diferenciam-se dos dados não estruturados pela rigidez em seu formato e pelo fato de poderem ser armazenados em campos de tabelas de um banco de dados relacional.", "explicacao": "Dados estruturados têm esquema fixo (linhas e colunas) e cabem em tabelas relacionais. Os não estruturados (textos livres, imagens, vídeos) não têm formato rígido." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Com referência a conceitos de banco de dados relacionais, julgue o item subsequente.",
+      "itens": [
+        { "numero": 95, "assunto": "Banco de dados: SQL", "gabarito": "C", "enunciado": "Na linguagem SQL (structured query language), DTL (data transaction language) são comandos responsáveis por gerenciar diferentes transações ocorridas dentro de um banco de dados.", "explicacao": "DTL (ou TCL) reúne os comandos de controle de transações: BEGIN/START TRANSACTION, COMMIT, ROLLBACK e SAVEPOINT." }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Julgue o item a seguir, a respeito dos conceitos de API (application programming interface).",
+      "itens": [
+        { "numero": 96, "assunto": "APIs", "gabarito": "E", "enunciado": "API é um padrão XML usado para desenvolver uma interface de aplicativos em dispositivos computacionais em servidores HTTP ou HTTPS.", "explicacao": "API é um conjunto de rotinas e padrões que permite a comunicação entre softwares. Não é um padrão XML: pode trocar dados em JSON, XML ou outros formatos, e nem toda API usa HTTP." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "contexto": "Determinada empresa apresentou, em 31 de dezembro de 2020, um patrimônio composto pelos seguintes elementos, cujo registro e cuja avaliação contábeis estão de acordo com as regras estabelecidas na legislação societária (Lei n.º 6.404/1976 e suas alterações).\n\n| elemento patrimonial | valor (R$) |\n|---|---|\n| caixa | 20.000 |\n| duplicatas a receber | 50.000 |\n| empréstimos a pagar | 30.000 |\n| estoques | 40.000 |\n| imóveis de uso próprio | 200.000 |\n| depreciação acumulada | 10.000 |\n| capital social | 220.000 |\n| fornecedores | 20.000 |\n| salários a pagar | 50.000 |\n| reservas de lucros | 10.000 |\n| depósitos em bancos | 10.000 |\n| impostos a recolher | 10.000 |\n| aplicações financeiras de liquidez imediata | 30.000 |",
+      "comando": "Considerando os elementos patrimoniais apresentados nessa situação hipotética, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 97, "assunto": "Patrimônio e equação patrimonial", "gabarito": "C", "enunciado": "Em 31 de dezembro de 2020, a situação patrimonial líquida da empresa alcançou o montante de R$ 230.000.", "explicacao": "PL = capital social (220.000) + reservas de lucros (10.000) = 230.000. Conferindo: ativo = 20 + 50 + 40 + 200 − 10 + 10 + 30 = 340 mil; passivo = 30 + 20 + 50 + 10 = 110 mil; 340 − 110 = 230 mil." },
+        { "numero": 98, "assunto": "Ativo imobilizado e depreciação", "gabarito": "C", "enunciado": "Conclui-se que os imóveis de uso próprio foram avaliados pelo seu custo de aquisição, deduzido do saldo da respectiva conta de depreciação acumulada.", "explicacao": "A Lei 6.404/1976 (art. 183, V) manda avaliar o imobilizado pelo custo de aquisição, deduzido da depreciação acumulada, que aparece como conta redutora." },
+        { "numero": 99, "assunto": "Natureza das contas", "gabarito": "E", "enunciado": "Caixa e estoques são elementos patrimoniais cujas contas apresentam saldos de natureza credora.", "explicacao": "Caixa e estoques são contas do ativo, de natureza devedora." },
+        { "numero": 100, "assunto": "Balanço patrimonial: disponibilidades", "gabarito": "E", "enunciado": "As disponibilidades da empresa totalizaram R$ 30.000 em 31 de dezembro de 2020.", "explicacao": "Disponibilidades = caixa (20.000) + depósitos em bancos (10.000) + aplicações de liquidez imediata (30.000) = R$ 60.000." },
+        { "numero": 101, "assunto": "Patrimônio e equação patrimonial", "gabarito": "E", "enunciado": "Os saldos dos recursos aplicados no ativo da empresa totalizaram R$ 350.000 em 31 de dezembro de 2020; desse total, R$ 120.000 foram provenientes de capital de terceiros.", "explicacao": "O ativo líquido da depreciação soma R$ 340.000, e o capital de terceiros (passivo) é de R$ 110.000. Os dois valores do item estão errados." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "contexto": "Considere que a empresa XYZ tenha quitado antecipadamente uma dívida, tendo obtido, no ato da quitação, um desconto pela antecipação dos valores até então pendentes de pagamento.",
+      "comando": "Com base nessa situação hipotética, julgue os itens seguintes.",
+      "itens": [
+        { "numero": 102, "assunto": "Fatos contábeis", "gabarito": "C", "enunciado": "O pagamento antecipado da dívida representa um fato contábil misto para a empresa XYZ.", "explicacao": "Há uma permuta (sai caixa, baixa-se a dívida) e uma modificação no PL (o desconto obtido é receita). Permuta com modificação caracteriza o fato misto, aqui aumentativo." },
+        { "numero": 103, "assunto": "Regime de competência", "gabarito": "C", "enunciado": "O desconto obtido pela empresa XYZ deve ser reconhecido como receita financeira na mesma data da quitação da dívida, em consonância com o regime de competência.", "explicacao": "O desconto financeiro obtido é receita financeira, reconhecida quando ocorre o fato gerador, ou seja, na quitação." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "comando": "Com relação à técnica de escrituração contábil, julgue os itens subsequentes.",
+      "itens": [
+        { "numero": 104, "assunto": "Equação patrimonial", "gabarito": "E", "enunciado": "A versão ampliada da equação do patrimônio pode ser expressa da seguinte forma: ativo + receitas + ganhos = passivo + despesas + perdas + patrimônio líquido (contas de capital).", "explicacao": "Os lados estão trocados para receitas e despesas. A forma correta é: ativo + despesas + perdas = passivo + PL + receitas + ganhos. Contas de saldo devedor ficam de um lado e as de saldo credor, do outro." },
+        { "numero": 105, "assunto": "Livros contábeis", "gabarito": "C", "enunciado": "No livro Razão devem ser apresentados os saldos das contas representativas dos elementos patrimoniais de uma entidade.", "explicacao": "O Razão agrupa os lançamentos por conta e mostra a movimentação e o saldo de cada uma." },
+        { "numero": 106, "assunto": "Contas de compensação", "gabarito": "X", "enunciado": "As contas de compensação destinam-se ao controle e ao registro contábil de fatos que podem vir a provocar alterações no patrimônio da entidade no futuro.", "explicacao": "Item anulado. Contas de compensação registram atos administrativos que podem afetar o patrimônio no futuro (avais, fianças, contratos). Na técnica contábil, “fato” é o que já altera o patrimônio, e essa diferença de vocabulário tornou o item ambíguo.", "justificativaBanca": "Considerando-se a relatividade do conceito dado ao termo “fatos” (sentido genérico ou sentido específico da área contábil), na redação do item, o item pode ser julgado tanto como CERTO quanto como ERRADO. (Gabarito preliminar: C; definitivo: anulado.)" },
+        { "numero": 107, "assunto": "Natureza das contas", "gabarito": "E", "enunciado": "Os saldos da conta fornecedores e da conta impostos a recolher são, por natureza, devedores.", "explicacao": "Fornecedores e impostos a recolher são obrigações (passivo), de saldo credor." },
+        { "numero": 108, "assunto": "Fatos contábeis", "gabarito": "X", "enunciado": "Os rendimentos decorrentes das aplicações financeiras representam um fato modificativo cujo lançamento contábil deve ser efetuado a débito da própria conta representativa dessas aplicações financeiras.", "explicacao": "Item anulado. O item não especificou se os rendimentos já haviam sido reconhecidos e ignorou o uso de contas próprias (rendas a apropriar) nas aplicações prefixadas.", "justificativaBanca": "A redação do item não especificou que os rendimentos já foram, de fato, reconhecidos na contabilidade (não sendo, portanto, rendas a apropriar). Além disso, também não se levou em conta a necessidade de registro em contas específicas de ativos (rendas a apropriar), no caso de operações prefixadas, motivos por que se prejudicou o julgamento objetivo do item. (Gabarito preliminar: C; definitivo: anulado.)" },
+        { "numero": 109, "assunto": "Fórmulas de lançamento", "gabarito": "E", "enunciado": "A terceira fórmula de lançamento contábil, também denominada fórmula complexa, requer a utilização de uma conta devedora e duas ou mais contas credoras para o registro de um evento contábil.", "explicacao": "As fórmulas são: 1ª, um débito e um crédito; 2ª, um débito e dois ou mais créditos; 3ª, dois ou mais débitos e um crédito; 4ª (complexa), vários débitos e vários créditos. O item descreve a 2ª fórmula e chama a 3ª de complexa." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "comando": "De acordo com a NBC TSP Estrutura Conceitual, julgue os itens que se seguem.",
+      "itens": [
+        { "numero": 110, "assunto": "Contabilidade pública: estrutura conceitual", "gabarito": "C", "enunciado": "Bens sem potencial de serviços ou incapazes de gerar benefícios econômicos não se enquadram na definição de ativo.", "explicacao": "Pela NBC TSP Estrutura Conceitual, ativo é um recurso controlado, resultante de evento passado, que tem potencial de serviços ou capacidade de gerar benefícios econômicos. Sem isso, não há ativo." },
+        { "numero": 111, "assunto": "Contabilidade pública: mensuração", "gabarito": "E", "enunciado": "O custo de liberação é uma base de mensuração aplicável aos ativos em geral, representando o montante necessário para a baixa imediata de um bem ou direito sob controle de uma entidade.", "explicacao": "Na NBC TSP Estrutura Conceitual, o custo de liberação é base de mensuração de passivos: o valor que a entidade pagaria para se liberar imediatamente da obrigação." },
+        { "numero": 112, "assunto": "Características qualitativas", "gabarito": "C", "enunciado": "A consistência é uma condição que favorece a comparabilidade da informação contábil ao estabelecer que sejam utilizados os mesmos princípios ou políticas contábeis e a mesma base de elaboração para as demonstrações contábeis, procedimento que vale de período para período dentro de uma mesma empresa, bem como em relação a um mesmo período contábil envolvendo empresas distintas.", "explicacao": "A estrutura conceitual define consistência como o uso dos mesmos princípios, políticas e bases de elaboração, de período para período na mesma entidade ou num mesmo período entre entidades. Ela ajuda a alcançar a comparabilidade." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "contexto": "Considere que determinada empresa possua, entre seus ativos, alguns recebíveis oriundos de vendas a prazo, cujo recebimento não é considerado líquido e certo.",
+      "comando": "Diante dessa situação hipotética, julgue os itens a seguir.",
+      "itens": [
+        { "numero": 113, "assunto": "Perdas estimadas com créditos", "gabarito": "C", "enunciado": "O procedimento contábil indicado para o caso é avaliar tais recebíveis pelo seu valor líquido de realização, efetuando-se os ajustes contábeis necessários para que o valor do patrimônio da empresa passe a refletir as perdas estimadas relacionadas aos recebíveis cuja liquidação tenha caráter duvidoso.", "explicacao": "Lei 6.404/1976, art. 183, I: direitos e títulos de crédito são avaliados pelo valor provável de realização, com o reconhecimento das perdas estimadas para créditos de liquidação duvidosa." },
+        { "numero": 114, "assunto": "Perdas estimadas com créditos", "gabarito": "E", "enunciado": "As perdas estimadas relacionadas a recebíveis de liquidação duvidosa devem ser reconhecidas como despesas, em contrapartida à própria conta de ativo que representa esses recebíveis.", "explicacao": "A contrapartida da despesa é uma conta redutora do ativo (perdas estimadas em créditos de liquidação duvidosa), e não a própria conta de clientes. A baixa direta só ocorre quando a perda se confirma." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "comando": "Com relação à demonstração do resultado do exercício, julgue os itens subsecutivos.",
+      "itens": [
+        { "numero": 115, "assunto": "DRE", "gabarito": "E", "enunciado": "Adiantamentos a empregados é uma despesa administrativa que deve ser tratada na demonstração do resultado do exercício como um item de natureza operacional.", "explicacao": "Adiantamento a empregados é um direito da empresa (ativo circulante), a ser descontado do salário. Não é despesa e não aparece na DRE." },
+        { "numero": 116, "assunto": "DRE: deduções da receita", "gabarito": "E", "enunciado": "Deduções sobre vendas são todas as despesas que incidem diretamente sobre a receita bruta de vendas.", "explicacao": "Deduções (devoluções, abatimentos, descontos incondicionais e tributos sobre vendas) não são despesas: são redutoras da receita bruta. Despesas como comissões de vendedores, por exemplo, são despesas operacionais." },
+        { "numero": 117, "assunto": "DRE: custo das vendas", "gabarito": "C", "enunciado": "Nas empresas do setor industrial, o custo das vendas recebe o nome de custo do produto vendido (CPV).", "explicacao": "Indústria: CPV (custo dos produtos vendidos). Comércio: CMV (custo das mercadorias vendidas). Serviços: CSP (custo dos serviços prestados)." }
+      ]
+    },
+    {
+      "disciplina": "Contabilidade Geral",
+      "comando": "Com relação aos pronunciamentos técnicos do Comitê de Pronunciamentos Contábeis (CPC), julgue os próximos itens.",
+      "itens": [
+        { "numero": 118, "assunto": "Classificação do passivo", "gabarito": "C", "enunciado": "A dívida que uma entidade mantém com o intuito de negociação no mercado deve ser classificada no passivo circulante.", "explicacao": "Pelo CPC 26, o passivo mantido essencialmente para negociação é classificado como circulante." },
+        { "numero": 119, "assunto": "Depreciação", "gabarito": "X", "enunciado": "O valor residual de um ativo não deve ser considerado para fins de cálculo do seu valor depreciável.", "explicacao": "Item anulado. Pelo CPC 27, o valor depreciável é o custo menos o valor residual, ou seja, o residual é considerado. A banca entendeu que a redação ficou ambígua.", "justificativaBanca": "Uma vez que a redação do item é considerada ambígua, prejudicou-se o julgamento objetivo do item. (Gabarito preliminar: E; definitivo: anulado.)" },
+        { "numero": 120, "assunto": "Ativo intangível", "gabarito": "C", "enunciado": "Um ativo intangível com vida útil definida está sujeito à amortização de seu valor, a qual terá início no momento em que tal ativo estiver disponível para uso.", "explicacao": "CPC 04 (R1), item 97: a amortização do intangível de vida útil definida começa quando o ativo está disponível para uso." }
+      ]
+    }
+  ]
+}

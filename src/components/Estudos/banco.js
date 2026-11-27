@@ -1,3 +1,5 @@
+import { sairEstudos, tokenAcesso } from './acesso'
+
 const CHAVE_OCULTAS = 'mk_questoes_ocultas'
 
 /** Questões que você escondeu por terem erro (ficam só neste navegador) */
@@ -23,10 +25,12 @@ export async function banco(acao, dados = {}, signal) {
   const excluir = [...(dados.excluir || []), ...questoesOcultas()]
   const resp = await fetch('/api/estudos-banco', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenAcesso() || ''}` },
     body: JSON.stringify({ acao, ...dados, excluir }),
     signal,
   })
+  // Token vencido ou senha trocada: volta para a tela de senha
+  if (resp.status === 401) sairEstudos()
   if (!resp.ok) {
     let msg = `Erro ${resp.status}`
     try {

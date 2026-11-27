@@ -1,0 +1,908 @@
+{
+  "id": "rfb-2022-auditor-p2",
+  "titulo": "Receita Federal 2022 · Auditor-Fiscal · Prova 2 (Conhecimentos Específicos)",
+  "orgao": "Receita Federal do Brasil (RFB)",
+  "cargo": "Auditor-Fiscal da Receita Federal do Brasil",
+  "banca": "FGV",
+  "ano": 2023,
+  "edital": "Edital nº 1/2022 – RFB · prova aplicada em 19/03/2023 (tarde), caderno Tipo 1 – Branca",
+  "parte": "Prova 2",
+  "estilo": "multipla_escolha",
+  "correcao": "Questões de múltipla escolha com cinco alternativas; cada acerto vale 1 ponto e não há desconto por erro. Questões anuladas não entram na conta deste simulado. No concurso, os pesos variavam por matéria e havia também prova discursiva (não incluída).",
+  "fontes": [
+    {
+      "rotulo": "Caderno de provas (FGV)",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns201-auditor-fiscal-da-receita-federal-do-brasil-afrfbcns201-tipo-1.pdf"
+    },
+    {
+      "rotulo": "Gabarito definitivo (FGV)",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/serfb-gabarito-defintivo-auditor-_0.pdf"
+    },
+    {
+      "rotulo": "Página do concurso (FGV Conhecimento)",
+      "url": "https://conhecimento.fgv.br/concursos/rfb22"
+    }
+  ],
+  "direitos": "Questões transcritas do caderno oficial da FGV (Tipo 1), com o gabarito oficial definitivo. Tabelas foram redigitadas a partir do caderno para exibição na tela, sem alterar o conteúdo. Fonte: FGV Conhecimento – Receita Federal do Brasil – Edital 1/2022. Os comentários são do site, não da banca.",
+  "textos": {},
+  "grupos": [
+    {
+      "disciplina": "Direito Administrativo",
+      "itens": [
+        {
+          "numero": 1,
+          "assunto": "PAD e aposentadoria voluntária (Lei 8.112/1990, art. 172)",
+          "gabarito": "C",
+          "enunciado": "João e Maria são servidores públicos de diferentes entes federativos e respondem, de forma autônoma e por fatos distintos, a processos administrativos disciplinares (PAD´s), instaurados no mês passado, para apurar a prática, em tese, de falta funcional. Na semana passada, ambos os servidores requereram suas aposentadorias voluntárias por tempo de contribuição. A Administração Pública de cada ente não analisou seus pedidos, suspendendo os correlatos processos administrativos de aposentação, no aguardo da decisão do PAD. João é Auditor-Fiscal da Receita Federal e seu PAD apura a prática, em tese, de falta funcional punível com a sanção de suspensão. Por sua vez, Maria é Auditora da Receita do Estado Alfa e seu PAD investiga a prática, em tese, de falta funcional punível com a sanção de demissão. Sabe-se que inexiste dispositivo na legislação do Estado Alfa dispondo sobre a possibilidade de aposentadoria voluntária no curso de PAD.\n\nInconformados, ambos os servidores públicos, que estão afastados cautelarmente do exercício da função, impetraram mandados de segurança, entendendo possuir direito líquido e certo à imediata apreciação de seus pedidos de aposentadoria.\n\nConsoante o texto da Lei nº 8.112/90 e a atual jurisprudência do Superior Tribunal de Justiça",
+          "alternativas": [
+            "assiste razão a João, pois a Lei nº 8.112/90 veda aposentadoria voluntária apenas ao servidor que responde a PAD que apure falta punível com pena de demissão; não assiste razão a Maria, pois se lhe aplica, por analogia, a Lei nº 8.112/90.",
+            "assiste razão a ambos os servidores: a João, pois a Lei nº 8.112/90 veda aposentadoria voluntária apenas ao servidor que responde a PAD que apure falta punível com pena de demissão; a Maria, pois não se lhe aplica, por analogia, a Lei nº 8.112/90, pelo princípio da presunção de inocência.",
+            "não assiste razão a ambos os servidores: a João, pois a Lei nº 8.112/90 indica que só pode ser aposentado após a conclusão do processo e o cumprimento da penalidade acaso aplicada; a Maria, pois é possível que a lacuna na legislação estadual seja suprida com a aplicação subsidiária da Lei nº 8.112/90.",
+            "não assiste razão a João, pois a Lei nº 8.112/90 indica que só pode ser aposentado após a conclusão do processo, caso o PAD seja arquivado sem aplicação de sanção; assiste razão a Maria, pois não é possível aplicação subsidiária da Lei nº 8.112/90, por ofensa ao princípio da legalidade.",
+            "não assiste razão a João, pois a Lei nº 8.112/90 indica que só pode ser aposentado após a conclusão do PAD, independentemente do cumprimento da penalidade acaso aplicada; assiste razão a Maria, pois não é possível aplicação de analogia in malam partem em matéria de direito sancionador."
+          ],
+          "explicacao": "O art. 172 da Lei 8.112/1990 diz que o servidor que responde a PAD **só poderá ser exonerado a pedido, ou aposentado voluntariamente, após a conclusão do processo e o cumprimento da penalidade, acaso aplicada** — qualquer que seja a pena em tese. João, portanto, não tem direito à apreciação imediata.\n\nQuanto a Maria, o STJ admite a **aplicação subsidiária da Lei 8.112/1990** a servidores estaduais e municipais quando há lacuna na lei local. Não assiste razão a nenhum dos dois (C).\n\n(A), (B), (D) e (E) restringem a vedação à pena de demissão, ou condicionam a aposentadoria ao arquivamento sem pena, o que a lei não diz."
+        },
+        {
+          "numero": 2,
+          "assunto": "Improbidade: sanções após a Lei 14.230/2021",
+          "gabarito": "B",
+          "enunciado": "A Lei de Improbidade Administrativa (LIA) foi substancialmente alterada pela Lei nº 14.230/21. Desta forma, diante da Reforma de 2021 da LIA, em matéria de sanções pela prática de ato de improbidade administrativa, é correto afirmar que",
+          "alternativas": [
+            "as sentenças civis e penais produzirão efeitos em relação à ação de improbidade, exceto quando concluírem pela inexistência da conduta ou pela negativa da autoria.",
+            "as sanções eventualmente aplicadas em outras esferas deverão ser compensadas com as sanções aplicadas nos termos da LIA.",
+            "os atos do órgão de controle interno ou externo não poderão ser considerados pelo juiz quando tiverem servido de fundamento para a conduta do agente público.",
+            "a aplicação das sanções previstas na LIA dependerá da aprovação ou rejeição das contas pelo órgão de controle interno ou pelo Tribunal ou Conselho de Contas.",
+            "a aplicação das sanções previstas na LIA independerá da efetiva ocorrência de dano ao patrimônio público, no que tange às condutas previstas nos artigos 9º, 10º e 11º da citada Lei."
+          ],
+          "explicacao": "Art. 21, § 5º, da Lei 8.429/1992 (redação de 2021): \"as sanções eventualmente aplicadas em outras esferas deverão ser **compensadas** com as sanções aplicadas nos termos desta Lei\" (B).\n\n- (A) Inverte o § 3º: as sentenças civis e penais produzem efeitos **quando** concluírem pela inexistência da conduta ou negativa de autoria.\n- (C) O § 1º diz que esses atos **serão considerados** pelo juiz.\n- (D) A aplicação **independe** da aprovação ou rejeição de contas (art. 21, II).\n- (E) A independência de dano não vale para as condutas do art. 10 (lesão ao erário) nem para o ressarcimento (art. 21, I)."
+        },
+        {
+          "numero": 3,
+          "assunto": "Publicidade e acesso à informação (LAI)",
+          "gabarito": "C",
+          "enunciado": "Marcelo, candidato que está prestando concurso público para o cargo de técnico administrativo da Autarquia Federal Alfa, requereu ao Presidente dessa autarquia que informasse quantos ocupantes do cargo efetivo de técnico administrativo foram nomeados e quantos deixaram o cargo nos três últimos anos.\n\nA autoridade respondeu que não poderia fornecer tais informações, porque elas seriam sigilosas, haja vista que estariam insertas na autonomia administrativa da autarquia.\n\nÀ luz do texto constitucional e da jurisprudência do Superior Tribunal de Justiça, a postura da Autarquia Federal Alfa está",
+          "alternativas": [
+            "incorreta, porque se aplica o princípio da publicidade da Administração Pública, de maneira que todos os atos e informações sobre a Administração Pública, em qualquer hipótese, devem ser objeto de publicidade, sendo incabível qualquer imposição de sigilo.",
+            "correta, pois se presume que a manutenção do sigilo de informações sobre pessoal dos órgãos e entes da Administração Pública é útil à segurança da sociedade e do Estado, razão pela qual deve o cidadão comprovar sua capacidade técnica de manter as informações sob sigilo.",
+            "incorreta, pois se aplica o princípio da publicidade da Administração Pública, de maneira que, no regime de transparência brasileiro, vige o princípio da máxima divulgação sendo que a publicidade é regra, e o sigilo, exceção, sem subterfúgios, anacronismos jurídicos ou meias-medidas.",
+            "correta, porque informações sobre recursos humanos de órgãos e entes da Administração Pública são classificadas como informações de planejamento estratégico e, por isso, estão cobertas pelo sigilo organizacional próprio desses órgãos e entes.",
+            "correta, porque as informações podem ser direcionadas para uma utilização que comprometa os serviços prestados pela autarquia, que detém legitimamente competência para decidir sobre a necessidade de sigilo, desde que não ultrapasse o prazo máximo previsto na Constituição Federal de 1988."
+          ],
+          "explicacao": "Dados sobre quantos cargos foram providos e vagos são informações de interesse coletivo. A Lei 12.527/2011 e o STJ afirmam o **princípio da máxima divulgação**: publicidade é a regra, sigilo a exceção, só nas hipóteses legais (C).\n\n(A) erra ao dizer que o sigilo é incabível \"em qualquer hipótese\" (a própria CF admite sigilo, art. 5º, XXXIII). (B), (D) e (E) inventam hipóteses de sigilo não previstas."
+        },
+        {
+          "numero": 4,
+          "assunto": "Requisição administrativa de bens de outro ente",
+          "gabarito": "C",
+          "enunciado": "O Estado Beta, em caso de comprovado iminente perigo público, consistente em alagamento decorrente de fortes e extraordinárias chuvas, por meio de sua autoridade competente, pretende fazer uso da requisição administrativa de bem imóvel da União, assegurando-lhe indenização ulterior, se houver dano.\n\nCom base no texto constitucional e na jurisprudência do Supremo Tribunal Federal, a pretensão do Estado Beta é",
+          "alternativas": [
+            "viável, diante da narrada situação de emergência pública, mas a indenização deve ser prévia, mediante acordo com a União ou depósito judicial.",
+            "viável, diante da narrada situação de emergência pública, desde que haja prévia decisão judicial e depósito em juízo do valor inicialmente estimado para indenização, diante da determinação constitucional de reserva de jurisdição.",
+            "inviável, pois ofende o princípio federativo a requisição de bens de um ente federativo por outro, o que somente se admitiria à União, de forma excepcional, durante a vigência das medidas excepcionais de estado de defesa e estado de sítio.",
+            "viável, diante da narrada situação de emergência pública, mas a indenização ulterior deve ocorrer independentemente de haver dano ao imóvel e deve ser calculada com base no tempo de utilização do bem da União.",
+            "inviável, pois, no tocante aos entes federativos, suas relações se caracterizam pela cooperação e pela horizontalidade, não se admitindo a ente federativo requisitar bem pertencente a outro, sob pena de ferimento da autonomia desse ente e, consequentemente, ofensa ao pacto federativo, mas é possível no caso a requisição administração de serviço público, desde que demonstrada situação de perigo público iminente."
+          ],
+          "explicacao": "O STF entende que um ente federado **não pode requisitar bens de outro** (nem de ente \"menor\" para \"maior\"): isso ofende o pacto federativo. A única exceção constitucional é a requisição pela **União** durante **estado de defesa** e **estado de sítio** (arts. 136, § 1º, II, e 139, VII). A pretensão do Estado Beta é inviável (C).\n\n(E) também diz \"inviável\", mas erra ao afirmar ser possível, no caso, requisitar serviço público da União."
+        },
+        {
+          "numero": 5,
+          "assunto": "Licitação internacional (Lei 14.133/2021, art. 52)",
+          "gabarito": "A",
+          "enunciado": "A nova lei de licitações estabelece que licitação internacional é aquela processada em território nacional, na qual é admitida a participação de licitantes estrangeiros, ou licitação na qual o objeto contratual pode ou deve ser executado no todo ou em parte em território estrangeiro. Como se sabe, nas licitações de âmbito internacional, o edital deverá ajustar-se às diretrizes da política monetária e do comércio exterior e atender às exigências dos órgãos competentes.\n\nNeste contexto, em matéria de licitações internacionais, de acordo com a Lei nº 14.133/2021, é correto afirmar que",
+          "alternativas": [
+            "os gravames incidentes sobre os preços constarão do edital e serão definidos a partir de estimativas ou médias dos tributos.",
+            "o edital não admitirá qualquer previsão de margem de preferência para bens produzidos no País e serviços nacionais que atendam às normas técnicas brasileiras.",
+            "o pagamento feito ao licitante brasileiro contratado em virtude de licitação internacional será efetuado em dólar.",
+            "o edital poderá prever condições de habilitação, classificação e julgamento que constituam barreiras de acesso ao licitante estrangeiro.",
+            "quando for permitido ao licitante estrangeiro cotar preço em moeda estrangeira, o licitante brasileiro não poderá fazê-lo, pois os valores, os preços e os custos utilizados terão como expressão monetária a moeda corrente nacional."
+          ],
+          "explicacao": "Art. 52, § 4º: \"os gravames incidentes sobre os preços constarão do edital e serão definidos a partir de **estimativas ou médias dos tributos**\" (A).\n\n- (B) A lei admite margem de preferência (art. 52, § 6º).\n- (C) O pagamento ao brasileiro é feito em **moeda corrente nacional** (§ 2º).\n- (D) É vedado prever barreiras ao licitante estrangeiro (§ 6º).\n- (E) Se o estrangeiro pode cotar em moeda estrangeira, o brasileiro **também pode** (§ 1º)."
+        },
+        {
+          "numero": 6,
+          "assunto": "Uso de faixa de domínio de rodovia concedida",
+          "gabarito": "E",
+          "enunciado": "A concessionária Gama, após sagrar-se vencedora em licitação, assinou contrato de concessão para prestação do serviço público de manutenção, recuperação e melhoria de determinada rodovia do poder concedente Delta. A autarquia municipal Ômega, que presta os serviços de abastecimento de água potável e esgotamento sanitário, necessita realizar obra para implantação de rede coletora de esgoto, que passaria pela faixa de domínio na citada rodovia, de maneira a levar saneamento básico à área onde se situa importante Universidade pública do ente Delta.\n\nNo entanto, a concessionária Gama está exigindo que a autarquia Ômega pague certo valor a título de preço público, pela ocupação temporária das faixas laterais da rodovia.\n\nNo caso em tela, em matéria de serviços públicos e bens públicos, consoante jurisprudência do Superior Tribunal de Justiça, a cobrança promovida pela concessionária de rodovia, em face de autarquia prestadora de serviços de saneamento básico, pelo uso da faixa de domínio da via pública concedida é",
+          "alternativas": [
+            "devida, porque, no atendimento às peculiaridades do serviço público, pode a concessionária Gama incluir outras fontes provenientes de receitas alternativas, complementares, acessórias ou de projetos associados, com ou sem exclusividade, com vistas a favorecer a modicidade das tarifas.",
+            "devida, porque, no atendimento às peculiaridades do serviço público, pode a concessionária Gama exigir a cobrança de receitas alternativas, complementares, acessórias ou de projetos associados, com ou sem exclusividade, com vistas a manter o equilíbrio econômico e financeiro do contrato de concessão.",
+            "devida, porque, para assegurar a prestação do serviço público adequado, pode a concessionária Gama exigir dos usuários, incluindo outros concessionários, a cobrança de remuneração módica da faixa de domínio da rodovia a ser ocupada, observados os princípios da proporcionalidade e da eficiência.",
+            "indevida, pois, apesar de o bem cedido à concessionária Gama ser classificado como bem público de uso especial, a rodovia permanece afetada à destinação pública, razão pela qual se afigura ilegítimo exigir remuneração da autarquia Ômega pela sua utilização, devendo o valor ser repassado de forma difusa a todos os usuários do serviço, observado o equilíbrio econômico e financeiro do contrato.",
+            "indevida, pois, embora cedido à concessionária Gama, o bem público de uso comum do povo não se desnatura, permanecendo afetado à destinação pública, motivo pelo qual se afigura ilegítimo exigir remuneração pela sua utilização, quando voltada a viabilizar a execução de serviço público de saneamento básico prestado pela autarquia Ômega."
+          ],
+          "explicacao": "O STJ (EREsp 985.695) firmou que é **indevida** a cobrança, por concessionária de rodovia, pelo uso da faixa de domínio por prestadora de serviço público de saneamento: a rodovia, mesmo concedida, continua **bem de uso comum do povo**, afetado à finalidade pública, e a cobrança oneraria outro serviço público (E).\n\n(D) erra ao classificar a rodovia como bem de uso especial."
+        },
+        {
+          "numero": 7,
+          "assunto": "Poder de polícia e sanções políticas (CTB, art. 124, VIII)",
+          "gabarito": "D",
+          "enunciado": "O Código de Trânsito Brasileiro (CTB) prevê que, para a expedição do novo Certificado de Registro de Veículo, serão exigidos alguns documentos, como o comprovante de quitação de débitos relativos a tributos, encargos e multas de trânsito vinculados ao veículo, independentemente da responsabilidade pelas infrações cometidas.\n\nDe acordo com a doutrina de Direito Administrativo, em especial em matéria de ato administrativo e poderes administrativos, bem como com base no entendimento do Supremo Tribunal Federal, a norma do CTB acima reproduzida é",
+          "alternativas": [
+            "inconstitucional, por violação ao princípio da intranscendência subjetiva das sanções, razão pela qual é imprescindível prévio processo administrativo para oportunizar ao administrado o direito de impugnar a autoria da multa de trânsito, com vistas ao regular exercício do poder disciplinar.",
+            "inconstitucional, por violação ao atributo do ato administrativo da autoexecutoriedade, pois o Estado não pode adotar sanções políticas, que se caracterizam pela utilização de meios de coerção indireta.",
+            "inconstitucional, por violação ao atributo do ato administrativo da exigibilidade, pois o Estado não pode adotar sanções administrativas, que se caracterizam pela utilização de meios de coerção direta que impeçam ou dificultem o direito de propriedade.",
+            "constitucional, pois não constitui coação política com o propósito de arrecadar o que é devido, mas trata de exigência relacionada com a fiscalização da circulação dos veículos automotores, matéria afeta ao poder de polícia.",
+            "constitucional, pois, apesar de constituir coação política com o propósito de arrecadar o que é devido, trata de exigência relacionada com a fiscalização da circulação dos veículos automotores, matéria afeta ao poder disciplinar."
+          ],
+          "explicacao": "O STF (ADI 2.998) declarou **constitucional** exigir a quitação de tributos, encargos e multas vinculados ao veículo para expedir o novo CRV: não é sanção política para forçar pagamento, mas medida ligada à fiscalização da circulação de veículos, típica do **poder de polícia** (D).\n\n(E) erra ao dizer que há coação política e ao falar em poder disciplinar (que só alcança quem tem vínculo especial com a Administração)."
+        },
+        {
+          "numero": 8,
+          "assunto": "Matriz de riscos e equilíbrio econômico-financeiro (Lei 14.133/2021, art. 103)",
+          "gabarito": "D",
+          "enunciado": "Em tema de alocação de riscos em contratos administrativos, a nova Lei de Licitações e Contratos estabelece que o contrato poderá identificar os riscos contratuais previstos e presumíveis e prever matriz de alocação de riscos, alocando-os entre contratante e contratado, mediante indicação daqueles a serem assumidos pelo setor público ou pelo setor privado ou daqueles a serem compartilhados.\n\nNesse contexto, de acordo com a Lei nº 14.133/2021, sempre que atendidas as condições do contrato e da matriz de alocação de riscos, será considerado mantido o equilíbrio econômico-financeiro,",
+          "alternativas": [
+            "desde que observada a vedação de que os riscos que tenham cobertura oferecida por seguradoras sejam transferidos ao contratado.",
+            "observando-se, na alocação de riscos, a necessária obrigação legal de adoção de métodos e padrões usualmente utilizados por entidades públicas e, ao tratar de riscos relacionados à arrecadação tributária, a prévia manifestação da Receita Federal.",
+            "uma vez que a alocação de riscos deve considerar, em compatibilidade com as obrigações e os encargos atribuídos às partes no contrato, a natureza do risco, mas não o beneficiário das prestações a que se vincula e a capacidade de cada setor para melhor gerenciá-lo, para se evitar vantagem excessiva a uma dessas partes do contrato.",
+            "renunciando as partes aos pedidos de restabelecimento do equilíbrio relacionados aos riscos assumidos, exceto no que se refere às alterações unilaterais determinadas pela Administração, nas hipóteses indicadas na lei, e ao aumento ou à redução, por legislação superveniente, dos tributos diretamente pagos pelo contratado em decorrência do contrato.",
+            "quando, na alocação de riscos, for observada a obrigatoriedade legal de adoção de métodos e padrões usualmente utilizados por entidades públicas, mas não por privadas, e os ministérios e secretarias supervisores dos órgãos e das entidades da Administração Pública definirem os parâmetros e o detalhamento dos procedimentos necessários a sua identificação, alocação e quantificação financeira, mediante autorização do Tribunal de Contas."
+          ],
+          "explicacao": "Art. 103, § 5º: atendidas as condições do contrato e da matriz de riscos, considera-se mantido o equilíbrio, **renunciando as partes** aos pedidos de reequilíbrio dos riscos assumidos, **exceto** (I) alterações unilaterais da Administração e (II) aumento ou redução, por lei superveniente, de tributos diretamente pagos pelo contratado (D).\n\n- (A) Riscos com cobertura de seguro são **preferencialmente transferidos** ao contratado (§ 3º).\n- (B) e (E) A lei permite (não obriga) métodos de entidades **públicas e privadas** (§ 6º), e não exige manifestação da Receita nem autorização do Tribunal de Contas.\n- (C) A alocação considera também o **beneficiário** das prestações (§ 1º)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "itens": [
+        {
+          "numero": 9,
+          "assunto": "Servidores: provimento derivado e Súmula Vinculante 43",
+          "gabarito": "B",
+          "enunciado": "O Prefeito do Município Alfa decidiu iniciar estudos para a promoção de uma ampla reestruturação administrativa no âmbito do Poder Executivo.\n\nEntre as medidas cogitadas, estavam as seguintes:\n\n1. unificação, na mesma carreira jurídica, dos cargos de consultor, competente para a orientação jurídica interna e que corresponderia à classe inicial, e de procurador, competente para a orientação jurídica interna e a representação externa, e que corresponderia à classe subsequente, com a aplicação imediata dessa sistemática aos atuais ocupantes dos cargos;\n\n2. nas carreiras existentes no âmbito do funcionalismo público municipal, a movimentação da classe inferior para a classe superior seria feita por progressão funcional, conforme critérios de merecimento e antiguidade, e o servidor teria o seu cargo alterado ao ascender à classe superior;\n\n3. os servidores aprovados em concurso público que exigia a formação de nível médio, cujos cargos venham a ser extintos, podem ser aproveitados em cargos que exijam nível superior, desde que preencham esse requisito.\n\nA assessoria do Prefeito do Município Alfa, ao se manifestar sobre a compatibilidade dessas propostas com a Constituição da República, concluiu corretamente que",
+          "alternativas": [
+            "apenas as propostas 2 e 3 são inconstitucionais.",
+            "apenas as propostas 1 e 3 são inconstitucionais.",
+            "todas as propostas são inconstitucionais.",
+            "apenas a proposta 1 é inconstitucional.",
+            "apenas a proposta 2 é inconstitucional."
+          ],
+          "explicacao": "- **Proposta 1: inconstitucional.** Unir cargos de atribuições e requisitos diferentes (consultor e procurador, que representa o ente) e enquadrar de imediato os atuais ocupantes é ascensão funcional sem concurso.\n- **Proposta 2: constitucional.** Movimentação entre classes da mesma carreira por merecimento e antiguidade é progressão/promoção, admitida.\n- **Proposta 3: inconstitucional.** Aproveitar servidor de nível médio em cargo de nível superior é provimento em cargo de outra carreira (SV 43; art. 37, II). O aproveitamento do art. 41, § 3º, exige cargo de atribuições e remuneração compatíveis.\n\nSó 1 e 3 são inconstitucionais (B)."
+        },
+        {
+          "numero": 10,
+          "assunto": "Controle externo e separação de Poderes",
+          "gabarito": "B",
+          "enunciado": "Com o objetivo de aperfeiçoar o sistema de controle externo no âmbito do Estado Alfa, a Assembleia Legislativa promulgou emenda constitucional dispondo sobre situações específicas em que ocorreria a sua fiscalização sobre atos do Poder Executivo. Essas situações abrangem:\n\n1. a necessidade de autorização prévia da Assembleia Legislativa para a celebração de convênios pelo Poder Executivo;\n\n2. a previsão de recurso hierárquico, direcionado ao Poder Legislativo, para as decisões de indeferimento de licença ambiental pelo Poder Executivo; e\n\n3. a possibilidade de o Poder Legislativo suspender a eficácia dos regulamentos do Poder Executivo, sem prévia decisão do Poder Judiciário, que contrariem a lei.\n\nÀ luz da sistemática constitucional, é correto afirmar, em relação às três situações descritas na emenda constitucional, que",
+          "alternativas": [
+            "apenas as situações 2 e 3 são inconstitucionais.",
+            "apenas as situações 1 e 2 são inconstitucionais.",
+            "apenas a situação 3 é inconstitucional.",
+            "apenas a situação 1 é inconstitucional.",
+            "as três situações são inconstitucionais."
+          ],
+          "explicacao": "- **1: inconstitucional.** O STF considera inválido exigir autorização legislativa prévia para cada convênio do Executivo (interferência na função administrativa).\n- **2: inconstitucional.** Recurso hierárquico ao Legislativo contra ato do Executivo não existe no modelo constitucional.\n- **3: constitucional.** Por simetria com o art. 49, V, o Legislativo pode **sustar** atos normativos do Executivo que exorbitem do poder regulamentar.\n\nApenas 1 e 2 (B)."
+        },
+        {
+          "numero": 11,
+          "assunto": "Servidor investido em mandato eletivo (CF, art. 38)",
+          "gabarito": "E",
+          "enunciado": "Maria, servidora pública ocupante de cargo de provimento efetivo no âmbito do Poder Executivo da União, almejava concorrer a um cargo eletivo nas próximas eleições municipais.\n\nAntes, porém, buscou se inteirar dos efeitos que a posse no cargo eletivo municipal acarretaria em relação ao seu cargo efetivo, tendo concluído corretamente que, em se tratando de cargo eletivo do",
+          "alternativas": [
+            "Poder Executivo municipal, não será afastada do cargo efetivo e continuará a receber a remuneração correspondente a este último.",
+            "Poder Executivo municipal, será afastada do cargo efetivo e não poderá optar pela remuneração correspondente a este último.",
+            "Poder Legislativo municipal, será afastada do cargo efetivo, não podendo optar pela remuneração correspondente a este último.",
+            "Poder Legislativo municipal, será sempre afastada do cargo efetivo, mas pode optar pela remuneração correspondente a este último.",
+            "Poder Executivo ou do Poder Legislativo municipal, neste último caso se não houver compatibilidade de horários, será afastada do cargo efetivo, mas pode optar pela remuneração."
+          ],
+          "explicacao": "- Prefeito: o servidor é **afastado** do cargo e pode **optar** pela remuneração (art. 38, II).\n- Vereador: havendo compatibilidade de horários, acumula; **não havendo**, aplica-se a regra do prefeito — afastamento com opção pela remuneração (art. 38, III).\n\nEssa é a afirmação de (E). (D) erra ao dizer que o vereador é \"sempre\" afastado."
+        },
+        {
+          "numero": 12,
+          "assunto": "Tratados de direitos humanos: hierarquia",
+          "gabarito": "C",
+          "enunciado": "A República Federativa do Brasil celebrou três tratados internacionais de proteção aos direitos humanos. O primeiro deles foi aprovado, em cada Casa do Congresso Nacional, em dois turnos de votação, por três quintos dos votos dos respectivos membros. O segundo foi aprovado, em cada Casa do Congresso Nacional, pelo voto da maioria absoluta dos respectivos membros. O terceiro, por sua vez, foi aprovado, em cada Casa do Congresso Nacional, pelo voto da maioria simples dos respectivos membros. João, estudante de direito, constatou que os três tratados internacionais colidiam materialmente com o Art. X da Constituição da República, que dispõe sobre a organização de um colegiado do Poder Executivo, e com o Art. Y da Lei federal nº 123, que integrou a eficácia de um direito fundamental.\n\nA partir dessa constatação, questionou o seu professor a respeito dos efeitos da incorporação desses tratados à ordem interna. O professor respondeu corretamente que, com a sua incorporação à ordem interna,",
+          "alternativas": [
+            "apenas o primeiro e o segundo tratados revogaram o Art. X da Constituição da República e o Art. Y da Lei nº 123.",
+            "os três tratados revogaram o Art. X da Constituição da República e não recepcionaram o Art. Y da Lei nº 123.",
+            "apenas o primeiro tratado revogou o Art. X da Constituição da República, mas não recepcionou o Art. Y da Lei nº 123.",
+            "nenhum dos três tratados pode ser aplicado na ordem interna, já que colidem com o Art. X da Constituição da República.",
+            "os três tratados têm natureza infraconstitucional, mas supralegal, de modo que não afetaram a eficácia do Art. X da Constituição da República e revogaram o Art. Y da Lei nº 123."
+          ],
+          "explicacao": "- **1º tratado** (3/5, dois turnos, art. 5º, § 3º): equivale a **emenda constitucional**. Pode alterar norma constitucional que não seja cláusula pétrea, como a que organiza um colegiado do Executivo (Art. X). Diante dele, a lei anterior incompatível (Art. Y) **não é recepcionada**.\n- **2º e 3º tratados** (sem o rito do § 3º): têm status **supralegal** (RE 466.343). Não alteram a Constituição e, quanto às leis, produzem efeito paralisante, não \"revogação\".\n\nSó o primeiro revogou o Art. X e não recepcionou o Art. Y (C)."
+        },
+        {
+          "numero": 13,
+          "assunto": "Autonomia financeira do Judiciário (CF, art. 99)",
+          "gabarito": "A",
+          "enunciado": "A partir de proposta elaborada unilateralmente por técnicos do Poder Executivo, o Governador do Estado Alfa tornou público o projeto de lei de diretrizes orçamentárias (LDO) para o exercício financeiro X e o encaminhou ao Poder Legislativo. O processo legislativo foi célere e dele resultou a LDO para o exercício financeiro X. O Poder Judiciário do Estado Alfa, que considerara baixos os limites estabelecidos na LDO, submeteu sua proposta orçamentária anual ao Governador do Estado, com observância desses limites. Este último agente, ao integralizar o projeto de lei orçamentária anual (PLOA), promoveu pequena redução na proposta do Poder Judiciário, o que, a seu ver, era necessário para preservar o equilíbrio orçamentário, considerando o elevado risco de não realização de parte da receita estimada para o exercício financeiro X.\n\nÀ luz dessa narrativa, é correto afirmar que",
+          "alternativas": [
+            "foram praticadas duas irregularidades em relação ao Poder Judiciário, pois ele não participou, conjuntamente com as demais estruturas de poder, da definição dos limites estipulados na LDO, e a sua proposta, embora harmônica com a LDO, foi alterada pelo Poder Executivo ao encaminhá-la ao Legislativo.",
+            "não foi praticada irregularidade em relação ao Poder Judiciário, pois a LDO é de iniciativa privativa do Governador do Estado, somente havendo obrigação de ser ouvido o Poder Judiciário em relação ao PLOA, o que foi feito, cabendo ao Poder Executivo zelar pelo equilíbrio orçamentário.",
+            "foi praticada uma única irregularidade em relação ao Poder Judiciário, consistente no encaminhamento da PLOA, pelo Governador do Estado, abrangendo aquela estrutura, quando o correto seria a mera ciência, cabendo ao Poder Judiciário realizar tal encaminhamento.",
+            "foi praticada uma única irregularidade em relação ao Poder Judiciário, pois as alterações promovidas em sua proposta pelo Poder Executivo deveriam ter sido antecedidas de comunicação, somente sendo possível a alteração unilateral caso não houvesse correção.",
+            "foi praticada uma única irregularidade em relação ao Poder Judiciário, consistente na alteração da proposta pelo Poder Executivo, embora tenham sido observados os limites estabelecidos na LDO."
+          ],
+          "explicacao": "Houve **duas irregularidades** (A):\n\n1. Os tribunais elaboram suas propostas \"dentro dos limites estipulados **conjuntamente com os demais Poderes** na LDO\" (art. 99, § 1º). A LDO foi feita unilateralmente pelo Executivo.\n2. Se a proposta do Judiciário respeita a LDO, o Executivo deve encaminhá-la **sem alterá-la**; só pode ajustar propostas que excedam os limites (art. 99, §§ 3º e 4º)."
+        },
+        {
+          "numero": 14,
+          "assunto": "Delegação do poder de polícia a estatal de direito privado (Tema 532)",
+          "gabarito": "E",
+          "enunciado": "O Município Alfa editou a Lei nº X, autorizando a criação da sociedade de economia mista Beta, cuja maior parte do capital social pertenceria a Alfa e teria competência para prestar serviço público típico da edilidade, em regime não concorrencial, podendo fiscalizar atividades privadas e aplicar sanções ao particular. Ato contínuo, Beta foi efetivamente criada pelo Poder Executivo de Alfa.\n\nÀ luz da sistemática constitucional, é correto afirmar que a Lei nº X é",
+          "alternativas": [
+            "inconstitucional, considerando que a Lei nº X não criou Beta, apenas autorizando a sua criação, o que significa dizer que o exercício do poder de polícia está sendo exercido por ente criado com observância das regras do direito empresarial.",
+            "constitucional, pois o poder de polícia é exercido por todos os entes da administração pública indireta, quer desempenhem atividades econômicas em sentido estrito, em regime concorrencial, quer prestem serviços públicos.",
+            "inconstitucional, pois o Município Alfa não pode transferir o exercício do poder de polícia a entes da administração pública indireta com personalidade jurídica de direito privado.",
+            "inconstitucional, pois as sociedades de economia mista somente podem desempenhar atividades econômicas em sentido estrito, mas não atuar na prestação de serviços públicos.",
+            "constitucional, pois a extensão a Beta de regras do regime de direito público mostra-se adequada em razão de suas características e da atividade que desempenha."
+          ],
+          "explicacao": "No RE 633.782 (Tema 532), o STF decidiu: \"É constitucional a delegação do poder de polícia, por meio de lei, a pessoas jurídicas de direito privado integrantes da Administração Pública indireta de capital social majoritariamente público que prestem **exclusivamente serviço público de atuação própria do Estado e em regime não concorrencial**\". Beta preenche os requisitos (E)."
+        },
+        {
+          "numero": 15,
+          "assunto": "ADI: legitimidade de partido e conversão de MP em lei",
+          "gabarito": "A",
+          "enunciado": "O Partido Político Alfa, que contava com representantes apenas na Câmara dos Deputados, ajuizou Ação Direta de Inconstitucionalidade (ADI) da Medida Provisória nº X. No curso do processo de controle concentrado de constitucionalidade, a Medida Provisória nº X foi convertida, sem qualquer alteração de forma e conteúdo, na Lei nº Y. Apesar dessa conversão, o Partido Político Alfa não promoveu o aditamento da petição inicial, o que não configurou óbice a que o Supremo Tribunal Federal (STF) apreciasse o mérito da causa.\n\nÀ luz da sistemática afeta ao controle concentrado de constitucionalidade, é correto afirmar que a narrativa acima",
+          "alternativas": [
+            "não apresenta qualquer irregularidade.",
+            "apresenta irregularidade apenas em relação à legitimidade ativa para o ajuizamento da ADI, o que não poderia ter sido feito por Alfa.",
+            "apresenta irregularidade apenas em relação ao não aditamento da inicial, que deveria ter ocorrido, e ao julgamento pelo STF, que não deveria ser realizado.",
+            "apresenta irregularidade apenas em relação à apreciação do mérito pelo STF, pois, em se tratando de medida provisória, a análise deveria permanecer adstrita ao plano liminar.",
+            "apresenta irregularidade em relação ao objeto inicial, já que a medida provisória, em razão da precariedade da sua vigência, não pode ser impugnada por esse meio, e, de modo correlato, em relação aos desdobramentos subsequentes."
+          ],
+          "explicacao": "- Partido com representação no Congresso — basta **uma das Casas** — é legitimado universal (art. 103, VIII).\n- MP pode ser objeto de ADI.\n- Convertida em lei **sem alteração substancial**, o STF dispensa o aditamento da inicial e julga o mérito (o aditamento só é exigido se houver mudança).\n\nNão há irregularidade (A)."
+        },
+        {
+          "numero": 16,
+          "assunto": "Teoria externa dos direitos fundamentais",
+          "gabarito": "A",
+          "enunciado": "João, professor de direito constitucional, explicou aos seus alunos que os direitos fundamentais da pessoa humana, consagrados pela Constituição da República, são potencialmente colidentes com outros direitos, titularizados por pessoa diversa, ou com interesses de contornos difusos ou coletivos. Por fim, João questionou Pedro, seu aluno, a respeito da teoria sobre os direitos fundamentais que explica a forma como são individualizados e a sua influência na solução das colisões identificadas, considerando a explicação inicial.\n\nPedro respondeu corretamente que a explicação de João se ajusta à teoria",
+          "alternativas": [
+            "externa, segundo a qual o direito fundamental apresenta um conteúdo prima facie, que antecede a posição definitiva, somente delineada após a identificação das restrições que deve sofrer.",
+            "externa, segundo a qual a máxima de concordância prática entre os direitos fundamentais se torna efetiva quando, em caso de colisão, é identificado, entre os sentidos imanentes de cada qual, o que deve preponderar.",
+            "interna, que encampa a dualidade existencial entre direito e restrição, apregoando a necessidade da ponderação de interesses para identificar a solução para a colisão entre direitos fundamentais em um caso concreto.",
+            "interna, segundo a qual o direito fundamental possui um sentido imanente, assumindo contornos provisórios até o surgimento da colisão a ser superada, momento em que serão consideradas as restrições que influirão no surgimento da posição definitiva.",
+            "interna, segundo a qual os direitos fundamentais ocupam posições definitivas, de modo que quaisquer restrições que lhes sejam impostas em caso de colisão devem ser argumentativamente justificadas com base na relevância do bem jurídico tutelado."
+          ],
+          "explicacao": "A **teoria externa** (Alexy) separa o direito, com conteúdo **prima facie** amplo, das **restrições** que vêm de fora (colisões com outros direitos e interesses). A posição definitiva só surge depois de considerar as restrições, normalmente por ponderação (A).\n\nA teoria interna, ao contrário, afirma que o direito já nasce com limites imanentes e não admite restrições externas; (C), (D) e (E) misturam as duas."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "itens": [
+        {
+          "numero": 17,
+          "assunto": "Segurados obrigatórios: empresário (contribuinte individual)",
+          "gabarito": "D",
+          "enunciado": "Humberto, empresário do setor educacional, procura orientações de forma a regularizar seus recolhimentos previdenciários.\n\nDiante da situação hipotética narrada, assinale a afirmativa correta.",
+          "alternativas": [
+            "Humberto, por ser empresário, deve ser qualificado como contribuinte individual, efetuando recolhimentos mensais necessariamente sobre o limite máximo do salário-de-contribuição.",
+            "Humberto, por ser desprovido de vínculo empregatício, é caracterizado como segurado facultativo, o que lhe permite realizar recolhimentos sobre quaisquer valores entre os limites mínimo e máximo do salário-de-contribuição.",
+            "Humberto é considerado trabalhador autônomo, na modalidade empresário, o que torna seu recolhimento previdenciário opcional, salvo se existir vinculação como microempreendedor individual – MEI.",
+            "Humberto, tendo em vista sua atividade remunerada, é qualificável como segurado obrigatório do Regime Geral de Previdência Social e, a depender da forma de sua atuação, seus recolhimentos podem ser de responsabilidade da fonte pagadora.",
+            "Humberto é qualificável como trabalhador avulso, sendo os recolhimentos previdenciários encargo do próprio segurado, a ser realizado mensalmente, variando de acordo com a remuneração mensal obtida pela atividade profissional."
+          ],
+          "explicacao": "Empresário que exerce atividade remunerada é **segurado obrigatório** do RGPS, na categoria de contribuinte individual (Lei 8.212/1991, art. 12, V, \"f\"). Se recebe pró-labore da própria empresa, é a **empresa** que desconta e recolhe a contribuição (Lei 10.666/2003, art. 4º) (D).\n\n(A) erra ao exigir o teto; (B) e (C) erram ao tratá-lo como facultativo/opcional; (E) confunde com avulso."
+        },
+        {
+          "numero": 18,
+          "assunto": "Contribuição RAT/SAT e enquadramento pelo CNAE",
+          "gabarito": "C",
+          "enunciado": "A sociedade empresária XPTO, empregadora de centenas de pessoas no setor têxtil, é autuada sob a alegação fiscal de enquadramento e recolhimento equivocado de contribuição previdenciária para fins de financiamento dos benefícios concedidos em razão do grau de incidência de incapacidade laborativa decorrente dos riscos ambientais do trabalho.\n\nEm relação ao cenário hipotético narrado, é correto afirmar que",
+          "alternativas": [
+            "o crédito tributário apontado carece de avaliação de condições ambientais do trabalho, o que escapa às competências do Auditor-Fiscal da Receita Federal do Brasil, carecendo de suporte da Fiscalização Federal do Trabalho.",
+            "a autuação referida sempre demandará avaliação física, no local de trabalho, pela autoridade fiscal competente, não sendo possíveis emissões de lançamentos fiscais de ofício sem a diligência fiscal prévia.",
+            "o enquadramento da atividade econômica do sujeito passivo na Classificação Nacional de Atividades Econômicas (CNAE) representa aspecto relevante para fins de avaliação da correta conduta do contribuinte.",
+            "a autuação somente poderia tomar lugar na hipótese de atividades insalubres no ambiente de trabalho, pois a aludida contribuição é restrita à remuneração de empregados.",
+            "o lançamento fiscal é de responsabilidade do Instituto Nacional de Seguro Social – INSS, pois a referida autarquia é a competente para a análise do meio-ambiente do trabalho no bojo da análise previdenciária."
+          ],
+          "explicacao": "A alíquota do RAT (1%, 2% ou 3%) é definida pelo grau de risco da **atividade econômica preponderante**, segundo a relação do Anexo V do Decreto 3.048/1999, organizada pelo **CNAE**. O enquadramento no CNAE é, portanto, central para verificar o recolhimento (C).\n\nA fiscalização e o lançamento são da Receita Federal (A e E erradas), podem ser feitos com base em documentos (B errada) e a contribuição não se limita a ambientes insalubres (D errada)."
+        },
+        {
+          "numero": 19,
+          "assunto": "Equilíbrio financeiro e atuarial",
+          "gabarito": "B",
+          "enunciado": "O equilíbrio financeiro e atuarial da Previdência Social brasileira é mandamento constitucional, na forma do Art. 201, caput, da Constituição da República de 1988.\n\nTendo em vista a necessidade de prévio financiamento frente às prestações previdenciárias, é correto afirmar que",
+          "alternativas": [
+            "a majoração de contribuições previdenciárias pode tomar lugar por decretos, com aplicabilidade imediata, desde que precedida de avaliação atuarial que assim a justifique.",
+            "a necessidade do equilíbrio financeiro e atuarial é um comando constitucional de especial importância para o legislador ordinário, de forma a direcionar e limitar alterações no plano de benefícios.",
+            "o princípio da seguridade social brasileira é também estampado em normas infraconstitucionais, o qual, todavia, não se estende a assistência social.",
+            "na hipótese de desequilíbrio do sistema previdenciário nacional, o plano de custeio vigente já prevê, automaticamente, majorações pontuais dos aportes dos empregadores.",
+            "o equilíbrio atuarial reflete a necessidade de que toda e qualquer prestação previdenciária seja passível de concessão a todo e qualquer segurado, desde que previamente filiado ao regime protetivo."
+          ],
+          "explicacao": "O art. 201 manda observar critérios que preservem o **equilíbrio financeiro e atuarial**. É uma diretriz dirigida especialmente ao legislador, que orienta e limita alterações no plano de benefícios e de custeio (B).\n\n- (A) Contribuição só pode ser majorada por lei, com anterioridade nonagesimal.\n- (C) A seguridade (art. 194) abrange a assistência social.\n- (D) Não há majoração automática.\n- (E) Equilíbrio atuarial não significa que toda prestação caiba a todo segurado."
+        },
+        {
+          "numero": 20,
+          "assunto": "Evolução histórica da previdência no Brasil",
+          "gabarito": "A",
+          "enunciado": "Em 24 de janeiro de 2023, a Previdência Social brasileira comemorou 100 anos de existência.\n\nDo ponto de vista da origem e da evolução da previdência brasileira, avalie se as afirmativas a seguir estão corretas.\n\nI. A chamada “Lei Eloy Chaves” não foi o primeiro instrumento normativo a produzir algum tipo de amparo a trabalhadores nacionais.\n\nII. As Caixas de Aposentadorias e Pensões, na forma original, perduraram no Brasil até a criação do Instituto Nacional do Seguro Social – INSS.\n\nIII. O modelo original da “Lei Eloy Chaves” era especialmente voltado aos trabalhadores da indústria têxtil, sem outras categorias envolvidas.\n\nEstá correto apenas o que se afirma em",
+          "alternativas": [
+            "I.",
+            "II.",
+            "I e II.",
+            "I e III.",
+            "II e III."
+          ],
+          "explicacao": "- I. **Correta**: antes da Lei Eloy Chaves (1923) já havia normas de amparo, como montepios e a lei de acidentes do trabalho (Decreto 3.724/1919).\n- II. **Errada**: as CAPs foram unificadas nos **IAPs** a partir dos anos 1930 e no INPS em 1966; não duraram até o INSS (1990).\n- III. **Errada**: a Lei Eloy Chaves criou CAPs para os **ferroviários**.\n\nApenas I (A)."
+        },
+        {
+          "numero": 21,
+          "assunto": "Salário de contribuição (Lei 8.212/1991, art. 28)",
+          "gabarito": "B",
+          "enunciado": "Acerca do salário de contribuição previdenciário, na forma da Lei nº 8.212/91, é correto afirmar que",
+          "alternativas": [
+            "é composto por quaisquer rendimentos do trabalhador, do trabalho ou do capital, de forma análoga ao imposto sobre a renda.",
+            "possui diversas parcelas não integrantes, expressamente referidas, como, por exemplo, prêmios e abonos.",
+            "não inclui benefícios da previdência social, com exceção do salário-família.",
+            "somente considera, para efetiva inclusão, rubricas salariais que sejam assim denominadas por livre escolha do empregador.",
+            "não permite a exclusão dos pagamentos de lucros e resultados, salvo para trabalhadores avulsos."
+          ],
+          "explicacao": "O art. 28, § 9º, lista expressamente as parcelas que **não integram** o salário de contribuição, como **prêmios** e abonos expressamente desvinculados do salário (B).\n\n- (A) Não alcança rendimentos do capital.\n- (C) A exceção, entre os benefícios previdenciários, é o **salário-maternidade**, não o salário-família.\n- (D) O que vale é a natureza da verba, não o nome dado pelo empregador.\n- (E) A PLR paga conforme a lei específica é excluída."
+        },
+        {
+          "numero": 22,
+          "assunto": "Obrigações do empregador e direitos do segurado empregado",
+          "gabarito": "B",
+          "enunciado": "Paulo, professor empregado de determinada Universidade privada, deseja obter aposentadoria junto ao INSS. Todavia, algumas dificuldades surgiram em virtude de falhas de recolhimento no vínculo empregatício referido.\n\nNesse contexto hipotético, é correto afirmar que",
+          "alternativas": [
+            "os recolhimentos previdenciários de Paulo, como professor empregado, são de sua responsabilidade, cabendo ao empregador auxiliá-lo.",
+            "o vínculo empregatício de Paulo e suas remunerações devem ser informados à previdência social pelo empregador, na forma da legislação.",
+            "não é atribuição da Receita Federal do Brasil identificar eventual ausência de recolhimento previdenciário de segurados empregados.",
+            "Paulo deve ingressar com demanda judicial frente a seu empregador de forma a coagi-lo a verter contribuições devidas.",
+            "eventual ausência de recolhimento da cota patronal previdenciária, por parte do empregador, poderá afastar o direito de Paulo à aposentadoria."
+          ],
+          "explicacao": "Cabe ao **empregador** informar à previdência os vínculos e remunerações (GFIP/eSocial — Lei 8.212/1991, art. 32) e descontar e recolher as contribuições do empregado (art. 30, I) (B).\n\n- (A) O recolhimento não é responsabilidade do empregado.\n- (C) Fiscalizar é atribuição da Receita Federal.\n- (D) Não é preciso ação contra o empregador para ter o tempo reconhecido.\n- (E) A falta de recolhimento pelo empregador **não prejudica** o empregado: o recolhimento é presumido."
+        },
+        {
+          "numero": 23,
+          "assunto": "Empresa e equiparados; empregador doméstico",
+          "gabarito": "E",
+          "enunciado": "Em relação às responsabilidades das sociedades empresárias e dos empregadores domésticos, no âmbito da Previdência Social brasileira, é correto afirmar que",
+          "alternativas": [
+            "as contribuições devidas por sociedades empresárias e empregadores domésticos são dimensionadas de forma idêntica, na forma da Lei nº 8.212/91.",
+            "o empregador doméstico é qualificado como segurado obrigatório do Regime Geral de Previdência Social.",
+            "todas as sociedades empresárias nacionais, na forma da Lei nº 8.212/91, efetuam recolhimentos da cota patronal previdenciária de forma análoga.",
+            "a contribuição do empregador doméstico deve ser recolhida até o dia 30 do mês subsequente.",
+            "pessoas físicas, na forma da Lei nº 8.212/91, podem equiparar-se a sociedades empresárias, submetendo-se a encargos tributários análogos."
+          ],
+          "explicacao": "O art. 15, parágrafo único, da Lei 8.212/1991 **equipara a empresa**, para fins de custeio, o contribuinte individual e a **pessoa física** em certas situações (por exemplo, em relação a segurado que lhe presta serviço ou como dono de obra) (E).\n\n- (A) e (C) As contribuições variam conforme o tipo de empresa e de empregador.\n- (B) O empregador doméstico, como tal, não é segurado obrigatório.\n- (D) O recolhimento do doméstico vence até o **dia 7** do mês seguinte (LC 150/2015)."
+        },
+        {
+          "numero": 24,
+          "assunto": "Contribuição RAT/SAT: base de cálculo",
+          "gabarito": "A",
+          "enunciado": "Sobre o financiamento dos benefícios concedidos em razão do grau de incidência de incapacidade laborativa decorrente dos riscos ambientais do trabalho, é correto afirmar que",
+          "alternativas": [
+            "a incidência da contribuição recai sobre a totalidade da remuneração de segurados empregados e avulsos da empresa.",
+            "a fixação da alíquota correta deve ser feita mediante a avaliação do risco preponderante da empresa, somados todos os estabelecimentos.",
+            "a atribuição da disciplina particular da contribuição ao regulamento, especialmente a discriminação dos graus de risco, viola o princípio da legalidade tributária.",
+            "a contribuição não existe para empregadores rurais e agroindústrias, em virtude da dinâmica de incidência particular.",
+            "a concessão de benefícios acidentários, por parte do INSS, é condicionada ao correto recolhimento das contribuições pelos empregadores."
+          ],
+          "explicacao": "Art. 22, II, da Lei 8.212/1991: o RAT incide sobre o **total das remunerações** pagas ou creditadas aos **segurados empregados e trabalhadores avulsos** (A).\n\n- (B) Pela Súmula 351 do STJ, a alíquota é aferida pelo grau de risco de **cada estabelecimento** com CNPJ próprio.\n- (C) O STF (RE 343.446) validou que o regulamento defina atividade preponderante e grau de risco.\n- (D) Há regras específicas para rurais e agroindústrias, mas o custeio de acidentes existe.\n- (E) Benefícios acidentários não dependem do recolhimento pelo empregador."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Tributário",
+      "itens": [
+        {
+          "numero": 25,
+          "assunto": "Imunidade recíproca: estatal em concorrência e taxas",
+          "gabarito": "E",
+          "enunciado": "Instituição financeira pública que atua em regime de livre concorrência, estruturada como empresa pública federal, foi surpreendida com a cobrança feita diretamente a ela, por parte do Município Alfa, de IPTU e de taxa de coleta domiciliar de lixo sobre imóvel de propriedade da União arrendado por tal empresa pública e onde se encontra sua sede nacional.\n\nAcerca desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "O IPTU não poderia ser cobrado diretamente de tal empresa, em razão da imunidade tributária recíproca de que gozam as empresas públicas federais.",
+            "O IPTU não poderia ser cobrado diretamente de tal empresa, uma vez que a União, proprietária do imóvel, é ente federado que goza de imunidade tributária.",
+            "O IPTU poderia ser cobrado diretamente de tal empresa, desde que mediante previsão no contrato de arrendamento celebrado entre a União e a empresa pública federal.",
+            "A taxa de coleta de lixo domiciliar não poderia ser cobrada diretamente de tal empresa, por ser a União, proprietária do imóvel, ente federado que goza de imunidade tributária.",
+            "A taxa de coleta de lixo domiciliar poderia ser cobrada diretamente da União, proprietária do imóvel."
+          ],
+          "explicacao": "- O STF (Temas 385 e 437) afastou a imunidade quando o imóvel público é usado por **pessoa jurídica de direito privado que explora atividade econômica** com fins lucrativos: o IPTU pode ser cobrado dela. Uma empresa pública em livre concorrência não tem imunidade recíproca. Por isso (A) e (B) estão erradas, e (C) erra ao condicionar a cobrança ao contrato.\n- A imunidade do art. 150, VI, \"a\", alcança só **impostos**. A União pode ser cobrada de **taxa** de coleta de lixo do imóvel que lhe pertence (E). (D) está errada."
+        },
+        {
+          "numero": 26,
+          "assunto": "Prazo de pagamento: legalidade e anterioridade",
+          "gabarito": "A",
+          "enunciado": "Por meio de Decreto, o Presidente da República ampliou o prazo de pagamento de certo tributo federal de 30 para 45 dias, determinando que tal Decreto produziria efeitos imediatamente a contar da data da publicação no Diário Oficial da União.\n\nDiante desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "Tal Decreto é ato normativo apto para realizar essa alteração de prazo.",
+            "Tal Decreto não poderia contrariar a previsão do Código Tributário Nacional de prazo de pagamento em 30 dias para tributos federais.",
+            "Tal Decreto viola o princípio da anterioridade tributária nonagesimal.",
+            "A alteração do prazo de pagamento de tributos federais somente pode ser feita mediante lei ordinária.",
+            "A alteração do prazo de pagamento de tributos federais somente pode ser feita mediante lei complementar."
+          ],
+          "explicacao": "Fixar o prazo de recolhimento não está sob reserva legal: o STF admite que seja feito por **ato infralegal**. Pela Súmula Vinculante 50, a mudança de prazo **não se submete à anterioridade**. Além disso, o art. 160 do CTN (30 dias) só vale quando a legislação não fixa o prazo (A)."
+        },
+        {
+          "numero": 27,
+          "assunto": "Parafiscalidade: anuidades de conselhos profissionais",
+          "gabarito": "B",
+          "enunciado": "Lei federal instituidora do Conselho Federal de certa profissão regulamentada estatuiu que a Diretoria da entidade poderia fixar o valor a ser cobrado a título de anuidades a serem pagas pelos profissionais vinculados a tal Conselho, limitado a um teto de até R$ 500,00. Também estabeleceu que a fiscalização e a arrecadação de tais anuidades seriam feitas pelos próprios funcionários deste Conselho, contratados pelo regime da CLT.\n\nAcerca desse cenário, é correto afirmar que tal lei federal",
+          "alternativas": [
+            "violou o princípio da legalidade tributária ao conferir à Diretoria deste Conselho Profissional o poder de fixar o valor das anuidades.",
+            "consubstancia o fenômeno da parafiscalidade, admitido no ordenamento jurídico nacional.",
+            "não poderia ter atribuído a tal Conselho, que não é parte da administração tributária federal, nem a fiscalização nem a cobrança destas anuidades.",
+            "poderia ter atribuído a tal Conselho, apesar de não ser parte da administração tributária federal, a cobrança de tais anuidades, mas não sua fiscalização.",
+            "não poderia ter atribuído a funcionários de tal Conselho, regidos pela CLT, a fiscalização e cobrança destas anuidades, uma vez que não são agentes da Secretaria Especial da Receita Federal do Brasil."
+          ],
+          "explicacao": "Os conselhos profissionais são autarquias. Recebem da lei a **capacidade tributária ativa** (fiscalizar e cobrar as anuidades, que são contribuições de interesse de categoria): é a **parafiscalidade** (B).\n\n- (A) O STF (ADI 4.697) validou a lei que fixa o **teto** e deixa ao conselho a definição do valor abaixo dele (o que é vedado é a delegação sem limite — Tema 540).\n- (C) e (D) A capacidade ativa pode ser delegada a pessoa jurídica de direito público (CTN, art. 7º).\n- (E) O STF admitiu o regime celetista nos conselhos (ADI 5.367)."
+        },
+        {
+          "numero": 28,
+          "assunto": "ITR: terreno de marinha, critério de destinação e auxílio da força pública",
+          "gabarito": "D",
+          "enunciado": "Auditores-fiscais da Secretaria Especial da Receita Federal do Brasil (SERFB) dirigem-se até certo terreno de marinha situado em área urbana, mas dedicado ao cultivo de hortaliças orgânicas, em uma ação de fiscalização tributária acerca da cobrança do ITR. Ao chegarem lá, são desacatados no exercício de sua função fiscal pelo foreiro José, que impede seu ingresso no imóvel.\n\nDiante desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "Por ser de propriedade da União, não incide o ITR sobre o imóvel dado em contrato de aforamento.",
+            "Por estar o imóvel localizado em área urbana, deve sobre ele incidir o IPTU, e não o ITR.",
+            "O mero foreiro não pode ser contribuinte de ITR.",
+            "Os auditores-fiscais da SERFB poderiam requisitar o auxílio da guarda municipal do local em que está situado o imóvel.",
+            "A fiscalização do ITR compete aos agentes tributários municipais, e não aos federais."
+          ],
+          "explicacao": "O art. 200 do CTN permite às autoridades fiscais requisitar o auxílio da **força pública federal, estadual ou municipal** quando forem vítimas de embaraço ou desacato (D).\n\n- (A) e (C) O foreiro tem o **domínio útil** e é contribuinte do ITR (CTN, art. 31).\n- (B) Para o STJ, imóvel em área urbana com **destinação rural** (exploração agrícola) sofre ITR, não IPTU (DL 57/1966, art. 15).\n- (E) A fiscalização do ITR é federal; o Município só atua se fizer a opção do art. 153, § 4º, III, da CF."
+        },
+        {
+          "numero": 29,
+          "assunto": "Parcelamento (CTN, art. 155-A)",
+          "gabarito": "A",
+          "enunciado": "Acerca do instituto do parcelamento tributário, à luz do Código Tributário Nacional (CTN), assinale a afirmativa correta.",
+          "alternativas": [
+            "Lei específica pode excluir a incidência de juros em caso de parcelamento do crédito tributário.",
+            "Ao parcelamento não se aplicam, subsidiariamente, as disposições do Código Tributário Nacional (CTN) relativas à moratória.",
+            "A inexistência de lei específica local dispondo sobre as condições de parcelamento dos créditos tributários do devedor em recuperação judicial importa aplicação da lei geral federal de parcelamento.",
+            "O parcelamento é modalidade de exclusão do crédito tributário.",
+            "O parcelamento é modalidade de extinção do crédito tributário."
+          ],
+          "explicacao": "Art. 155-A, § 1º: \"**Salvo disposição de lei em contrário**, o parcelamento do crédito tributário não exclui a incidência de juros e multas\". Logo, lei específica pode excluir os juros (A).\n\n- (B) O § 2º manda aplicar subsidiariamente as regras da moratória.\n- (C) Na falta de lei específica para recuperação judicial, aplica-se a lei geral de parcelamento **do próprio ente** (§ 4º), não a federal.\n- (D) e (E) O parcelamento **suspende** a exigibilidade (art. 151, VI)."
+        },
+        {
+          "numero": 30,
+          "assunto": "Decadência no lançamento por homologação",
+          "gabarito": "E",
+          "enunciado": "A sociedade empresária Sigma Ltda. incorretamente declarou a menor, pagando também a menor, ainda que dentro do prazo previsto na legislação tributária, seus débitos referentes ao IPI. Assim, quanto à parte remanescente que não foi declarada nem paga, a Secretaria Especial da Receita Federal do Brasil (SERFB) disporá, para lançar a parcela restante do tributo, de",
+          "alternativas": [
+            "prazo prescricional de 5 anos, contados da data da constituição definitiva do crédito tributário.",
+            "prazo prescricional de 5 anos, contados da data do fato gerador da obrigação tributária.",
+            "prazo prescricional de 5 anos, contados do primeiro dia do exercício seguinte àquele em que o lançamento poderia ter sido efetuado.",
+            "prazo decadencial de 5 anos, contados do primeiro dia do exercício seguinte àquele em que o lançamento poderia ter sido efetuado.",
+            "prazo decadencial de 5 anos, contados da data do fato gerador da obrigação tributária."
+          ],
+          "explicacao": "No IPI (lançamento por homologação), se houve **pagamento parcial** e não há dolo, fraude ou simulação, o prazo para lançar a diferença é **decadencial de 5 anos contados do fato gerador** (CTN, art. 150, § 4º). Se não houvesse pagamento algum, valeria o art. 173, I (primeiro dia do exercício seguinte) — entendimento do STJ (Súmula 555 e REsp 973.733) (E).\n\nPrazo para **lançar** é decadência; prescrição é para cobrar o crédito já constituído (art. 174)."
+        },
+        {
+          "numero": 31,
+          "assunto": "Crimes contra a ordem tributária (Lei 8.137/1990)",
+          "gabarito": "C",
+          "enunciado": "Acerca dos crimes contra a ordem tributária e à luz da jurisprudência dos Tribunais Superiores, assinale a afirmativa incorreta.",
+          "alternativas": [
+            "Incide o princípio da insignificância quanto a crimes tributários federais quando o débito tributário verificado não ultrapassar o limite de R$ 20.000,00 (vinte mil reais).",
+            "O delito de falsificar ou alterar nota fiscal, fatura, duplicata, nota de venda, ou qualquer outro documento relativo à operação tributável é considerado crime material ou de resultado.",
+            "O delito de apropriação indébita tributária consiste em o contribuinte deixar de recolher, no prazo legal, valor de tributo ou de contribuição social, descontado ou cobrado, na qualidade de sujeito passivo de obrigação e que deveria recolher aos cofres públicos.",
+            "Patrocinar, direta ou indiretamente, interesse privado perante a administração fazendária, valendo-se da qualidade de funcionário público, constitui crime próprio.",
+            "Não se tipifica o delito de prestar declaração falsa às autoridades fazendárias antes do lançamento definitivo do tributo."
+          ],
+          "explicacao": "Pede-se a incorreta. (C) reproduz o texto do art. 2º, II, mas, **à luz da jurisprudência**, o simples não recolhimento não basta: o STF (RHC 163.334) exige **contumácia e dolo de apropriação** para que o tributo declarado e não pago configure apropriação indébita tributária. Por isso (C) é a incorreta segundo a banca.\n\n- (A) Correta: insignificância até R$ 20 mil nos tributos federais.\n- (B) Correta: as condutas do art. 1º são meios de suprimir ou reduzir tributo, crimes materiais.\n- (D) Correta: o art. 3º, III, é crime funcional (próprio).\n- (E) Correta: Súmula Vinculante 24."
+        },
+        {
+          "numero": 32,
+          "assunto": "Ação anulatória e renúncia à esfera administrativa",
+          "gabarito": "D",
+          "enunciado": "A sociedade empresária DEF Ltda. foi autuada e apenada com multa pela Secretaria Especial da Receita Federal do Brasil (SERFB) por descumprimento de obrigação tributária acessória prevista em Instrução Normativa da SERFB. Inconformada, impugnou tal lançamento, mas não obteve decisão favorável na 1ª. instância administrativa. Após recorrer administrativamente, também ingressou com ação anulatória fiscal contra o lançamento, mas a sentença foi desfavorável a seus interesses. DEF Ltda. apelou e, antes do julgamento do recurso, nova Instrução Normativa da SERFB deixou de prever aquela obrigação tributária acessória cujo descumprimento ensejara o auto de infração original.\n\nDiante desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "Sendo concomitantes as tramitações do recurso administrativo-tributário e da ação judicial, prevalecerá a decisão que se tornar definitiva em primeiro lugar.",
+            "A Instrução Normativa da SERFB não poderia criar obrigação tributária acessória, sob pena de violar o princípio da legalidade tributária.",
+            "a nova Instrução Normativa que deixou de prever aquela obrigação tributária acessória não poderá ser levada em conta pelo julgador após já ter havido decisões administrativa e judicial de 1ª. instância.",
+            "O ingresso com ação judicial anulatória deverá conduzir à extinção do processo na via administrativa.",
+            "Pelo princípio do tempus regit actum (a lei vigente ao tempo rege o ato), tal multa aplicada sob a vigência de Instrução Normativa que exigia certa obrigação acessória deve ser mantida."
+          ],
+          "explicacao": "Pelo art. 38, parágrafo único, da Lei 6.830/1980, a propositura de ação anulatória **importa renúncia ao poder de recorrer na esfera administrativa** e desistência do recurso interposto (D).\n\n- (B) Instrução normativa pode criar obrigação acessória (\"legislação tributária\", CTN, arts. 96, 100 e 113, § 2º).\n- (C) e (E) Pelo art. 106, II, \"a\", do CTN, a norma que deixa de definir o fato como infração **retroage** enquanto o ato não estiver definitivamente julgado — inclusive em juízo."
+        },
+        {
+          "numero": 33,
+          "assunto": "Classificação dos créditos na falência (Lei 11.101/2005, art. 83)",
+          "gabarito": "C",
+          "enunciado": "A sociedade empresária Delta Ltda. teve sua falência decretada judicialmente. Ao realizar, por ser necessária, a classificação dos créditos na falência, para definir sua ordem de preferência de pagamento, foi constatado que havia a serem pagos:\n\nI. créditos tributários anteriores ao início do curso do processo de falência;\n\nII. crédito decorrente de acidente de trabalho no valor de 200 salários-mínimos;\n\nIII. créditos com garantia real, no limite do valor do bem gravado;\n\nIV. multas tributárias.\n\nAssinale a opção que indica a devida ordem de pagamento de tais créditos, partindo do crédito de maior preferência para o de menor preferência.",
+          "alternativas": [
+            "I – IV – II – III",
+            "I – III – II – IV",
+            "II – III – I – IV",
+            "III – II – I – IV",
+            "II – I – IV – III"
+          ],
+          "explicacao": "Ordem do art. 83 (redação da Lei 14.112/2020):\n\n1. créditos trabalhistas até 150 salários-mínimos e **créditos de acidente de trabalho** (estes sem limite) — **II**;\n2. créditos com **garantia real**, até o valor do bem — **III**;\n3. créditos **tributários**, exceto multas — **I**;\n4. (…quirografários, subordinados…) e as **multas**, inclusive tributárias — **IV**.\n\nII – III – I – IV (C)."
+        },
+        {
+          "numero": 34,
+          "assunto": "Medida cautelar fiscal (Lei 8.397/1992)",
+          "gabarito": "B",
+          "enunciado": "Acerca da medida cautelar fiscal e à luz da Lei nº 8.397/1992, analise as afirmativas a seguir e assinale (V) para a verdadeira e (F) para a falsa.\n\n( ) Na decretação da medida cautelar fiscal contra pessoa jurídica, a indisponibilidade sobre os bens próprios desta recairá somente sobre os bens do ativo permanente.\n\n( ) A medida cautelar fiscal decretada poderá ser substituída, a qualquer tempo, pela prestação de seguro garantia, ouvida necessariamente a Fazenda Pública sobre o pedido de substituição.\n\n( ) O indeferimento da medida cautelar fiscal obsta a que a Fazenda Pública intente a execução judicial da Dívida Ativa. As afirmativas são, respectivamente,",
+          "alternativas": [
+            "V, V e V.",
+            "V, V e F.",
+            "F, V e V.",
+            "F, F e V.",
+            "F, F e F."
+          ],
+          "explicacao": "- 1ª **Verdadeira**: na pessoa jurídica, a indisponibilidade recai somente sobre os bens do **ativo permanente** (art. 4º, § 1º).\n- 2ª **Verdadeira**: a medida pode ser substituída a qualquer tempo por depósito, fiança bancária ou **seguro garantia**, ouvida necessariamente a Fazenda (art. 10).\n- 3ª **Falsa**: o indeferimento **não obsta** a execução fiscal (art. 15), salvo se o juiz acolher alegação de pagamento, compensação, transação, remissão, prescrição ou decadência.\n\nV, V e F (B)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Legislação Tributária",
+      "itens": [
+        {
+          "numero": 35,
+          "assunto": "IRPF: ganho de capital com criptoativos",
+          "gabarito": "A",
+          "enunciado": "José, necessitando de recursos para um tratamento de saúde, resolveu alienar as únicas criptomoedas de sua propriedade constantes de sua carteira digital. Tendo-as adquirido por R$ 5.000,00, alienou-as por R$ 30.000,00. Tampouco realizou qualquer outra operação de alienação de bens ou direitos naquele mês.\n\nDiante desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "O ganho de capital auferido nesta operação é isento do imposto sobre a renda.",
+            "O ganho de capital auferido ultrapassa em R$ 10.000,00 o limite de isenção de imposto sobre a renda para esse tipo de operação.",
+            "O ganho de capital em operações com criptomoedas é calculado tomando-se por base a diferença entre o valor da alienação, acrescido de 50%, e o custo de aquisição.",
+            "O ganho de capital em operações com criptomoedas é calculado tomando-se por base a diferença entre o valor da alienação, acrescido de 25%, e o custo de aquisição.",
+            "Por ausência de expressa previsão legal, a alienação de criptomoedas ainda não configura fato gerador de imposto de renda no Brasil."
+          ],
+          "explicacao": "O ganho na alienação de criptoativos é tributado como ganho de capital, mas é **isento** quando o total alienado **no mês** não passa de **R$ 35.000,00** (regra de bens de pequeno valor aplicada aos criptoativos pela Receita). José alienou R$ 30.000 e não fez outras alienações no mês: o ganho de R$ 25.000 é isento (A).\n\nO ganho é a diferença entre o valor de alienação e o custo de aquisição, sem os acréscimos de (C) e (D); e há fato gerador (E errada).",
+          "observacao": "Regra vigente na data da prova; a tributação de criptoativos foi objeto de propostas de mudança posteriores — confira a legislação atual."
+        },
+        {
+          "numero": 36,
+          "assunto": "IRPJ: indedutibilidade da CSLL (Tema 75 do STF)",
+          "gabarito": "D",
+          "enunciado": "A sociedade empresária ABC Ltda., tributada quanto ao IRPJ com base no lucro real, alega que a inserção do valor da Contribuição Social sobre o Lucro Líquido – CSLL na base de cálculo do IRPJ é indevida, razão pela qual ingressa com medida judicial com o fito de poder deduzir a CSLL da base de cálculo do IRPJ.\n\nDiante desse cenário, e à luz da jurisprudência do Supremo Tribunal Federal, a inserção do valor da CSLL na base de cálculo do IRPJ",
+          "alternativas": [
+            "é indevida, pois viola a reserva de lei complementar em matéria tributária para dispor sobre normas gerais relativas à regra-matriz do IRPJ.",
+            "é indevida, pois viola o princípio da capacidade contributiva, ao não permitir ao contribuinte deduzir, na apuração do valor do tributo, todos os gastos e despesas imprescindíveis à manutenção da fonte produtiva da renda.",
+            "é indevida, pois viola o conceito constitucional de renda, já que o valor pago a título de CSLL constitui despesa operacional necessária à manutenção da atividade empresarial, e não renda.",
+            "é devida, pois o valor pago a título de CSLL, pela circunstância de ser utilizado para solver obrigação tributária, não perde a característica de corresponder à parte dos lucros ou da renda do contribuinte.",
+            "é devida, pois existe lacuna legal sobre a indedutibilidade da CSLL na base de cálculo do IRPJ."
+          ],
+          "explicacao": "No RE 582.525 (Tema 75), o STF validou o art. 1º da Lei 9.316/1996, que proíbe deduzir a CSLL da base do IRPJ: o valor pago de CSLL **não deixa de ser parte do lucro** só porque é usado para pagar tributo (D)."
+        },
+        {
+          "numero": 37,
+          "assunto": "ITR (Lei 9.393/1996): domicílio, CAFIR e cálculo",
+          "gabarito": "B",
+          "enunciado": "A Fazenda Esperança é imóvel rural que tem 75% de sua área no território do Município Alfa e 25% no território do Município Beta (onde está situada a sede do imóvel); 20% da área da Fazenda Esperança é reserva legal devidamente cadastrada perante os órgãos competentes. João, proprietário do referido imóvel e residente em sua sede, é titular de outros imóveis rurais, mas não está declarando nem recolhendo devidamente o ITR da Fazenda Esperança, tendo sofrido execução fiscal para cobrança dessa dívida de ITR.\n\nEm relação ao tema, assinale a afirmativa correta.",
+          "alternativas": [
+            "O domicílio tributário do contribuinte para fins de ITR, nesse caso, é o Município Alfa, onde situada a maior parte do imóvel, vedada a eleição de qualquer outro.",
+            "As informações cadastrais deste imóvel rural integram o Cadastro de Imóveis Rurais – CAFIR, administrado pela Secretaria Especial da Receita Federal do Brasil, que poderá, a qualquer tempo, solicitar informações visando à sua atualização.",
+            "O valor do ITR desse imóvel será apurado aplicando-se sobre o Valor da Terra Nua – VTN a alíquota correspondente, considerados a área total do imóvel e o Grau de Utilização -GU.",
+            "O ITR é tributo sujeito a lançamento por declaração.",
+            "Ocorrendo adjudicação, para fins fundiários, de imóvel rural penhorado em execução fiscal, o imóvel passará a integrar o patrimônio específico do ente federado União, com carta de adjudicação e registro imobiliário expedidos em seu nome."
+          ],
+          "explicacao": "O imóvel rural integra o **CAFIR**, cadastro administrado pela Receita Federal, que pode a qualquer tempo pedir informações para atualizá-lo (B).\n\n- (A) Imóvel em mais de um município: o domicílio é o município da **sede** (Beta); só sem sede vale o de maior área.\n- (C) O imposto incide sobre o **VTN tributável** (excluídas áreas como a reserva legal), com alíquota definida pela área total e pelo GU.\n- (D) O ITR é lançado **por homologação** (art. 10).\n- (E) Na adjudicação para fins fundiários, o imóvel vai para o **Incra** (art. 18), não para a União."
+        },
+        {
+          "numero": 38,
+          "assunto": "IOF-Crédito em mútuo entre pessoa jurídica e pessoa física",
+          "gabarito": "B",
+          "enunciado": "A sociedade empresária Theta Ltda. pretende estabelecer entre seus empregados um programa de incentivo a doações ao Fundo de Amparo à Criança e ao Adolescente. Segundo esse programa, a sociedade antecipa ao Fundo de Amparo o valor correspondente à doação voluntária que o empregado desejar realizar. Por sua vez, o empregado deverá reembolsar à sociedade o valor da doação antecipado, no ano seguinte, em cinco parcelas, devidamente atualizadas monetariamente e a juros baixíssimos, mediante desconto em folha de pagamento.\n\nDiante desse cenário, assinale a afirmativa correta.",
+          "alternativas": [
+            "Tal pagamento da sociedade ao Fundo de Amparo no lugar do empregado será considerado adiantamento de salário, submetendo-se à tributação pelo IRPF.",
+            "Havendo uma operação de mútuo feneratício entre a sociedade e seu empregado, sobre tal operação deverá incidir o IOF.",
+            "Por se tratar de uma doação do empregado ao Fundo de Amparo, não incide tributação por impostos federais na operação entre a sociedade e o empregado, mas apenas a tributação pelo ITCMD, de competência estadual.",
+            "Apesar de se tratar de uma operação de empréstimo com a cobrança de encargos entre a sociedade e o empregado, tais encargos não serão registrados como receita financeira da pessoa jurídica.",
+            "A devolução do valor principal emprestado, sem os encargos, constitui receita para a pessoa jurídica empregadora."
+          ],
+          "explicacao": "A empresa empresta ao empregado o valor da doação e ele devolve com correção e juros: é **mútuo feneratício** entre PJ e PF, e sobre ele incide o **IOF-Crédito** (Lei 9.779/1999, art. 13) (B).\n\n- (A) Não é adiantamento de salário.\n- (C) Há operação de crédito, e o ITCMD não incide na doação ao fundo nos moldes descritos.\n- (D) Os encargos são **receita financeira** da PJ.\n- (E) A devolução do principal não é receita."
+        },
+        {
+          "numero": 39,
+          "assunto": "PIS/Pasep: entidades que pagam sobre a folha",
+          "gabarito": "A",
+          "enunciado": "Avalie se os entes abaixo listados são (S) ou não são (N) considerados contribuintes da Contribuição para o PIS/Pasep incidente sobre a receita ou o faturamento, ao realizarem suas atividades típicas:\n\n1. Serviço Nacional de Aprendizagem Comercial (Senac).\n\n2. Sindicato dos Empregadores da Construção Civil do Município Alfa.\n\n3. Condomínio de proprietários de imóveis comerciais.\n\nA classificação correta é",
+          "alternativas": [
+            "1 – N; 2 – N; 3 – N.",
+            "1 – N; 2 – S; 3 – N.",
+            "1 – N; 2 – S; 3 – S.",
+            "1 – S; 2 – N; 3 – S.",
+            "1 – S; 2 – S; 3 – S."
+          ],
+          "explicacao": "Pelo art. 13 da MP 2.158-35/2001, entidades como os **serviços sociais autônomos** (Senac), os **sindicatos** e os **condomínios** de proprietários de imóveis contribuem para o PIS/Pasep sobre a **folha de salários** (1%), e não sobre receita ou faturamento. Nenhuma é contribuinte do PIS sobre receita (A)."
+        },
+        {
+          "numero": 40,
+          "assunto": "IPI: o que não é industrialização (RIPI, art. 5º)",
+          "gabarito": "C",
+          "enunciado": "Entre as opções de atividades abaixo elencadas, assinale a única que corresponde a uma hipótese de incidência do Imposto sobre Produtos Industrializados (IPI).",
+          "alternativas": [
+            "O preparo de refrigerantes, à base de extrato concentrado, por meio de máquinas, automáticas ou não, em restaurantes, bares e estabelecimentos similares, para venda direta a consumidor.",
+            "A confecção de vestuário, por encomenda direta do consumidor ou usuário, em oficina.",
+            "O preparo de produtos alimentares acondicionados em embalagens especiais de apresentação para revenda ao comércio varejista.",
+            "A manipulação em farmácia, para venda direta a consumidor, de medicamentos oficinais e magistrais, mediante receita médica.",
+            "A montagem de óculos, mediante receita médica."
+          ],
+          "explicacao": "O RIPI exclui do conceito de industrialização o preparo de alimentos **não acondicionados** em embalagem de apresentação. O preparo de alimentos **acondicionados em embalagens especiais de apresentação** para revenda ao varejo é industrialização e gera IPI (C).\n\nAs demais estão na lista de exclusões do art. 5º: refrigerantes preparados em bares para venda direta, confecção por encomenda direta do consumidor, manipulação em farmácia com receita e montagem de óculos com receita."
+        },
+        {
+          "numero": 41,
+          "assunto": "CIDE-Combustíveis (Lei 10.336/2001)",
+          "gabarito": "D",
+          "enunciado": "A arrecadação com a CIDE-Combustíveis é uma importante fonte de custeio para pagamento de subsídios, auxílios e financiamento de projetos e programas de relevante interesse social.\n\nA respeito dessa CIDE, assinale a afirmativa correta.",
+          "alternativas": [
+            "O importador pessoa física de gasolina não é contribuinte dessa CIDE.",
+            "A administração e a fiscalização dessa CIDE competem à autarquia federal Agência Nacional do Petróleo, Gás Natural e Biocombustíveis – ANP.",
+            "As alíquotas dessa CIDE são ad valorem.",
+            "Tal CIDE não incide sobre as receitas de exportação, para o exterior, de álcool etílico combustível.",
+            "Decreto do Presidente da República poderá reduzir as alíquotas desta CIDE, mas não as restabelecer."
+          ],
+          "explicacao": "Pelo art. 149, § 2º, I, da CF, as CIDEs **não incidem sobre receitas de exportação** (D).\n\n- (A) São contribuintes o produtor, o formulador e o **importador, pessoa física ou jurídica**.\n- (B) A administração e a fiscalização são da **Receita Federal**.\n- (C) As alíquotas são **específicas** (R$ por m³ ou tonelada).\n- (E) O Executivo pode **reduzir e restabelecer** as alíquotas (art. 177, § 4º, I, \"b\")."
+        },
+        {
+          "numero": 42,
+          "assunto": "IOF no cartão de crédito internacional e imunidade (Tema 342)",
+          "gabarito": "D",
+          "enunciado": "O Hospital Beneficente Alfa, portador do Certificado de Entidade Beneficente de Assistência Social (CEBAS), envia médicos, seus empregados, para realizarem curso de especialização no exterior, fornecendo-lhes cartão de crédito corporativo internacional para poderem custear gastos, em moeda estrangeira, com alimentação e estadia no exterior enquanto durar o curso.\n\nDiante desse cenário e acerca da incidência de IOF sobre tais gastos realizados no exterior, assinale a afirmativa correta.",
+          "alternativas": [
+            "Sendo a titular de tal cartão de crédito corporativo uma entidade imune, o IOF não deve incidir sobre tais gastos realizados no exterior mediante cartão de crédito corporativo internacional.",
+            "Os gastos relacionados com treinamento de seus médicos no exterior não se relacionam com as finalidades essenciais de tal entidade, razão pela qual, embora imune, deve recolher como contribuinte o IOF incidente sobre essa operação.",
+            "Por se tratar de hipótese de operação de crédito externo, o IOF não incide no caso.",
+            "O IOF incide no caso, pois o contribuinte é a administradora do cartão de crédito, sendo a entidade imune aquela que meramente suporta o encargo financeiro do imposto na fatura do cartão de crédito.",
+            "Por configurar imposto sobre a produção e a circulação, e não sobre patrimônio, renda ou serviços, o IOF não está abarcado pela imunidade tributária de impostos que beneficia tal entidade."
+          ],
+          "explicacao": "No IOF sobre gastos com cartão no exterior, o contribuinte de direito é a **administradora do cartão**; a entidade imune apenas suporta o encargo na fatura. O STF (RE 608.872, Tema 342) decidiu que a imunidade só beneficia a entidade quando ela é **contribuinte de direito**, não quando é mera contribuinte de fato. O IOF incide (D)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Comércio Internacional",
+      "itens": [
+        {
+          "numero": 43,
+          "assunto": "Integração econômica: área de livre comércio",
+          "gabarito": "B",
+          "enunciado": "A área formada pelo território dos países membros na qual fica excluída a imposição de qualquer medida que constitua obstáculo ou restrição à liberdade de circulação interna de bens entre eles define",
+          "alternativas": [
+            "Mercado Comum.",
+            "Área de Livre Comércio.",
+            "Comunidade Econômica.",
+            "União Econômica e Financeira.",
+            "Organismo Regional de Comércio."
+          ],
+          "explicacao": "Na **área de livre comércio** eliminam-se tarifas e restrições à circulação de bens **entre os membros**; cada país mantém sua política comercial com terceiros (B).\n\nA união aduaneira acrescenta a tarifa externa comum; o mercado comum, a livre circulação de fatores (pessoas, capitais e serviços); a união econômica, a harmonização de políticas."
+        },
+        {
+          "numero": 44,
+          "assunto": "Transporte multimodal (Lei 9.611/1998)",
+          "gabarito": "C",
+          "enunciado": "O transporte multimodal pode ser entendido como",
+          "alternativas": [
+            "o transporte realizado por dois ou mais meios de transporte distintos, podendo ser atribuída ao operador do transporte multimodal a responsabilidade pela unitização e desunitização da carga, mas não pela consolidação e desconsolidação.",
+            "o transporte realizado por dois ou mais meios de transporte distintos, podendo ser atribuída ao operador do transporte multimodal a responsabilidade pela consolidação e desconsolidação da carga, mas não pela unitização e desunitização.",
+            "o transporte realizado por dois ou mais meios de transporte distintos, podendo ser atribuída ao operador do transporte multimodal a responsabilidade pela unitização e desunitização da carga, e, também, pela consolidação e desconsolidação da carga.",
+            "o transporte de mercadoria por qualquer modalidade de transporte, encerrando-se, por natureza, a responsabilidade do operador de transporte multimodal no momento da entrega da mercadoria no ponto de chegada ao ponto de destino.",
+            "o transporte de mercadorias por duas ou mais modalidades diferentes de transporte, responsabilizando-se o operador de transporte multimodal apenas pela entrega da carga a cada responsável pelo veículo transportador de escolha do exportador."
+          ],
+          "explicacao": "Transporte multimodal usa duas ou mais modalidades sob **um único contrato** e um único responsável, o OTM. O OTM pode assumir, além do transporte, a **unitização e desunitização** e também a **consolidação e desconsolidação** da carga (art. 3º) (C).\n\n(D) e (E) erram ao limitar a responsabilidade do OTM, que vai da origem ao destino."
+        },
+        {
+          "numero": 45,
+          "assunto": "Mercosul: solução de controvérsias (Protocolo de Olivos)",
+          "gabarito": "E",
+          "enunciado": "Controvérsias surgidas entre países integrantes do Mercado Comum do Sul (Mercosul) ou entre particulares, no que diz respeito à interpretação ou à aplicação do tratado, serão resolvidas conforme dispõe o Protocolo de Olivos.\n\nEm relação ao tema, é correto afirmar que",
+          "alternativas": [
+            "as controvérsias surgidas entre particulares são resolvidas por um Tribunal Arbitral ad hoc criado especialmente para que nenhuma controvérsia deixe de ser solucionada em prazo razoável.",
+            "os particulares podem submeter suas reclamações ao Tribunal Arbitral Permanente de Revisão, que as acolherá e deliberará pela maioria absoluta de seus membros no prazo de 60 dias.",
+            "apenas as controvérsias surgidas entre Estados-Membros são solucionadas pelo Tribunal Arbitral ad hoc do Mercosul, não havendo, em absoluto, decisões sobre reclamações de particulares.",
+            "as controvérsias entre Estados-Membros sobre a interpretação ou a aplicação do Tratado de Assunção e do Protocolo de Ouro Preto são sempre decididas pela unanimidade dos seus membros.",
+            "as reclamações de particulares são analisadas pela Seção Nacional do Grupo Mercado Comum (GMC) e posteriormente encaminhadas ao Grupo de Especialistas designado pelo GMC, se consideradas procedentes."
+          ],
+          "explicacao": "Pelos arts. 39 a 44 do Protocolo de Olivos, a reclamação de **particulares** é apresentada à **Seção Nacional do Grupo Mercado Comum** do seu país. Se admitida, segue ao GMC, que pode convocar um **grupo de especialistas** (E).\n\nParticulares não acionam diretamente os tribunais arbitrais (A e B erradas), e as decisões arbitrais são por maioria, não por unanimidade (D errada)."
+        },
+        {
+          "numero": 46,
+          "assunto": "Dumping e seu caráter predatório",
+          "gabarito": "D",
+          "enunciado": "Partindo-se do entendimento de que a prática do dumping é danosa à economia do país importador de produtos estrangeiros, é correto afirmar que",
+          "alternativas": [
+            "a discriminação de preços entre o mercado exportador e o mercado interno do país importador pode ser compensada com a proposta de acordo de preços encaminhada ao país importador.",
+            "conforme dispõe o Acordo Geral sobre Tarifas Aduaneiras e Comércio (GATT), o dumping pode ser aceito por países que protegem o consumidor, visto constituir uma forma de estímulo à redução de preços no mercado interno.",
+            "a prática do dumping é danosa, na medida em que os agentes de produção do país importador reduzem os preços de seus produtos com o fim de enfrentarem e anularem a concorrência externa.",
+            "o caráter predatório do dumping se caracteriza, basicamente, pela eliminação da concorrência no país importador e o consequente domínio do mercado, seguido da elevação do preço dos produtos.",
+            "a aplicação dos direitos antidumping é obrigatória, tendo em vista o objetivo de proteger o mercado produtor e obedecem a critérios econômicos de avaliação do dano causado à indústria nacional."
+          ],
+          "explicacao": "O dumping predatório consiste em exportar abaixo do valor normal para **eliminar a concorrência** no país importador e, dominado o mercado, **elevar os preços** (D).\n\n- (A) Compromisso de preços é proposto pelo **exportador**, como alternativa ao direito antidumping.\n- (B) O GATT condena o dumping que causa dano.\n- (E) A aplicação de direitos antidumping é **facultativa**, após investigação."
+        },
+        {
+          "numero": 47,
+          "assunto": "GATT: barreiras ao comércio",
+          "gabarito": "B",
+          "enunciado": "O estabelecimento de cotas de importação pelos países, câmbios diferenciados por operação, tarifas aduaneiras protecionistas, tratamentos preferenciais a certos países em detrimento de outros e o tratamento tributário mais oneroso para produtos importados caracterizam",
+          "alternativas": [
+            "barreiras ao comércio internacional admitidas pelo Acordo Geral sobre Tarifas Aduaneiras e Comércio (GATT), uma vez que são consideradas mecanismos de defesa em períodos de crise econômica no país importador.",
+            "barreiras ao comércio internacional, vedadas pelo GATT, por afrontarem o objetivo principal visado pelo acordo, qual seja, a liberdade nas transações comerciais, fundada na eliminação de obstáculos às trocas de mercadorias.",
+            "medidas protecionistas, sempre admitidas pelo Acordo, nos casos em que certos países, diante da concorrência internacional danosa, optarem por adotar temporariamente essas medidas, em lugar dos direitos antidumping.",
+            "mecanismos de proteção do mercado interno, permitidos pelo GATT, adotados como alternativas ao lento e custoso processo de apuração da prática do dumping, sobretudo por países em visas de desenvolvimento.",
+            "mecanismos protecionistas adotados por certos países, em detrimento da apuração, obrigatória segundo determina o GATT/94, em processos de apuração da prática do dumping ou da concessão de subsídios."
+          ],
+          "explicacao": "Cotas, câmbios diferenciados, tarifas protecionistas, preferências discriminatórias e tributação interna mais pesada para importados contrariam os princípios do GATT: eliminação de restrições quantitativas (art. XI), **nação mais favorecida** (art. I) e **tratamento nacional** (art. III). São barreiras vedadas pelo acordo (B)."
+        },
+        {
+          "numero": 48,
+          "assunto": "Acordo de Facilitação do Comércio (OMC)",
+          "gabarito": "A",
+          "enunciado": "Reduzir procedimentos pouco eficientes nas operações de comércio exterior, estabelecer boas práticas governamentais, como a coordenação entre órgãos de governo, o uso de gerenciamento de riscos e o emprego de tecnologias e padrões internacionais, são objetivos do",
+          "alternativas": [
+            "Acordo sobre Facilitação do Comércio.",
+            "Acordo sobre Barreiras Técnicas ao Comércio.",
+            "Acordo Geral sobre Tarifas Aduaneiras e Comércio.",
+            "Protocolo de Ouro Preto, de 1994, sobre o Mercosul.",
+            "Acordo sobre a Implementação do artigo VII do GATT."
+          ],
+          "explicacao": "O **Acordo sobre Facilitação do Comércio** (OMC, Bali 2013) busca simplificar procedimentos aduaneiros, coordenar órgãos de fronteira, usar gestão de riscos e padrões internacionais (A).\n\nO de Barreiras Técnicas trata de normas e regulamentos técnicos; o do art. VII trata de valoração aduaneira."
+        },
+        {
+          "numero": 49,
+          "assunto": "Balanço de pagamentos",
+          "gabarito": "X",
+          "enunciado": "Entende-se como Balanço de Pagamentos",
+          "alternativas": [
+            "o registro das contas relativas à balança comercial, à balança de serviços e às transferências unilaterais de determinado país em suas relações comerciais e financeiras.",
+            "o registro do movimento de capitais, ou seja, de investimentos, de empréstimos e de recursos externos utilizados para fechar as contas públicas de um país.",
+            "o total de remessas em moeda estrangeira para o atendimento de despesas de brasileiros que residem no exterior participando, por exemplo, de bolsas de estudos.",
+            "o saldo, positivo ou negativo, das operações de comércio exterior de um país, ou seja, o saldo das importações e das exportações realizadas em um período de um ano.",
+            "o registro das operações econômico-financeiras realizadas por um país com outros países, compreendendo as transações correntes e o movimento de capitais."
+          ],
+          "explicacao": "A FGV anulou a questão no gabarito definitivo e não publica justificativa individual. A análise abaixo é do site.\n\nO balanço de pagamentos registra **todas as transações econômicas entre residentes e não residentes** em um período: conta de transações correntes (balança comercial, serviços, rendas e transferências), conta capital e conta financeira. (E) se aproxima dessa definição, mas fala só em \"transações correntes e movimento de capitais\", sem a conta financeira e os erros e omissões, o que pode ter motivado a anulação.",
+          "observacao": "Questão anulada pela banca."
+        },
+        {
+          "numero": 50,
+          "assunto": "Tributação da operação de câmbio",
+          "gabarito": "A",
+          "enunciado": "Avalie se na entrega de determinada moeda específica de um país, como pagamento de uma importação ou de uma exportação, que configura um negócio jurídico bilateral envolvendo operações de compra e venda no mercado internacional, ocorre a incidência de:\n\nI. IOF – Imposto sobre Operações de Crédito, Câmbio e Seguros e sobre Operações relativas a Títulos e Valores Imobiliários.\n\nII. IPI – Imposto sobre Produtos Industrializados.\n\nIII. ICMS – Imposto sobre a Circulação de Mercadorias e Prestação de Serviços Interestaduais e Intermunicipais.\n\nEstá correto o que se afirma em",
+          "alternativas": [
+            "I, apenas.",
+            "II, apenas.",
+            "I e II, apenas.",
+            "II e III, apenas.",
+            "I, II e III."
+          ],
+          "explicacao": "Entregar moeda estrangeira para pagar importação ou exportação é **operação de câmbio**, fato gerador do **IOF-Câmbio** (CTN, art. 63, II). Moeda não é produto industrializado nem mercadoria: não há IPI nem ICMS sobre essa entrega. Apenas I (A)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Legislação Aduaneira",
+      "itens": [
+        {
+          "numero": 51,
+          "assunto": "Precedência da autoridade aduaneira",
+          "gabarito": "E",
+          "enunciado": "As atividades exercidas pelas alfândegas e pelos Auditores-Fiscais da Receita Federal do Brasil, no que se refere ao controle e à fiscalização das operações típicas de comércio exterior, têm precedência sobre as atividades desenvolvidas pelas demais autoridades do país,",
+          "alternativas": [
+            "exceto nos casos de apreensão, em flagrante, de mercadoria pela Polícia Federal.",
+            "excetuadas as autoridades de saúde, nos casos de produtos químicos e alimentícios.",
+            "nos limites estabelecidos pelo Ministro da Fazenda, conforme dispõe a Constituição.",
+            "nos termos e nos limites estabelecidos por lei ordinária ou por Medida Provisória.",
+            "sempre que se manifestarem interesses conflitantes sobre fatos de natureza fiscal."
+          ],
+          "explicacao": "A CF (art. 37, XVIII) dá à administração fazendária e a seus servidores fiscais **precedência** sobre os demais setores administrativos, dentro de suas áreas de competência. O Regulamento Aduaneiro (art. 17) detalha essa precedência no controle do comércio exterior: os demais órgãos devem prestar auxílio e a autoridade aduaneira disciplina a movimentação na zona primária. Para a banca, ela se manifesta **sempre que houver interesses conflitantes sobre fatos de natureza fiscal** (E).\n\nNão há as exceções de (A) e (B), e a precedência decorre da Constituição e da lei, não de ato do Ministro (C)."
+        },
+        {
+          "numero": 52,
+          "assunto": "Imposto de importação: momento do fato gerador",
+          "gabarito": "A",
+          "enunciado": "Por definição, o fato gerador do Imposto de Importação é a entrada do produto importado no território aduaneiro. Para fins de cálculo do imposto, porém, a lei considera ocorrido o fato gerador",
+          "alternativas": [
+            "na data do registro da Declaração de Importação da mercadoria no Siscomex.",
+            "no momento da efetiva descarga da mercadoria no ponto de chegada ao país.",
+            "no momento em que se comprova o extravio de mercadoria importada.",
+            "na data do licenciamento, no Siscomex, com vistas à liberação da mercadoria.",
+            "na data do desembaraço aduaneiro de mercadoria despachada para consumo."
+          ],
+          "explicacao": "Para mercadoria despachada para consumo, considera-se ocorrido o fato gerador na **data do registro da Declaração de Importação** (DL 37/1966, art. 23; Regulamento Aduaneiro, art. 73, I) (A)."
+        },
+        {
+          "numero": 53,
+          "assunto": "Imposto de importação: contribuinte",
+          "gabarito": "B",
+          "enunciado": "Segundo a Constituição da República de 1988 e a legislação aduaneira, considera(m)-se contribuinte(s) do Imposto de Importação",
+          "alternativas": [
+            "toda pessoa física ou jurídica, ainda que ingresse irregularmente com mercadoria estrangeira no país.",
+            "toda pessoa, física ou jurídica, que ingresse no país com mercadoria ou produto sujeito a tributos.",
+            "o importador de mercadoria estrangeira e o viajante, este em relação aos bens conduzidos na bagagem.",
+            "o importador e, nas importações por via postal, a empresa de correios, caso o destinatário se recuse a receber a mercadoria.",
+            "todos os brasileiros, incluindo aqueles que introduzam mercadoria, clandestinamente, no país."
+          ],
+          "explicacao": "É contribuinte o **importador**, \"assim considerada qualquer pessoa que promova a entrada de mercadoria estrangeira no território nacional\" (DL 37/1966, art. 31, I). A banca adotou essa definição ampla, reproduzida em (B).\n\n- (A) e (E) Mercadoria que entra clandestinamente está sujeita a **perdimento**, e a mercadoria sob perdimento não gera o imposto.\n- (C) e (D) São listas incompletas ou erradas; o destinatário da remessa postal é o contribuinte, não os Correios."
+        },
+        {
+          "numero": 54,
+          "assunto": "Taxa de Utilização do Siscomex",
+          "gabarito": "B",
+          "enunciado": "Nos termos da legislação em vigor e de decisões judiciais de Tribunais Superiores, a Taxa de Utilização do Siscomex incide",
+          "alternativas": [
+            "no momento em que é emitida a Fatura Comercial, documento que comprova a venda.",
+            "no momento em que a Declaração de Importação é registrada no Sistema Integrado de Comércio Exterior.",
+            "na atracação do navio e é calculada sobre o valor constante do Conhecimento de Carga.",
+            "no momento em que a mercadoria chega ao porto, aeroporto ou ponto de fronteira.",
+            "apenas nos casos em que a mercadoria importada é transportada por via marítima."
+          ],
+          "explicacao": "A taxa é devida **no registro da Declaração de Importação** no Siscomex (Lei 9.716/1998, art. 3º) (B). O STF (Tema 1.085) discutiu apenas o reajuste do valor por portaria, não o momento da incidência."
+        },
+        {
+          "numero": 55,
+          "assunto": "Regimes aduaneiros especiais: características",
+          "gabarito": "C",
+          "enunciado": "Os Regimes Aduaneiros Especiais se caracterizam",
+          "alternativas": [
+            "pela suspensão do Imposto de Importação, do IPI, do ICMS, do PIS-Importação e da Cofins-Importação.",
+            "pela dispensa total e definitiva de todos os tributos devidos, seja na importação, seja na exportação.",
+            "em regra, pela suspensão dos tributos, pelo prazo previsto em lei e pela finalidade econômica do bem.",
+            "pela suspensão de tributos, que se converte em isenção após cumpridas as condições previstas em lei.",
+            "pela isenção total dos tributos federais, estaduais e municipais, conforme convênio CONFAZ."
+          ],
+          "explicacao": "Os regimes aduaneiros especiais (admissão temporária, drawback, entreposto etc.) caracterizam-se, em regra, pela **suspensão** dos tributos por **prazo determinado** e ligada a uma **finalidade econômica** (C).\n\nNem sempre há suspensão de todos os tributos citados em (A); não há dispensa definitiva (B); a suspensão nem sempre se converte em isenção (D); e não depende de convênio CONFAZ (E)."
+        },
+        {
+          "numero": 56,
+          "assunto": "Regimes especiais × regimes em áreas especiais",
+          "gabarito": "X",
+          "enunciado": "Em relação às características que distinguem os regimes aduaneiros especiais dos regimes aduaneiros aplicados em áreas específicas, é correto afirmar que",
+          "alternativas": [
+            "no primeiro caso, são dispensados todos os tributos federais e estaduais, enquanto no segundo, apenas os federais.",
+            "os primeiros são direcionados a produtos importados, enquanto os segundos beneficiam apenas pessoas jurídicas.",
+            "os benefícios no primeiro caso são direcionados a mercadorias; no segundo, dirigem-se a cidades ou áreas delimitadas por lei.",
+            "os regimes aduaneiros especiais são espécies de incentivos fiscais, enquanto os aplicados em áreas específicas são apenas benefícios fiscais.",
+            "os primeiros gozam apenas de incentivos federais, enquanto os segundos buscam melhorar as condições de vida dos povos."
+          ],
+          "explicacao": "A FGV anulou a questão no gabarito definitivo e não publica justificativa individual. A análise abaixo é do site.\n\nNos **regimes aduaneiros especiais** o tratamento é dado à **mercadoria** e à operação. Nos **regimes aplicados em áreas especiais** (Zona Franca de Manaus, áreas de livre comércio, ZPEs) o benefício está ligado a uma **área delimitada por lei**. (C) traduz essa ideia, mas de forma imprecisa (os benefícios das áreas também recaem sobre mercadorias), o que pode explicar a anulação.",
+          "observacao": "Questão anulada pela banca."
+        },
+        {
+          "numero": 57,
+          "assunto": "Imposto de importação: extravio em trânsito aduaneiro",
+          "gabarito": "D",
+          "enunciado": "É devido o Imposto de Importação sobre a entrada de mercadoria estrangeira no território nacional na seguinte hipótese:",
+          "alternativas": [
+            "retorno ao país de mercadoria devolvida por defeito técnico, para fins de reparo ou substituição.",
+            "produto exportado que retorna ao país por erro comprovado de expedição, acompanhado da documentação correspondente.",
+            "qualquer bem exportado em caráter definitivo que retorna ao país por motivo de guerra, comoção interna ou calamidade pública.",
+            "mercadoria estrangeira em regime de trânsito aduaneiro via terrestre para o Paraguai extraviada durante o transporte.",
+            "bens declarados como amostra comercial, sem valor considerável, conduzidos por viajante que regressa ao país."
+          ],
+          "explicacao": "Considera-se entrada no território, para efeito do imposto, a mercadoria **cujo extravio for verificado** pela autoridade aduaneira (DL 37/1966, art. 1º, § 2º). Extraviada no trânsito aduaneiro, o imposto é devido e o transportador responde (D).\n\n(A), (B) e (C) são hipóteses de **não incidência** sobre mercadoria nacional ou nacionalizada que retorna (Regulamento Aduaneiro, art. 70), e amostras sem valor comercial trazidas por viajante não geram o imposto."
+        },
+        {
+          "numero": 58,
+          "assunto": "Repex",
+          "gabarito": "D",
+          "enunciado": "O regime aduaneiro especial do REPEX consiste na",
+          "alternativas": [
+            "autorização para importação de petróleo bruto, gasolina e óleo diesel, com o fim de se manter no país estoque estratégico desses bens.",
+            "autorização para importação de petróleo bruto, pela Petrobras, com vistas a manter estoque estratégico desses produtos.",
+            "importação de petróleo bruto e gás natural, com o fim de atender eventual necessidade no país dos referidos hidrocarbonetos.",
+            "importação de petróleo, basicamente para fornecimento a mercados estrangeiros, em regra, para países limítrofes.",
+            "importação em períodos de crise energética, não podendo, em hipótese alguma, ser exportado a outros países."
+          ],
+          "explicacao": "O **Repex** é o regime aduaneiro especial de importação de petróleo bruto e seus derivados, com suspensão de tributos, para **posterior exportação** no mesmo estado (Regulamento Aduaneiro, art. 458). Destina-se, em regra, a abastecer **mercados externos** (D)."
+        },
+        {
+          "numero": 59,
+          "assunto": "Admissão temporária para utilização econômica",
+          "gabarito": "E",
+          "enunciado": "Uma filial de sociedade empresária estrangeira estabelecida no Brasil pretende importar máquinas e equipamentos com o objetivo de participar, em consórcio com sociedade empresária brasileira, de obras de infraestrutura no país. Tais bens deverão retornar ao exterior após a realização dos trabalhos.\n\nNesse caso, trata-se de importação sob o regime aduaneiro",
+          "alternativas": [
+            "geral de importação, pois equivale ao despacho para consumo.",
+            "especial de admissão temporária para aperfeiçoamento ativo.",
+            "especial de admissão temporária para aperfeiçoamento passivo.",
+            "geral de importação, já que os bens prestarão serviços no país.",
+            "especial de admissão temporária para utilização econômica."
+          ],
+          "explicacao": "Bens que entram para **prestar serviço** ou produzir no país e depois retornam ao exterior seguem a **admissão temporária para utilização econômica**, com pagamento proporcional dos tributos ao tempo de permanência (Regulamento Aduaneiro, art. 373) (E).\n\nO aperfeiçoamento ativo serve para industrializar o bem e reexportá-lo; o aperfeiçoamento passivo é a exportação temporária para reparo ou beneficiamento no exterior."
+        },
+        {
+          "numero": 60,
+          "assunto": "Recintos alfandegados de zona secundária",
+          "gabarito": "B",
+          "enunciado": "Os recintos aduaneiros são os locais onde se depositam mercadorias importadas ou destinadas ao exterior, localizados na zona secundária do território aduaneiro, como, por exemplo, os entrepostos aduaneiros. Eles operam",
+          "alternativas": [
+            "como qualquer armazém, depósito ou entreposto de zona primária e, tendo em vista a jurisdição natural e legal dos serviços aduaneiros, suas operações se encontram sob o controle do órgão local de entrada da mercadoria.",
+            "sob o controle aduaneiro da repartição da jurisdição onde se encontram e, sob os aspectos jurídico e tributário, caracterizam-se como uma extensão da zona primária, tendo em vista as obrigações legais a que se sujeitam.",
+            "nos mesmos moldes que um armazém de zona primária localizado em portos, aeroportos ou pontos de fronteira, e estão sob o controle da repartição de zona primária de entrada ou pela qual deverá sair a mercadoria a ser exportada.",
+            "sob a responsabilidade do beneficiário do regime, que providenciará a emissão da Declaração de Importação ou de Exportação, quando solicitada pela alfândega da jurisdição, obrigando-se, ainda, ao pagamento dos tributos, se devidos.",
+            "sob o aspecto jurídico, como recintos aduaneiros de zona secundária, em razão da natureza da sua finalidade, podendo ainda ser utilizados como depósitos públicos de mercadoria importada ou de mercadoria destinada à exportação."
+          ],
+          "explicacao": "Os recintos alfandegados de zona secundária (portos secos, entrepostos) ficam sob controle da **unidade aduaneira com jurisdição** sobre o local e, juridicamente, funcionam como **extensão da zona primária**: neles se fazem armazenagem, despacho e controle sob as mesmas obrigações (B).\n\n(A) e (C) erram ao submetê-los à repartição de entrada ou saída."
+        }
+      ]
+    }
+  ]
+}

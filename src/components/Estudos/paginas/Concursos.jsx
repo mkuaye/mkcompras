@@ -22,6 +22,14 @@ const MODELOS = [
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Tributário', 'Direito Constitucional', 'Direito Administrativo', 'Contabilidade Geral', 'Auditoria', 'Legislação Tributária', 'Economia', 'Administração Pública'],
   },
   {
+    nome: 'Receita Federal — Auditor-Fiscal',
+    disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico', 'Estatística', 'Economia e Finanças Públicas', 'Administração Geral e Pública', 'Auditoria', 'Contabilidade Geral e Pública', 'Fluência de Dados', 'Direito Administrativo', 'Direito Constitucional', 'Direito Previdenciário', 'Direito Tributário', 'Legislação Tributária', 'Comércio Internacional', 'Legislação Aduaneira'],
+  },
+  {
+    nome: 'Receita Federal — Analista-Tributário',
+    disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico', 'Estatística', 'Contabilidade Geral', 'Administração Geral e Pública', 'Fluência de Dados', 'Direito Constitucional', 'Direito Administrativo', 'Direito Tributário', 'Direito Previdenciário', 'Legislação Tributária', 'Legislação Aduaneira'],
+  },
+  {
     nome: 'INSS / Seguridade',
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Informática', 'Ética no Serviço Público', 'Direito Constitucional', 'Direito Administrativo', 'Direito Previdenciário'],
   },

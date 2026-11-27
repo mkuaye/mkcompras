@@ -3,6 +3,8 @@ import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'reac
 import { useConcurso, useEstudosStore, diaKey } from '../store/estudosStore'
 import { useTimer, formatRelogio } from '../components/Estudos/useTimer'
 import { cx } from '../components/Estudos/ui'
+import { sairEstudos, useAcessoEstudos } from '../components/Estudos/acesso'
+import TelaSenha from '../components/Estudos/TelaSenha'
 import Painel from '../components/Estudos/paginas/Painel'
 import Concursos from '../components/Estudos/paginas/Concursos'
 import Edital from '../components/Estudos/paginas/Edital'
@@ -17,6 +19,8 @@ import Estatisticas from '../components/Estudos/paginas/Estatisticas'
 import Dados from '../components/Estudos/paginas/Dados'
 import Conteudo from '../components/Estudos/paginas/Conteudo'
 import BancoQuestoes from '../components/Estudos/paginas/BancoQuestoes'
+import Teoria from '../components/Estudos/paginas/Teoria'
+import Provas from '../components/Estudos/paginas/Provas'
 
 const SECOES = [
   {
@@ -36,6 +40,7 @@ const SECOES = [
   {
     grupo: 'Estudo',
     itens: [
+      { to: 'teoria', label: 'Teoria', icone: '❖', Componente: Teoria },
       { to: 'conteudo', label: 'Conteúdo', icone: '✦', Componente: Conteudo },
       { to: 'cronometro', label: 'Cronômetro', icone: '◷', Componente: Cronometro },
       { to: 'revisoes', label: 'Revisões', icone: '⟲', Componente: Revisoes, badge: 'revisoes' },
@@ -47,6 +52,7 @@ const SECOES = [
     grupo: 'Desempenho',
     itens: [
       { to: 'questoes', label: 'Questões', icone: '✓', Componente: Questoes },
+      { to: 'provas', label: 'Provas anteriores', icone: '⧉', Componente: Provas },
       { to: 'simulados', label: 'Simulados', icone: '◎', Componente: Simulados },
       { to: 'banco', label: 'Banco de questões', icone: '▥', Componente: BancoQuestoes },
     ],
@@ -128,9 +134,7 @@ function TimerFlutuante() {
 }
 
 export default function EstudosPage() {
-  const { concursos } = useEstudosStore()
-  const { revisoes, flashcards } = useConcurso()
-  const location = useLocation()
+  const liberado = useAcessoEstudos()
 
   // Página oculta: fora dos buscadores e com título próprio
   useEffect(() => {
@@ -146,6 +150,14 @@ export default function EstudosPage() {
     }
   }, [])
 
+  return liberado ? <AreaEstudos /> : <TelaSenha />
+}
+
+function AreaEstudos() {
+  const { concursos } = useEstudosStore()
+  const { revisoes, flashcards } = useConcurso()
+  const location = useLocation()
+
   const badges = useMemo(() => {
     const hoje = diaKey()
     return {
@@ -155,7 +167,9 @@ export default function EstudosPage() {
   }, [revisoes, flashcards])
 
   const semConcurso = concursos.length === 0
-  if (semConcurso && !location.pathname.startsWith('/estudos/concursos') && !location.pathname.startsWith('/estudos/dados')) {
+  // Teoria e provas anteriores não dependem de concurso cadastrado
+  const livres = ['/estudos/concursos', '/estudos/dados', '/estudos/teoria', '/estudos/provas']
+  if (semConcurso && !livres.some((p) => location.pathname.startsWith(p))) {
     return <Navigate to="/estudos/concursos?novo=1" replace />
   }
 
@@ -190,6 +204,9 @@ export default function EstudosPage() {
             </div>
           ))}
         </nav>
+        <button onClick={sairEstudos} className="self-start text-xs text-muted hover:text-text px-3">
+          ⏻ Sair (pedir a senha de novo)
+        </button>
       </aside>
 
       <section className="flex-1 min-w-0">

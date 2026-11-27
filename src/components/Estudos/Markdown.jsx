@@ -24,7 +24,8 @@ const componentes = {
   blockquote: tag('blockquote', 'border-l-4 border-accent bg-bg rounded-r-xl px-4 py-2 my-4 text-sm'),
   hr: tag('hr', 'my-6 border-border'),
   code: tag('code', 'bg-bg border border-border rounded px-1.5 py-0.5 text-[0.85em]'),
-  pre: tag('pre', 'bg-bg border border-border rounded-xl p-3 my-4 overflow-x-auto text-xs'),
+  // Dentro de um bloco, o <code> não leva o visual de código em linha (borda e fundo em cada linha)
+  pre: tag('pre', 'bg-bg border border-border rounded-xl p-3 my-4 overflow-x-auto text-xs leading-relaxed [&>code]:bg-transparent [&>code]:border-0 [&>code]:p-0 [&>code]:text-[1em]'),
   thead: tag('thead', 'bg-bg'),
   th: tag('th', 'text-left font-semibold px-3 py-2 border-b border-border'),
   td: tag('td', 'px-3 py-2 border-t border-border align-top'),

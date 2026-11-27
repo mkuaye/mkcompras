@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/estudos-banco.js": { "maxDuration": 60, "includeFiles": "data/questoes/**" }
+    "api/estudos-banco.js": { "maxDuration": 60, "includeFiles": "data/{questoes,teoria,provas}/**" }
   },
   "rewrites": [
     { "source": "/loja", "destination": "/index.html" },

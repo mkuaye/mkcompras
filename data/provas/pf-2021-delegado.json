@@ -1,0 +1,1077 @@
+{
+  "id": "pf-2021-delegado",
+  "titulo": "Polícia Federal 2021 · Delegado de Polícia Federal",
+  "orgao": "Polícia Federal (PF)",
+  "cargo": "Delegado de Polícia Federal",
+  "banca": "Cebraspe",
+  "ano": 2021,
+  "edital": "Edital nº 1 – DGP/PF, de 15 de janeiro de 2021",
+  "estilo": "certo_errado",
+  "correcao": "Cada item certo vale 1 ponto e cada item errado desconta 1 ponto; item em branco não pontua. Itens anulados não entram na conta deste simulado.",
+  "fontes": [
+    {
+      "rotulo": "Caderno de provas (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/PF_21/arquivos/CARGO_1_DELEGADO_DE_POLCIA_FEDERAL.PDF"
+    },
+    {
+      "rotulo": "Gabarito definitivo (Polícia Federal)",
+      "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/delegado-de-policia-federal/gab_definitivo_dpf.pdf/@@download/file"
+    },
+    {
+      "rotulo": "Justificativas de alteração de gabarito (Polícia Federal)",
+      "url": "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/provas-e-gabaritos-de-concursos-anteriores/concurso-carreira-policial-2021/pf_21_justificativas_de_alterao_de_gabarito.pdf"
+    }
+  ],
+  "direitos": "Questões reproduzidas do caderno oficial, que informa: “É permitida a reprodução deste material apenas para fins didáticos, desde que citada a fonte.” Fonte: Cebraspe – PF – Aplicação: 2021. Os comentários são do site, não da banca, e levam em conta a legislação vigente na data da prova; mudanças posteriores são indicadas no comentário.",
+  "textos": {},
+  "grupos": [
+    {
+      "disciplina": "Direito Administrativo",
+      "contexto": "Um agente público foi condenado por ato de improbidade administrativa. Na sentença, determinou-se que o elemento subjetivo do réu, no caso, havia sido culpa grave. Não houve condenação à perda da função pública nem à perda dos direitos políticos.",
+      "comando": "Considerando essa situação hipotética e o disposto na Lei n.º 8.429/1992 e suas alterações, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 1,
+          "assunto": "Improbidade administrativa: elemento subjetivo",
+          "gabarito": "C",
+          "enunciado": "É correto afirmar que, nessa situação, a conduta do agente que levou à condenação causou dano ao erário.",
+          "explicacao": "Na redação da Lei 8.429/1992 vigente na data da prova, só os atos que causam **prejuízo ao erário (art. 10)** admitiam a forma culposa; enriquecimento ilícito (art. 9º) e ofensa a princípios (art. 11) exigiam dolo. Se a condenação foi por culpa grave, o ato só pode ter sido do art. 10, ou seja, houve dano ao erário.",
+          "observacao": "A Lei 14.230/2021 acabou com a improbidade culposa: hoje todo ato de improbidade exige dolo. O STF (Tema 1.199) decidiu que essa mudança não alcança condenações já transitadas em julgado."
+        },
+        {
+          "numero": 2,
+          "assunto": "Improbidade administrativa: sanções",
+          "gabarito": "X",
+          "enunciado": "As penas de perda da função pública e de perda dos direitos políticos tivessem sido aplicadas somente podem ser efetivadas após o trânsito em julgado da sentença condenatória.",
+          "explicacao": "Item anulado. O enunciado da situação diz que **não houve** condenação à perda da função nem dos direitos políticos, e o item fala dessas penas como se tivessem sido aplicadas. Vale lembrar a regra: perda da função pública e suspensão dos direitos políticos só se efetivam com o trânsito em julgado (art. 20 da Lei 8.429/1992).",
+          "justificativaBanca": "A redação do item contradiz a situação colocada em seu enunciado, que expressamente indicou que as penas não foram aplicadas. (Gabarito preliminar: E; definitivo: anulado.)"
+        },
+        {
+          "numero": 3,
+          "assunto": "Improbidade administrativa: indisponibilidade de bens",
+          "gabarito": "C",
+          "enunciado": "Eventual decretação de indisponibilidade de bens poderá recair sobre os bens adquiridos pelo referido agente antes da prática do ato ímprobo, devendo-se considerar, ainda, o valor de possível multa civil como sanção autônoma.",
+          "explicacao": "Pela jurisprudência do STJ aplicada em 2021, a indisponibilidade podia recair sobre bens adquiridos **antes** do ato ímprobo (a medida garante o ressarcimento, não confisca o produto do ilícito) e devia considerar também o valor da possível **multa civil** (Tema 1.055 do STJ).",
+          "observacao": "Com a Lei 14.230/2021 (art. 16, §10), a indisponibilidade passou a garantir apenas o ressarcimento integral do dano e **não incide** sobre valores de eventual multa civil. Pela lei atual, a parte final do item estaria errada."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "Acerca da responsabilidade civil do Estado, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 4,
+          "assunto": "Responsabilidade civil do Estado: omissão",
+          "gabarito": "X",
+          "enunciado": "É subjetiva a responsabilidade civil do Estado decorrente de conduta omissiva imprópria, sendo necessária a comprovação da culpa, do dano e do nexo de causalidade.",
+          "explicacao": "Item anulado. O item segue a posição tradicional (omissão = responsabilidade subjetiva, com culpa do serviço), mas o STF já sinalizou, em repercussão geral, que também a omissão pode gerar responsabilidade objetiva quando o Estado tinha o dever específico de agir. Como o tema estava controvertido, a banca anulou.",
+          "justificativaBanca": "Embora tenha sido citada no item a jurisprudência STJ, recentemente, o Supremo Tribunal Federal, em precedente com repercussão geral sinalizou – sem enfrentar propriamente o tema – que considera que a responsabilidade civil do estado por omissão imprópria também é objetiva. Sendo assim, o assunto abordado no item é controvertido no âmbito dos tribunais superiores. (Gabarito preliminar: C; definitivo: anulado.)"
+        },
+        {
+          "numero": 5,
+          "assunto": "Responsabilidade civil do Estado: estatais",
+          "gabarito": "E",
+          "enunciado": "Conforme a teoria do risco administrativo, uma empresa estatal dotada de personalidade jurídica de direito privado que exerça atividade econômica responderá objetivamente pelos danos que seus agentes, nessa qualidade, causarem a terceiros, resguardado o direito de regresso contra o causador do dano.",
+          "explicacao": "O art. 37, §6º, da CF (responsabilidade objetiva, teoria do risco administrativo) alcança as pessoas jurídicas de direito público e as de direito privado **prestadoras de serviço público**. A estatal que explora **atividade econômica** fica sujeita ao regime das empresas privadas (art. 173, §1º, II) e responde pelas regras do direito civil, não pelo §6º."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "No que concerne a controle da administração pública, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 6,
+          "assunto": "Controle da administração: controle externo",
+          "gabarito": "C",
+          "enunciado": "Apenas a Constituição Federal de 1988 pode prever modalidades de controle externo.",
+          "explicacao": "Controle externo é a fiscalização de um Poder sobre outro e, por isso, excepciona a separação dos Poderes. O STF entende que as hipóteses são apenas as previstas na própria Constituição Federal: leis e constituições estaduais não podem criar novas modalidades de controle de um Poder sobre outro."
+        },
+        {
+          "numero": 7,
+          "assunto": "Controle judicial dos atos administrativos",
+          "gabarito": "E",
+          "enunciado": "O Poder Judiciário pode revogar atos praticados pelo Poder Executivo eivados de ilegalidade.",
+          "explicacao": "O Judiciário **anula** atos ilegais (controle de legalidade). **Revogar** é retirar ato válido por conveniência e oportunidade, o que só a própria Administração que o editou pode fazer. Súmula 473 do STF."
+        },
+        {
+          "numero": 8,
+          "assunto": "Controle judicial: reclamação e súmula vinculante",
+          "gabarito": "C",
+          "enunciado": "A reclamação para anular ato administrativo que confronte súmula vinculante é uma modalidade de controle externo da atividade administrativa.",
+          "explicacao": "Pelo art. 103-A, §3º, da CF, contra ato administrativo que contrarie súmula vinculante cabe reclamação ao STF, que pode anulá-lo. É controle exercido pelo Judiciário sobre a Administração, portanto controle externo."
+        },
+        {
+          "numero": 9,
+          "assunto": "Controle legislativo: CPI",
+          "gabarito": "C",
+          "enunciado": "Embora as comissões parlamentares de inquérito estejam, como uma modalidade de controle legislativo, aptas a investigar fatos determinados em prazos determinados, elas são desprovidas de poder condenatório.",
+          "explicacao": "As CPIs têm poderes de investigação próprios das autoridades judiciais, para apurar **fato determinado** por **prazo certo** (art. 58, §3º, da CF). Elas não julgam nem condenam: suas conclusões são encaminhadas ao Ministério Público para que promova a responsabilidade civil ou criminal."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "contexto": "Determinado órgão público, por intermédio de seu titular, pretende delegar parte de sua competência administrativa para outro órgão com a mesma estrutura, seguindo os preceitos da Lei Federal n.º 9.784/1999.",
+      "comando": "Com referência a essa situação hipotética, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 10,
+          "assunto": "Processo administrativo (Lei 9.784/1999): abrangência",
+          "gabarito": "E",
+          "enunciado": "Nessa situação, o órgão delegante pertence necessariamente à administração pública federal, e não ao Poder Judiciário ou ao Poder Legislativo.",
+          "explicacao": "A Lei 9.784/1999 se aplica à Administração federal direta e indireta e **também** aos órgãos dos Poderes Legislativo e Judiciário da União quando exercem função administrativa (art. 1º, §1º). O órgão delegante pode, portanto, pertencer a esses Poderes."
+        },
+        {
+          "numero": 11,
+          "assunto": "Processo administrativo: delegação de competência",
+          "gabarito": "C",
+          "enunciado": "O órgão delegatário não precisa ser hierarquicamente subordinado ao delegante.",
+          "explicacao": "Art. 12 da Lei 9.784/1999: um órgão pode delegar parte de sua competência a outros órgãos ou titulares, **ainda que estes não lhe sejam hierarquicamente subordinados**, quando conveniente por razões técnicas, sociais, econômicas, jurídicas ou territoriais."
+        },
+        {
+          "numero": 12,
+          "assunto": "Processo administrativo: o que não se delega",
+          "gabarito": "E",
+          "enunciado": "O objeto do ato pode ser a edição de atos normativos.",
+          "explicacao": "Art. 13 da Lei 9.784/1999 (mnemônico **CE-NO-RE**): não podem ser delegados a edição de atos de caráter **NO**rmativo, a decisão de **RE**cursos administrativos e as matérias de competência **E**xclusiva do órgão ou autoridade."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "contexto": "Foi realizado concurso para o preenchimento de vagas para determinado cargo público, de natureza civil, da administração direta federal. Após a divulgação dos resultados, os aprovados foram nomeados.",
+      "comando": "Considerando essa situação hipotética e o que dispõe a Lei n.º 8.112/1990, julgue os itens subsecutivos.",
+      "itens": [
+        {
+          "numero": 13,
+          "assunto": "Lei 8.112/1990: cargo público",
+          "gabarito": "C",
+          "enunciado": "É correto afirmar que o cargo público em questão foi criado por lei.",
+          "explicacao": "Art. 3º, parágrafo único, da Lei 8.112/1990: os cargos públicos são **criados por lei**, com denominação própria e vencimento pago pelos cofres públicos."
+        },
+        {
+          "numero": 14,
+          "assunto": "Lei 8.112/1990: provimento e estabilidade",
+          "gabarito": "E",
+          "enunciado": "Os aprovados no referido concurso público serão investidos em cargos em comissão mediante posse e somente adquirirão estabilidade se, após três anos de efetivo exercício, forem aprovados no estágio probatório.",
+          "explicacao": "Quem é aprovado em concurso é nomeado para **cargo efetivo**, não para cargo em comissão (que é de livre nomeação e exoneração). A estabilidade vem após 3 anos de efetivo exercício e aprovação em avaliação especial de desempenho (art. 41 da CF)."
+        },
+        {
+          "numero": 15,
+          "assunto": "Concurso público: administração indireta",
+          "gabarito": "E",
+          "enunciado": "O concurso público seria desnecessário se a investidura se destinasse a emprego público na administração indireta federal.",
+          "explicacao": "O art. 37, II, da CF exige concurso para **cargo ou emprego** público, inclusive nas empresas públicas e sociedades de economia mista. Emprego público na administração indireta também depende de concurso."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "Acerca dos sentidos e das concepções de constituição e da posição clássica e majoritária da doutrina constitucionalista, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 16,
+          "assunto": "Classificação das constituições",
+          "gabarito": "E",
+          "enunciado": "A Constituição Federal brasileira pode ser considerada uma constituição-garantia, pois regulamenta, de forma analítica, os assuntos mais relevantes à formação, à destinação e ao funcionamento do Estado.",
+          "explicacao": "Constituição-garantia (ou constituição-quadro) é a do Estado liberal clássico: limita o poder e protege as liberdades, em geral de forma sintética. Uma constituição que regula analiticamente a destinação e os fins do Estado é **dirigente**. A CF/1988 é classificada como dirigente, analítica e prolixa."
+        },
+        {
+          "numero": 17,
+          "assunto": "Objeto das constituições",
+          "gabarito": "C",
+          "enunciado": "Quanto ao objeto das constituições, são exemplos tradicionais o estabelecimento do modo de aquisição do poder e a forma de seu exercício.",
+          "explicacao": "Tradicionalmente, a constituição estrutura o Estado: define o modo de aquisição e de exercício do poder, a organização dos órgãos estatais e os direitos fundamentais. O item descreve corretamente esse objeto clássico."
+        },
+        {
+          "numero": 18,
+          "assunto": "Concepções de constituição",
+          "gabarito": "C",
+          "enunciado": "Sob a ótica da constituição política, um Estado pode ter uma constituição material sem que tenha uma constituição escrita que descreva a sua organização de poder.",
+          "explicacao": "Em sentido material, constituição é o conjunto de normas sobre a organização do poder e os direitos fundamentais, estejam ou não escritas num documento. Todo Estado tem uma constituição material, ainda que não tenha constituição escrita (o Reino Unido é o exemplo clássico)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "Considerando a posição majoritária e atual do Supremo Tribunal Federal (STF), julgue os itens a seguir, a respeito dos fundamentos constitucionais dos direitos e deveres fundamentais, do Poder Judiciário, da segurança pública e das atribuições constitucionais da Polícia Federal.",
+      "itens": [
+        {
+          "numero": 19,
+          "assunto": "Jurisprudência do STF: execução penal",
+          "gabarito": "C",
+          "enunciado": "A falta de estabelecimento penal adequado não autoriza a manutenção do condenado em regime prisional mais gravoso, podendo o juiz da execução autorizar a saída antecipada de sentenciados enquadrados nesse regime em razão da falta de vagas no estabelecimento penal.",
+          "explicacao": "Súmula Vinculante 56: a falta de estabelecimento penal adequado não autoriza manter o condenado em regime mais gravoso. Os parâmetros do RE 641.320 admitem, entre outras medidas, a **saída antecipada** do sentenciado do regime com falta de vagas."
+        },
+        {
+          "numero": 20,
+          "assunto": "Jurisprudência do STF: júri e foro por prerrogativa",
+          "gabarito": "E",
+          "enunciado": "O foro por prerrogativa de função estabelecido por uma constituição estadual prevalece sobre a competência constitucional do tribunal do júri.",
+          "explicacao": "Súmula Vinculante 45: a competência do tribunal do júri **prevalece** sobre o foro por prerrogativa de função estabelecido **exclusivamente** pela constituição estadual. Foro previsto só na constituição estadual não afasta o júri."
+        },
+        {
+          "numero": 21,
+          "assunto": "Liberdade de expressão",
+          "gabarito": "C",
+          "enunciado": "Como regra, a medida própria para a reparação de eventual abuso da liberdade de expressão é o direito de resposta ou a responsabilização civil, e não a supressão de texto jornalístico por meio de liminar.",
+          "explicacao": "Desde a ADPF 130, o STF entende que eventuais abusos da liberdade de imprensa se resolvem a posteriori, com **direito de resposta** e **responsabilização civil ou penal**. Retirar texto jornalístico por liminar equivale a censura e é, como regra, incompatível com a CF."
+        },
+        {
+          "numero": 22,
+          "assunto": "Segurança pública: Força Nacional",
+          "gabarito": "C",
+          "enunciado": "Devido ao fato de a Força Nacional de Segurança Pública ser um programa de cooperação federativa ao qual podem aderir os entes federados, é inconstitucional o seu emprego em território de estado-membro sem a anuência de seu governador.",
+          "explicacao": "A Força Nacional de Segurança Pública funciona por cooperação federativa voluntária. Na ACO 3.427 (2020), o STF considerou que empregá-la em um estado sem pedido ou anuência do governador ofende a autonomia do ente federado."
+        },
+        {
+          "numero": 23,
+          "assunto": "Confisco de bens do tráfico (art. 243 da CF)",
+          "gabarito": "E",
+          "enunciado": "O confisco e a posterior reversão a fundo especial de bem apreendido em decorrência do tráfico ilícito de entorpecentes exigem prova de habitualidade e reiteração do uso do bem para a referida finalidade.",
+          "explicacao": "Tema 647 do STF (RE 638.491): é possível o confisco de **todo e qualquer** bem de valor econômico apreendido em decorrência do tráfico, **independentemente** de habitualidade, reiteração do uso do bem ou adulteração para ocultar a droga."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "Com base no disposto na Constituição Federal de 1988 (CF), julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 24,
+          "assunto": "Polícia Federal: atribuições",
+          "gabarito": "C",
+          "enunciado": "Compete à Polícia Federal exercer as funções de polícia marítima.",
+          "explicacao": "Art. 144, §1º, III, da CF: cabe à Polícia Federal exercer as funções de **polícia marítima, aeroportuária e de fronteiras**."
+        },
+        {
+          "numero": 25,
+          "assunto": "Competência originária: habeas data",
+          "gabarito": "E",
+          "enunciado": "Cabe originariamente ao STF processar e julgar habeas data contra ato de ministro de estado.",
+          "explicacao": "Habeas data contra ato de **ministro de Estado** é julgado pelo **STJ** (art. 105, I, b, da CF). O STF julga habeas data contra atos do Presidente da República, das Mesas da Câmara e do Senado, do TCU, do PGR e do próprio STF (art. 102, I, d)."
+        },
+        {
+          "numero": 26,
+          "assunto": "Competência recursal do STF",
+          "gabarito": "C",
+          "enunciado": "Cumpre ao STF julgar o recurso ordinário de habeas corpus decidido em única instância pelo Tribunal Superior Eleitoral (TSE).",
+          "explicacao": "Art. 102, II, a, da CF: cabe ao STF julgar em recurso ordinário o habeas corpus, o mandado de segurança, o habeas data e o mandado de injunção decididos em única instância pelos Tribunais Superiores (TSE incluído), **se denegatória** a decisão."
+        },
+        {
+          "numero": 27,
+          "assunto": "Advocacia-Geral da União",
+          "gabarito": "C",
+          "enunciado": "Compete à Advocacia-Geral da União exercer as atividades de consultoria e assessoramento jurídico à Polícia Federal.",
+          "explicacao": "Art. 131 da CF: a AGU representa a União e exerce a consultoria e o assessoramento jurídico do **Poder Executivo**. A Polícia Federal é órgão do Executivo federal (vinculado ao Ministério da Justiça), logo é assessorada pela AGU."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "A respeito do controle de constitucionalidade no sistema constitucional brasileiro, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 28,
+          "assunto": "Controle de constitucionalidade: bloco de constitucionalidade",
+          "gabarito": "C",
+          "enunciado": "Conforme o conceito de bloco de constitucionalidade, há normas constitucionais não expressamente incluídas no texto da CF que podem servir como paradigma para o exercício de controle de constitucionalidade.",
+          "explicacao": "O bloco de constitucionalidade reúne normas de status constitucional que não estão no texto da CF, como os tratados de direitos humanos aprovados pelo rito do art. 5º, §3º (ex.: Convenção sobre os Direitos das Pessoas com Deficiência). Essas normas servem de parâmetro de controle."
+        },
+        {
+          "numero": 29,
+          "assunto": "Controle de constitucionalidade: transcendência dos motivos",
+          "gabarito": "E",
+          "enunciado": "Para o efeito do conhecimento da reclamação constitucional, o STF admite o uso da teoria da transcendência dos motivos determinantes das ações julgadas em sede de controle concentrado.",
+          "explicacao": "O STF **rejeita** a teoria da transcendência dos motivos determinantes: o efeito vinculante alcança o dispositivo da decisão, não seus fundamentos. Por isso, não se admite reclamação apoiada apenas na razão de decidir de outra ação."
+        },
+        {
+          "numero": 30,
+          "assunto": "Controle de constitucionalidade: Poder Legislativo",
+          "gabarito": "E",
+          "enunciado": "É vedado ao Poder Legislativo efetuar o controle de constitucionalidade repressivo de normas em abstrato.",
+          "explicacao": "O Legislativo também faz controle **repressivo**. Exemplos: o Congresso pode sustar atos normativos do Executivo que exorbitem do poder regulamentar ou dos limites da delegação legislativa (art. 49, V, da CF) e rejeitar medida provisória por inconstitucionalidade (art. 62, §5º)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Civil",
+      "comando": "A respeito do domicílio, da responsabilidade civil e das sociedades comerciais, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 31,
+          "assunto": "Direito civil: domicílio",
+          "gabarito": "C",
+          "enunciado": "Se uma pessoa viver, de forma alternada, em diversas residências, qualquer uma delas poderá ser considerada seu domicílio.",
+          "explicacao": "Art. 71 do Código Civil: se a pessoa natural tiver diversas residências onde viva alternadamente, considera-se domicílio seu **qualquer delas** (pluralidade de domicílios)."
+        },
+        {
+          "numero": 32,
+          "assunto": "Responsabilidade civil do Estado: pessoa sob custódia",
+          "gabarito": "C",
+          "enunciado": "Se um terceiro aproximar-se de um autor de um crime que estiver imobilizado pela polícia e acertá-lo com um tiro letal, estará configurada a responsabilidade objetiva do Estado.",
+          "explicacao": "Imobilizado pela polícia, o autor estava sob **custódia** do Estado, que passa a ter o dever específico de proteger sua integridade. Se um terceiro o mata nesse momento, o Estado responde objetivamente (art. 37, §6º, da CF; STF, Tema 592, sobre a morte de pessoa custodiada)."
+        },
+        {
+          "numero": 33,
+          "assunto": "Direito empresarial: dissolução da sociedade",
+          "gabarito": "E",
+          "enunciado": "A dissolução de sociedade limitada constituída por prazo indeterminado deve ocorrer por consenso unânime dos sócios.",
+          "explicacao": "Na sociedade de prazo **indeterminado**, a dissolução se dá por deliberação dos sócios por **maioria absoluta** (art. 1.033, III, do Código Civil). Consenso unânime é exigido na sociedade de prazo determinado (art. 1.033, II)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "A respeito da jurisdição, da competência e do poder geral de cautela no processo civil, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 34,
+          "assunto": "Processo civil: características da jurisdição",
+          "gabarito": "E",
+          "enunciado": "As características da jurisdição incluem substituir, no caso concreto, a vontade das partes pela vontade do juiz, o que, por sua vez, resolve a lide e promove a pacificação social.",
+          "explicacao": "Pela **substitutividade**, o Estado-juiz substitui a atividade das partes e aplica a vontade concreta do **ordenamento jurídico**, não a vontade pessoal do juiz. É esse o erro do item."
+        },
+        {
+          "numero": 35,
+          "assunto": "Competência: acidente de trabalho",
+          "gabarito": "E",
+          "enunciado": "No curso de processo de ação de acidente de trabalho que tramite na justiça estadual, se a União intervier como interessada, o juiz deverá efetuar a remessa dos autos para a justiça federal.",
+          "explicacao": "O art. 109, I, da CF exclui da Justiça Federal as causas de **acidente de trabalho**, mesmo quando há interesse da União. Essas ações correm na Justiça estadual (Súmula 501 do STF e Súmula 15 do STJ)."
+        },
+        {
+          "numero": 36,
+          "assunto": "Tutela provisória: poder geral de cautela",
+          "gabarito": "E",
+          "enunciado": "Caso haja fundado receio de que no curso da lide uma parte cause ao direito do réu lesão grave e de difícil reparação, o juiz poderá determinar medida provisória que julgue adequada.",
+          "explicacao": "Gabarito alterado para Errado: a tutela de urgência exige **probabilidade do direito** (fumus boni iuris) além do perigo de dano (art. 300 do CPC). O item só menciona o receio de lesão grave.",
+          "justificativaBanca": "A afirmação feita no item está ERRADA por não mencionar o requisito indispensável do fumus boni iuris para concessão das tutelas provisória. (Gabarito preliminar: C; definitivo: E.)"
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Empresarial",
+      "contexto": "Quatro amigos trabalham juntos há dez anos com a compra e a venda de carros usados. A sociedade não tem registro em junta comercial. Seu funcionamento ocorre em um imóvel de propriedade de Geraldo, sócio que assina todos os contratos da sociedade. A sede é mobiliada com itens de propriedade comum de todos e dispõe de espaço para a exposição de veículos, os quais são comprados pelos quatro sócios conjuntamente, para posterior venda a terceiros. Recentemente, eles passaram a enfrentar dificuldades negociais e problemas financeiros, razão por que os credores começaram a ajuizar ações e fazer cobranças.",
+      "comando": "Considerando essa situação hipotética, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 37,
+          "assunto": "Sociedade em comum (sem registro)",
+          "gabarito": "C",
+          "enunciado": "Os sócios em questão respondem solidária e ilimitadamente com seu patrimônio pessoal pelas dívidas da sociedade.",
+          "explicacao": "Sem registro na junta comercial, os quatro formam uma **sociedade em comum** (arts. 986 a 990 do Código Civil). Nela, todos os sócios respondem **solidária e ilimitadamente** pelas obrigações sociais (art. 990)."
+        },
+        {
+          "numero": 38,
+          "assunto": "Recuperação judicial: requisitos",
+          "gabarito": "E",
+          "enunciado": "Nessa situação, para tentar superar a fase crítica, os sócios podem pedir a recuperação judicial da empresa.",
+          "explicacao": "Para pedir recuperação judicial, o devedor precisa exercer **regularmente** a atividade há mais de dois anos (art. 48 da Lei 11.101/2005) e juntar certidão de regularidade no Registro Público de Empresas (art. 51, V). Sociedade sem registro não preenche o requisito."
+        },
+        {
+          "numero": 39,
+          "assunto": "Sociedade em comum: benefício de ordem",
+          "gabarito": "E",
+          "enunciado": "Geraldo poderá pleitear que a execução de seu imóvel particular por dívidas da sociedade ocorra somente após a execução dos bens sociais.",
+          "explicacao": "O art. 990 do Código Civil exclui do benefício de ordem (art. 1.024) **aquele que contratou pela sociedade**. Geraldo assina todos os contratos, então não pode exigir que os bens sociais sejam executados antes dos seus."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Internacional",
+      "contexto": "Luigi, nacional da Itália, passou a residir no Brasil em julho de 2019, logo após o trânsito em julgado de condenação criminal proferida por um tribunal da cidade de Roma. De acordo com a legislação, o Brasil não tem competência para julgar o crime cometido por Luigi, mas a conduta motivadora do decreto condenatório na Itália é considerada crime no Brasil, com previsão de pena de dois anos e seis meses de prisão. Antes da formalização do pedido de extradição, os responsáveis pelo caso no Estado italiano tinham feito às autoridades brasileiras a requisição para a efetivação da prisão cautelar do extraditando, com o objetivo de assegurar a executoriedade da medida, o que foi deferido e cumprido pelo Brasil em outubro de 2019.",
+      "comando": "Considerando essa situação hipotética, as previsões da Lei n.º 13.445/2017 e a jurisprudência do STF, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 40,
+          "assunto": "Lei de Migração: extradição voluntária",
+          "gabarito": "E",
+          "enunciado": "Caso deseje, Luigi pode entregar-se ao Estado italiano por meio da extradição voluntária, procedimento que, por seu caráter simplificado e célere, torna desnecessário o pronunciamento prévio do STF.",
+          "explicacao": "A entrega voluntária é possível (art. 87 da Lei 13.445/2017), desde que o extraditando a declare expressamente, assistido por advogado e advertido do direito ao processo. Mas o pedido **continua sendo decidido pelo STF**: o pronunciamento do tribunal não é dispensado."
+        },
+        {
+          "numero": 41,
+          "assunto": "Lei de Migração: compromissos do Estado requerente",
+          "gabarito": "C",
+          "enunciado": "A extradição de Luigi não poderá ser efetivada sem que a Itália assuma o compromisso de computar o tempo da prisão que tenha sido cumprido no Brasil em razão da decisão cautelar.",
+          "explicacao": "Art. 96, II, da Lei 13.445/2017: a entrega só ocorre se o Estado requerente assumir o compromisso de **computar o tempo da prisão** que, no Brasil, foi imposta por força da extradição (detração)."
+        },
+        {
+          "numero": 42,
+          "assunto": "Lei de Migração: liberdade do extraditando",
+          "gabarito": "C",
+          "enunciado": "O STF poderá, após a análise do caso, determinar que o extraditando responda ao processo de extradição em liberdade, além de impor medidas cautelares diversas da prisão, como a retenção do documento de viagem, até o julgamento definitivo da ação.",
+          "explicacao": "Art. 86 da Lei 13.445/2017: o STF, ouvido o MP, pode autorizar prisão albergue ou domiciliar, ou determinar que o extraditando responda em liberdade, com **retenção do documento de viagem** ou outras cautelares, até o julgamento da extradição."
+        },
+        {
+          "numero": 43,
+          "assunto": "Lei de Migração: prisão cautelar para extradição",
+          "gabarito": "E",
+          "enunciado": "A prisão cautelar poderá ser prorrogada até o julgamento final pela autoridade judiciária brasileira competente quanto à legalidade do requerimento estrangeiro, independentemente do momento de formalização do pedido de extradição feito pelo governo italiano ao governo brasileiro.",
+          "explicacao": "A prisão cautelar depende da formalização do pedido. Se o pedido formal não for apresentado no prazo de **60 dias** contado da ciência da prisão, o extraditando é posto em liberdade (art. 84, §4º, da Lei 13.445/2017). O momento da formalização importa, sim."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Internacional",
+      "comando": "Tendo como referência a Convenção das Nações Unidas contra o Crime Organizado Transnacional e seu Protocolo Adicional Relativo à Prevenção, Repressão e Punição do Tráfico de Pessoas, em especial mulheres e crianças, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 44,
+          "assunto": "Cooperação internacional: Convenção de Palermo",
+          "gabarito": "E",
+          "enunciado": "Conforme entendimento do Superior Tribunal de Justiça, não é possível a homologação de sentença penal estrangeira que determine o perdimento de imóvel situado no Brasil por considerar que o bem seja produto de infrações previstas na Convenção de Palermo, como, por exemplo, o crime de lavagem de dinheiro.",
+          "explicacao": "O STJ (SEC 10.612) **admitiu** homologar sentença penal estrangeira que decretou o perdimento de imóvel situado no Brasil, produto de lavagem de dinheiro, com base na Convenção de Palermo, que prevê o confisco do produto do crime."
+        },
+        {
+          "numero": 45,
+          "assunto": "Protocolo de Palermo: tráfico de pessoas",
+          "gabarito": "C",
+          "enunciado": "Conforme o protocolo adicional à Convenção de Palermo, mesmo que não seja usada a força ou outras formas de coação para obter o consentimento, a transferência de uma pessoa com idade inferior a dezoito anos com o objetivo de explorá-la será considerada “tráfico de pessoas”.",
+          "explicacao": "Pelo art. 3º, c e d, do Protocolo, recrutar, transportar ou transferir uma **criança** (menor de 18 anos) para exploração é tráfico de pessoas **mesmo sem** ameaça, força, fraude ou outro meio de coação."
+        },
+        {
+          "numero": 46,
+          "assunto": "Protocolo de Palermo: prevenção",
+          "gabarito": "C",
+          "enunciado": "A pobreza, o subdesenvolvimento e a desigualdade de oportunidades tornam as pessoas, especialmente as mulheres e as crianças, vulneráveis ao tráfico, razão por que devem os Estados-partes reforçar as medidas de combate e esses tipos de fatores sociais.",
+          "explicacao": "Art. 9º, 4, do Protocolo: os Estados Partes devem tomar ou reforçar medidas para reduzir fatores como **pobreza, subdesenvolvimento e desigualdade de oportunidades**, que tornam pessoas, especialmente mulheres e crianças, vulneráveis ao tráfico."
+        }
+      ]
+    },
+    {
+      "disciplina": "Legislação Penal Especial",
+      "comando": "Com relação aos crimes previstos em legislação especial, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 47,
+          "assunto": "Lei de Drogas: importação de sementes",
+          "gabarito": "C",
+          "enunciado": "A importação de sementes de maconha em pequena quantidade é considerada conduta atípica.",
+          "explicacao": "STF e STJ entendem que importar **pequena quantidade** de sementes de maconha é conduta **atípica**: a semente não contém THC e não é matéria-prima nem insumo da droga nos termos da Lei 11.343/2006."
+        },
+        {
+          "numero": 48,
+          "assunto": "Teoria do domínio do fato: denúncia",
+          "gabarito": "E",
+          "enunciado": "A teoria do domínio do fato permite, isoladamente, que se faça uma acusação pela prática de crimes complexos, como o de sonegação fiscal, sem a descrição da conduta.",
+          "explicacao": "O domínio do fato é critério para identificar **autores**, não dispensa a descrição da conduta. Denúncia que imputa o crime só por causa da posição do acusado (ex.: sócio-administrador) sem descrever o que ele fez é inepta e equivale a responsabilidade penal objetiva."
+        },
+        {
+          "numero": 49,
+          "assunto": "Estatuto do Desarmamento: cautela vencida",
+          "gabarito": "E",
+          "enunciado": "É conduta atípica o porte ilegal de arma de fogo de uso permitido com registro de cautela vencido.",
+          "explicacao": "O entendimento de que o registro vencido é mera infração administrativa (STJ, APn 686) vale para a **posse** dentro de casa. Quem **porta** arma de uso permitido com a cautela vencida comete porte ilegal (art. 14 da Lei 10.826/2003): a conduta é típica."
+        },
+        {
+          "numero": 50,
+          "assunto": "Crimes ambientais: natureza permanente",
+          "gabarito": "C",
+          "enunciado": "A conduta de impedir ou dificultar a regeneração natural de florestas e demais formas de vegetação é delito de natureza permanente.",
+          "explicacao": "Impedir ou dificultar a regeneração natural de florestas (art. 48 da Lei 9.605/1998) é crime **permanente**: a consumação se prolonga enquanto a conduta impede a regeneração, o que inclusive afeta a contagem da prescrição."
+        },
+        {
+          "numero": 51,
+          "assunto": "Lei de Abuso de Autoridade",
+          "gabarito": "C",
+          "enunciado": "A antecipação, por delegado da Polícia Federal, por meio de rede social, da atribuição de culpa, antes de concluídas as apurações e formalizada a acusação, caracteriza crime previsto na Lei de Abuso de Autoridade.",
+          "explicacao": "Art. 38 da Lei 13.869/2019: é crime o responsável pelas investigações antecipar, **por meio de comunicação, inclusive rede social**, a atribuição de culpa antes de concluídas as apurações e formalizada a acusação."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Penal",
+      "comando": "No que concerne aos crimes previstos na parte especial do Código Penal, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 52,
+          "assunto": "Falsidade ideológica: prescrição",
+          "gabarito": "E",
+          "enunciado": "Em se tratando do crime de falsidade ideológica, o prazo prescricional se reinicia com a eventual reiteração de seus efeitos.",
+          "explicacao": "Falsidade ideológica é crime **instantâneo de efeitos permanentes**. A prescrição corre da consumação (o momento em que se insere a declaração falsa) e **não se reinicia** a cada reiteração de seus efeitos."
+        },
+        {
+          "numero": 53,
+          "assunto": "Furto qualificado e insignificância",
+          "gabarito": "X",
+          "enunciado": "O furto qualificado impede o reconhecimento do princípio da insignificância.",
+          "explicacao": "Item anulado: há julgados do STJ admitindo a insignificância em furto qualificado, conforme o caso concreto, e outros afastando-a. A regra geral (qualificadora indica maior reprovabilidade) convive com exceções.",
+          "justificativaBanca": "Apesar de o julgado no HC 553.872 do STJ permitir que se verifique, no caso em concreto, a possibilidade de aplicação do princípio da insignificância, há julgados posteriores que entram em conflito com esse entendimento. (Gabarito preliminar: E; definitivo: anulado.)"
+        },
+        {
+          "numero": 54,
+          "assunto": "Redução à condição análoga à de escravo",
+          "gabarito": "C",
+          "enunciado": "O crime de redução à condição análoga à de escravo pode ocorrer independentemente da restrição à liberdade de locomoção do trabalhador.",
+          "explicacao": "O art. 149 do Código Penal traz condutas alternativas: trabalhos forçados, **jornada exaustiva**, **condições degradantes** ou restrição de locomoção por dívida. Qualquer delas basta; não é preciso restringir a liberdade de ir e vir (STF, Inq 3.412)."
+        },
+        {
+          "numero": 55,
+          "assunto": "Furto e crime impossível",
+          "gabarito": "C",
+          "enunciado": "A adoção de sistema de vigilância realizado por monitoramento eletrônico, por si só, não torna impossível a configuração do crime de furto.",
+          "explicacao": "Súmula 567 do STJ: sistema de vigilância por monitoramento eletrônico ou segurança no estabelecimento, **por si só**, não torna impossível a configuração do furto."
+        },
+        {
+          "numero": 56,
+          "assunto": "Extorsão: tentativa",
+          "gabarito": "E",
+          "enunciado": "Em se tratando de crime de extorsão, não se admite tentativa.",
+          "explicacao": "A extorsão é crime formal (consuma-se com o constrangimento, Súmula 96 do STJ), mas é plurissubsistente e **admite tentativa**: por exemplo, quando a ameaça não chega a constranger a vítima."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Penal",
+      "comando": "Acerca da teoria da pena, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 57,
+          "assunto": "Medida de segurança",
+          "gabarito": "E",
+          "enunciado": "Segundo o Superior Tribunal de Justiça, a determinação da fixação da medida de segurança de internação em hospital de custódia ou em tratamento ambulatorial deve ser vinculada à gravidade do delito perpetrado.",
+          "explicacao": "O STJ entende que a escolha entre internação e tratamento ambulatorial deve levar em conta a **periculosidade** do agente e o que for mais adequado ao seu tratamento, e não apenas a gravidade do delito ou a natureza da pena (reclusão ou detenção)."
+        },
+        {
+          "numero": 58,
+          "assunto": "Prescrição: acórdão confirmatório",
+          "gabarito": "C",
+          "enunciado": "O acórdão confirmatório da condenação interrompe a prescrição.",
+          "explicacao": "No HC 176.473 (2020), o STF fixou que o **acórdão condenatório sempre interrompe** a prescrição (art. 117, IV, do CP), inclusive quando apenas confirma a sentença condenatória."
+        },
+        {
+          "numero": 59,
+          "assunto": "Pena de multa e extinção da punibilidade",
+          "gabarito": "E",
+          "enunciado": "O inadimplemento da pena de multa não obsta a extinção da punibilidade do apenado.",
+          "explicacao": "Na data da prova, prevalecia o entendimento do STF (ADI 3.150) e do STJ (Tema 931) de que o inadimplemento da multa **impede** a extinção da punibilidade. Por isso o item foi considerado errado.",
+          "observacao": "O STJ depois flexibilizou o Tema 931: se o condenado comprovar que não pode pagar, a multa não impede a extinção da punibilidade."
+        },
+        {
+          "numero": 60,
+          "assunto": "Agravantes: vítima idosa",
+          "gabarito": "C",
+          "enunciado": "Na hipótese da prática de furto a residência, se a vítima não se encontrava no local e os autores desconheciam o fato de que ela era idosa, não se aplica a agravante relativa à vítima ser idosa.",
+          "explicacao": "O STJ afasta a agravante do art. 61, II, h, do CP quando a condição de idosa não tem relação com a conduta: a vítima não estava em casa e os autores nem sabiam da sua idade, então não se aproveitaram de sua maior vulnerabilidade."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Penal",
+      "comando": "Com relação à teoria geral do direito penal, julgue os itens seguintes.",
+      "itens": [
+        {
+          "numero": 61,
+          "assunto": "Teoria finalista: dolo e consciência da ilicitude",
+          "gabarito": "E",
+          "enunciado": "A consciência atual da ilicitude é elemento do dolo, conforme a teoria finalista da ação.",
+          "explicacao": "No finalismo, o dolo é **natural** (consciência e vontade de realizar o tipo). A consciência da ilicitude, agora **potencial**, passou a integrar a culpabilidade. Dolo com consciência atual da ilicitude é o \"dolo normativo\" da teoria clássica (causalista)."
+        },
+        {
+          "numero": 62,
+          "assunto": "Crime culposo: conduta",
+          "gabarito": "E",
+          "enunciado": "A conduta humana voluntária é irrelevante para a configuração do crime culposo.",
+          "explicacao": "Todo crime exige conduta humana voluntária. No crime culposo, a **conduta é voluntária** e o **resultado é involuntário**, produzido por imprudência, negligência ou imperícia."
+        },
+        {
+          "numero": 63,
+          "assunto": "Culpabilidade: imputabilidade",
+          "gabarito": "C",
+          "enunciado": "A imputabilidade é a possibilidade de se atribuir a alguém a responsabilidade pela prática de uma infração penal.",
+          "explicacao": "Imputabilidade é a capacidade de entender o caráter ilícito do fato e de se determinar conforme esse entendimento, ou seja, a possibilidade de atribuir a alguém a responsabilidade pela infração. O item reproduz a definição doutrinária."
+        },
+        {
+          "numero": 64,
+          "assunto": "Tentativa e dolo eventual",
+          "gabarito": "E",
+          "enunciado": "O dolo eventual é incompatível com a tentativa.",
+          "explicacao": "Para a doutrina majoritária e o STJ, o dolo eventual é **compatível** com a tentativa, porque o CP equipara dolo direto e eventual (art. 18, I). Incompatíveis com a tentativa são, por exemplo, os crimes culposos e os contravencionais."
+        },
+        {
+          "numero": 65,
+          "assunto": "Concurso de pessoas: autoria de escritório",
+          "gabarito": "C",
+          "enunciado": "Conforme a autoria de escritório, tanto o agente que dá a ordem como o que cumpre respondem pelo tipo penal.",
+          "explicacao": "Autoria de escritório (Zaffaroni) é uma forma de autoria mediata em aparatos organizados de poder: quem dá a ordem é autor, e o executor, que age livremente, **também** responde pelo crime."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Penal",
+      "comando": "No que se refere aos crimes contra a administração pública, julgue os próximos itens.",
+      "itens": [
+        {
+          "numero": 66,
+          "assunto": "Funcionário público por equiparação",
+          "gabarito": "C",
+          "enunciado": "Um médico de hospital particular conveniado ao Sistema Único de Saúde pode ser equiparado a funcionário público, para fins de responsabilização penal.",
+          "explicacao": "Art. 327, §1º, do CP: equipara-se a funcionário público quem trabalha para empresa conveniada para executar atividade típica da Administração. Médico de hospital particular conveniado ao SUS que atende pelo SUS se enquadra (STF e STJ)."
+        },
+        {
+          "numero": 67,
+          "assunto": "Peculato: reparação do dano",
+          "gabarito": "E",
+          "enunciado": "Na hipótese de crime de peculato doloso, o ressarcimento do dano exclui a punibilidade.",
+          "explicacao": "A extinção da punibilidade pela reparação do dano antes da sentença irrecorrível (art. 312, §3º, do CP) vale só para o **peculato culposo**. No peculato doloso, a reparação pode, no máximo, reduzir a pena (arrependimento posterior, art. 16)."
+        },
+        {
+          "numero": 68,
+          "assunto": "Facilitação de contrabando ou descaminho",
+          "gabarito": "C",
+          "enunciado": "O crime de facilitação de contrabando e descaminho se consuma com a efetiva facilitação, não sendo necessária a consumação do contrabando ou descaminho.",
+          "explicacao": "O crime do art. 318 do CP é **formal**: consuma-se com a facilitação, ainda que o contrabando ou o descaminho não se concretize."
+        },
+        {
+          "numero": 69,
+          "assunto": "Desobediência: fuga após ordem de parada",
+          "gabarito": "C",
+          "enunciado": "A fuga do réu após a ordem de parada dos policiais para abordagem configura crime de desobediência.",
+          "explicacao": "O STJ entende que desobedecer à ordem legal de parada dada por policiais em policiamento ostensivo configura o crime de **desobediência** (art. 330 do CP), entendimento depois consolidado no Tema 1.060."
+        },
+        {
+          "numero": 70,
+          "assunto": "Descaminho: pagamento do tributo",
+          "gabarito": "E",
+          "enunciado": "O pagamento do tributo devido extingue a punibilidade do crime de descaminho.",
+          "explicacao": "O descaminho é crime **formal** e protege, além do erário, a regularidade das importações. Por isso o STJ não aplica a ele a extinção da punibilidade pelo pagamento prevista para os crimes materiais contra a ordem tributária."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Penal",
+      "comando": "Com relação aos crimes contra a fé pública, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 71,
+          "assunto": "Moeda falsa: arrependimento posterior",
+          "gabarito": "C",
+          "enunciado": "O crime de moeda falsa é incompatível com o instituto do arrependimento posterior.",
+          "explicacao": "Para o STJ, o arrependimento posterior (art. 16 do CP) não se aplica à moeda falsa: a vítima é a **coletividade** (a fé pública), e esse dano não é passível de reparação."
+        },
+        {
+          "numero": 72,
+          "assunto": "Uso de documento falso x falsa identidade",
+          "gabarito": "E",
+          "enunciado": "O indivíduo foragido do sistema carcerário que utiliza carteira de identidade falsa perante a autoridade policial para evitar ser preso pratica o crime de falsa identidade.",
+          "explicacao": "Quem apresenta à polícia **carteira de identidade falsa** pratica **uso de documento falso** (art. 304 do CP), e não falsa identidade (art. 307), que é atribuir-se identidade falsa sem usar documento falso. As duas condutas são típicas mesmo em autodefesa (Súmula 522 do STJ)."
+        },
+        {
+          "numero": 73,
+          "assunto": "Falso testemunho: participação do advogado",
+          "gabarito": "C",
+          "enunciado": "O advogado de réu pode vir a responder pelo crime de falso testemunho, na hipótese de induzir testemunha a prestar determinado depoimento.",
+          "explicacao": "O falso testemunho é crime de mão própria, mas **admite participação**. STF e STJ entendem que o advogado que induz a testemunha a mentir responde como partícipe."
+        },
+        {
+          "numero": 74,
+          "assunto": "Crimes ambientais x falsidade ideológica",
+          "gabarito": "C",
+          "enunciado": "O funcionário público que faz afirmação falsa em procedimentos de autorização ou de licenciamento ambiental não responde por falsidade ideológica, crime previsto no Código Penal, mas por crime específico previsto na lei de crimes ambientais (Lei n.º 9.605/1998).",
+          "explicacao": "Pelo princípio da especialidade, o funcionário que faz afirmação falsa em procedimento de autorização ou licenciamento ambiental responde pelo **art. 66 da Lei 9.605/1998**, e não pela falsidade ideológica do CP."
+        }
+      ]
+    },
+    {
+      "disciplina": "Legislação Penal Especial",
+      "comando": "Em relação ao disposto na Lei n.º 9.613/1998, que se refere à lavagem de dinheiro, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 75,
+          "assunto": "Lavagem de dinheiro: citação por edital",
+          "gabarito": "E",
+          "enunciado": "Ficarão suspensos o processo e o curso do prazo prescricional do acusado citado por edital que não comparecer nem constituir advogado.",
+          "explicacao": "Art. 2º, §2º, da Lei 9.613/1998: no processo por lavagem **não se aplica o art. 366 do CPP**. O acusado citado por edital que não comparece nem constitui advogado é processado com defensor dativo, sem suspensão do processo nem da prescrição."
+        },
+        {
+          "numero": 76,
+          "assunto": "Lavagem de dinheiro: crime antecedente",
+          "gabarito": "E",
+          "enunciado": "É requisito específico da denúncia a existência de indícios suficientes da ocorrência do crime antecedente cuja punibilidade não esteja extinta.",
+          "explicacao": "A denúncia deve trazer indícios suficientes da infração antecedente (art. 2º, §1º), mas a lavagem é punível **ainda que** desconhecido ou isento de pena o autor ou **extinta a punibilidade** da infração antecedente. O erro está na exigência de punibilidade não extinta."
+        },
+        {
+          "numero": 77,
+          "assunto": "Lavagem de dinheiro: dados cadastrais",
+          "gabarito": "C",
+          "enunciado": "No que se refere ao investigado, a autoridade policial terá acesso a dados cadastrais relativos à qualificação pessoal, à filiação e ao endereço mantidos nos bancos de dados da justiça eleitoral, de empresas telefônicas, de instituições financeiras, de provedores de Internet e de administradoras de cartão de crédito, independentemente de autorização judicial.",
+          "explicacao": "Art. 17-B da Lei 9.613/1998: a autoridade policial e o MP têm acesso, **independentemente de autorização judicial**, aos dados cadastrais do investigado (qualificação pessoal, filiação e endereço) mantidos pela Justiça Eleitoral, telefônicas, instituições financeiras, provedores e administradoras de cartão."
+        },
+        {
+          "numero": 78,
+          "assunto": "Lavagem de dinheiro: suspensão de ordens",
+          "gabarito": "C",
+          "enunciado": "Ouvido o Ministério Público, ordens de prisão ou medidas assecuratórias de bens poderão ser suspensas pelo juiz quando a execução imediata dessas ações puder comprometer as investigações.",
+          "explicacao": "Art. 4º-B da Lei 9.613/1998: a ordem de prisão ou as medidas assecuratórias de bens podem ser suspensas pelo juiz, **ouvido o MP**, quando sua execução imediata puder comprometer as investigações."
+        },
+        {
+          "numero": 79,
+          "assunto": "Lavagem de dinheiro e crimes hediondos",
+          "gabarito": "E",
+          "enunciado": "O crime de lavagem de dinheiro está, consoante a lei, equiparado ao crime hediondo.",
+          "explicacao": "Lavagem de dinheiro **não** é crime hediondo nem equiparado. Os equiparados a hediondos são tortura, tráfico de drogas e terrorismo (art. 5º, XLIII, da CF). O rol de hediondos está na Lei 8.072/1990."
+        }
+      ]
+    },
+    {
+      "disciplina": "Legislação Penal Especial",
+      "comando": "Com base na Lei n.º 7.492/1986, que diz respeito aos crimes contra o Sistema Financeiro Nacional, e na Lei n.º 8.137/1990, que se refere aos crimes contra a ordem econômica, tributária e as relações de consumo, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 80,
+          "assunto": "Crimes contra o sistema financeiro: interceptação",
+          "gabarito": "E",
+          "enunciado": "É vedada a intercepção de comunicações telefônicas no caso de crime de operação de câmbio não autorizada com o objetivo de promover a evasão de divisas, em decorrência das penas cominadas para o crime.",
+          "explicacao": "A interceptação telefônica é cabível para crimes punidos com **reclusão** (art. 2º, III, da Lei 9.296/1996). A evasão de divisas (art. 22 da Lei 7.492/1986) é punida com reclusão de 2 a 6 anos, logo a medida é permitida."
+        },
+        {
+          "numero": 81,
+          "assunto": "Crimes contra o sistema financeiro: competência",
+          "gabarito": "C",
+          "enunciado": "Todos os crimes cometidos contra o sistema financeiro nacional que estiverem previstos na Lei n.º 7.492/1986 são de competência da justiça federal.",
+          "explicacao": "Art. 26 da Lei 7.492/1986: a ação penal nos crimes previstos nessa lei é promovida pelo MPF perante a **Justiça Federal**."
+        },
+        {
+          "numero": 82,
+          "assunto": "Gestão fraudulenta e temerária: fiança",
+          "gabarito": "C",
+          "enunciado": "A gestão fraudulenta e a gestão temerária de instituição financeira são crimes afiançáveis.",
+          "explicacao": "Desde a Lei 12.403/2011, só são inafiançáveis os crimes que a Constituição indica (racismo, tortura, tráfico, terrorismo, hediondos e ação de grupos armados contra a ordem constitucional). Gestão fraudulenta e gestão temerária (art. 4º da Lei 7.492/1986) são **afiançáveis**."
+        },
+        {
+          "numero": 83,
+          "assunto": "Lei 8.137/1990: ação penal",
+          "gabarito": "C",
+          "enunciado": "Os crimes contra a ordem tributária, a ordem econômica e as relações de consumo previstos na Lei n.º 8.137/1990 submetem-se à ação penal pública incondicionada.",
+          "explicacao": "Art. 15 da Lei 8.137/1990: os crimes previstos nessa lei são de **ação penal pública** (incondicionada)."
+        },
+        {
+          "numero": 84,
+          "assunto": "Súmula Vinculante 24: aplicação no tempo",
+          "gabarito": "E",
+          "enunciado": "A Súmula Vinculante n.º 24 do STF — que dispõe que não se tipifica crime material contra a ordem tributária, conforme previsto no art. 1.º, incisos I a IV, da Lei n.º 8.137/1990, antes do lançamento definitivo do tributo — não pode ser aplicada a fatos anteriores a sua edição.",
+          "explicacao": "O STF entende que a SV 24 **pode** ser aplicada a fatos anteriores à sua edição: ela não criou norma penal nova, apenas consolidou interpretação que já existia sobre os crimes materiais contra a ordem tributária."
+        },
+        {
+          "numero": 85,
+          "assunto": "Súmula Vinculante 24: mitigação",
+          "gabarito": "E",
+          "enunciado": "A jurisprudência dos tribunais superiores não admite mitigação da Súmula Vinculante n.º 24 do STF.",
+          "explicacao": "Os tribunais superiores **admitem** mitigar a SV 24, por exemplo quando há embaraço à fiscalização tributária ou indícios de outros crimes não tributários. A investigação pode, então, começar antes do lançamento definitivo."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Penal",
+      "contexto": "José, réu primário, foi preso em flagrante acusado de ter praticado crime doloso punível com reclusão de no máximo quatro anos. Na audiência de custódia, o juiz decretou a prisão preventiva de ofício. No entanto, a defesa de José solicitou, em seguida, a reconsideração da decisão, com base no argumento de que a conduta do preso era atípica. O juiz acatou a tese e relaxou a prisão.",
+      "comando": "Considerando essa situação hipotética, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 86,
+          "assunto": "Prisão preventiva: cabimento",
+          "gabarito": "E",
+          "enunciado": "Em se tratando do crime praticado por José, admite-se a decretação de prisão preventiva.",
+          "explicacao": "Art. 313, I, do CPP: a preventiva cabe em crimes dolosos com pena máxima **superior a 4 anos**. José é primário e o crime tem pena máxima de exatamente 4 anos, e a situação não indica outra hipótese do art. 313 (violência doméstica, dúvida sobre a identidade)."
+        },
+        {
+          "numero": 87,
+          "assunto": "Prisão preventiva de ofício",
+          "gabarito": "E",
+          "enunciado": "Nessa situação, a primeira decisão do juiz foi regular, já que os tribunais superiores têm admitido, de ofício, a conversão da prisão em flagrante em prisão preventiva durante a audiência de custódia.",
+          "explicacao": "Depois do Pacote Anticrime (Lei 13.964/2019), o juiz **não pode** decretar preventiva de ofício (art. 311 do CPP). STF (HC 188.888) e STJ consideram ilegal também a conversão do flagrante em preventiva de ofício na audiência de custódia."
+        },
+        {
+          "numero": 88,
+          "assunto": "Relaxamento da prisão: coisa julgada",
+          "gabarito": "C",
+          "enunciado": "A decisão do juiz, que relaxou a prisão por entender que a conduta de José havia sido atípica, não faz coisa julgada.",
+          "explicacao": "A decisão sobre a prisão é **cautelar** e provisória (rebus sic stantibus): não julga o mérito de forma definitiva, por isso não faz coisa julgada material e não impede, por exemplo, o oferecimento da denúncia."
+        },
+        {
+          "numero": 89,
+          "assunto": "Fiança pela autoridade policial",
+          "gabarito": "E",
+          "enunciado": "Devido à pena prevista para o crime praticado por José, delegados ficam vedados a arbitrar a fiança.",
+          "explicacao": "Art. 322 do CPP: o delegado pode conceder fiança nas infrações cuja pena privativa de liberdade máxima **não seja superior a 4 anos**. É exatamente o caso de José."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Penal",
+      "comando": "Considerando a posição dos tribunais superiores em relação à competência criminal, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 90,
+          "assunto": "Competência: redução à condição análoga à de escravo",
+          "gabarito": "C",
+          "enunciado": "Compete à justiça federal processar e julgar o crime de redução à condição análoga à de escravo.",
+          "explicacao": "O STF (RE 459.510) fixou a competência da **Justiça Federal**, por se tratar de crime contra a organização do trabalho (art. 109, VI, da CF), já que ofende a dignidade e a liberdade do trabalhador."
+        },
+        {
+          "numero": 91,
+          "assunto": "Competência: crimes ambientais",
+          "gabarito": "E",
+          "enunciado": "Em regra, cabe à justiça federal processar e julgar os crimes contra o meio ambiente.",
+          "explicacao": "Em regra, crimes ambientais são de competência da **Justiça estadual**. A Justiça Federal só atua quando houver lesão a bens, serviços ou interesses da União, de suas autarquias ou empresas públicas."
+        },
+        {
+          "numero": 92,
+          "assunto": "Competência: pornografia infantil",
+          "gabarito": "E",
+          "enunciado": "Compete à justiça federal processar e julgar o crime de disponibilizar ou adquirir material pornográfico que envolva criança ou adolescente praticado por meio de troca de informações privadas, como, por exemplo, conversas via aplicativos de mensagens ou chat nas redes sociais.",
+          "explicacao": "O STF (Tema 393) fixou a competência federal para divulgação de pornografia infantil pela internet, por causa do potencial alcance transnacional. Já a troca em **conversas privadas** (WhatsApp, chat de rede social) não tem esse alcance, e o STJ a atribui à **Justiça estadual**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Penal",
+      "comando": "Quanto à prova criminal, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 93,
+          "assunto": "Prova: exame de corpo de delito",
+          "gabarito": "C",
+          "enunciado": "A confissão do acusado não dispensa a realização do exame de corpo de delito nos casos de crimes não transeuntes.",
+          "explicacao": "Art. 158 do CPP: quando a infração deixa vestígios (crime não transeunte), o exame de corpo de delito é indispensável, e a **confissão não pode supri-lo**."
+        },
+        {
+          "numero": 94,
+          "assunto": "Prova pericial: peritos não oficiais",
+          "gabarito": "C",
+          "enunciado": "Na ausência de um perito oficial, a perícia pode ser feita por duas pessoas idôneas portadoras de curso superior, preferencialmente com habilitação técnica relacionada à natureza do exame.",
+          "explicacao": "Art. 159, §1º, do CPP: na falta de perito oficial, o exame é feito por **duas pessoas idôneas**, com diploma de curso superior, preferencialmente na área específica, entre as que tiverem habilitação técnica relacionada à natureza do exame."
+        },
+        {
+          "numero": 95,
+          "assunto": "Reconhecimento de pessoas",
+          "gabarito": "C",
+          "enunciado": "No que se refere ao procedimento de reconhecimento, a pessoa que será reconhecida deverá, se possível, ser posicionada ao lado de outras pessoas com semelhanças físicas, sem número definido de indivíduos, para que, em seguida, a pessoa que tiver de fazer o reconhecimento seja convidada a apontá-la.",
+          "explicacao": "Art. 226, II, do CPP: a pessoa a ser reconhecida será colocada, **se possível**, ao lado de outras que com ela tiverem qualquer semelhança. A lei não fixa número mínimo de pessoas."
+        },
+        {
+          "numero": 96,
+          "assunto": "Prova: indeferimento de oitiva",
+          "gabarito": "E",
+          "enunciado": "É nula a decisão judicial que indefere a oitiva das vítimas do crime arroladas pela defesa.",
+          "explicacao": "O juiz pode indeferir provas irrelevantes, impertinentes ou protelatórias (art. 400, §1º, do CPP), e a vítima não é testemunha. Indeferimento fundamentado não gera nulidade automática: é preciso demonstrar prejuízo (art. 563 do CPP)."
+        },
+        {
+          "numero": 97,
+          "assunto": "Busca e apreensão: dados do celular",
+          "gabarito": "C",
+          "enunciado": "A ordem judicial de busca domiciliar autoriza o acesso aos dados armazenados no celular apreendido pela autoridade policial.",
+          "explicacao": "O STF e o STJ entendem que a ordem judicial de busca e apreensão que resulta na apreensão do celular autoriza o **acesso aos dados** nele armazenados, sem necessidade de nova autorização."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Penal",
+      "contexto": "Após ligação anônima, a polícia realizou busca em determinada casa, onde encontrou pessoas preparando pequenos pacotes de determinada substância — aparentemente entorpecente —, os quais foram apreendidos, além de armas de fogo de alto calibre. Durante a diligência, o delegado, informalmente, realizou entrevistas com as pessoas que estavam no domicílio. Durante essas entrevistas, um dos indivíduos confessou a prática do delito e, posteriormente, colaborou com a identificação dos demais membros da organização criminosa. A partir das informações do colaborador, foi realizada uma ação controlada.",
+      "comando": "A partir dessa situação hipotética, julgue os próximos itens.",
+      "itens": [
+        {
+          "numero": 98,
+          "assunto": "Lei de Drogas: laudo de constatação",
+          "gabarito": "E",
+          "enunciado": "A substância apreendida deve ser submetida à perícia para a elaboração do laudo de constatação provisório da natureza e da quantidade da droga, análise que deve ser realizada por perito, o qual, por sua vez, ficará impedido de elaborar o laudo definitivo.",
+          "explicacao": "Art. 50, §§1º e 2º, da Lei 11.343/2006: o laudo de constatação é firmado por perito oficial ou, na falta dele, por pessoa idônea, e o perito que o subscreve **não fica impedido** de participar do laudo definitivo."
+        },
+        {
+          "numero": 99,
+          "assunto": "Organização criminosa: ação controlada",
+          "gabarito": "C",
+          "enunciado": "A ação controlada na investigação da organização criminosa independe de prévia autorização judicial e parecer ministerial.",
+          "explicacao": "Na Lei 12.850/2013 (art. 8º, §1º), a ação controlada é apenas **comunicada previamente** ao juiz, que, se for o caso, fixa limites e comunica o MP. Não há autorização judicial nem parecer prévio do MP. Atenção: na Lei de Drogas (art. 53, II) a autorização judicial é exigida."
+        },
+        {
+          "numero": 100,
+          "assunto": "Interrogatório informal durante busca",
+          "gabarito": "C",
+          "enunciado": "De acordo com o Supremo Tribunal Federal, a entrevista informalmente conduzida pelo delegado durante a realização da busca domiciliar viola as garantias individuais dos presos.",
+          "explicacao": "Na Rcl 33.711 (2019), o STF considerou ilícita a \"entrevista\" informal feita durante a busca, sem advertência sobre o direito ao silêncio: é um interrogatório disfarçado, que viola o direito de não produzir prova contra si."
+        },
+        {
+          "numero": 101,
+          "assunto": "Ingresso em domicílio: denúncia anônima",
+          "gabarito": "E",
+          "enunciado": "A busca domiciliar fundamentada em notícia anônima foi válida em razão da descoberta da situação que culminou em flagrante delito.",
+          "explicacao": "Denúncia anônima, sozinha, não é fundada razão para entrar em domicílio sem mandado. A justa causa deve existir **antes** do ingresso, e a descoberta posterior do flagrante não valida a diligência ilegal (STF, Tema 280; STJ)."
+        },
+        {
+          "numero": 102,
+          "assunto": "Colaboração premiada: perdão judicial",
+          "gabarito": "C",
+          "enunciado": "Devido à colaboração relevante do preso para a identificação da organização criminosa nos autos do inquérito policial, o delegado, com a manifestação do Ministério Público, poderá representar ao juiz pela concessão de perdão judicial.",
+          "explicacao": "Art. 4º, §2º, da Lei 12.850/2013: considerando a relevância da colaboração, o delegado, nos autos do inquérito e com manifestação do MP, pode representar ao juiz pela concessão de **perdão judicial** ao colaborador."
+        }
+      ]
+    },
+    {
+      "disciplina": "Criminologia",
+      "comando": "No que se refere à criminologia, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 103,
+          "assunto": "Criminologia: prevenção primária",
+          "gabarito": "C",
+          "enunciado": "Prevenção primária consiste na implementação de medidas sociais indiretas de prevenção para evitar que fatores exógenos sirvam como estímulo à prática delituosa.",
+          "explicacao": "A prevenção primária atua nas **raízes** do crime, com políticas sociais de médio e longo prazo (educação, emprego, moradia, saúde) que neutralizam fatores que estimulam o delito. A secundária atua onde o crime se manifesta, e a terciária, sobre o condenado."
+        },
+        {
+          "numero": 104,
+          "assunto": "Criminologia: objetos",
+          "gabarito": "E",
+          "enunciado": "Os objetos da criminologia são o delinquente, a vítima, o controle social e a justiça criminal.",
+          "explicacao": "Os objetos da criminologia moderna são o **delito**, o **delinquente**, a **vítima** e o **controle social**. O item omite o delito e inclui a \"justiça criminal\", que não é um dos quatro objetos."
+        },
+        {
+          "numero": 105,
+          "assunto": "Criminologia: controle social formal",
+          "gabarito": "C",
+          "enunciado": "A polícia, o Poder Judiciário e o sistema penitenciário exercem o controle social formal.",
+          "explicacao": "Controle social **formal** é exercido pelas instâncias oficiais: polícia, Ministério Público, Judiciário e sistema penitenciário. Família, escola, igreja e opinião pública exercem o controle **informal**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "No que se refere ao financiamento da seguridade social, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 106,
+          "assunto": "Seguridade social: contribuições do empregador",
+          "gabarito": "C",
+          "enunciado": "As contribuições sociais do empregador compõem o financiamento da seguridade social e são incidentes sobre a folha de salários, o faturamento e o lucro.",
+          "explicacao": "Art. 195, I, da CF: as contribuições do empregador, da empresa e da entidade equiparada incidem sobre a **folha de salários** e demais rendimentos do trabalho, a **receita ou o faturamento** e o **lucro**."
+        },
+        {
+          "numero": 107,
+          "assunto": "Seguridade social: repasse do Tesouro",
+          "gabarito": "C",
+          "enunciado": "Para a execução do orçamento da seguridade social, o tesouro nacional deve repassar mensalmente os recursos referentes às contribuições sociais incidentes sobre a receita de concursos de prognósticos.",
+          "explicacao": "Art. 19 da Lei 8.212/1991: o Tesouro Nacional repassa **mensalmente** os recursos das contribuições sobre faturamento, lucro e **receita de concursos de prognósticos**, destinados à execução do orçamento da seguridade social."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Considerando que determinado servidor público, ocupante de cargo em comissão, esteja preparando-se para o concurso de delegado da Polícia Federal, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 108,
+          "assunto": "RGPS: ocupante de cargo em comissão",
+          "gabarito": "E",
+          "enunciado": "É correto afirmar que, atualmente, o servidor em questão é segurado facultativo da previdência social.",
+          "explicacao": "O servidor ocupante **exclusivamente** de cargo em comissão é segurado **obrigatório** do RGPS, na categoria de empregado (art. 40, §13, da CF; art. 11, I, g, da Lei 8.213/1991), e não segurado facultativo."
+        },
+        {
+          "numero": 109,
+          "assunto": "Contagem recíproca",
+          "gabarito": "C",
+          "enunciado": "Caso venha a ser aprovado no concurso almejado, esse servidor poderá requerer a contagem recíproca do tempo de contribuição.",
+          "explicacao": "Art. 201, §9º, da CF e art. 94 da Lei 8.213/1991: o tempo de contribuição no RGPS pode ser contado no regime próprio (e vice-versa), com compensação financeira entre os regimes."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "contexto": "Luzia é segurada da previdência social na categoria empregada e é beneficiária de auxílio-acidente. No ano de 2015, ao atingir a idade mínima para a aposentadoria, ela requereu o benefício ao INSS e, em razão do indeferimento, ajuizou, nesse mesmo ano, ação previdenciária. Na instrução processual, ficou comprovado que alguns períodos de contribuição constantes no sistema do INSS eram falsos, tendo sido dolosamente inseridos no sistema, de forma indevida, para que Luzia obtivesse a vantagem de majoração do tempo de contribuição.",
+      "comando": "Tendo como referência essa situação hipotética, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 110,
+          "assunto": "Auxílio-acidente e aposentadoria",
+          "gabarito": "E",
+          "enunciado": "Caso a aposentadoria de Luzia seja futuramente deferida, será possível a acumulação desse benefício com o auxílio-acidente.",
+          "explicacao": "Desde a Lei 9.528/1997, o auxílio-acidente **não se acumula** com aposentadoria (art. 86, §§2º e 3º, da Lei 8.213/1991). A Súmula 507 do STJ só admite a acumulação se a lesão e a aposentadoria forem anteriores a 11/11/1997."
+        },
+        {
+          "numero": 111,
+          "assunto": "Crimes previdenciários",
+          "gabarito": "E",
+          "enunciado": "Se for comprovado o ilícito criminal, Luzia poderá responder pela prática do crime de apropriação indébita previdenciária.",
+          "explicacao": "Apropriação indébita previdenciária (art. 168-A do CP) é deixar de repassar contribuições descontadas. Inserir dados falsos no sistema do INSS para obter vantagem configura **inserção de dados falsos em sistema de informações** (art. 313-A) ou estelionato previdenciário (art. 171, §3º)."
+        },
+        {
+          "numero": 112,
+          "assunto": "Inserção de dados falsos: crime próprio",
+          "gabarito": "X",
+          "enunciado": "O crime configurado na situação narrada é crime próprio, de modo que Luzia só poderá ser penalizada na esfera criminal se ficar comprovada sua coautoria ou coparticipação no referido crime.",
+          "explicacao": "Item anulado: o art. 313-A do CP é crime próprio de funcionário autorizado, mas a situação não deixou claro quem inseriu os dados falsos, o que impediu julgar o item objetivamente.",
+          "justificativaBanca": "A situação hipotética não foi clara ao afirmar que os dados falsos foram inseridos por funcionário público autorizado, sendo possível, dessa forma, interpretar que poderia ter sido feito por terceiros que não fossem servidores públicos, o que, de fato, prejudica o julgamento objetivo do item. (Gabarito preliminar: C; definitivo: anulado.)"
+        },
+        {
+          "numero": 113,
+          "assunto": "Decadência no indeferimento de benefício",
+          "gabarito": "E",
+          "enunciado": "O limite de prazo para que Luzia ajuizasse a ação contra o indeferimento administrativo era, de fato, o ano de 2015, já que, por exemplo, se ela tivesse postergado para o ano de 2021, haveria decadência do direito.",
+          "explicacao": "O STF (ADI 6.096, 2020) declarou inconstitucional o prazo decadencial para questionar o **indeferimento** de benefício: o direito ao benefício em si não decai. Só as parcelas atrasadas se sujeitam à prescrição quinquenal. Luzia poderia ajuizar a ação em 2021."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Financeiro",
+      "comando": "Com base no texto da CF e nos princípios e nas normas do direito financeiro, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 114,
+          "assunto": "Emendas parlamentares impositivas",
+          "gabarito": "C",
+          "enunciado": "A possibilidade de a emenda parlamentar impositiva alocar recursos a estados e municípios, por meio da transferência especial constitucional, a qual permite o repasse direto sem convênio, só é cabível no caso de emenda individual, e não de emenda de bancada.",
+          "explicacao": "Art. 166-A da CF (EC 105/2019): as emendas **individuais** impositivas podem alocar recursos a estados, DF e municípios por **transferência especial** (repasse direto, sem convênio) ou com finalidade definida. A regra não se aplica às emendas de bancada."
+        },
+        {
+          "numero": 115,
+          "assunto": "Vinculação de receitas: contragarantia",
+          "gabarito": "C",
+          "enunciado": "É permitida aos estados a vinculação de receitas próprias geradas pela cobrança do IPVA para a prestação de contragarantia à União.",
+          "explicacao": "O art. 167, IV, da CF proíbe vincular receita de impostos, mas o §4º **permite** vincular as receitas dos arts. 155 e 156 (entre elas o IPVA) e das transferências constitucionais para pagar débitos com a União e para prestar-lhe garantia ou **contragarantia**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Tributário",
+      "comando": "Considerando os princípios e as normas do direito tributário, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 116,
+          "assunto": "Anterioridade tributária: taxas",
+          "gabarito": "C",
+          "enunciado": "Para a instituição de novas taxas, deve-se observar tanto a anterioridade anual quanto a anterioridade nonagesimal.",
+          "explicacao": "As taxas se submetem às duas anterioridades: a anual (art. 150, III, b, da CF) e a nonagesimal (art. 150, III, c). Nenhuma delas tem exceção para taxas."
+        },
+        {
+          "numero": 117,
+          "assunto": "Legislação tributária no CTN",
+          "gabarito": "E",
+          "enunciado": "De acordo com o Código Tributário Nacional, a legislação tributária restringe-se a leis, tratados e convenções internacionais, sendo os decretos e demais atos normativos expedidos por autoridades administrativas considerados normas complementares.",
+          "explicacao": "Art. 96 do CTN: a legislação tributária compreende leis, tratados e convenções internacionais, **decretos** e normas complementares. Os decretos estão no rol próprio. As normas complementares (art. 100) são os atos normativos das autoridades administrativas, as decisões com eficácia normativa, as práticas reiteradas e os convênios."
+        },
+        {
+          "numero": 118,
+          "assunto": "Imunidade dos livros: e-readers",
+          "gabarito": "E",
+          "enunciado": "De acordo com o STF, a imunidade tributária aplicável aos livros, quanto ao imposto de importação, alcança os leitores de livros eletrônicos apenas se estes não possuírem funcionalidades acessórias.",
+          "explicacao": "Súmula Vinculante 57: a imunidade do art. 150, VI, d, da CF alcança o livro eletrônico e os suportes próprios para lê-lo, como os e-readers, **ainda que possuam funcionalidades acessórias**."
+        },
+        {
+          "numero": 119,
+          "assunto": "Suspensão da exigibilidade do crédito",
+          "gabarito": "C",
+          "enunciado": "O parcelamento e a moratória são hipóteses de suspensão da exigibilidade do crédito tributário.",
+          "explicacao": "Art. 151 do CTN: suspendem a exigibilidade a **moratória**, o depósito integral, as reclamações e recursos administrativos, a liminar em mandado de segurança, a liminar ou tutela antecipada em outras ações e o **parcelamento**."
+        },
+        {
+          "numero": 120,
+          "assunto": "IRPJ: lucro real",
+          "gabarito": "E",
+          "enunciado": "No caso de o imposto de renda de pessoa jurídica ser tributado com base no lucro real, a apuração dos seus resultados deve ser trimestral.",
+          "explicacao": "Pela Lei 9.430/1996 (arts. 1º e 2º), no lucro real a apuração pode ser **trimestral** ou **anual** (com recolhimentos mensais por estimativa). Não é obrigatoriamente trimestral."
+        }
+      ]
+    }
+  ]
+}

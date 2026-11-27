@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { readdir, readFile } from 'fs/promises';
 import { join } from 'path';
+import { SCHEMA_CONTEUDO, semearConteudo } from './conteudoEstudos.js';
 
 /**
  * Banco de questões compartilhado (Postgres).
@@ -59,11 +60,16 @@ export function getDb() {
       const db = new PGlite(process.env.BANCO_LOCAL_DIR || join(process.cwd(), 'data', 'banco-questoes'));
       query = async (texto, params = []) => (await db.query(texto, params)).rows;
     }
-    for (const stmt of SCHEMA) await query(stmt);
+    for (const stmt of [...SCHEMA, ...SCHEMA_CONTEUDO]) await query(stmt);
     try {
       await semear(query);
     } catch (e) {
       console.error('banco de questões: falha ao carregar data/questoes:', e.message);
+    }
+    try {
+      await semearConteudo(query);
+    } catch (e) {
+      console.error('conteúdo de estudos: falha ao carregar data/teoria e data/provas:', e.message);
     }
     return query;
   })().catch((e) => {
