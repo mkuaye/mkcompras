@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useConcurso, useEstudosStore, diaKey, formatDataHora, pct, corDesempenho } from '../../../store/estudosStore'
 import { Barra, Botao, Campo, Card, CardTitulo, Input, PageHeader, Ponto, SelectDisciplina, SelectTopico, Vazio } from '../ui'
 
@@ -56,7 +57,10 @@ export default function Questoes() {
 
   return (
     <div>
-      <PageHeader titulo="Questões" descricao="Lance as baterias de questões por disciplina e tópico para descobrir seus pontos fracos." />
+      <PageHeader
+        titulo="Questões"
+        descricao="Lance as baterias de questões por disciplina e tópico para descobrir seus pontos fracos. Provas anteriores, simulados, a sala de estudo e as questões da Teoria entram aqui sozinhos."
+      />
 
       <form onSubmit={salvar}>
         <Card className="p-5 mb-5 grid grid-cols-2 md:grid-cols-6 gap-3 items-end">
@@ -136,7 +140,12 @@ export default function Questoes() {
                     {disciplinaPorId[q.disciplinaId]?.nome}
                     {topicoPorId[q.topicoId] && <span className="text-muted"> · {topicoPorId[q.topicoId].nome}</span>}
                   </div>
-                  {q.fonte && <div className="text-xs text-muted truncate">{q.fonte}</div>}
+                  {q.fonte &&
+                    (q.tentativaId ? (
+                      <Link to={`/estudos/provas/correcao/${q.tentativaId}`} className="block text-xs text-accent hover:underline truncate">{q.fonte}</Link>
+                    ) : (
+                      <div className="text-xs text-muted truncate">{q.fonte}</div>
+                    ))}
                 </div>
                 <span className="text-muted">{q.acertos}/{q.total}</span>
                 <strong className="w-11 text-right" style={{ color: corDesempenho(p) }}>{p}%</strong>

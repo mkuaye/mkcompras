@@ -4,9 +4,83 @@ import {
   useConcurso, useEstudosStore, CORES, DIFICULDADES, STATUS_TOPICO,
   achatarArvore, descendentesDe, formatDia, formatMinutos, parseEdital, pct, progressoTopicos, corDesempenho,
 } from '../../../store/estudosStore'
+import { materiasDaTeoria } from '../../../store/vinculos'
+import { itensDaTeoria, materiasDaDisciplina, useIndiceTeoria } from '../integracao'
+import { Carregando } from '../sala/comum'
 import { Abas, Badge, Barra, Botao, Campo, Card, Input, Modal, PageHeader, Ponto, Select, Textarea, Vazio, confirmar, cx } from '../ui'
 
 const PROXIMO_STATUS = { pendente: 'estudando', estudando: 'concluido', concluido: 'pendente' }
+
+/**
+ * Importa seções e tópicos da Teoria como tópicos do edital. Cada tópico importado guarda o id da teoria
+ * (teoriaId): a sala de estudo, as provas anteriores e as estatísticas passam a usar esse vínculo exato.
+ */
+function ModalImportarTeoria({ disciplina, onFechar }) {
+  const indice = useIndiceTeoria()
+  const { topicos } = useConcurso()
+  const { importarTopicos } = useEstudosStore()
+  const materias = useMemo(() => (indice ? materiasDaDisciplina(disciplina.nome, indice) : []), [indice, disciplina])
+  const jaLigados = useMemo(() => new Set(topicos.filter((t) => t.disciplinaId === disciplina.id && t.teoriaId).map((t) => t.teoriaId)), [topicos, disciplina])
+  const [desmarcados, setDesmarcados] = useState({})
+  const [comSecoes, setComSecoes] = useState(true)
+
+  const disponiveis = materias.flatMap((m) => m.secoes.flatMap((s) => s.topicos)).filter((t) => !jaLigados.has(t.id))
+  const escolhidos = disponiveis.filter((t) => !desmarcados[t.id])
+
+  const importar = () => {
+    importarTopicos(disciplina.id, itensDaTeoria(materias, { comSecoes, incluir: (t) => !jaLigados.has(t.id) && !desmarcados[t.id] }))
+    onFechar()
+  }
+
+  return (
+    <Modal aberto onFechar={onFechar} titulo={`Importar da Teoria em ${disciplina.nome}`} largura="max-w-2xl">
+      {!indice ? (
+        <Carregando texto="Carregando a teoria…" />
+      ) : !materias.length ? (
+        <p className="text-sm text-muted">Não há matéria na Teoria com nome correspondente a "{disciplina.nome}".</p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <p className="text-sm text-muted">
+            Os tópicos importados ficam ligados à Teoria: a sala de estudo mostra o texto pronto, e os itens de provas anteriores sobre o assunto contam neles.
+          </p>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={comSecoes} onChange={(e) => setComSecoes(e.target.checked)} className="w-4 h-4 accent-[var(--accent)]" />
+            Agrupar por seção (seção = tópico, assuntos = subtópicos)
+          </label>
+          <div className="border border-border rounded-xl max-h-[50vh] overflow-y-auto">
+            {materias.map((m) =>
+              m.secoes.map((s) => (
+                <div key={`${m.nome}/${s.nome}`} className="border-t border-border first:border-t-0">
+                  <div className="px-3 py-2 text-xs font-semibold bg-bg">{materias.length > 1 ? `${m.nome} › ` : ''}{s.nome}</div>
+                  {s.topicos.map((t) => {
+                    const ja = jaLigados.has(t.id)
+                    return (
+                      <label key={t.id} className={cx('flex items-center gap-3 px-3 py-1.5 text-sm', ja ? 'text-muted' : 'cursor-pointer')}>
+                        <input
+                          type="checkbox"
+                          disabled={ja}
+                          checked={ja || !desmarcados[t.id]}
+                          onChange={(e) => setDesmarcados({ ...desmarcados, [t.id]: !e.target.checked })}
+                          className="w-4 h-4 accent-[var(--accent)]"
+                        />
+                        <span className="flex-1">{t.titulo}</span>
+                        {ja ? <span className="text-[11px]">já no edital</span> : t.questoes > 0 && <span className="text-[11px] text-muted">📝 {t.questoes}</span>}
+                      </label>
+                    )
+                  })}
+                </div>
+              ))
+            )}
+          </div>
+          <div className="flex gap-2 justify-end">
+            <Botao variante="secundario" onClick={onFechar}>Cancelar</Botao>
+            <Botao onClick={importar} disabled={!escolhidos.length}>Importar {escolhidos.length} tópico(s)</Botao>
+          </div>
+        </div>
+      )}
+    </Modal>
+  )
+}
 
 function FormDisciplina({ inicial, onSalvar, onCancelar }) {
   const [f, setF] = useState({ nome: '', peso: 1, dificuldade: 2, qtdQuestoes: 0, cor: CORES[0], ...inicial })
@@ -206,7 +280,7 @@ function ModalTopico({ topico, onFechar }) {
   )
 }
 
-function ArvoreTopicos({ disciplina, filtro, busca, onAbrir, onImportar }) {
+function ArvoreTopicos({ disciplina, filtro, busca, onAbrir, onImportar, onImportarTeoria }) {
   const { topicos, questoes, materiais } = useConcurso()
   const { addTopico, setStatusTopico, removeTopico } = useEstudosStore()
   const navigate = useNavigate()
@@ -278,7 +352,9 @@ function ArvoreTopicos({ disciplina, filtro, busca, onAbrir, onImportar }) {
   return (
     <div className="flex flex-col">
       {lista.length === 0 && adicionandoEm !== 'raiz' && (
-        <p className="text-muted text-sm py-3">Nenhum tópico. Adicione manualmente ou importe o conteúdo programático do edital.</p>
+        <p className="text-muted text-sm py-3">
+          Nenhum tópico. Adicione manualmente, importe o conteúdo programático do edital{onImportarTeoria ? ' ou importe os tópicos prontos da Teoria' : ''}.
+        </p>
       )}
       {lista.map(({ topico, nivel, numero }) => {
         if (escondido(topico)) return null
@@ -320,6 +396,11 @@ function ArvoreTopicos({ disciplina, filtro, busca, onAbrir, onImportar }) {
                   {pct(ac.a, ac.t)}% ({ac.t}q)
                 </span>
               )}
+              {topico.teoriaId && (
+                <button onClick={() => navigate(`/estudos/teoria/${topico.teoriaId}`)} className="text-[10px] text-accent hidden sm:inline" title="Ligado à Teoria — abrir o texto">
+                  ❖
+                </button>
+              )}
               <div className="flex gap-1 sm:opacity-0 group-hover:opacity-100 transition">
                 <button onClick={() => navigate(`/estudos/conteudo/${topico.id}`)} className="text-[11px] text-muted hover:text-accent px-1" title="Abrir sala de estudo">
                   estudar
@@ -346,6 +427,7 @@ function ArvoreTopicos({ disciplina, filtro, busca, onAbrir, onImportar }) {
         <div className="flex gap-2 pt-2">
           <Botao tamanho="sm" variante="secundario" onClick={() => setAdicionandoEm('raiz')}>+ Tópico</Botao>
           <Botao tamanho="sm" variante="fantasma" onClick={() => onImportar(null)}>⇣ Importar lista</Botao>
+          {onImportarTeoria && <Botao tamanho="sm" variante="fantasma" onClick={onImportarTeoria}>❖ Importar da Teoria</Botao>}
         </div>
       )}
     </div>
@@ -361,6 +443,9 @@ export default function Edital() {
   const [topicoAberto, setTopicoAberto] = useState(null)
   const [filtro, setFiltro] = useState('todos')
   const [busca, setBusca] = useState('')
+  const [importarTeoria, setImportarTeoria] = useState(null) // disciplina
+  const indiceTeoria = useIndiceTeoria()
+  const nomesTeoria = useMemo(() => (indiceTeoria || []).map((m) => m.nome), [indiceTeoria])
 
   const geral = progressoTopicos(topicos)
   const contagem = (st) => topicos.filter((t) => t.status === st).length
@@ -394,7 +479,7 @@ export default function Edital() {
         <>
           <Card className="p-5 mb-5">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-3">
-              <div className="font-syne text-3xl font-black">{geral.pct}%</div>
+              <div className="font-inter text-3xl font-bold">{geral.pct}%</div>
               <div className="text-sm text-muted">
                 {geral.feitas} de {geral.total} tópicos concluídos · {disciplinas.length} disciplinas
               </div>
@@ -459,6 +544,7 @@ export default function Edital() {
                         busca={busca}
                         onAbrir={(t) => setTopicoAberto(t.id)}
                         onImportar={(parent) => setImportar({ disciplina: d, parent })}
+                        onImportarTeoria={materiasDaTeoria(d.nome, nomesTeoria).length ? () => setImportarTeoria(d) : null}
                       />
                       <div className="flex gap-3 justify-end mt-3 pt-3 border-t border-border">
                         <button className="text-xs text-muted hover:text-text" onClick={() => setModalDisc(d)}>Editar disciplina</button>
@@ -502,6 +588,8 @@ export default function Edital() {
           parent={importar === 'geral' ? null : importar.parent}
         />
       )}
+
+      {importarTeoria && <ModalImportarTeoria disciplina={importarTeoria} onFechar={() => setImportarTeoria(null)} />}
 
       <ModalTopico topico={topicoPorId[topicoAberto]} onFechar={() => setTopicoAberto(null)} />
     </div>

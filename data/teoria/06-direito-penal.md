@@ -3,7 +3,7 @@
 ## Parte geral
 
 ### Princípios e aplicação da lei penal
-questoes: pf-2021-delegado#53
+questoes: pf-2021-delegado#53, prf-2019-policial#106, prf-2019-policial#107, stj-2018-analista-judiciaria#83, stj-2018-analista-judiciaria#87
 
 O Direito Penal é a última ferramenta do Estado (ultima ratio). Seus princípios limitam o poder de punir e aparecem em quase toda prova.
 
@@ -143,7 +143,7 @@ Cogitação → preparação → execução → consumação (→ exaurimento). 
 - Arrependimento posterior: sem violência, reparação até o recebimento da denúncia.
 
 ### Penas, medidas de segurança e extinção da punibilidade
-questoes: pf-2021-delegado#57, pf-2021-delegado#58, pf-2021-delegado#59, pf-2021-delegado#60
+questoes: pf-2021-delegado#57, pf-2021-delegado#58, pf-2021-delegado#59, pf-2021-delegado#60, stj-2018-analista-judiciaria#85, stj-2018-analista-judiciaria#86
 
 #### Espécies de pena
 
@@ -178,7 +178,7 @@ Morte do agente, anistia, graça e indulto, *abolitio criminis*, prescrição, d
 ## Parte especial
 
 ### Crimes contra a pessoa e o patrimônio
-questoes: pf-2021-delegado#53, pf-2021-delegado#54, pf-2021-delegado#55, pf-2021-delegado#56, prf-2021-policial#110
+questoes: pf-2021-delegado#53, pf-2021-delegado#54, pf-2021-delegado#55, pf-2021-delegado#56, prf-2021-policial#110, prf-2019-policial#108, stj-2018-analista-judiciaria#84
 
 #### Destaques contra a pessoa
 
@@ -233,7 +233,7 @@ A fé pública é a confiança coletiva na autenticidade de documentos, moedas e
 - Moeda falsa: sem bagatela e sem arrependimento posterior.
 
 ### Crimes contra a Administração Pública
-questoes: pf-2021-agente#32, pf-2021-delegado#66, pf-2021-delegado#67, pf-2021-delegado#68, pf-2021-delegado#69, pf-2021-delegado#70, prf-2021-policial#102, prf-2021-policial#103
+questoes: pf-2021-agente#32, pf-2021-delegado#66, pf-2021-delegado#67, pf-2021-delegado#68, pf-2021-delegado#69, pf-2021-delegado#70, prf-2021-policial#102, prf-2021-policial#103, prf-2019-policial#101, prf-2019-policial#102
 
 #### Funcionário público para fins penais (art. 327)
 

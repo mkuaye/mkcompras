@@ -14,7 +14,12 @@
  *   parar       (opcional) começo da linha onde a parte objetiva termina (ex.: "Prova Discursiva")
  *   ruido       regex extras de linhas a descartar
  *   textos      { id: { de, ate, paragrafos: [inícios], titulo? } }  textos de apoio recortados do caderno
- *   grupos      [{ disciplina, de, ate, inicio?, comando?, texto?, contextoExtra? }]
+ *   grupos      [{ disciplina, de, ate, inicio?, comando?, texto?, contexto?, contextoExtra?, substituirContexto? }]
+ *               `contexto` substitui o contexto extraído; `contextoExtra` é acrescentado ao fim (figuras transcritas);
+ *               `substituirContexto` = [[de, para]] ajustes pontuais no contexto e no comando
+ *   desifenizar (opcional) junta palavras separadas por sílaba no fim da linha ("passa-|gem"), exceto ênclises
+ *   numeroSozinhoItens  (opcional) itens cujo número fica sozinho na linha (enunciado só com figura)
+ *   textos[id].conteudo (opcional) texto já transcrito, para cadernos que numeram as linhas (ℓ.)
  *               `inicio` = começo da linha onde o enunciado do grupo começa (contexto ou comando)
  *               `comando` = começo do comando ("Considerando...", "Julgue...")
  *               Em múltipla escolha, basta { disciplina, de, ate, texto? }: cada questão tem seu enunciado.
@@ -50,11 +55,21 @@ const linhas = bruto.filter((l) => l && !RUIDO.some((r) => r.test(l)))
 
 /** Junta linhas quebradas pelo PDF e limpa os espaços que o itálico deixa. */
 const quebrasComHifen = []
+// Pronomes que seguem o hífen em ênclise/mesóclise ("pôs-|se", "aperfeiçoá-|la"): nesses casos o hífen fica
+const CLITICOS = /^(se|lhe|lhes|lo|la|los|las|no|na|nos|nas|me|te|vos|o|a|os|as)\b/
 function juntar(ls) {
   let s = ''
   for (const l of ls) {
-    // Linha terminada em hífen: o hífen é mantido (ex.: "desenvolveram-|se"), mas fica anotado para conferência
-    if (s.endsWith('-')) quebrasComHifen.push(`${s.split(' ').at(-1)}${l.split(' ')[0]}`)
+    if (s.endsWith('-')) {
+      // `desifenizar` (cadernos que separam sílabas, como os da Cesgranrio): "passa-|gem" vira "passagem"
+      if (spec.desifenizar && /^[a-zà-ú]/.test(l) && !CLITICOS.test(l)) {
+        quebrasComHifen.push(`${s.split(' ').at(-1)}${l.split(' ')[0]} → juntada`)
+        s = s.slice(0, -1) + l
+        continue
+      }
+      // Sem `desifenizar`, o hífen é mantido (ex.: "desenvolveram-|se"), mas fica anotado para conferência
+      quebrasComHifen.push(`${s.split(' ').at(-1)}${l.split(' ')[0]}`)
+    }
     s += !s ? l : s.endsWith('-') ? l : ` ${l}`
   }
   return s
@@ -120,22 +135,9 @@ function juntarParagrafos(ls) {
   return pars.map((p) => p.replace(/^•\s*/, '- ')).join('\n\n')
 }
 
-// Início de cada item, em ordem
-const inicioItem = {}
-{
-  let pos = 0
-  for (let n = spec.primeiro; n <= spec.ultimo; n++) {
-    // Cebraspe: "12 Texto do item"; FGV: o número fica sozinho na linha (`numeroSozinho`)
-    const re = spec.numeroSozinho ? new RegExp(`^${n}$`) : new RegExp(`^${n}\\s+\\S`)
-    let i = pos
-    while (i < linhas.length && !re.test(linhas[i])) i++
-    if (i >= linhas.length) throw new Error(`item ${n} não encontrado no caderno`)
-    inicioItem[n] = i
-    pos = i + 1
-  }
-}
-
-// Recorte dos textos de apoio
+// Recorte dos textos de apoio (antes da busca pelos itens: linhas numeradas dos textos não são itens)
+// `conteudo` (opcional): texto já transcrito, usado quando o caderno numera as linhas (ℓ.) e o recorte
+// automático perderia essa numeração. `de`/`ate` continuam marcando as linhas do texto no caderno.
 const textos = {}
 const linhasDeTexto = new Set()
 for (const [id, t] of Object.entries(spec.textos || {})) {
@@ -143,6 +145,10 @@ for (const [id, t] of Object.entries(spec.textos || {})) {
   const b = linhas.findIndex((l, i) => i >= a && l.includes(t.ate))
   if (a < 0 || b < 0) throw new Error(`texto ${id}: limites não encontrados`)
   for (let i = a; i <= b; i++) linhasDeTexto.add(i)
+  if (t.conteudo) {
+    textos[id] = `**${t.titulo || `Texto ${id}`}**\n\n${t.conteudo}`
+    continue
+  }
   const pars = []
   let atual = []
   for (let i = a; i <= b; i++) {
@@ -156,6 +162,22 @@ for (const [id, t] of Object.entries(spec.textos || {})) {
   pars.push(juntar(atual))
   if (t.fonte) pars[pars.length - 1] = `*${pars[pars.length - 1]}*`
   textos[id] = `**${t.titulo || `Texto ${id}`}**\n\n${pars.join('\n\n')}`
+}
+
+// Início de cada item, em ordem
+const inicioItem = {}
+{
+  let pos = 0
+  for (let n = spec.primeiro; n <= spec.ultimo; n++) {
+    // Cebraspe: "12 Texto do item"; FGV: o número fica sozinho na linha (`numeroSozinho`)
+    // `numeroSozinhoItens`: itens cujo enunciado é só uma figura (o número fica sozinho na linha)
+    const re = spec.numeroSozinho || spec.numeroSozinhoItens?.includes(n) ? new RegExp(`^${n}$`) : new RegExp(`^${n}\\s+\\S`)
+    let i = pos
+    while (i < linhas.length && (linhasDeTexto.has(i) || !re.test(linhas[i]))) i++
+    if (i >= linhas.length) throw new Error(`item ${n} não encontrado no caderno`)
+    inicioItem[n] = i
+    pos = i + 1
+  }
 }
 
 // Grupos
@@ -174,7 +196,14 @@ spec.grupos.forEach((g, k) => {
   const pre = juntar(linhas.slice(inicioGrupo[k], inicioItem[g.de]).filter((_, j) => !linhasDeTexto.has(inicioGrupo[k] + j)))
   const c = g.comando == null ? pre.length : pre.indexOf(g.comando)
   if (c < 0) throw new Error(`grupo ${g.de}-${g.ate}: comando "${g.comando}" não encontrado em "${pre}"`)
-  const contexto = [pre.slice(0, c).trim(), g.contextoExtra].filter(Boolean).join('\n\n')
+  let contexto = [g.contexto ?? pre.slice(0, c).trim(), g.contextoExtra].filter(Boolean).join('\n\n')
+  let comando = pre.slice(c).trim()
+  // `substituirContexto`: ajustes pontuais no contexto e no comando do grupo (listas, expoentes e espaços partidos pelo PDF)
+  for (const [de, para] of g.substituirContexto || []) {
+    if (!contexto.includes(de) && !comando.includes(de)) throw new Error(`grupo ${g.de}-${g.ate}: trecho "${de}" não encontrado no contexto nem no comando`)
+    contexto = contexto.split(de).join(para)
+    comando = comando.split(de).join(para)
+  }
   const fimGrupo = k + 1 < spec.grupos.length ? inicioGrupo[k + 1] : linhas.length
   const itens = []
   for (let n = g.de; n <= g.ate; n++) {
@@ -212,7 +241,7 @@ spec.grupos.forEach((g, k) => {
     disciplina: g.disciplina,
     ...(g.texto ? { texto: g.texto } : {}),
     ...(contexto ? { contexto } : {}),
-    ...(pre.slice(c).trim() ? { comando: pre.slice(c).trim() } : {}),
+    ...(comando ? { comando } : {}),
     itens,
   })
 })

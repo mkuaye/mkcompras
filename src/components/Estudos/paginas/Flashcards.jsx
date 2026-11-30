@@ -38,7 +38,7 @@ function Estudar() {
       <Card className="p-8 text-center flex flex-col items-center gap-4">
         <SelectDisciplina disciplinas={disciplinas} value={disc} onChange={setDisc} todas="Todas as disciplinas" className="max-w-xs" />
         <div>
-          <div className="font-syne text-4xl font-black">{vencidos.length}</div>
+          <div className="font-inter text-4xl font-bold">{vencidos.length}</div>
           <div className="text-muted text-sm">cartões para revisar hoje · {doFiltro.length} no total</div>
         </div>
         <div className="flex gap-2 flex-wrap justify-center">
@@ -53,7 +53,7 @@ function Estudar() {
   if (!card || pos >= fila.length) {
     return (
       <Card className="p-8 text-center flex flex-col items-center gap-3">
-        <div className="font-syne text-2xl font-black">Sessão concluída 🎉</div>
+        <div className="font-inter text-2xl font-bold">Sessão concluída 🎉</div>
         <div className="text-sm text-muted">
           <span className="text-success font-semibold">{placar.certo} acertos</span> · <span className="text-error font-semibold">{placar.errado} erros</span>
         </div>

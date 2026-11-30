@@ -3,8 +3,11 @@ import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'reac
 import { useConcurso, useEstudosStore, diaKey } from '../store/estudosStore'
 import { useTimer, formatRelogio } from '../components/Estudos/useTimer'
 import { cx } from '../components/Estudos/ui'
-import { sairEstudos, useAcessoEstudos } from '../components/Estudos/acesso'
-import TelaSenha from '../components/Estudos/TelaSenha'
+import { ehMaster, useSessaoEstudos } from '../components/Estudos/acesso'
+import { iniciar, parar, useNuvem } from '../components/Estudos/nuvem'
+import { CarregandoConta, EscolhaDados, FalhaConta, StatusConta } from '../components/Estudos/ContaEstudos'
+import { useFilaErros } from '../components/Estudos/integracao'
+import TelaLogin from '../components/Estudos/TelaLogin'
 import Painel from '../components/Estudos/paginas/Painel'
 import Concursos from '../components/Estudos/paginas/Concursos'
 import Edital from '../components/Estudos/paginas/Edital'
@@ -21,6 +24,7 @@ import Conteudo from '../components/Estudos/paginas/Conteudo'
 import BancoQuestoes from '../components/Estudos/paginas/BancoQuestoes'
 import Teoria from '../components/Estudos/paginas/Teoria'
 import Provas from '../components/Estudos/paginas/Provas'
+import Admin from '../components/Estudos/paginas/Admin'
 
 const SECOES = [
   {
@@ -52,7 +56,7 @@ const SECOES = [
     grupo: 'Desempenho',
     itens: [
       { to: 'questoes', label: 'Questões', icone: '✓', Componente: Questoes },
-      { to: 'provas', label: 'Provas anteriores', icone: '⧉', Componente: Provas },
+      { to: 'provas', label: 'Provas anteriores', icone: '⧉', Componente: Provas, badge: 'erros' },
       { to: 'simulados', label: 'Simulados', icone: '◎', Componente: Simulados },
       { to: 'banco', label: 'Banco de questões', icone: '▥', Componente: BancoQuestoes },
     ],
@@ -66,7 +70,8 @@ const SECOES = [
   },
 ]
 
-const TODAS = SECOES.flatMap((s) => s.itens)
+// Só o usuário master vê a administração
+const SECAO_ADMIN = { grupo: 'Administração', itens: [{ to: 'admin', label: 'Admin · logins', icone: '⚙', Componente: Admin }] }
 
 function SeletorConcurso() {
   const { concursos, concursoAtivoId, setConcursoAtivo } = useEstudosStore()
@@ -120,7 +125,7 @@ function TimerFlutuante() {
     <div className={cx('fixed bottom-4 right-4 z-40 bg-surface border border-border rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3', naSala && 'lg:hidden')}>
       <button onClick={() => navigate('/estudos/cronometro')} className="text-left">
         <div className="text-[10px] text-muted uppercase tracking-widest truncate max-w-[140px]">{d?.nome || 'Estudo'}</div>
-        <div className={cx('font-syne text-xl font-black tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
+        <div className={cx('font-inter text-xl font-bold tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
       </button>
       <button
         onClick={rodando ? timerPausar : timerIniciar}
@@ -134,7 +139,14 @@ function TimerFlutuante() {
 }
 
 export default function EstudosPage() {
-  const liberado = useAcessoEstudos()
+  const sessao = useSessaoEstudos()
+  const usuarioId = sessao?.usuario?.id
+
+  // Com sessão: baixa o progresso da conta e passa a salvar nela; sem sessão: para de sincronizar
+  useEffect(() => {
+    if (usuarioId) iniciar(sessao)
+    else parar()
+  }, [usuarioId])
 
   // Página oculta: fora dos buscadores e com título próprio
   useEffect(() => {
@@ -150,27 +162,46 @@ export default function EstudosPage() {
     }
   }, [])
 
-  return liberado ? <AreaEstudos /> : <TelaSenha />
+  if (!sessao) return <TelaLogin />
+  return <PortaoConta sessao={sessao} />
 }
 
-function AreaEstudos() {
-  const { concursos } = useEstudosStore()
+/** Só mostra a área depois que os dados da conta chegaram (ou, sem conexão, com os deste navegador) */
+function PortaoConta({ sessao }) {
+  const { fase, escolha } = useNuvem()
+  if (escolha) return <EscolhaDados escolha={escolha} />
+  if (fase === 'falhou') return <FalhaConta sessao={sessao} />
+  if (fase !== 'pronto') return <CarregandoConta />
+  return <AreaEstudos sessao={sessao} />
+}
+
+function AreaEstudos({ sessao }) {
+  const { concursos, absorverLegado } = useEstudosStore()
   const { revisoes, flashcards } = useConcurso()
+  const filaErros = useFilaErros()
   const location = useLocation()
+  const master = ehMaster(sessao)
+  const secoes = useMemo(() => (master ? [...SECOES, SECAO_ADMIN] : SECOES), [master])
+  const todas = useMemo(() => secoes.flatMap((s) => s.itens), [secoes])
+
+  // Tentativas de prova e tópicos lidos de versões antigas ficavam fora do store (e do backup)
+  useEffect(() => absorverLegado(), [absorverLegado])
 
   const badges = useMemo(() => {
     const hoje = diaKey()
     return {
       revisoes: revisoes.filter((r) => !r.feita && r.dataPrevista <= hoje).length,
       flashcards: flashcards.filter((f) => (f.proximaRevisao || hoje) <= hoje).length,
+      erros: filaErros.hoje.length,
     }
-  }, [revisoes, flashcards])
+  }, [revisoes, flashcards, filaErros])
 
   const semConcurso = concursos.length === 0
   // Teoria e provas anteriores não dependem de concurso cadastrado
-  const livres = ['/estudos/concursos', '/estudos/dados', '/estudos/teoria', '/estudos/provas']
+  const livres = ['/estudos/concursos', '/estudos/dados', '/estudos/teoria', '/estudos/provas', '/estudos/admin']
   if (semConcurso && !livres.some((p) => location.pathname.startsWith(p))) {
-    return <Navigate to="/estudos/concursos?novo=1" replace />
+    // O master que ainda não estuda cai na administração; os outros vão cadastrar o concurso
+    return <Navigate to={master ? '/estudos/admin' : '/estudos/concursos?novo=1'} replace />
   }
 
   const linkCls = ({ isActive }) =>
@@ -194,24 +225,22 @@ function AreaEstudos() {
       <aside className="md:w-60 flex-shrink-0 flex flex-col gap-4 md:sticky md:top-6 md:self-start">
         {!semConcurso && <SeletorConcurso />}
         {/* Mobile: navegação horizontal */}
-        <nav className="md:hidden flex gap-1 overflow-x-auto pb-1 -mx-1 px-1">{TODAS.map(renderLink)}</nav>
+        <nav className="md:hidden flex gap-1 overflow-x-auto pb-1 -mx-1 px-1">{todas.map(renderLink)}</nav>
         {/* Desktop: navegação agrupada */}
         <nav className="hidden md:flex flex-col gap-4">
-          {SECOES.map((s) => (
+          {secoes.map((s) => (
             <div key={s.grupo}>
               <div className="text-[10px] font-semibold uppercase tracking-widest text-muted px-3 mb-1">{s.grupo}</div>
               <div className="flex flex-col gap-0.5">{s.itens.map(renderLink)}</div>
             </div>
           ))}
         </nav>
-        <button onClick={sairEstudos} className="self-start text-xs text-muted hover:text-text px-3">
-          ⏻ Sair (pedir a senha de novo)
-        </button>
+        <StatusConta sessao={sessao} />
       </aside>
 
       <section className="flex-1 min-w-0">
         <Routes>
-          {TODAS.map(({ to, Componente }) =>
+          {todas.map(({ to, Componente }) =>
             to ? <Route key={to} path={`${to}/*`} element={<Componente />} /> : <Route key="index" index element={<Componente />} />
           )}
           <Route path="*" element={<Navigate to="/estudos" replace />} />

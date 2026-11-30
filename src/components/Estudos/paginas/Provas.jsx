@@ -1,13 +1,20 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { useConcurso, useEstudosStore } from '../../../store/estudosStore'
+import { acharDisciplina, acharTopico } from '../../../store/vinculos'
 import { banco } from '../banco'
+import { notaDeErro, useFilaErros } from '../integracao'
+import { AcoesDoItem } from '../provas/AcoesDoItem'
 import { ApoioDoGrupo, ItemProva } from '../provas/ItemProva'
+import RevisaoErros from '../provas/RevisaoErros'
 import { Abas, Badge, Botao, Card, CardTitulo, PageHeader, Select, Vazio, confirmar, cx } from '../ui'
 import { Carregando } from '../sala/comum'
 import { formatRelogio } from '../useTimer'
 
 const CHAVE_ANDAMENTO = 'mk_prova_andamento'
-const CHAVE_TENTATIVAS = 'mk_provas_tentativas'
+
+/** Só os itens escolhidos (refazer erros) ou todos */
+const filtrarNumeros = (itens, numeros) => (numeros?.length ? itens.filter((it) => numeros.includes(it.numero)) : itens)
 
 const lerLocal = (chave, padrao) => {
   try {
@@ -79,14 +86,33 @@ function Fontes({ prova }) {
 function Lista() {
   const { provas, erro } = useProvas()
   const andamento = lerLocal(CHAVE_ANDAMENTO, null)
-  const tentativas = lerLocal(CHAVE_TENTATIVAS, [])
+  const tentativas = useEstudosStore((s) => s.tentativasProva)
+  const fila = useFilaErros()
+  const { concurso } = useConcurso()
 
   return (
     <div>
       <PageHeader
         titulo="Provas anteriores"
-        descricao="Provas reais de concursos, com o texto do caderno oficial e o gabarito definitivo da banca. Faça como simulado e, no fim, veja a correção comentada de cada item."
+        descricao={`Provas reais de concursos, com o texto do caderno oficial e o gabarito definitivo da banca. Faça como simulado e, no fim, veja a correção comentada de cada item.${concurso ? ` O resultado entra nas questões, estatísticas e simulados de ${concurso.nome}, e os erros vão para a revisão.` : ''}`}
       />
+
+      {(fila.ativos.length > 0 || fila.dominados.length > 0) && (
+        <Link
+          to="/estudos/provas/erros"
+          className="bg-surface border border-border rounded-2xl px-5 py-4 mb-5 flex items-center gap-3 hover:border-accent transition max-w-3xl"
+        >
+          <span className="text-xl">⟲</span>
+          <div className="flex-1 min-w-0">
+            <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Revisão de erros</div>
+            <div className="text-sm">
+              {fila.hoje.length ? <strong className="text-accent">{fila.hoje.length} item(ns) para refazer hoje</strong> : 'Nada para hoje'}
+              <span className="text-muted"> · {fila.ativos.length} na fila · {fila.dominados.length} dominado(s)</span>
+            </div>
+          </div>
+          <span className="text-xs text-accent whitespace-nowrap">{fila.hoje.length ? 'Refazer →' : 'Ver fila →'}</span>
+        </Link>
+      )}
       {erro ? (
         <Card className="p-5 text-sm text-error">{erro}</Card>
       ) : !provas ? (
@@ -99,7 +125,7 @@ function Lista() {
             <Card key={p.id} className="p-5 flex flex-col gap-4">
               <div>
                 <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">{p.banca} · {p.ano}</div>
-                <h2 className="font-syne text-lg font-black leading-tight mt-1">{p.titulo}</h2>
+                <h2 className="font-inter text-lg font-bold leading-tight mt-1">{p.titulo}</h2>
                 <p className="text-xs text-muted mt-1">{p.edital}</p>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -129,12 +155,15 @@ function Lista() {
           {tentativas.map((t) => (
             <Link key={t.id} to={`/estudos/provas/correcao/${t.id}`} className="flex items-center gap-3 py-2.5 border-t border-border first:border-t-0 text-sm hover:text-accent">
               <span className="text-xs text-muted w-32 flex-shrink-0">{dataHora(t.data)}</span>
-              <span className="flex-1 truncate">{t.titulo}{t.disciplinas?.length ? ` · ${t.disciplinas.join(', ')}` : ''}</span>
+              <span className="flex-1 truncate">
+                {t.titulo}
+                {t.numeros?.length ? ' · refazendo erros' : t.disciplinas?.length ? ` · ${t.disciplinas.join(', ')}` : ''}
+              </span>
               <strong>{t.resumo.cebraspe ? `${t.resumo.nota} líq.` : `${t.resumo.nota} acertos`}</strong>
               <span className="text-xs text-muted w-12 text-right">{t.resumo.pct}%</span>
             </Link>
           ))}
-          <p className="text-[11px] text-muted mt-2">As tentativas ficam salvas neste navegador.</p>
+          <p className="text-[11px] text-muted mt-2">As tentativas ficam salvas neste navegador e entram no backup (Configuração › Backup).</p>
         </Card>
       )}
     </div>
@@ -264,11 +293,12 @@ function Resolver() {
   const [erro, setErro] = useState(null)
   const [agora, setAgora] = useState(Date.now())
   const valido = andamento?.provaId === provaId
+  const registrarTentativaProva = useEstudosStore((s) => s.registrarTentativaProva)
 
   useEffect(() => {
     if (!valido) return
     banco('prova', { id: provaId, disciplinas: andamento.disciplinas })
-      .then(({ prova: p }) => setProva(p))
+      .then(({ prova: p }) => setProva({ ...p, itens: filtrarNumeros(p.itens, andamento.numeros) }))
       .catch((e) => setErro(e.message))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provaId, valido])
@@ -289,13 +319,16 @@ function Resolver() {
       id: Date.now().toString(36),
       provaId: prova.id,
       titulo: prova.titulo,
+      banca: prova.banca,
       data: new Date().toISOString(),
       disciplinas: andamento.disciplinas,
+      numeros: andamento.numeros || null,
       respostas: andamento.respostas,
       duracaoMin: Math.round((Date.now() - new Date(andamento.inicio).getTime()) / 60000),
       resumo,
     }
-    gravarLocal(CHAVE_TENTATIVAS, [tentativa, ...lerLocal(CHAVE_TENTATIVAS, [])].slice(0, 50))
+    // Lança questões, simulado, sessão, revisões e fila de erros (ver registrarTentativaProva no store)
+    registrarTentativaProva({ tentativa, prova })
     gravarLocal(CHAVE_ANDAMENTO, null)
     navigate(`/estudos/provas/correcao/${tentativa.id}`, { replace: true })
   }
@@ -328,7 +361,7 @@ function Resolver() {
           <div className="text-xs text-muted">{respondidas} de {prova.itens.length} respondidos</div>
         </div>
         {restante != null && (
-          <div className={cx('font-syne font-black tabular-nums text-lg', restante < 300 && 'text-error')}>{formatRelogio(restante)}</div>
+          <div className={cx('font-inter font-bold tabular-nums text-lg', restante < 300 && 'text-error')}>{formatRelogio(restante)}</div>
         )}
         <Botao variante="secundario" tamanho="sm" onClick={() => navigate('/estudos/provas')}>Pausar</Botao>
         <Botao tamanho="sm" onClick={() => finalizar()}>Finalizar</Botao>
@@ -373,10 +406,48 @@ function Resolver() {
 
 /* ───────────── Correção ───────────── */
 
+/** O que a prova movimentou no resto da plataforma */
+function ResumoIntegracao({ integracao }) {
+  const { concurso } = useConcurso()
+  if (!integracao) return null
+  const doConcurso = integracao.concursoId && integracao.concursoId === concurso?.id
+  const partes = [
+    integracao.questoes > 0 && <Link key="q" to="/estudos/questoes" className="text-accent hover:underline">{integracao.questoes} questões lançadas</Link>,
+    integracao.simuladoId && <Link key="s" to="/estudos/simulados" className="text-accent hover:underline">simulado registrado</Link>,
+    integracao.minutos > 0 && <Link key="m" to="/estudos/estatisticas" className="text-accent hover:underline">{integracao.minutos} min de estudo</Link>,
+    integracao.revisoes > 0 && <Link key="r" to="/estudos/revisoes" className="text-accent hover:underline">{integracao.revisoes} revisão(ões) de tópico para amanhã</Link>,
+    integracao.fila > 0 && <Link key="f" to="/estudos/provas/erros" className="text-accent hover:underline">{integracao.fila} item(ns) na revisão de erros</Link>,
+  ].filter(Boolean)
+  return (
+    <Card className="p-4 mb-4 text-sm flex flex-col gap-1.5">
+      <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Ligado ao seu estudo</div>
+      {integracao.concursoId ? (
+        <p>
+          {doConcurso ? `Em ${concurso.nome}: ` : 'No concurso que estava ativo: '}
+          {partes.length ? partes.reduce((acc, p, i) => [...acc, i ? (i === partes.length - 1 ? ' e ' : ', ') : '', p], []) : 'nada a lançar'}.
+        </p>
+      ) : (
+        <p>
+          {integracao.fila > 0 && <><Link to="/estudos/provas/erros" className="text-accent hover:underline">{integracao.fila} item(ns) na revisão de erros</Link>. </>}
+          Sem concurso cadastrado, a prova não entrou em questões, simulados e estatísticas. <Link to="/estudos/concursos?novo=1" className="text-accent hover:underline">Cadastrar concurso</Link>
+        </p>
+      )}
+      {integracao.foraDoEdital?.length > 0 && (
+        <p className="text-xs text-muted">
+          Fora do edital (só foram para a revisão de erros): {integracao.foraDoEdital.join(', ')}. Para contar essas matérias, adicione-as em <Link to="/estudos/edital" className="text-accent hover:underline">Edital</Link>.
+        </p>
+      )}
+    </Card>
+  )
+}
+
 function Correcao() {
   const { tentativaId } = useParams()
   const navigate = useNavigate()
-  const tentativa = useMemo(() => lerLocal(CHAVE_TENTATIVAS, []).find((t) => t.id === tentativaId), [tentativaId])
+  const tentativa = useEstudosStore((s) => s.tentativasProva.find((t) => t.id === tentativaId))
+  const add = useEstudosStore((s) => s.add)
+  const notasDoConcurso = useEstudosStore((s) => s.notas.filter((n) => n.concursoId === s.concursoAtivoId && n.itemProvaId))
+  const { concurso, disciplinas, topicos } = useConcurso()
   const [prova, setProva] = useState(null)
   const [erro, setErro] = useState(null)
   const [filtro, setFiltro] = useState('erradas')
@@ -384,9 +455,10 @@ function Correcao() {
   useEffect(() => {
     if (!tentativa) return
     banco('prova', { id: tentativa.provaId, disciplinas: tentativa.disciplinas })
-      .then(({ prova: p }) => setProva(p))
+      .then(({ prova: p }) => setProva({ ...p, itens: filtrarNumeros(p.itens, tentativa.numeros) }))
       .catch((e) => setErro(e.message))
-  }, [tentativa])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tentativa?.id])
 
   if (!tentativa) return <Vazio titulo="Tentativa não encontrada" texto="As tentativas ficam salvas só no navegador em que a prova foi feita." acao={<Link to="/estudos/provas"><Botao>Voltar</Botao></Link>} />
   if (erro) return <Card className="p-5 text-sm text-error">{erro}</Card>
@@ -398,29 +470,58 @@ function Correcao() {
     return it.gabarito === 'X' ? 'anuladas' : resp == null ? 'branco' : resp === it.gabarito ? 'certas' : 'erradas'
   }
   const lista = prova.itens.filter((it) => filtro === 'todas' || situacao(it) === filtro)
+  const paraRefazer = prova.itens.filter((it) => ['erradas', 'branco'].includes(situacao(it))).map((it) => it.numero)
+  const erradas = prova.itens.filter((it) => situacao(it) === 'erradas')
+  const jaNoCaderno = new Set(notasDoConcurso.map((n) => n.itemProvaId))
+  const faltamNoCaderno = erradas.filter((it) => !jaNoCaderno.has(it.id))
+
+  const refazerErros = () => {
+    const andamento = lerLocal(CHAVE_ANDAMENTO, null)
+    if (andamento && !confirmar('Há outra prova em andamento. Descartar e refazer os erros desta?')) return
+    gravarLocal(CHAVE_ANDAMENTO, {
+      provaId: prova.id,
+      disciplinas: tentativa.disciplinas || [],
+      numeros: paraRefazer,
+      inicio: new Date().toISOString(),
+      limiteMin: 0,
+      respostas: {},
+    })
+    navigate(`/estudos/provas/${prova.id}/resolver`)
+  }
+
+  const errosParaCaderno = () => {
+    for (const it of faltamNoCaderno) {
+      const d = acharDisciplina(it.disciplina, disciplinas)
+      const t = d ? acharTopico(it, topicos.filter((x) => x.disciplinaId === d.id)) : null
+      add('notas', { ...notaDeErro(it, tentativa.respostas[it.numero], prova), disciplinaId: d?.id || null, topicoId: t?.id || null, fixada: false, atualizadoEm: new Date().toISOString() })
+    }
+  }
 
   return (
     <div className="max-w-3xl">
       <PageHeader
         titulo={`Correção · ${prova.titulo}`}
-        descricao={`${dataHora(tentativa.data)}${tentativa.duracaoMin ? ` · ${tentativa.duracaoMin} min` : ''}${tentativa.disciplinas?.length ? ` · ${tentativa.disciplinas.join(', ')}` : ''}`}
+        descricao={`${dataHora(tentativa.data)}${tentativa.duracaoMin ? ` · ${tentativa.duracaoMin} min` : ''}${tentativa.numeros?.length ? ' · refazendo os erros' : tentativa.disciplinas?.length ? ` · ${tentativa.disciplinas.join(', ')}` : ''}`}
         acoes={
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
             <Botao variante="secundario" onClick={() => navigate('/estudos/provas')}>← Provas</Botao>
+            {paraRefazer.length > 0 && <Botao variante="secundario" onClick={refazerErros}>Refazer só erros e brancos ({paraRefazer.length})</Botao>}
             <Link to={`/estudos/provas/${prova.id}`}><Botao>Refazer</Botao></Link>
           </div>
         }
       />
 
+      <ResumoIntegracao integracao={tentativa.integracao} />
+
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
         <Card className="p-4">
           <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">{r.cebraspe ? 'Nota líquida' : 'Acertos'}</div>
-          <div className="font-syne text-2xl font-black mt-1">{r.nota}<span className="text-sm text-muted font-semibold"> / {r.validos}</span></div>
+          <div className="font-inter text-2xl font-bold mt-1">{r.nota}<span className="text-sm text-muted font-semibold"> / {r.validos}</span></div>
           <div className="text-[11px] text-muted">{r.pct}% de acertos</div>
         </Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Certos</div><div className="font-syne text-2xl font-black mt-1 text-success">{r.certos}</div></Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Errados</div><div className="font-syne text-2xl font-black mt-1 text-error">{r.errados}</div></Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Em branco</div><div className="font-syne text-2xl font-black mt-1">{r.brancos}</div>{r.anulados > 0 && <div className="text-[11px] text-muted">{r.anulados} anulados</div>}</Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Certos</div><div className="font-inter text-2xl font-bold mt-1 text-success">{r.certos}</div></Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Errados</div><div className="font-inter text-2xl font-bold mt-1 text-error">{r.errados}</div></Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Em branco</div><div className="font-inter text-2xl font-bold mt-1">{r.brancos}</div>{r.anulados > 0 && <div className="text-[11px] text-muted">{r.anulados} anulados</div>}</Card>
       </div>
 
       <Card className="p-5 mb-5">
@@ -453,6 +554,16 @@ function Correcao() {
           { id: 'todas', label: 'Todas', contador: prova.itens.length },
         ]}
       />
+      {filtro === 'erradas' && concurso && erradas.length > 0 && (
+        <div className="flex items-center gap-3 flex-wrap mb-3 text-xs text-muted">
+          {faltamNoCaderno.length ? (
+            <Botao tamanho="sm" variante="secundario" onClick={errosParaCaderno}>✎ Mandar os {faltamNoCaderno.length} erros para o caderno</Botao>
+          ) : (
+            <span>✓ Todos os erros já estão no caderno de erros.</span>
+          )}
+          <span>Os erros já estão na <Link to="/estudos/provas/erros" className="text-accent hover:underline">revisão de erros</Link>.</span>
+        </div>
+      )}
       {lista.length === 0 ? (
         <p className="text-sm text-muted">Nenhum item neste filtro.</p>
       ) : (
@@ -461,7 +572,12 @@ function Correcao() {
             prova={prova}
             itens={lista}
             recolherTextos
-            render={(it) => <ItemProva item={it} resposta={tentativa.respostas[it.numero] ?? null} revelado />}
+            render={(it) => (
+              <div className="flex flex-col gap-2">
+                <ItemProva item={it} resposta={tentativa.respostas[it.numero] ?? null} revelado />
+                <AcoesDoItem item={it} prova={prova} resposta={tentativa.respostas[it.numero] ?? null} className="ml-12" />
+              </div>
+            )}
           />
         </Card>
       )}
@@ -474,6 +590,7 @@ export default function Provas() {
   return (
     <Routes>
       <Route index element={<Lista />} />
+      <Route path="erros" element={<RevisaoErros />} />
       <Route path="correcao/:tentativaId" element={<Correcao />} />
       <Route path=":provaId/resolver" element={<Resolver />} />
       <Route path=":provaId" element={<Configurar />} />

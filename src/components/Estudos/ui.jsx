@@ -14,7 +14,7 @@ export function Card({ className, children, ...rest }) {
 export function CardTitulo({ children, acao }) {
   return (
     <div className="flex items-center justify-between gap-3 mb-4">
-      <h2 className="font-syne text-xs font-bold uppercase tracking-widest text-muted">{children}</h2>
+      <h2 className="font-inter text-xs font-bold uppercase tracking-widest text-muted">{children}</h2>
       {acao}
     </div>
   )
@@ -24,7 +24,7 @@ export function PageHeader({ titulo, descricao, acoes }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <h1 className="font-syne text-2xl font-black leading-tight">{titulo}</h1>
+        <h1 className="font-inter text-2xl font-bold leading-tight">{titulo}</h1>
         {descricao && <p className="text-muted text-sm mt-1 max-w-2xl">{descricao}</p>}
       </div>
       {acoes && <div className="flex gap-2 flex-wrap">{acoes}</div>}
@@ -119,7 +119,7 @@ export function Modal({ aberto, onFechar, titulo, children, largura = 'max-w-lg'
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-black/60 overflow-y-auto" onMouseDown={onFechar}>
       <div className={cx('w-full bg-surface border border-border rounded-2xl p-6 my-8', largura)} onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-5">
-          <h3 className="font-syne text-lg font-bold">{titulo}</h3>
+          <h3 className="font-inter text-lg font-bold">{titulo}</h3>
           <button onClick={onFechar} className="text-muted hover:text-text text-lg leading-none" aria-label="Fechar">
             ✕
           </button>
@@ -133,7 +133,7 @@ export function Modal({ aberto, onFechar, titulo, children, largura = 'max-w-lg'
 export function Vazio({ titulo, texto, acao }) {
   return (
     <Card className="p-10 text-center">
-      <p className="font-syne text-lg font-bold">{titulo}</p>
+      <p className="font-inter text-lg font-bold">{titulo}</p>
       {texto && <p className="text-muted text-sm mt-2 max-w-md mx-auto">{texto}</p>}
       {acao && <div className="mt-5 flex justify-center">{acao}</div>}
     </Card>
@@ -163,7 +163,7 @@ export function Stat({ titulo, valor, sub, children }) {
   return (
     <Card className="p-5">
       <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">{titulo}</div>
-      <div className="font-syne text-2xl font-black mt-1.5">{valor}</div>
+      <div className="font-inter text-2xl font-bold mt-1.5">{valor}</div>
       {sub && <div className="text-muted text-xs mt-1">{sub}</div>}
       {children && <div className="mt-3">{children}</div>}
     </Card>
@@ -180,6 +180,7 @@ export function Abas({ abas, valor, onChange }) {
       {abas.map((a) => (
         <button
           key={a.id}
+          type="button"
           onClick={() => onChange(a.id)}
           className={cx(
             'text-xs font-semibold px-3 py-1.5 rounded-full border transition',

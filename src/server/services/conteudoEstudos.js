@@ -186,17 +186,33 @@ export async function indiceTeoria(query) {
   return { disciplinas };
 }
 
-/** Itens de prova pelo id ("prova#numero"), com o cabeçalho e o texto de apoio de cada prova */
-async function itensComProva(query, ids) {
+/** Tópicos de teoria que citam cada item: { "prova#numero": [{ id, titulo, disciplina }] } */
+async function teoriaDosItens(query, ids) {
+  if (!ids.length) return {};
+  const linhas = await query(
+    `select t.id, t.titulo, t.disciplina, q.item
+     from teoria_topicos t cross join lateral jsonb_array_elements_text(t.questoes) as q(item)
+     where q.item = any($1::text[])
+     order by t.disciplina_ordem, t.ordem`,
+    [ids]
+  );
+  const mapa = {};
+  for (const l of linhas) (mapa[l.item] ||= []).push({ id: l.id, titulo: l.titulo, disciplina: l.disciplina });
+  return mapa;
+}
+
+/** Itens de prova pelo id ("prova#numero"), com o cabeçalho, o texto de apoio e a teoria de cada um */
+export async function itensComProva(query, ids) {
   if (!ids.length) return [];
   const itens = await query(`select id, prova_id, dados from provas_itens where id = any($1::text[])`, [ids]);
   const provas = await query(`select id, dados from provas where id = any($1::text[])`, [[...new Set(itens.map((i) => i.prova_id))]]);
+  const teoria = await teoriaDosItens(query, ids);
   const porId = Object.fromEntries(provas.map((p) => [p.id, p.dados]));
   const porItem = Object.fromEntries(
     itens.map((i) => {
       const prova = porId[i.prova_id] || {};
       const { textos = {}, ...meta } = prova;
-      return [i.id, { ...i.dados, prova: meta, textoApoio: i.dados.texto ? textos[i.dados.texto] || null : null }];
+      return [i.id, { ...i.dados, prova: meta, textoApoio: i.dados.texto ? textos[i.dados.texto] || null : null, teoria: teoria[i.id] || [] }];
     })
   );
   return ids.map((id) => porItem[id]).filter(Boolean);
@@ -244,5 +260,6 @@ export async function provaCompleta(query, id, disciplinas = []) {
     `select dados from provas_itens where prova_id = $1 ${filtro ? 'and disciplina = any($2::text[])' : ''} order by numero`,
     filtro ? [p.id, disciplinas.map(String)] : [p.id]
   );
-  return { ...p.dados, itens: itens.map((i) => i.dados) };
+  const teoria = await teoriaDosItens(query, itens.map((i) => i.dados.id));
+  return { ...p.dados, itens: itens.map((i) => ({ ...i.dados, teoria: teoria[i.dados.id] || [] })) };
 }

@@ -11,8 +11,8 @@ const tag = (Tag, classe) => {
 }
 
 const componentes = {
-  h1: tag('h2', 'font-syne text-2xl font-black mt-8 mb-3 first:mt-0'),
-  h2: tag('h2', 'font-syne text-xl font-black mt-8 mb-3 pb-2 border-b border-border first:mt-0'),
+  h1: tag('h2', 'font-inter text-2xl font-bold mt-8 mb-3 first:mt-0'),
+  h2: tag('h2', 'font-inter text-xl font-bold mt-8 mb-3 pb-2 border-b border-border first:mt-0'),
   h3: tag('h3', 'font-bold text-base mt-6 mb-2 text-accent'),
   h4: tag('h4', 'font-semibold mt-4 mb-1.5'),
   p: tag('p', 'my-3'),

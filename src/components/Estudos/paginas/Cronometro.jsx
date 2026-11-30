@@ -21,10 +21,19 @@ function bip() {
   }
 }
 
+/** Revisão vencida (até hoje) que esta sessão cumpre: a do tópico ou, sem tópico, uma da disciplina inteira */
+const revisaoDaSessao = (revisoes, timer) => {
+  const hoje = diaKey()
+  return revisoes
+    .filter((r) => !r.feita && r.dataPrevista <= hoje && r.disciplinaId === timer.disciplinaId && (r.topicoId || '') === (timer.topicoId || ''))
+    .sort((a, b) => a.dataPrevista.localeCompare(b.dataPrevista))[0]
+}
+
 export function ModalFinalizar({ minutos, onFechar }) {
-  const { timer, timerZerar, add, setStatusTopico } = useEstudosStore()
-  const { topicoPorId } = useConcurso()
-  const [f, setF] = useState({ minutos, obs: '', total: '', acertos: '', concluir: false })
+  const { timer, timerZerar, add, update, setStatusTopico, iniciarTopico } = useEstudosStore()
+  const { topicoPorId, revisoes } = useConcurso()
+  const revisao = revisaoDaSessao(revisoes, timer)
+  const [f, setF] = useState({ minutos, obs: '', total: '', acertos: '', concluir: false, darBaixa: true })
   const topico = topicoPorId[timer.topicoId]
 
   const salvar = () => {
@@ -37,6 +46,9 @@ export function ModalFinalizar({ minutos, onFechar }) {
     if (t > 0 && a >= 0 && a <= t) {
       add('questoes', { disciplinaId: timer.disciplinaId, topicoId: timer.topicoId || null, total: t, acertos: a, data: new Date().toISOString(), fonte: 'Sessão de estudo' })
     }
+    if (revisao && f.darBaixa) update('revisoes', revisao.id, { feita: true, feitaEm: new Date().toISOString() })
+    // Estudar um tópico ainda não iniciado o põe em "estudando"
+    if (topico && min > 0) iniciarTopico(topico.id)
     if (f.concluir && topico) setStatusTopico(topico.id, 'concluido')
     timerZerar()
     onFechar()
@@ -59,6 +71,12 @@ export function ModalFinalizar({ minutos, onFechar }) {
         <Campo label="Observação">
           <Textarea rows={2} value={f.obs} onChange={(e) => setF({ ...f, obs: e.target.value })} placeholder="O que estudou, onde parou, dúvidas…" />
         </Campo>
+        {revisao && (
+          <label className="flex items-center gap-2 text-sm cursor-pointer">
+            <input type="checkbox" checked={f.darBaixa} onChange={(e) => setF({ ...f, darBaixa: e.target.checked })} className="w-4 h-4 accent-[var(--accent)]" />
+            Dar a revisão {revisao.dataPrevista < diaKey() ? 'atrasada' : 'de hoje'} {topico ? 'deste tópico' : 'desta disciplina'} como feita
+          </label>
+        )}
         {topico && topico.status !== 'concluido' && (
           <label className="flex items-center gap-2 text-sm cursor-pointer">
             <input type="checkbox" checked={f.concluir} onChange={(e) => setF({ ...f, concluir: e.target.checked })} className="w-4 h-4 accent-[var(--accent)]" />
@@ -209,7 +227,7 @@ export default function Cronometro() {
                 {d?.nome}
                 {topicoPorId[timer.topicoId] && <span>· {topicoPorId[timer.topicoId].nome}</span>}
               </div>
-              <div className={cx('font-syne text-6xl sm:text-7xl font-black tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
+              <div className={cx('font-inter text-6xl sm:text-7xl font-bold tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
               <div className="text-muted text-xs mt-3">
                 {atingiuMeta ? 'Meta atingida! Registre a sessão e faça uma pausa.' : restante !== null ? `Faltam ${formatRelogio(restante)}` : 'Modo livre'}
               </div>

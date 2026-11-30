@@ -3,7 +3,7 @@
 ## Teoria geral
 
 ### Conceito, características e gerações
-questoes: prf-2021-policial#119
+questoes: prf-2021-policial#119, prf-2019-policial#116, prf-2019-policial#118, trt10-2024-analista-judiciaria#37, trt10-2024-analista-judiciaria#38
 
 Direitos humanos são os direitos essenciais à vida digna, reconhecidos no plano **internacional**. Quando positivados na Constituição, a doutrina os chama de **direitos fundamentais**.
 
@@ -37,7 +37,7 @@ Aprovada pela Assembleia Geral da ONU como **resolução** (por isso, formalment
 - DUDH: resolução da ONU de 1948, centrada na dignidade humana.
 
 ### Tratados de direitos humanos no Brasil
-questoes: prf-2021-policial#120, pf-2021-delegado#28
+questoes: prf-2021-policial#120, pf-2021-delegado#28, prf-2019-policial#119, prf-2019-policial#120, trt10-2024-analista-judiciaria#36, trt10-2024-analista-judiciaria#39, trt10-2024-analista-judiciaria#40
 
 #### Hierarquia (art. 5º, §§2º e 3º, da CF; STF, RE 466.343)
 
@@ -66,7 +66,7 @@ Celebração pelo Presidente (art. 84, VIII) → aprovação pelo Congresso por 
 ## Sistemas de proteção e jurisprudência
 
 ### Sistema interamericano e Convenção Americana
-questoes: prf-2021-policial#116
+questoes: prf-2021-policial#116, prf-2019-policial#117
 
 #### Convenção Americana sobre Direitos Humanos (Pacto de São José, 1969)
 
@@ -113,7 +113,7 @@ Provas policiais cobram decisões que afetam diretamente a atuação nas ruas.
 - Algemas: excepcionais e justificadas por escrito.
 
 ### Tráfico de pessoas: Convenção e Protocolo de Palermo
-questoes: pf-2021-delegado#44, pf-2021-delegado#45, pf-2021-delegado#46
+questoes: pf-2021-delegado#44, pf-2021-delegado#45, pf-2021-delegado#46, prf-2019-policial#108, prf-2019-policial#112, prf-2019-policial#114
 
 #### Convenção de Palermo (crime organizado transnacional)
 

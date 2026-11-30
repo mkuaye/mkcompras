@@ -1,14 +1,33 @@
 import { buscar, contar, estatisticas, getDb, porIds, sortear } from '../services/bancoQuestoes.js';
-import { indiceTeoria, listarProvas, provaCompleta, topicoTeoria } from '../services/conteudoEstudos.js';
-import { entrar, exigirAcesso, ErroAcesso } from '../services/acessoEstudos.js';
+import { indiceTeoria, itensComProva, listarProvas, provaCompleta, topicoTeoria } from '../services/conteudoEstudos.js';
+import * as contas from '../services/acessoEstudos.js';
+import { ErroAcesso, exigirAcesso, exigirMaster } from '../services/acessoEstudos.js';
+import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstudos.js';
 
 /**
- * Conteúdo do módulo de Estudos (somente leitura, protegido por senha).
+ * Módulo de Estudos: logins, progresso de cada usuário, admin do master e o conteúdo (somente leitura).
  * Questões de data/questoes/, teoria de data/teoria/ e provas anteriores de data/provas/.
  *
  * POST /api/estudos-banco { acao, ...dados }
- *  entrar { senha }     confere a senha e devolve { token, expira } (única ação sem token)
+ * Sem token:
+ *  situacao                                     { precisaConfigurar } (true enquanto não houver nenhum login)
+ *  configurar-master { nome, email, senha, codigo }   cria o master (uma única vez) e devolve { token, expira, usuario }
+ *  entrar { email, senha }                      devolve { token, expira, usuario }
+ * Só o master:
+ *  admin-visao          todos os logins com o resumo do progresso de cada um
+ *  admin-progresso      { id } → detalhe do progresso de um login
+ *  admin-criar          { nome, email, senha }
+ *  admin-atualizar      { id, nome?, email?, senha?, ativo? }
+ *  admin-excluir        { id }
  * As demais exigem Authorization: Bearer <token>:
+ *  eu                   dados da conta
+ *  trocar-senha         { atual, nova } → token novo (as sessões em outros aparelhos caem)
+ *  progresso-versao     só a versão salva (para saber se outro aparelho salvou)
+ *  progresso-baixar     { dados, versao, atualizadoEm }
+ *  progresso-salvar     { dados, versaoBase } → { versao } ou { conflito, dados, versao }
+ *  arquivo-salvar       texto de uma aula/material { id, conteudo }
+ *  arquivos-ler         { ids } → { arquivos: { id: texto } }
+ *  arquivos-apagar      { ids } ou { todos: true }
  *  contar | buscar      questões de um tópico
  *  simulado             sorteio por disciplina para montar um simulado
  *  porIds               questões pelo id (correção de simulados)
@@ -17,6 +36,7 @@ import { entrar, exigirAcesso, ErroAcesso } from '../services/acessoEstudos.js';
  *  teoria-topico        texto de um tópico, com as questões de prova ligadas a ele
  *  provas               provas anteriores disponíveis
  *  prova                itens de uma prova (todas as matérias ou as escolhidas)
+ *  prova-itens          itens avulsos pelo id ("prova#numero"), para a revisão de erros
  */
 
 const idsValidos = (v) => (Array.isArray(v) ? v.slice(0, 5000) : []);
@@ -30,6 +50,49 @@ const criteriosTopico = (b) => {
     estilo: b.estilo,
     excluir: idsValidos(b.excluir),
   };
+};
+
+// Sem token
+const acoesPublicas = {
+  situacao: (q) => contas.situacao(q),
+  'configurar-master': (q, b) => contas.configurarMaster(q, b),
+  entrar: (q, b) => contas.entrar(q, b),
+};
+
+// Só o master: recebem (query, master, corpo)
+const acoesAdmin = {
+  async 'admin-visao'(q) {
+    const logins = await contas.listarLogins(q);
+    const progressos = await q(`select usuario_id, dados from estudos_progresso`);
+    const dadosDe = Object.fromEntries(progressos.map((p) => [p.usuario_id, typeof p.dados === 'string' ? JSON.parse(p.dados) : p.dados]));
+    const hoje = diaDe(new Date().toISOString());
+    return {
+      hoje,
+      usuarios: logins.map((u) => ({ ...u, resumo: dadosDe[u.id] ? resumoProgresso(dadosDe[u.id], hoje) : null })),
+    };
+  },
+  async 'admin-progresso'(q, _m, b) {
+    const id = Number(b.id);
+    const [login] = (await contas.listarLogins(q)).filter((u) => u.id === id);
+    if (!login) throw new ErroUso('Login não encontrado.');
+    const { dados } = await contas.baixarProgresso(q, id);
+    return { usuario: login, hoje: diaDe(new Date().toISOString()), detalhe: dados ? detalheProgresso(dados) : null };
+  },
+  'admin-criar': (q, m, b) => contas.criarLogin(q, m, b),
+  'admin-atualizar': (q, m, b) => contas.atualizarLogin(q, m, b),
+  'admin-excluir': (q, m, b) => contas.excluirLogin(q, m, b),
+};
+
+// Ações da conta: recebem (query, usuarioId, corpo)
+const acoesConta = {
+  eu: (q, u) => contas.eu(q, u),
+  'trocar-senha': (q, u, b) => contas.trocarSenha(q, u, b),
+  'progresso-versao': (q, u) => contas.versaoProgresso(q, u),
+  'progresso-baixar': (q, u) => contas.baixarProgresso(q, u),
+  'progresso-salvar': (q, u, b) => contas.salvarProgresso(q, u, b),
+  'arquivo-salvar': (q, u, b) => contas.salvarArquivo(q, u, b),
+  'arquivos-ler': (q, u, b) => contas.lerArquivos(q, u, b),
+  'arquivos-apagar': (q, u, b) => (b.todos === true ? contas.apagarTodosArquivos(q, u) : contas.apagarArquivos(q, u, b)),
 };
 
 const acoes = {
@@ -85,6 +148,11 @@ const acoes = {
     if (!prova) throw new ErroUso('Prova não encontrada.');
     return { prova };
   },
+
+  async 'prova-itens'(b) {
+    const ids = idsValidos(b.ids).map(String).slice(0, 300);
+    return { itens: await itensComProva(await getDb(), ids) };
+  },
 };
 
 class ErroUso extends Error {}
@@ -96,16 +164,30 @@ export default async function estudosBancoHandler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   try {
-    if (corpo.acao === 'entrar') return res.status(200).json(await entrar(corpo.senha));
+    if (Object.hasOwn(acoesPublicas, corpo.acao)) return res.status(200).json(await acoesPublicas[corpo.acao](await getDb(), corpo));
+
+    if (Object.hasOwn(acoesConta, corpo.acao)) {
+      const query = await getDb();
+      const usuario = await exigirAcesso(query, req);
+      return res.status(200).json(await acoesConta[corpo.acao](query, usuario.id, corpo));
+    }
+
+    if (Object.hasOwn(acoesAdmin, corpo.acao)) {
+      const query = await getDb();
+      const usuario = await exigirAcesso(query, req);
+      exigirMaster(usuario);
+      return res.status(200).json(await acoesAdmin[corpo.acao](query, usuario, corpo));
+    }
 
     const acao = Object.hasOwn(acoes, corpo.acao) ? acoes[corpo.acao] : null;
     if (!acao) return res.status(400).json({ error: 'Ação inválida.' });
-    exigirAcesso(req);
+    await exigirAcesso(await getDb(), req);
     return res.status(200).json(await acao(corpo));
   } catch (err) {
     if (err instanceof ErroAcesso) return res.status(err.status).json({ error: err.message });
     if (err instanceof ErroUso) return res.status(400).json({ error: err.message });
+    // O detalhe (que pode citar o banco ou o servidor) fica só no log
     console.error('estudos-banco:', err);
-    return res.status(500).json({ error: `Banco de questões indisponível: ${err.message}` });
+    return res.status(500).json({ error: 'Banco de questões indisponível no momento. Tente de novo em instantes.' });
   }
 }

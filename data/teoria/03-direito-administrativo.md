@@ -3,7 +3,7 @@
 ## Fundamentos
 
 ### Princípios da Administração Pública
-questoes: prf-2021-policial#90, rfb-2022-auditor-p2#3
+questoes: prf-2021-policial#90, rfb-2022-auditor-p2#3, trt10-2024-analista-judiciaria#34, stj-2018-analista-judiciaria#45
 
 Os princípios orientam toda a atuação administrativa. Os **expressos** no art. 37 da Constituição formam o **LIMPE**; outros vêm da lei (Lei 9.784/1999) ou da doutrina e da jurisprudência.
 
@@ -31,7 +31,7 @@ Os princípios orientam toda a atuação administrativa. Os **expressos** no art
 - Autotutela: anular o ilegal, revogar o inconveniente.
 
 ### Organização administrativa
-questoes: prf-2021-policial#87, rfb-2022-analista-p2#18
+questoes: prf-2021-policial#87, rfb-2022-analista-p2#18, inss-2022-tecnico#31, inss-2022-tecnico#34, trt10-2024-analista-judiciaria#31, trt10-2024-analista-judiciaria#32, trt10-2024-analista-judiciaria#35, stj-2018-analista-judiciaria#42, stj-2018-analista-judiciaria#43, stj-2018-analista-judiciaria#44
 
 #### Centralização, descentralização e desconcentração
 
@@ -71,7 +71,7 @@ questoes: prf-2021-policial#87, rfb-2022-analista-p2#18
 ## Poderes e atos administrativos
 
 ### Poderes administrativos
-questoes: pf-2021-agente#26, prf-2021-policial#89, rfb-2022-auditor-p2#7
+questoes: pf-2021-agente#26, prf-2021-policial#89, rfb-2022-auditor-p2#7, inss-2022-tecnico#32, prf-2019-policial#93, prf-2019-policial#94
 
 Os poderes são **instrumentos** para a Administração cumprir o interesse público. São também **deveres** (poder-dever): o agente não pode deixar de exercê-los.
 
@@ -108,6 +108,7 @@ Ciclo de polícia: ordem, consentimento, fiscalização e sanção. Segundo o ST
 - Abuso de poder = excesso (competência) ou desvio (finalidade).
 
 ### Atos administrativos
+questoes: inss-2022-tecnico#36, prf-2019-policial#92, trt10-2024-analista-judiciaria#28, trt10-2024-analista-judiciaria#33
 
 Ato administrativo é a manifestação unilateral de vontade da Administração, sob regime de direito público, que produz efeitos jurídicos.
 
@@ -153,7 +154,7 @@ Se a Administração declara o motivo do ato, ele fica **vinculado** a esse moti
 ## Agentes públicos
 
 ### Lei 8.112/1990: provimento, deveres e proibições
-questoes: pf-2021-delegado#13, pf-2021-delegado#14, rfb-2022-analista-p2#15
+questoes: pf-2021-delegado#13, pf-2021-delegado#14, rfb-2022-analista-p2#15, inss-2022-tecnico#35, trt10-2024-analista-judiciaria#26, trt10-2024-analista-judiciaria#27
 
 A Lei 8.112/1990 é o regime jurídico dos servidores públicos civis da União, das autarquias e das fundações públicas federais.
 
@@ -185,7 +186,7 @@ Nomeação, promoção, readaptação, reversão, aproveitamento, reintegração
 - Ordem manifestamente ilegal não deve ser cumprida.
 
 ### Regime disciplinar e processo administrativo disciplinar
-questoes: pf-2021-agente#25, prf-2021-policial#45, rfb-2022-auditor-p2#1, rfb-2022-analista-p2#22
+questoes: pf-2021-agente#25, prf-2021-policial#45, rfb-2022-auditor-p2#1, rfb-2022-analista-p2#22, prf-2019-policial#91, stj-2018-analista-judiciaria#41
 
 #### Penalidades (art. 127)
 
@@ -232,7 +233,7 @@ As responsabilidades civil, penal e administrativa são independentes. A absolvi
 ## Controle e responsabilidade
 
 ### Controle da Administração Pública
-questoes: pf-2021-agente#27, pf-2021-delegado#6, pf-2021-delegado#7, pf-2021-delegado#8, pf-2021-delegado#9, prf-2021-policial#86, rfb-2022-analista-p2#16
+questoes: pf-2021-agente#27, pf-2021-delegado#6, pf-2021-delegado#7, pf-2021-delegado#8, pf-2021-delegado#9, prf-2021-policial#86, rfb-2022-analista-p2#16, trt10-2024-analista-judiciaria#29, trt10-2024-analista-judiciaria#30
 
 Controle é o conjunto de mecanismos que fiscalizam e revisam a atividade administrativa.
 
@@ -264,7 +265,7 @@ O Judiciário controla a **legalidade** (incluindo razoabilidade e proporcionali
 - Contas do Presidente: parecer do TCU e julgamento pelo Congresso.
 
 ### Responsabilidade civil do Estado
-questoes: pf-2021-delegado#4, pf-2021-delegado#5, pf-2021-delegado#32, rfb-2022-analista-p2#21
+questoes: pf-2021-delegado#4, pf-2021-delegado#5, pf-2021-delegado#32, rfb-2022-analista-p2#21, inss-2022-tecnico#39, prf-2019-policial#95
 
 #### Regra (art. 37, §6º, da CF)
 
@@ -292,7 +293,7 @@ Para a doutrina majoritária e o STJ, na omissão genérica aplica-se a responsa
 ## Leis administrativas
 
 ### Licitações e contratos (Lei 14.133/2021)
-questoes: prf-2021-policial#88, rfb-2022-auditor-p2#5, rfb-2022-auditor-p2#8, rfb-2022-analista-p2#17, rfb-2022-analista-p2#20, rfb-2022-analista-p2#25, rfb-2022-auditor-p2#6, rfb-2022-analista-p2#24
+questoes: prf-2021-policial#88, rfb-2022-auditor-p2#5, rfb-2022-auditor-p2#8, rfb-2022-analista-p2#17, rfb-2022-analista-p2#20, rfb-2022-analista-p2#25, rfb-2022-auditor-p2#6, rfb-2022-analista-p2#24, inss-2022-tecnico#37, stj-2018-analista-judiciaria#46, stj-2018-analista-judiciaria#47
 
 A Lei 14.133/2021 é a nova Lei de Licitações e Contratos e substituiu as Leis 8.666/1993, 10.520/2002 (pregão) e 12.462/2011 (RDC).
 
@@ -328,7 +329,7 @@ Além do LIMPE: interesse público, probidade administrativa, igualdade, planeja
 - Inexigibilidade: competição inviável; dispensa: competição viável, mas a lei libera.
 
 ### Improbidade administrativa (Lei 8.429/1992)
-questoes: pf-2021-delegado#1, pf-2021-delegado#2, pf-2021-delegado#3, rfb-2022-auditor-p2#2, rfb-2022-analista-p2#19
+questoes: pf-2021-delegado#1, pf-2021-delegado#2, pf-2021-delegado#3, rfb-2022-auditor-p2#2, rfb-2022-analista-p2#19, inss-2022-tecnico#40, stj-2018-analista-judiciaria#26, stj-2018-analista-judiciaria#29, stj-2018-analista-judiciaria#30, stj-2018-analista-judiciaria#49
 
 A Lei 8.429/1992 foi profundamente alterada pela **Lei 14.230/2021**.
 
@@ -358,7 +359,7 @@ Os atos de improbidade importam **suspensão dos direitos políticos, perda da f
 - Prescrição de 8 anos; ressarcimento por ato doloso é imprescritível.
 
 ### Processo administrativo federal (Lei 9.784/1999)
-questoes: pf-2021-delegado#10, pf-2021-delegado#11, pf-2021-delegado#12, rfb-2022-analista-p2#26
+questoes: pf-2021-delegado#10, pf-2021-delegado#11, pf-2021-delegado#12, rfb-2022-analista-p2#26, inss-2022-tecnico#38, stj-2018-analista-judiciaria#50
 
 A Lei 9.784/1999 rege o processo administrativo na Administração Pública federal e se aplica subsidiariamente aos processos com lei própria.
 

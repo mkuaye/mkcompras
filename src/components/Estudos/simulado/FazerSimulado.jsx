@@ -184,7 +184,7 @@ function Prova({ prova, setProva, onFinalizar }) {
           <div className="font-semibold truncate">{prova.nome}</div>
           <div className="text-xs text-muted">{respondidas} de {questoes.length} respondidas</div>
         </div>
-        <div className={cx('font-syne text-2xl font-black tabular-nums', restante !== null && restante < 300 && 'text-error')}>
+        <div className={cx('font-inter text-2xl font-bold tabular-nums', restante !== null && restante < 300 && 'text-error')}>
           {formatRelogio(restante ?? decorrido)}
         </div>
         <Botao
@@ -348,10 +348,10 @@ export function CorrecaoSimulado({ simulado, questoesIniciais }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Aproveitamento</div><div className="font-syne text-2xl font-black mt-1" style={{ color: corDesempenho(nota.pct) }}>{nota.pct}%</div>{simulado.modo === 'cebraspe' && <div className="text-[11px] text-muted">líquido {nota.liquido}</div>}</Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Acertos</div><div className="font-syne text-2xl font-black mt-1 text-success">{nota.acertos}</div></Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Erros</div><div className="font-syne text-2xl font-black mt-1 text-error">{nota.erros}</div></Card>
-        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Em branco</div><div className="font-syne text-2xl font-black mt-1">{nota.brancos}</div></Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Aproveitamento</div><div className="font-inter text-2xl font-bold mt-1" style={{ color: corDesempenho(nota.pct) }}>{nota.pct}%</div>{simulado.modo === 'cebraspe' && <div className="text-[11px] text-muted">líquido {nota.liquido}</div>}</Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Acertos</div><div className="font-inter text-2xl font-bold mt-1 text-success">{nota.acertos}</div></Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Erros</div><div className="font-inter text-2xl font-bold mt-1 text-error">{nota.erros}</div></Card>
+        <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Em branco</div><div className="font-inter text-2xl font-bold mt-1">{nota.brancos}</div></Card>
       </div>
 
       <Card className="p-5 flex flex-col gap-2">
@@ -401,7 +401,7 @@ export function CorrecaoSimulado({ simulado, questoesIniciais }) {
 
 export default function FazerSimulado({ onSair }) {
   const { concurso, disciplinas } = useConcurso()
-  const { add } = useEstudosStore()
+  const registrarSimulado = useEstudosStore((s) => s.registrarSimulado)
   const [prova, setProvaEstado] = useState(() => {
     const salva = lerAndamento()
     return salva && salva.concursoId === concurso?.id ? salva : null
@@ -432,35 +432,33 @@ export default function FazerSimulado({ onSair }) {
           }
         })
         .filter((r) => r.total > 0)
-      const agora = new Date().toISOString()
-      const simulado = add('simulados', {
-        nome: atual.nome,
-        data: diaKey(),
-        banca: concurso?.banca || '',
-        modo: atual.estilo === 'certo_errado' ? 'cebraspe' : 'normal',
-        duracaoMin: Math.max(1, Math.round((Date.now() - atual.inicio) / 60000)),
-        obs: '',
-        resultados,
-        origem: 'banco',
-        itensBanco: questoes.map((q) => ({ id: q.id, disciplinaId: q.disciplinaId, resposta: q.resposta })),
-      })
-      // As questões respondidas entram também nas estatísticas de questões por disciplina
-      resultados.forEach((r) => {
-        const feitas = r.total - r.brancos
-        if (feitas > 0) add('questoes', { disciplinaId: r.disciplinaId, topicoId: null, total: feitas, acertos: r.acertos, fonte: `Simulado: ${atual.nome}`, origem: 'simulado', data: agora })
-      })
+      // Entra também nas questões (por tópico do edital), no tempo de estudo e nas revisões dos tópicos com erro
+      const simulado = registrarSimulado(
+        {
+          nome: atual.nome,
+          data: diaKey(),
+          banca: concurso?.banca || '',
+          modo: atual.estilo === 'certo_errado' ? 'cebraspe' : 'normal',
+          duracaoMin: Math.max(1, Math.round((Date.now() - atual.inicio) / 60000)),
+          obs: '',
+          resultados,
+          origem: 'banco',
+          itensBanco: questoes.map((q) => ({ id: q.id, disciplinaId: q.disciplinaId, resposta: q.resposta })),
+        },
+        questoes
+      )
       gravarAndamento(null)
       setProvaEstado(null)
       setResultado({ simulado, questoes })
     }
-  }, [add, concurso, disciplinas])
+  }, [registrarSimulado, concurso, disciplinas])
 
   if (!disciplinas.length) return <Vazio titulo="Nenhuma disciplina" texto="Cadastre as disciplinas no edital para fazer simulados." />
 
   if (resultado) {
     return (
       <div>
-        <PageHeader titulo={`Correção · ${resultado.simulado.nome}`} descricao="O resultado já foi salvo no histórico de simulados e nas suas estatísticas." acoes={<Botao onClick={onSair}>Voltar aos simulados</Botao>} />
+        <PageHeader titulo={`Correção · ${resultado.simulado.nome}`} descricao="O resultado já foi salvo nos simulados, nas questões e no tempo de estudo. Tópicos do edital com erro ganham uma revisão para amanhã." acoes={<Botao onClick={onSair}>Voltar aos simulados</Botao>} />
         <CorrecaoSimulado simulado={resultado.simulado} questoesIniciais={resultado.questoes} />
       </div>
     )

@@ -1,7 +1,9 @@
+import { buscarSeguro } from './urlSegura.js';
+
+// Segue o link curto só por endereços públicos (o domínio vem do visitante: proteção contra SSRF)
 async function resolveRedirect(url) {
   try {
-    const response = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-    return response.url || url;
+    return (await buscarSeguro(url, { method: 'HEAD' })).url;
   } catch {
     return url;
   }

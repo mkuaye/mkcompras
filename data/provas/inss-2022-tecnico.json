@@ -1,0 +1,1087 @@
+{
+  "id": "inss-2022-tecnico",
+  "titulo": "INSS 2022 · Técnico do Seguro Social",
+  "orgao": "Instituto Nacional do Seguro Social (INSS)",
+  "cargo": "Técnico do Seguro Social",
+  "banca": "Cebraspe",
+  "ano": 2022,
+  "edital": "Edital nº 1 – INSS, de 2022 · prova aplicada em 27/11/2022 (cadernos \"exceto GEX Guarulhos\")",
+  "estilo": "certo_errado",
+  "correcao": "Cada item certo vale 1 ponto e cada item errado desconta 1 ponto; item em branco não pontua. Itens anulados não entram na conta deste simulado. Itens 1 a 50: Conhecimentos Básicos; 51 a 120: Conhecimentos Específicos.",
+  "fontes": [
+    {
+      "rotulo": "Caderno de Conhecimentos Básicos, itens 1 a 50 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/760_INSS_CB1_01.PDF"
+    },
+    {
+      "rotulo": "Caderno de Conhecimentos Específicos, itens 51 a 120 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/760_INSS_001_01.PDF"
+    },
+    {
+      "rotulo": "Gabarito definitivo, Conhecimentos Básicos (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/GAB_DEFINITIVO_760_INSS_CB1_01.PDF"
+    },
+    {
+      "rotulo": "Gabarito definitivo, Conhecimentos Específicos (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/GAB_DEFINITIVO_760_INSS_001_01.PDF"
+    },
+    {
+      "rotulo": "Justificativas de alteração de gabarito (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/INSS_22_EXCETO_GEX_GUARULHOS_JUSTIFICATIVAS_DE_ALTERAES_DE_GABARITO.PDF"
+    }
+  ],
+  "direitos": "Questões reproduzidas dos cadernos oficiais divulgados pelo Cebraspe (CEBRASPE – INSS – Edital: 2022), com citação da fonte, para fins didáticos. As figuras do caderno foram transcritas em texto. Os comentários são do site, não da banca, e levam em conta as normas vigentes na data da prova; mudanças posteriores são indicadas no comentário.",
+  "textos": {
+    "CB1A1": "**Texto CB1A1**\n\nCresce, no mundo todo, o número de pessoas que demandam serviços de cuidado. De acordo com o último relatório da Organização Internacional do Trabalho (OIT), esse universo deverá ser de 2,3 bilhões de pessoas em 2030 — há cinco anos, eram 2,1 bilhões. O envelhecimento da população e as novas configurações familiares, com mulheres mais presentes no mercado de trabalho e menos disponíveis para assumir encargos com parentes sem autonomia, têm levado os países a repensar seus sistemas de atenção a populações vulneráveis. Partindo desse panorama, as sociólogas Nadya Guimarães, da Universidade de São Paulo (USP), e Helena Hirata, do Centro de Pesquisas Sociológicas e Políticas de Paris, na França, identificaram, em estudo, o surgimento, nos últimos vinte anos, de arranjos que visam amparar indivíduos com distintos níveis de dependência, como crianças, idosos e pessoas com deficiência. Enquanto, em algumas nações, o papel do Estado é preponderante, em outras, a atuação de instituições privadas se sobressai. Na América Latina, o protagonismo das famílias representa o aspecto mais marcante.\n\nConforme definição da OIT, o trabalho de cuidado, que pode ou não ser remunerado, envolve dois tipos de atividades: as diretas, como alimentar um bebê ou cuidar de um doente, e as indiretas, como cozinhar ou limpar. “É um trabalho que tem uma forte dimensão emocional, se desenvolve na intimidade e, com frequência, envolve a manipulação do corpo do outro”, diz Guimarães. Ela relata que o conceito de cuidado surgiu como categoria relevante para as ciências sociais há cerca de trinta anos e, desde então, tem sido crescente a sua presença em linhas de investigação em áreas como economia, antropologia, psicologia e filosofia política. “Com isso, a discussão sobre essa concepção ganhou corpo. Os estudos iniciais do cuidado limitavam-se à ideia de que ele era uma necessidade nas situações de dependência, mas tal entendimento se ampliou. Hoje, ele é visto como um trabalho fundamental para assegurar o bem-estar de todos, na medida em que qualquer pessoa pode se fragilizar e se tornar dependente em algum momento da vida”, explica a socióloga. Os avanços da pesquisa levaram à constatação de que a oferta de cuidados é distribuída de forma desigual na sociedade, recaindo, de forma mais intensa, sobre as mulheres.\n\nAo refletir sobre esse desequilíbrio, a socióloga Heidi Gottfried, da Universidade Estadual Wayne, nos Estados Unidos da América, explica que persiste, nas sociedades, a noção arraigada de que o trabalho de cuidado seria uma manifestação de amor e, por essa razão, deveria ser prestado gratuitamente. Conforme Gottfried, a ideia decorre, entre outros aspectos, de construção cultural a respeito da maternidade e de que cuidar seria um talento feminino.\n\nPor outro lado, Guimarães lembra que, a partir de 1970, as mulheres aumentaram sua participação no mercado de trabalho brasileiro. Em cinco décadas, a presença feminina saltou de 18% para 50%, segundo dados do Instituto Brasileiro de Geografia e Estatística. “Consideradas provedoras naturais dos serviços de cuidado, as mulheres passaram a trabalhar mais intensamente fora de casa. Esse fato, aliado ao envelhecimento da população, gerou o que tem sido analisado como uma crise no provimento de cuidados que, em países do hemisfério norte, tem se resolvido com uma mercantilização desses serviços, além de uma maior atuação do Estado, por meio da criação de instituições públicas de acolhimento, expansão de políticas de financiamento, formação e regulação do trabalho de cuidadores”, conta a socióloga.\n\nNa América Latina, entretanto, o fornecimento de cuidados é tradicionalmente feito pelas famílias, nas quais mulheres desempenham gratuitamente papel central como cuidadoras de crianças, idosos e pessoas com deficiência. Para a minoria que pode pagar, o mercado oferece serviços de cuidado que compensam a escassa presença do Estado.\n\n*Christina Queiroz. Revista Pesquisa FAPESP. Ed. 299, jan./ 2021. Internet: <https://revistapesquisa.fapesp.br/economia-do-cuidado> (com adaptações).*"
+  },
+  "grupos": [
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "CB1A1",
+      "comando": "Em relação a aspectos estruturais do texto CB1A1 e às informações por ele veiculadas, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 1,
+          "assunto": "Interpretação de textos",
+          "gabarito": "E",
+          "enunciado": "O envelhecimento da população mundial é um dos fatores que explicam a ampliação da presença de mulheres no mercado de trabalho.",
+          "explicacao": "O texto apresenta o envelhecimento da população e a entrada das mulheres no mercado de trabalho como **dois fatores paralelos** que, **juntos**, geraram a crise no provimento de cuidados (\"Esse fato, aliado ao envelhecimento da população, gerou...\"). O envelhecimento não é apontado como causa da presença feminina no mercado."
+        },
+        {
+          "numero": 2,
+          "assunto": "Interpretação de textos",
+          "gabarito": "C",
+          "enunciado": "Os serviços de cuidados fornecidos na América Latina diferenciam-se dos providos em países do hemisfério norte.",
+          "explicacao": "No hemisfério norte, a crise tem se resolvido com **mercantilização** dos serviços e **maior atuação do Estado**; na América Latina, o cuidado é feito tradicionalmente pelas **famílias**, com papel central e gratuito das mulheres. São modelos diferentes."
+        },
+        {
+          "numero": 3,
+          "assunto": "Tipologia textual",
+          "gabarito": "E",
+          "enunciado": "Por mencionar dados, articular depoimentos e expor argumentos, o texto configura-se como predominantemente descritivo.",
+          "explicacao": "O texto reúne dados, pesquisas e falas de especialistas para **explicar** um fenômeno: é predominantemente **expositivo** (informativo, de divulgação científica). A descrição caracteriza seres, objetos e ambientes, o que não é o foco aqui."
+        },
+        {
+          "numero": 4,
+          "assunto": "Interpretação de textos",
+          "gabarito": "E",
+          "enunciado": "A profissionalização do trabalho de cuidados nos últimos anos remodelou a essência do conceito de cuidado.",
+          "explicacao": "Segundo o texto, quem ampliou o entendimento do cuidado foram os **estudos e as pesquisas** das ciências sociais nos últimos trinta anos (\"Os estudos iniciais... limitavam-se... mas tal entendimento se ampliou\"). Não se atribui a mudança à profissionalização do trabalho de cuidados."
+        },
+        {
+          "numero": 5,
+          "assunto": "Interpretação de textos",
+          "gabarito": "E",
+          "enunciado": "Ao confirmarem a forte dimensão emocional do trabalho de cuidados, os estudos relatados no texto recomendam que esse setor da economia não seja assumido pelo Estado nem seja objeto de mercantilização.",
+          "explicacao": "O texto não faz recomendação desse tipo. Ao contrário, relata que, no hemisfério norte, a crise foi enfrentada justamente com **mercantilização** e **maior atuação do Estado**. A dimensão emocional é citada como característica do trabalho, não como argumento contra o Estado ou o mercado."
+        }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "CB1A1",
+      "comando": "Acerca de aspectos semânticos e sintáticos do texto CB1A1, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 6,
+          "assunto": "Pronome relativo \"cujo\"",
+          "gabarito": "C",
+          "enunciado": "No último parágrafo, a expressão “nas quais” poderia, sem prejuízo sintático para o texto, ser substituída por cujas.",
+          "explicacao": "\"Famílias, **cujas** mulheres desempenham gratuitamente papel central...\" é construção correta: \"cujo\" liga dois substantivos numa relação de posse (as mulheres das famílias) e concorda com o termo seguinte (\"mulheres\"). O item pede só a correção sintática, que se mantém."
+        },
+        {
+          "numero": 7,
+          "assunto": "Coesão: retomada",
+          "gabarito": "C",
+          "enunciado": "No terceiro parágrafo, o segmento “a ideia” (segundo período) retoma, por coesão, a “noção” descrita no primeiro período.",
+          "explicacao": "No terceiro parágrafo, o primeiro período apresenta \"a noção arraigada de que o trabalho de cuidado seria uma manifestação de amor\"; no segundo, \"**a ideia** decorre...\" retoma essa noção por um sinônimo (coesão lexical)."
+        },
+        {
+          "numero": 8,
+          "assunto": "Conectivos: \"na medida em que\"",
+          "gabarito": "C",
+          "enunciado": "Seria preservada a coerência das ideias do texto se, no segundo parágrafo, a expressão “na medida em que” fosse substituída pelo vocábulo pois.",
+          "explicacao": "\"Na medida em que\" tem valor **causal** (porque, visto que): o cuidado é fundamental **porque** qualquer pessoa pode se fragilizar. Trocar por \"pois\" preserva a relação de causa e a coerência."
+        }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "CB1A1",
+      "comando": "Julgue os itens a seguir, relativos a aspectos estruturais e gramaticais do texto CB1A1.",
+      "itens": [
+        {
+          "numero": 9,
+          "assunto": "Pontuação: adjunto adverbial",
+          "gabarito": "C",
+          "enunciado": "O emprego das vírgulas após os trechos “De acordo com o último relatório da Organização Internacional do Trabalho (OIT)” (no segundo período do primeiro parágrafo) e “Conforme definição da OIT” (no início do segundo parágrafo) justifica-se pelo mesmo motivo.",
+          "explicacao": "Nos dois casos, a vírgula separa um **adjunto adverbial deslocado** para o início da oração (\"De acordo com o último relatório...\" e \"Conforme definição da OIT\", ambos de conformidade). O motivo é o mesmo."
+        },
+        {
+          "numero": 10,
+          "assunto": "Conectivos: \"conquanto\"",
+          "gabarito": "E",
+          "enunciado": "No início do último parágrafo, o emprego da conjunção “entretanto” objetiva evidenciar uma contraposição com o que se afirma no parágrafo anterior; por isso, essa conjunção poderia ser substituída, sem prejuízo dos sentidos e da coerência do texto, por conquanto.",
+          "explicacao": "\"Entretanto\" é **adversativo** (mas, porém). \"Conquanto\" é **concessivo** (embora) e exige oração com verbo no subjuntivo; não pode introduzir um período como \"Conquanto, o fornecimento de cuidados é...\". A troca prejudica sentido e correção."
+        },
+        {
+          "numero": 11,
+          "assunto": "Ortografia: hífen",
+          "gabarito": "E",
+          "enunciado": "Por constituir um substantivo, o termo ‘bem-estar’, empregado no segundo parágrafo, poderia ser grafado, em conformidade com a ortografia oficial, sem o hífen: bem estar.",
+          "explicacao": "Pelo Acordo Ortográfico, os compostos com o advérbio \"**bem**\" mantêm o hífen quando formam unidade semântica: **bem-estar**, bem-vindo, bem-humorado. Separado, \"bem estar\" seria advérbio + verbo, outra coisa."
+        },
+        {
+          "numero": 12,
+          "assunto": "Coesão: pronome possessivo",
+          "gabarito": "C",
+          "enunciado": "No terceiro período do segundo parágrafo, o termo “sua” refere-se à expressão “conceito de cuidado”.",
+          "explicacao": "\"O conceito de cuidado surgiu como categoria relevante... e, desde então, tem sido crescente **a sua presença** em linhas de investigação\": a presença crescente é do **conceito de cuidado**."
+        },
+        {
+          "numero": 13,
+          "assunto": "Conectivos: \"por outro lado\"",
+          "gabarito": "E",
+          "enunciado": "No início do quarto parágrafo, a expressão “Por outro lado” desempenha papel de reforço da coesão textual e poderia ser substituída, sem prejuízo semântico ao texto original, por Inversamente.",
+          "explicacao": "\"Por outro lado\" introduz **outro aspecto** da questão (a entrada das mulheres no mercado), em contraponto à visão do cuidado como dom feminino. \"Inversamente\" indica oposição em sentido contrário ou ordem invertida, o que alteraria o sentido."
+        },
+        {
+          "numero": 14,
+          "assunto": "Concordância nominal",
+          "gabarito": "E",
+          "enunciado": "Seria mantida a correção gramatical do texto caso o termo ‘analisado’ (quarto parágrafo) fosse flexionado no feminino — analisada —, dada a possibilidade de sua concordância com o termo subsequente ‘crise’, com o qual estabelece relação sintático-semântica.",
+          "explicacao": "Em \"o que tem sido **analisado** como uma crise\", o particípio concorda com o sujeito \"o que\" (pronome demonstrativo \"o\" + relativo), que é **masculino**. \"Crise\" é predicativo, introduzido por \"como\"; não comanda a concordância. \"Analisada\" seria incorreto."
+        }
+      ]
+    },
+    {
+      "disciplina": "Ética no Serviço Público",
+      "comando": "Com base no Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (CEPSPC), julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 15,
+          "assunto": "Código de Ética: vedações",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Carlos, servidor público federal, com o objetivo de realizar uma doação a uma instituição de caridade que se encontrava em péssima situação financeira, pleiteou auxílio financeiro do representante de uma empresa multinacional como condição para cumprir sua missão. Ao ser atendido em seu pleito pela empresa, Carlos prontamente concretizou a doação no valor integral que havia recebido. Assertiva: Nessa situação, tendo em vista que Carlos não reteve para si qualquer quantia da doação recebida, sua atitude encontra respaldo no CEPSPC.",
+          "explicacao": "O Decreto 1.171/1994 (seção III, XV, *g*) **veda** ao servidor \"pleitear, solicitar, provocar, sugerir ou receber qualquer tipo de ajuda financeira, gratificação, prêmio, comissão, doação ou vantagem de qualquer espécie, **para si, familiares ou qualquer pessoa**, para o cumprimento da sua missão\". O destino caritativo não legitima a conduta."
+        },
+        {
+          "numero": 16,
+          "assunto": "Código de Ética: regras deontológicas",
+          "gabarito": "C",
+          "enunciado": "O servidor público não poderá, em hipótese alguma, desprezar o elemento ético da sua conduta. Assim, ele não terá apenas que decidir entre o legal e o ilegal, o conveniente e o inconveniente, mas principalmente entre o honesto e o desonesto, à luz das regras constitucionais.",
+          "explicacao": "Reproduz a regra II do Decreto 1.171/1994: o servidor não pode jamais desprezar o elemento ético de sua conduta; não decide só entre o legal e o ilegal, o conveniente e o inconveniente, **mas principalmente entre o honesto e o desonesto**, conforme o art. 37 da CF."
+        },
+        {
+          "numero": 17,
+          "assunto": "Código de Ética: vida privada",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Bruno, servidor público federal, todos os dias, após o término do seu expediente, dirige-se a um bar muito frequentado da cidade em que reside para ingerir bebida alcóolica. Nessas ocasiões, habitualmente, Bruno é visto embriagado pelos demais frequentadores do bar. Por volta das 22 h, ele costuma ir para sua casa, de forma que esse comportamento não afeta o seu desempenho profissional. Assertiva: Nessa situação, a embriaguez habitual de Bruno fora do ambiente de trabalho não fere o CEPSPC, uma vez que se trata de conduta do dia a dia de sua vida privada, que não pode afetar o seu bom conceito na vida profissional.",
+          "explicacao": "O Decreto 1.171/1994 veda **apresentar-se embriagado no serviço ou fora dele habitualmente** (XV, *n*). Além disso, a regra VI diz que a função pública integra a vida particular do servidor: fatos da vida privada podem acrescer ou diminuir seu bom conceito na vida funcional."
+        }
+      ]
+    },
+    {
+      "disciplina": "Ética no Serviço Público",
+      "comando": "Julgue os itens subsequentes, a respeito do Sistema de Gestão da Ética do Poder Executivo Federal.",
+      "itens": [
+        {
+          "numero": 18,
+          "assunto": "Comissão de Ética Pública",
+          "gabarito": "E",
+          "enunciado": "A Comissão de Ética Pública é integrada por brasileiros que preencham os requisitos de idoneidade moral, reputação ilibada e notória experiência em administração pública, designados para mandatos de dois anos, sendo vedada a recondução.",
+          "explicacao": "Pelo Decreto 6.029/2007 (art. 3º), a CEP tem **sete** brasileiros de idoneidade moral, reputação ilibada e notória experiência em administração pública, designados pelo Presidente da República para mandatos de **três anos**, não coincidentes, **permitida uma única recondução**. Dois anos e vedação de recondução estão errados."
+        },
+        {
+          "numero": 19,
+          "assunto": "Comissões de ética: providências",
+          "gabarito": "C",
+          "enunciado": "No âmbito das comissões de ética, caso se conclua pela existência de falta ética após a instrução processual, poderá ser adotada, entre outras, a providência de recomendação de abertura de procedimento administrativo, se a gravidade da conduta assim o exigir.",
+          "explicacao": "Concluindo pela falta ética, a comissão pode, além das providências do Código de Ética, encaminhar sugestão de exoneração de cargo ou função de confiança e **recomendar a abertura de procedimento administrativo**, se a gravidade da conduta exigir (Decreto 6.029/2007)."
+        },
+        {
+          "numero": 20,
+          "assunto": "Comissões de ética: provocação",
+          "gabarito": "C",
+          "enunciado": "A atuação da Comissão de Ética Pública poderá ser provocada por qualquer cidadão, agente público, pessoa jurídica de direito privado, associação ou entidade de classe, visando a apuração de infração ética imputada a agente público, órgão ou setor específico de ente estatal.",
+          "explicacao": "Decreto 6.029/2007, art. 11: **qualquer cidadão, agente público, pessoa jurídica de direito privado, associação ou entidade de classe** pode provocar a atuação da CEP ou de comissão de ética, para apurar infração ética imputada a agente público, órgão ou setor específico de ente estatal."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "No que diz respeito a direitos e garantias fundamentais, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 21,
+          "assunto": "Inviolabilidade do domicílio",
+          "gabarito": "E",
+          "enunciado": "A casa é asilo inviolável do indivíduo e nela ninguém poderá ingressar sem o consentimento do morador, salvo se houver determinação judicial para o ingresso.",
+          "explicacao": "O art. 5º, XI, da CF admite o ingresso sem consentimento em **quatro** hipóteses: **flagrante delito**, **desastre**, **prestar socorro** e, **durante o dia**, por **determinação judicial**. O item reduz as exceções à ordem judicial."
+        },
+        {
+          "numero": 22,
+          "assunto": "Direito de reunião",
+          "gabarito": "E",
+          "enunciado": "O direito de reunião está assegurado a todos, desde que observados os seguintes requisitos constitucionais: caráter pacífico; localização aberta ao público; prévia autorização da autoridade competente; e não frustação de outra reunião anteriormente convocada para o mesmo local.",
+          "explicacao": "Art. 5º, XVI: a reunião pacífica, sem armas, em locais abertos ao público, **independe de autorização**; exige-se apenas **prévio aviso** à autoridade e que não frustre outra reunião convocada antes para o mesmo local."
+        },
+        {
+          "numero": 23,
+          "assunto": "Tratados de direitos humanos",
+          "gabarito": "C",
+          "enunciado": "São equivalentes às emendas constitucionais os tratados internacionais sobre direitos humanos aprovados na Câmara dos Deputados e no Senado Federal, em dois turnos, por três quintos dos votos dos membros de cada uma dessas casas.",
+          "explicacao": "Art. 5º, § 3º: tratados e convenções sobre direitos humanos aprovados **em cada Casa do Congresso, em dois turnos, por três quintos** dos votos dos respectivos membros equivalem às **emendas constitucionais**."
+        },
+        {
+          "numero": 24,
+          "assunto": "Liberdade de associação sindical",
+          "gabarito": "E",
+          "enunciado": "O indivíduo que tomar posse em determinado cargo efetivo de uma autarquia federal será obrigado a filiar-se ao sindicato de sua categoria profissional, pois a esse sindicato cabe a defesa dos direitos e interesses coletivos ou individuais da categoria, inclusive em questões judiciais ou administrativas.",
+          "explicacao": "Art. 8º, V: **ninguém será obrigado a filiar-se ou a manter-se filiado** a sindicato. A defesa dos interesses da categoria (art. 8º, III) não torna a filiação obrigatória."
+        },
+        {
+          "numero": 25,
+          "assunto": "Direitos políticos",
+          "gabarito": "E",
+          "enunciado": "A cassação dos direitos políticos é possível nos casos de cancelamento da naturalização por sentença transitada em julgado; incapacidade civil absoluta; condenação criminal transitada em julgado, enquanto durarem seus efeitos; recusa de cumprir obrigação a todos imposta ou prestação alternativa; e improbidade administrativa.",
+          "explicacao": "O art. 15 da CF **veda a cassação** de direitos políticos. As hipóteses listadas são de **perda** (cancelamento da naturalização) ou de **suspensão** (incapacidade absoluta, condenação criminal, improbidade). A recusa de obrigação a todos imposta também leva à perda ou suspensão, conforme a doutrina, nunca à cassação."
+        },
+        {
+          "numero": 26,
+          "assunto": "Cargos privativos de brasileiro nato",
+          "gabarito": "C",
+          "enunciado": "Brasileiros naturalizados podem ser eleitos membros da Câmara dos Deputados e do Senado Federal, caso cumpram as demais condições de elegibilidade, porque tais cargos não são privativos de brasileiros natos.",
+          "explicacao": "Pelo art. 12, § 3º, são privativos de nato: Presidente e Vice-Presidente da República, **Presidente** da Câmara, **Presidente** do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro da Defesa. Ser deputado ou senador, não; o naturalizado só não pode **presidir** as Casas."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "Julgue os itens seguintes, relativos à administração pública.",
+      "itens": [
+        {
+          "numero": 27,
+          "assunto": "Acumulação de cargos",
+          "gabarito": "C",
+          "enunciado": "Em regra, é vedada a acumulação remunerada de cargos públicos. Essa vedação estende-se a empregos e funções e abrange autarquias, fundações, empresas públicas, sociedades de economia mista, suas subsidiárias, e sociedades controladas, direta ou indiretamente, pelo poder público.",
+          "explicacao": "Art. 37, XVI e XVII: em regra é vedada a acumulação remunerada de cargos públicos, e a proibição se estende a **empregos e funções** em autarquias, fundações, empresas públicas, sociedades de economia mista, suas subsidiárias e sociedades controladas, direta ou indiretamente, pelo poder público."
+        },
+        {
+          "numero": 28,
+          "assunto": "Administração indireta: criação",
+          "gabarito": "E",
+          "enunciado": "Somente por lei específica poderá ser criada autarquia e autorizada a instituição de empresa pública, sociedade de economia mista e fundação pública, cabendo, em todos os casos, lei complementar para definir as áreas de atuação dessas entidades.",
+          "explicacao": "Art. 37, XIX: lei específica **cria** autarquia e **autoriza** a instituição de empresa pública, sociedade de economia mista e fundação, \"cabendo à lei complementar, **neste último caso**, definir as áreas de sua atuação\". A lei complementar é exigida só para as **fundações**, não \"em todos os casos\"."
+        },
+        {
+          "numero": 29,
+          "assunto": "Estabilidade: perda do cargo",
+          "gabarito": "C",
+          "enunciado": "O servidor público estável perderá o seu cargo de provimento efetivo em virtude de: sentença judicial transitada em julgado, processo administrativo em que lhe seja assegurada ampla defesa ou procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa.",
+          "explicacao": "Art. 41, § 1º: o servidor estável só perde o cargo em virtude de **sentença judicial transitada em julgado**, **processo administrativo** com ampla defesa ou **avaliação periódica de desempenho**, na forma de lei complementar, com ampla defesa. (Há ainda a hipótese de excesso de despesa com pessoal, art. 169, § 4º.)"
+        },
+        {
+          "numero": 30,
+          "assunto": "Servidor no exercício de mandato eletivo",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Uma servidora pública do INSS, ocupante de cargo efetivo de técnico do seguro social, foi eleita deputada federal nas eleições de 2022. Assertiva: Nessa situação, a servidora ficará afastada de seu cargo efetivo no INSS para o exercício de mandato eletivo na Câmara dos Deputados, sendo esse tempo de serviço contado para todos os efeitos legais, exceto para promoção por merecimento.",
+          "explicacao": "Art. 38: no mandato eletivo **federal**, estadual ou distrital, o servidor fica **afastado** do cargo. Em qualquer caso de afastamento, o tempo de serviço é contado para todos os efeitos legais, **exceto para promoção por merecimento** (art. 38, IV)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "No que diz respeito à administração pública, às fontes do direito administrativo, à organização administrativa da União, à Lei n.º 8.112/1990 e aos poderes administrativos, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 31,
+          "assunto": "Sentidos de administração pública",
+          "gabarito": "C",
+          "enunciado": "Em sentido subjetivo, formal ou orgânico, a administração pública consiste no conjunto de órgãos, entidades e agentes estatais no exercício da função administrativa do Estado. Já a administração pública em sentido objetivo, material ou funcional designa o conjunto de atividades administrativas exercidas pelo Estado para a consecução dos interesses coletivos.",
+          "explicacao": "Sentido **subjetivo** (formal, orgânico): quem exerce a função — órgãos, entidades e agentes. Sentido **objetivo** (material, funcional): a própria atividade administrativa, voltada aos interesses coletivos. A definição está correta."
+        },
+        {
+          "numero": 32,
+          "assunto": "Abuso de poder",
+          "gabarito": "E",
+          "enunciado": "O abuso de poder é tratado pela doutrina majoritária como gênero cujas espécies são: o excesso de poder, que ocorre quando o agente público atua nos limites de sua competência legalmente definida, mas visando a um fim diverso da consecução do interesse público; e o desvio de poder, que se dá quando o agente público exorbita da competência que lhe foi legalmente atribuída.",
+          "explicacao": "O item **inverte** as espécies. **Excesso de poder:** o agente **exorbita** da competência. **Desvio de poder (de finalidade):** o agente atua dentro da competência, mas visando a **fim diverso** do interesse público."
+        },
+        {
+          "numero": 33,
+          "assunto": "Fontes do direito administrativo",
+          "gabarito": "E",
+          "enunciado": "A lei é considerada a fonte primordial do direito administrativo brasileiro, razão por que esse ramo do direito público nacional se encontra codificado, ou seja, as normas administrativas estão reunidas em um só corpo de leis.",
+          "explicacao": "A lei é a fonte primária, mas o direito administrativo brasileiro **não é codificado**: suas normas estão espalhadas em muitas leis (8.112, 9.784, 14.133, 8.429 etc.). Daí a importância também da doutrina, da jurisprudência e dos costumes."
+        },
+        {
+          "numero": 34,
+          "assunto": "Autarquia: vinculação",
+          "gabarito": "E",
+          "enunciado": "O INSS é uma autarquia federal subordinada ao Ministério do Trabalho e Previdência.",
+          "explicacao": "O INSS é autarquia federal **vinculada** (não subordinada) ao ministério — na época, o do Trabalho e Previdência; desde 2023, o da Previdência Social. Entre a administração direta e a entidade há **controle finalístico (tutela)**, não hierarquia."
+        },
+        {
+          "numero": 35,
+          "assunto": "Lei 8.112: formas de provimento",
+          "gabarito": "E",
+          "enunciado": "De acordo com a Lei n.º 8.112/1990, são formas de provimento de cargo público: nomeação, promoção, ascensão, transferência, readaptação, reversão, aproveitamento, reintegração e recondução.",
+          "explicacao": "Art. 8º da Lei 8.112/1990: nomeação, promoção, readaptação, reversão, aproveitamento, reintegração e recondução. **Ascensão** e **transferência** foram revogadas (Lei 9.527/1997) e são inconstitucionais, por permitirem ingresso em outro cargo sem concurso."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "Julgue os próximos itens, referentes ao ato administrativo, aos serviços públicos, à responsabilidade civil do Estado e às Leis n.º 8.429/1992 e n.º 9.784/1999.",
+      "itens": [
+        {
+          "numero": 36,
+          "assunto": "Anulação e revogação",
+          "gabarito": "E",
+          "enunciado": "A administração pode revogar seus próprios atos, quando eivados de vícios que os tornem ilegais, porque deles não se originam direitos, podendo, ainda, anulá-los por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos.",
+          "explicacao": "O item **inverte** os institutos. Atos **ilegais** são **anulados**; atos válidos podem ser **revogados** por conveniência ou oportunidade, respeitados os direitos adquiridos (Súmula 473 do STF; Lei 9.784/1999, art. 53)."
+        },
+        {
+          "numero": 37,
+          "assunto": "Concessão de serviço público",
+          "gabarito": "C",
+          "enunciado": "A concessão de serviço público consiste na delegação de sua prestação, feita pelo poder concedente, por meio de licitação, na modalidade concorrência ou diálogo competitivo, a pessoa jurídica ou a consórcio de empresas que demonstre capacidade para o seu desempenho, por sua conta e risco e por prazo determinado.",
+          "explicacao": "Reproduz o art. 2º, II, da Lei 8.987/1995, com a redação da Lei 14.133/2021: delegação da prestação, mediante licitação **na modalidade concorrência ou diálogo competitivo**, a pessoa jurídica ou consórcio que demonstre capacidade, **por sua conta e risco e por prazo determinado**."
+        },
+        {
+          "numero": 38,
+          "assunto": "Processo administrativo: impedimento e suspeição",
+          "gabarito": "C",
+          "enunciado": "Será impedido de atuar em processo administrativo o servidor público que tiver interesse direto ou indireto na matéria. Além disso, poderá ser arguida a suspeição de autoridade que tenha amizade íntima ou inimizade notória com algum dos interessados nesse processo.",
+          "explicacao": "Lei 9.784/1999: está **impedido** quem tem interesse direto ou indireto na matéria (art. 18, I); pode ser arguida a **suspeição** de quem tem **amizade íntima ou inimizade notória** com algum interessado (art. 20)."
+        },
+        {
+          "numero": 39,
+          "assunto": "Responsabilidade civil do Estado",
+          "gabarito": "C",
+          "enunciado": "Com base na teoria do risco administrativo, admite-se pesquisa em torno da culpa da vítima, a fim de abrandar ou excluir a responsabilidade civil objetiva das pessoas jurídicas de direito público e das pessoas jurídicas de direito privado prestadoras de serviço público.",
+          "explicacao": "A teoria do **risco administrativo** (CF, art. 37, § 6º) dispensa a prova de culpa do agente, mas admite **excludentes e atenuantes**: a culpa **exclusiva** da vítima exclui a responsabilidade, e a culpa **concorrente** a reduz."
+        },
+        {
+          "numero": 40,
+          "assunto": "Improbidade: terceiros",
+          "gabarito": "E",
+          "enunciado": "Ainda que não seja agente público, aquele que induzir ou concorrer culposa ou dolosamente para a prática de ato de improbidade administrativa sujeitar-se-á, no que couber, às disposições da Lei n.º 8.429/1992.",
+          "explicacao": "Desde a Lei 14.230/2021, o art. 3º da Lei 8.429/1992 só alcança o não agente público que **induza ou concorra dolosamente** para o ato. Não há mais improbidade culposa."
+        }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "contexto": "> Para melhorar a sua experiência na plataforma e prover serviços personalizados, utilizamos cookies. Ao aceitar, você terá acesso a todas as funcionalidades do site. Se clicar em “Rejeitar Cookies”, os cookies que não forem estritamente necessários serão desativados. Para escolher quais quer autorizar, clique em “Gerenciar cookies”. Saiba mais em nossa Declaração de Cookies.\n\n*[Figura do caderno: navegador aberto em **https://www.gov.br/inss/pt-br**, com o ícone de **cadeado** à esquerda do endereço; abaixo, o cabeçalho \"gov.br — Ministério do Trabalho e Previdência — Instituto Nacional do Seguro Social - INSS\" e, em destaque, o aviso de cookies transcrito acima.]*",
+      "comando": "Tendo como base a figura anterior, julgue os seguintes itens.",
+      "itens": [
+        {
+          "numero": 41,
+          "assunto": "Cookies",
+          "gabarito": "C",
+          "enunciado": "Os cookies, mencionados no texto da figura apresentada, podem salvar configurações dos usuários em um arquivo armazenado nos computadores desses usuários.",
+          "explicacao": "*Cookies* são pequenos arquivos que o sítio grava no computador do usuário, pelo navegador, para lembrar preferências, sessões de login, itens de carrinho e dados de navegação."
+        },
+        {
+          "numero": 42,
+          "assunto": "Navegação segura: HTTPS",
+          "gabarito": "E",
+          "enunciado": "De acordo com o trecho destacado na barra de endereço mostrada na figura em apreço (cadeado seguido do trecho https://), é correto afirmar que a página em questão é parte da intranet do INSS, acessível somente por meio de senha, conforme indica o símbolo do cadeado à esquerda do endereço.",
+          "explicacao": "O cadeado e o **https** indicam que a conexão é **criptografada** e que o sítio apresentou um certificado digital. Não indicam intranet nem acesso por senha. O endereço gov.br/inss é um sítio público da **Internet**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "contexto": "Na planilha mostrada na figura ao lado, que representa um conjunto de células no MS Excel 365, foi realizada a seguinte sequência de ações:\n\n- todas as células mostradas foram selecionadas;\n- foi selecionada a opção Remover Duplicadas;\n- foram selecionadas todas as colunas na caixa de diálogo Remover Duplicadas e, em seguida, clicou-se no botão OK.\n\n*[Figura do caderno: a planilha]*\n\n| | A | B |\n|---|---|---|\n| **1** | Produto | Valor |\n| **2** | Lápis | R$ 2,50 |\n| **3** | Caneta | R$ 5,50 |\n| **4** | Caneta | R$ 5,00 |\n| **5** | Lápis | R$ 3,00 |\n| **6** | Estojo | R$ 6,00 |",
+      "comando": "Nessa situação hipotética,",
+      "itens": [
+        {
+          "numero": 43,
+          "assunto": "Excel: Remover Duplicadas",
+          "gabarito": "C",
+          "enunciado": "nenhuma linha da planilha foi apagada.",
+          "explicacao": "Com **todas as colunas** marcadas, uma linha só é duplicata se **todos** os valores forem iguais aos de outra. Os dois \"Lápis\" têm valores diferentes (R$ 2,50 e R$ 3,00), assim como as duas \"Canetas\" (R$ 5,50 e R$ 5,00). Nenhuma linha é removida."
+        }
+      ]
+    },
+    {
+      "disciplina": "Informática",
+      "comando": "Julgue os próximos itens, acerca de Windows 10 e segurança da informação.",
+      "itens": [
+        {
+          "numero": 44,
+          "assunto": "Segurança: phishing x ransomware",
+          "gabarito": "E",
+          "enunciado": "Phishing é um tipo de invasão mediante o uso de software malicioso que torna inacessíveis os dados armazenados no equipamento invadido, geralmente usando criptografia, no qual o agente invasor exige o pagamento de resgate para restabelecer o acesso do usuário aos dados afetados.",
+          "explicacao": "O item descreve o **ransomware** (sequestro de dados por criptografia com pedido de resgate). **Phishing** é a fraude por mensagens ou páginas falsas que imitam instituições para **enganar** o usuário e obter dados como senhas e números de cartão."
+        },
+        {
+          "numero": 45,
+          "assunto": "Windows 10: BitLocker",
+          "gabarito": "C",
+          "enunciado": "O recurso BitLocker, ferramenta de criptografia presente no Windows 10, possibilita que o usuário proteja a privacidade de seus dados.",
+          "explicacao": "O **BitLocker** criptografa unidades inteiras do disco (nas edições Pro, Enterprise e Education). Se o computador ou o disco for perdido ou furtado, os dados ficam ilegíveis sem a chave, protegendo a privacidade."
+        }
+      ]
+    },
+    {
+      "disciplina": "Raciocínio Lógico",
+      "contexto": "Ao realizar um levantamento de informações solicitado por seu chefe, um técnico do seguro social verificou que, entre os segurados que apresentaram suas demandas ao longo da semana anterior, 75% receberam algum atendimento remoto (por telefone, aplicativo ou Internet) e 35% receberam atendimento presencial. Houve casos em que os atendimentos foram iniciados no modo remoto, mas, devido às suas complexidades, precisaram ser concluídos presencialmente.",
+      "comando": "Com base nessa situação hipotética, julgue os itens seguintes.",
+      "itens": [
+        {
+          "numero": 46,
+          "assunto": "Porcentagem de porcentagem",
+          "gabarito": "E",
+          "enunciado": "Se 20% dos segurados que buscaram atendimento presencial o fizeram para solicitar a reativação do benefício de prestação continuada (BPC), então 10% do total de beneficiários que buscaram atendimento pleiteavam a reativação do BPC.",
+          "explicacao": "35% receberam atendimento presencial; 20% desses pediram a reativação do BPC: 0,20 × 35% = **7%** do total, não 10%."
+        },
+        {
+          "numero": 47,
+          "assunto": "Conjuntos: interseção",
+          "gabarito": "C",
+          "enunciado": "Se havia somente as duas modalidades de atendimento descritas, é correto concluir que 10% dos segurados passaram pelas duas modalidades de atendimento em suas demandas.",
+          "explicacao": "Remoto 75% + presencial 35% = 110%. Como só existem essas duas modalidades e todos foram atendidos, o excesso sobre 100% é quem passou pelas duas: 110% − 100% = **10%**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Raciocínio Lógico",
+      "contexto": "P: Nos processos de justificações administrativas, quando o segurado apresentar testemunhas com valor de prova, a agência fornecerá um servidor exclusivo para o atendimento.",
+      "comando": "A partir da proposição precedente, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 48,
+          "assunto": "Tabela-verdade",
+          "gabarito": "E",
+          "enunciado": "A tabela-verdade associada à proposição P possui oito linhas.",
+          "explicacao": "P é uma condicional com **duas** proposições simples (\"o segurado apresenta testemunhas com valor de prova\" → \"a agência fornece um servidor exclusivo\"). A tabela tem 2² = **4 linhas**, não 8."
+        },
+        {
+          "numero": 49,
+          "assunto": "Proposições e tautologia",
+          "gabarito": "X",
+          "enunciado": "A proposição “o segurado apresentar testemunhas com ou sem valor de prova” é uma tautologia.",
+          "explicacao": "Item anulado. Segundo a banca, o verbo \"apresentar\" no infinitivo deixa a frase sem sentido completo, de modo que ela nem pode ser classificada como proposição — o que impediu o julgamento objetivo.",
+          "justificativaBanca": "O uso do verbo “apresentar” na redação do item faz que a sentença não tenha sentido completo e, consequentemente, não possa ser classificada como proposição, fato que prejudicou seu julgamento objetivo."
+        },
+        {
+          "numero": 50,
+          "assunto": "Condicional: valor falso",
+          "gabarito": "C",
+          "enunciado": "Há apenas uma possibilidade de combinação de valores lógicos para as proposições simples que compõem P que a tornam falsa.",
+          "explicacao": "A condicional \"se A, então B\" só é falsa quando **A é verdadeira e B é falsa**. Há exatamente **uma** combinação de valores que torna P falsa."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "No que diz respeito aos princípios constitucionais da seguridade social, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 51,
+          "assunto": "Seguridade: caráter democrático",
+          "gabarito": "C",
+          "enunciado": "O princípio democrático exige a necessidade de envolvimento de diversos segmentos na administração do sistema de seguridade, de forma que sua gestão deve contar com a participação dos trabalhadores, dos empregadores, dos aposentados e do governo.",
+          "explicacao": "CF, art. 194, parágrafo único, VII: caráter **democrático e descentralizado** da administração, com **gestão quadripartite**, com participação dos **trabalhadores, empregadores, aposentados e Governo** nos órgãos colegiados."
+        },
+        {
+          "numero": 52,
+          "assunto": "Seguridade: objetivos",
+          "gabarito": "E",
+          "enunciado": "São garantidas a uniformidade e a equivalência dos benefícios e serviços às populações urbanas e rurais, embora não se objetive a equidade na forma de participação no custeio.",
+          "explicacao": "A uniformidade e equivalência entre urbanos e rurais (art. 194, II) é um objetivo, mas a **equidade na forma de participação no custeio** também é (art. 194, V). O item a nega indevidamente."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os itens que seguem, a respeito da aplicação das normas previdenciárias.",
+      "itens": [
+        {
+          "numero": 53,
+          "assunto": "Aplicação da lei previdenciária no espaço",
+          "gabarito": "E",
+          "enunciado": "O princípio da territorialidade vige no âmbito do direito previdenciário, razão por que é vedada a aplicação da norma brasileira desse ramo do direito fora do território nacional.",
+          "explicacao": "A **territorialidade** é a regra, mas há **extraterritorialidade**: a lei brasileira alcança, por exemplo, o brasileiro contratado no Brasil para trabalhar em sucursal de empresa nacional no exterior (Lei 8.213/1991, art. 11, I, *c*) e os casos dos acordos internacionais de previdência. Não é vedada em absoluto."
+        },
+        {
+          "numero": 54,
+          "assunto": "Aplicação da lei previdenciária no tempo",
+          "gabarito": "X",
+          "enunciado": "No direito previdenciário, a lei nova não surte efeitos pretéritos, salvo se em benefício de infratores de norma de custeio.",
+          "explicacao": "Item anulado: segundo a banca, a cobrança extrapolou o conteúdo programático do edital.",
+          "justificativaBanca": "A cobrança do item extrapola o conteúdo programático previsto no edital do certame."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Com relação ao regime geral de previdência social (RGPS), julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 55,
+          "assunto": "Segurado empregado no exterior",
+          "gabarito": "E",
+          "enunciado": "Será segurado obrigatório, na qualidade de contribuinte individual, o brasileiro contratado no Brasil para trabalhar como empregado em empresa domiciliada no exterior, cuja maioria do capital votante pertença a empresa brasileira de capital nacional.",
+          "explicacao": "Lei 8.213/1991, art. 11, I, *f*: o brasileiro ou estrangeiro domiciliado e contratado no Brasil para trabalhar como empregado em empresa domiciliada no exterior, cuja maioria do capital votante pertença a empresa brasileira de capital nacional, é segurado **empregado**, não contribuinte individual."
+        },
+        {
+          "numero": 56,
+          "assunto": "Segurado especial: atividades permitidas",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Daniel, pessoa física residente em imóvel rural, desenvolve, como produtor e de forma individual, atividade agropecuária em área de três módulos fiscais, com exploração de atividade turística na propriedade rural durante 90 dias por ano. Assertiva: Nessa situação, a exploração da atividade turística na propriedade rural não descaracteriza a condição de segurado especial de Daniel.",
+          "explicacao": "Lei 8.213/1991, art. 11, § 8º, II: **não descaracteriza** a condição de segurado especial a exploração da **atividade turística** da propriedade rural, inclusive com hospedagem, por **até 120 dias por ano**. Daniel explora área de até 4 módulos fiscais e por 90 dias."
+        },
+        {
+          "numero": 57,
+          "assunto": "Contribuinte individual: religiosos",
+          "gabarito": "E",
+          "enunciado": "São segurados facultativos: o ministro de confissão religiosa e o membro de instituto de vida consagrada, de congregação ou de ordem religiosa.",
+          "explicacao": "O ministro de confissão religiosa e o membro de instituto de vida consagrada, de congregação ou de ordem religiosa são segurados **obrigatórios**, como **contribuintes individuais** (Lei 8.213/1991, art. 11, V, *c*), e não facultativos."
+        },
+        {
+          "numero": 58,
+          "assunto": "Empresa e equiparados",
+          "gabarito": "C",
+          "enunciado": "Para fins previdenciários, considera-se empresa a firma individual ou sociedade que assume risco de atividade econômica, a ela equiparando-se a cooperativa e a missão diplomática.",
+          "explicacao": "Lei 8.212/1991, art. 15: empresa é a firma individual ou sociedade que assume o risco de atividade econômica urbana ou rural, com fins lucrativos ou não, e órgãos e entidades da administração. **Equiparam-se** a empresa, entre outros, a **cooperativa**, a associação e a **missão diplomática** e repartição consular de carreira estrangeiras."
+        },
+        {
+          "numero": 59,
+          "assunto": "Filiação",
+          "gabarito": "E",
+          "enunciado": "A filiação de um segurado obrigatório à previdência social se concretiza com o pagamento da primeira contribuição previdenciária desse segurado.",
+          "explicacao": "Para o segurado **obrigatório**, a filiação decorre **automaticamente do exercício de atividade remunerada**, independentemente de contribuição (Decreto 3.048/1999, art. 20, § 1º). O pagamento da primeira contribuição é o marco da filiação do **facultativo**."
+        },
+        {
+          "numero": 60,
+          "assunto": "Exercente de mandato eletivo",
+          "gabarito": "C",
+          "enunciado": "É considerado segurado obrigatório o exercente de mandato eletivo federal, estadual ou municipal, desde que não vinculado a regime próprio de previdência social (RPPS).",
+          "explicacao": "Lei 8.213/1991, art. 11, I, *j*: o exercente de mandato eletivo federal, estadual ou municipal, **desde que não vinculado a RPPS**, é segurado obrigatório, na categoria de empregado."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Acerca do conceito previdenciário de empresa e de empregador doméstico e do financiamento da seguridade social, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 61,
+          "assunto": "Conceito de empresa",
+          "gabarito": "E",
+          "enunciado": "Do ponto de vista previdenciário, considera-se empresa a firma individual ou sociedade que assume o risco de atividade econômica urbana ou rural, com fins lucrativos, excluídos os órgãos e entidades da administração pública direta, indireta ou fundacional.",
+          "explicacao": "O conceito previdenciário (Lei 8.212/1991, art. 15, I) abrange atividade **com fins lucrativos ou não** e **inclui** os órgãos e entidades da administração pública direta, indireta e fundacional. O item restringe aos fins lucrativos e exclui a administração."
+        },
+        {
+          "numero": 62,
+          "assunto": "Empregador doméstico",
+          "gabarito": "C",
+          "enunciado": "Em razão do princípio da pessoalidade, considera-se empregador doméstico exclusivamente a pessoa física ou a família que admite a seu serviço, sem finalidade lucrativa, empregado doméstico.",
+          "explicacao": "Lei 8.212/1991, art. 15, II: empregador doméstico é **a pessoa ou família** que admite a seu serviço, **sem finalidade lucrativa**, empregado doméstico. Pessoa jurídica não pode ser empregadora doméstica."
+        },
+        {
+          "numero": 63,
+          "assunto": "Contribuições sociais",
+          "gabarito": "C",
+          "enunciado": "Constituem contribuições sociais, entre outras, as receitas das empresas, incidentes sobre a remuneração paga ou creditada aos segurados a seu serviço.",
+          "explicacao": "Lei 8.212/1991, art. 11, parágrafo único, *a*: constituem contribuições sociais as **das empresas, incidentes sobre a remuneração paga ou creditada aos segurados a seu serviço** (CF, art. 195, I, *a*)."
+        },
+        {
+          "numero": 64,
+          "assunto": "Outras receitas da seguridade",
+          "gabarito": "E",
+          "enunciado": "As multas e os juros moratórios constituem outras receitas da seguridade social, nas quais não se inclui a atualização monetária.",
+          "explicacao": "Lei 8.212/1991, art. 27, I: constituem outras receitas da seguridade social **as multas, a atualização monetária e os juros moratórios**. A atualização monetária está incluída."
+        },
+        {
+          "numero": 65,
+          "assunto": "Outras receitas: seguro obrigatório",
+          "gabarito": "X",
+          "enunciado": "É obrigação das companhias seguradoras que mantêm o seguro obrigatório de danos pessoais causados por veículos automotores de vias terrestres o repasse à seguridade social de 50% do valor total do prêmio recolhido e destinado ao Sistema Único de Saúde para custeio da assistência médico-hospitalar dos segurados vitimados em acidentes de trânsito.",
+          "explicacao": "Item anulado: o comando não especificou a lei cobrada, o que prejudicou o julgamento objetivo. Na época, a Lei 8.212/1991 (art. 27, parágrafo único) previa o repasse de 50% do prêmio do seguro obrigatório de veículos (DPVAT) ao SUS. O seguro obrigatório de trânsito passou por mudanças legislativas desde então.",
+          "justificativaBanca": "O fato de não se especificar no comando a lei de que trata a cobrança do item prejudicou seu julgamento objetivo."
+        },
+        {
+          "numero": 66,
+          "assunto": "Contribuição do clube de futebol",
+          "gabarito": "E",
+          "enunciado": "A contribuição empresarial destinada à seguridade social de associação desportiva que mantém equipe de futebol profissional corresponde a 20% da receita bruta decorrente dos espetáculos desportivos de que participe em todo território nacional, em qualquer modalidade desportiva, inclusive jogos internacionais, e de 5% da receita de qualquer forma de patrocínio, licenciamento de uso de marcas e símbolos, publicidade, propaganda e de transmissão de espetáculos desportivos.",
+          "explicacao": "Lei 8.212/1991, art. 22, § 6º: a contribuição empresarial da associação desportiva que mantém equipe de futebol profissional é de **5%** da receita bruta dos espetáculos desportivos e **5%** das receitas de patrocínio, licenciamento de marcas, publicidade e transmissão. Não é 20%."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os itens subsequentes, relativos ao salário de contribuição.",
+      "itens": [
+        {
+          "numero": 67,
+          "assunto": "Salário de contribuição",
+          "gabarito": "C",
+          "enunciado": "Salário de contribuição é o valor que serve de base de incidência das alíquotas das contribuições previdenciárias dos segurados, à exceção do segurado especial.",
+          "explicacao": "O salário de contribuição é a base de cálculo da contribuição dos segurados empregado, doméstico, avulso, contribuinte individual e facultativo. O **segurado especial** contribui sobre a **receita bruta da comercialização** da produção (Lei 8.212/1991, art. 25), e não sobre salário de contribuição."
+        },
+        {
+          "numero": 68,
+          "assunto": "Salário de contribuição não recolhido",
+          "gabarito": "X",
+          "enunciado": "Para o trabalhador, os valores relativos ao salário de contribuição que forem sonegados não serão computados para fins de cálculo de benefícios como aposentadoria, auxílio-doença, salário-maternidade ou mesmo pensão por morte.",
+          "explicacao": "Item anulado porque não especificou qual trabalhador. Para o **empregado, doméstico e avulso**, o recolhimento é responsabilidade do empregador ou tomador, e os salários de contribuição **são computados** no cálculo do benefício mesmo que não recolhidos (Lei 8.213/1991, arts. 34 e 35). Para o contribuinte individual que recolhe por conta própria, não.",
+          "justificativaBanca": "A redação do item prejudicou seu julgamento objetivo, uma vez que não especificou qual seria o trabalhador."
+        },
+        {
+          "numero": 69,
+          "assunto": "Limite mínimo do salário de contribuição",
+          "gabarito": "E",
+          "enunciado": "Em regra, o limite mínimo do salário de contribuição corresponde, para os segurados facultativos, ao piso salarial legal ou normativo da categoria.",
+          "explicacao": "Para o **facultativo** e o **contribuinte individual**, o limite mínimo é o **salário mínimo**. O piso salarial legal ou normativo da categoria vale para o **empregado** (inclusive doméstico) e o **avulso** (Decreto 3.048/1999, art. 214, § 3º)."
+        },
+        {
+          "numero": 70,
+          "assunto": "Remuneração inferior ao mínimo",
+          "gabarito": "C",
+          "enunciado": "Quando a remuneração do trabalhador avulso, em determinado mês, não alcançar o salário mínimo, ele poderá complementar a sua contribuição visando o cômputo da competência desse mês como tempo de contribuição.",
+          "explicacao": "Desde a EC 103/2019 (art. 29), só se computa como tempo de contribuição a competência cuja contribuição alcance o mínimo. O segurado que receber menos pode **complementar** a contribuição, **utilizar o excedente** de outra competência ou **agrupar** contribuições."
+        },
+        {
+          "numero": 71,
+          "assunto": "Limite máximo (teto)",
+          "gabarito": "C",
+          "enunciado": "O limite máximo do salário de contribuição será atualizado sempre que ocorrer alteração do valor dos benefícios previdenciários.",
+          "explicacao": "Lei 8.212/1991, art. 28, § 5º: o limite máximo do salário de contribuição é reajustado **na mesma época e com os mesmos índices** do reajustamento dos benefícios."
+        },
+        {
+          "numero": 72,
+          "assunto": "Teto no reajustamento",
+          "gabarito": "X",
+          "enunciado": "Respeitados os direitos adquiridos, nenhum benefício previdenciário reajustado poderá exceder o limite máximo do salário de benefício na data do reajustamento.",
+          "explicacao": "Item anulado: o comando não especificou a lei cobrada. A regra de que nenhum benefício reajustado pode superar o limite máximo do salário de benefício na data do reajuste, ressalvados os direitos adquiridos, existe no regulamento da previdência.",
+          "justificativaBanca": "O fato de não se especificar no comando a lei de que trata a cobrança do item prejudicou seu julgamento objetivo."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Acerca de aspectos relacionados à arrecadação e ao recolhimento das contribuições destinadas à seguridade social, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 73,
+          "assunto": "Arrecadação: competência",
+          "gabarito": "E",
+          "enunciado": "Cabe ao INSS acompanhar a arrecadação das contribuições sociais e das contribuições instituídas a título de substituição.",
+          "explicacao": "Desde a Lei 11.457/2007, cabe à **Secretaria da Receita Federal do Brasil** arrecadar, fiscalizar e cobrar as contribuições sociais previdenciárias e as instituídas a título de substituição. O INSS cuida dos **benefícios**."
+        },
+        {
+          "numero": 74,
+          "assunto": "Multa de mora",
+          "gabarito": "X",
+          "enunciado": "A multa incidente sobre os débitos de contribuições previdenciárias não pagas nos prazos previstos na legislação específica será calculada diariamente e não poderá extrapolar o percentual de 20%.",
+          "explicacao": "Item anulado por problema de redação. A multa de mora sobre contribuições em atraso segue o art. 61 da Lei 9.430/1996 (por remissão do art. 35 da Lei 8.212/1991): **0,33% por dia** de atraso, limitada a **20%**.",
+          "justificativaBanca": "A redação do item prejudicou seu julgamento objetivo."
+        },
+        {
+          "numero": 75,
+          "assunto": "Recolhimento do facultativo",
+          "gabarito": "E",
+          "enunciado": "Os segurados facultativos devem recolher a contribuição relativa a determinado mês, por iniciativa própria, até o dia 15 do mês subsequente àquele a que se refira a contribuição, inexistindo outra forma de efetuar esse recolhimento.",
+          "explicacao": "O prazo geral é o dia 15 do mês seguinte, mas **há outra forma**: o contribuinte individual e o facultativo que contribuem sobre o salário mínimo podem optar pelo **recolhimento trimestral** (Decreto 3.048/1999, art. 216, § 15)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Com referência a pensões especiais, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 76,
+          "assunto": "Anistiado político",
+          "gabarito": "C",
+          "enunciado": "O anistiado político que, durante algum tempo, ficou exilado no exterior em decorrência de ameaça de punição por motivo exclusivamente político poderá usar o tempo do exílio como tempo de serviço para efeito de aposentadoria, independentemente do recolhimento da contribuição previdenciária referente ao tempo do exílio.",
+          "explicacao": "Lei 10.559/2002, art. 1º, III: o anistiado político tem direito à contagem, **para todos os efeitos**, do tempo em que esteve compelido a afastar-se das atividades profissionais (inclusive exílio), **vedada a exigência** de recolhimento de contribuições previdenciárias."
+        },
+        {
+          "numero": 77,
+          "assunto": "Pensão especial de ex-combatente",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Francisco, que recebe pensão especial por ter participado de operações bélicas durante a Segunda Guerra Mundial, foi convidado para assumir a secretaria de segurança pública de determinado estado da Federação. Assertiva: Nessa situação, Francisco não poderá cumular a pensão especial de ex-combatente com os rendimentos decorrentes do cargo de secretário, mas poderá optar por um ou outro rendimento.",
+          "explicacao": "ADCT, art. 53, II: a pensão especial do ex-combatente é **inacumulável com quaisquer rendimentos recebidos dos cofres públicos**, exceto os benefícios previdenciários, **ressalvado o direito de opção**. O subsídio de secretário de Estado vem dos cofres públicos: Francisco deve optar."
+        },
+        {
+          "numero": 78,
+          "assunto": "Pensão especial: zika vírus",
+          "gabarito": "E",
+          "enunciado": "As crianças vítimas de sequelas neurológicas decorrentes da síndrome congênita do zika vírus têm direito ao recebimento de uma pensão especial mensal e vitalícia que será devida pela secretaria de assistência social dos municípios em que elas residam, e que será paga com recursos orçamentários provenientes da União.",
+          "explicacao": "Pela Lei 13.985/2020, a pensão especial às crianças com síndrome congênita do zika vírus é requerida e paga pelo **INSS**, com recursos da União — não pelas secretarias municipais de assistência social."
+        },
+        {
+          "numero": 79,
+          "assunto": "Pensão especial: talidomida",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Paulo, que era portador de deficiência física decorrente da síndrome da talidomida e que, por esse motivo, recebia pensão especial há mais de quinze anos, faleceu recentemente em decorrência de complicações decorrentes dessa enfermidade. Até então, Paulo convivia em companhia da sua mãe e a pensão por ele recebida era a única fonte de renda familiar. Assertiva: nessa situação, a mãe de Paulo tem direito de receber pensão previdenciária decorrente da morte de seu filho Paulo.",
+          "explicacao": "A pensão especial da talidomida (Lei 7.070/1982) é **indenizatória e personalíssima**: não gera pensão previdenciária aos dependentes. Para haver pensão por morte do RGPS, Paulo precisaria ser **segurado** da previdência, o que receber a pensão especial não o torna."
+        },
+        {
+          "numero": 80,
+          "assunto": "Pensão especial: seringueiros",
+          "gabarito": "E",
+          "enunciado": "O filho do seringueiro cujo pai tenha sido recrutado para trabalhar na produção de borracha nos seringais da região amazônica durante a Segunda Guerra Mundial e que comprovar o seu estado de carência econômica terá direito a receber o pagamento de pensão mensal vitalícia, cumulativo com o benefício concedido a seu pai.",
+          "explicacao": "A pensão mensal vitalícia dos \"soldados da borracha\" (ADCT, art. 54; Lei 7.986/1989) é **transferida**, após a morte do beneficiário, aos dependentes reconhecidamente carentes. Não há pagamento simultâneo ao filho, cumulado com o benefício do pai."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os próximos itens, relativos a reabilitação profissional.",
+      "itens": [
+        {
+          "numero": 81,
+          "assunto": "Reabilitação profissional: prestações",
+          "gabarito": "C",
+          "enunciado": "O segurado do RGPS vítima de acidente de trabalho poderá exigir do INSS, além dos benefícios decorrentes do acidente de trabalho, o transporte do acidentado para tratamento fora do seu domicílio, quando necessário, assim como o fornecimento de instrumentos de auxílio para a sua locomoção quando a perda ou redução da capacidade funcional do segurado puder ser atenuada pelo seu uso.",
+          "explicacao": "Lei 8.213/1991, art. 89, parágrafo único: a reabilitação compreende o fornecimento de prótese, órtese e **instrumentos de auxílio para locomoção** quando a perda ou redução da capacidade puder ser atenuada pelo uso, e o **transporte do acidentado do trabalho**, quando necessário."
+        },
+        {
+          "numero": 82,
+          "assunto": "Reabilitação: carência",
+          "gabarito": "C",
+          "enunciado": "Terá direito ao serviço de reabilitação profissional prestado pelo INSS, que tenha por objetivo proporcionar o reingresso ao mercado de trabalho, o segurado que ficar incapacitado parcial ou totalmente para o trabalho, independentemente do cumprimento do tempo de carência.",
+          "explicacao": "Lei 8.213/1991, art. 26: **independem de carência** o serviço social e a **reabilitação profissional**, entre outras prestações."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Acerca da prescrição e dos recursos administrativos previdenciários, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 83,
+          "assunto": "Recursos administrativos",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Flávio formalizou pedido de pensão por morte em decorrência do óbito do seu companheiro Rodrigo. Após a análise da documentação apresentada, o INSS indeferiu o pedido sob o argumento de que Flávio não era dependente economicamente de Rodrigo. Assertiva: Nessa situação, contra a decisão de indeferimento caberá recurso ordinário na via administrativa, recurso este que deverá ser julgado pela Junta de Recursos do Conselho de Recursos da Previdência Social.",
+          "explicacao": "Contra decisão do INSS cabe **recurso ordinário**, julgado pelas **Juntas de Recursos** do Conselho de Recursos da Previdência Social. As **Câmaras de Julgamento** julgam os recursos especiais contra as decisões das juntas."
+        },
+        {
+          "numero": 84,
+          "assunto": "Decadência e prescrição",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Haroldo se aposentou por tempo de contribuição em abril de 2018 e somente em setembro de 2022 constatou-se que o valor do seu benefício previdenciário estava sendo pago a menor desde a data da sua implantação. Assertiva: Nessa situação, não está prescrito o direito de Haroldo requerer a revisão do valor do seu benefício nem tampouco o pagamento das diferenças devidas a partir da sua implantação.",
+          "explicacao": "O prazo **decadencial** para pedir revisão do ato de concessão é de **10 anos** (Lei 8.213/1991, art. 103), e prescrevem em **5 anos** as parcelas vencidas (parágrafo único). Entre abril de 2018 e setembro de 2022 há pouco mais de 4 anos: nem o direito à revisão nem as diferenças desde a implantação estão atingidos."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os itens seguintes, relativos aos crimes contra a seguridade social.",
+      "itens": [
+        {
+          "numero": 85,
+          "assunto": "Sonegação de contribuição previdenciária",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Mário, contador da empresa Silva & Silva Ltda., deixou de lançar mensalmente nos títulos próprios da contabilidade da empresa as quantias descontadas dos seus segurados, configurando com isso o crime de sonegação de contribuição previdenciária tipificado em artigo do Código Penal, razão por que contra ele foi movida ação judicial. Assertiva: Nessa situação, se Mário confessar espontaneamente o delito antes de proferida a sentença pertinente e recolher integralmente o valor sonegado, a sua pena será reduzida pela metade.",
+          "explicacao": "O art. 337-A do Código Penal prevê **extinção da punibilidade** se o agente declarar e confessar espontaneamente **antes do início da ação fiscal**. Depois disso, o **pagamento integral** do débito também extingue a punibilidade (Lei 10.684/2003, art. 9º, § 2º, conforme a jurisprudência). Não há redução da pena pela metade nessa situação."
+        },
+        {
+          "numero": 86,
+          "assunto": "Apropriação indébita previdenciária",
+          "gabarito": "E",
+          "enunciado": "O crime de apropriação indébita previdenciária é crime comissivo comum, tendo em vista que qualquer pessoa pode deixar de repassar à previdência social as contribuições recolhidas dos contribuintes, no prazo e na forma legal ou convencional.",
+          "explicacao": "O crime do art. 168-A do Código Penal (\"**deixar de repassar**\") é **omissivo próprio**, não comissivo. O sujeito ativo é quem tem o **dever legal** de recolher e repassar as contribuições descontadas (o responsável tributário), não qualquer pessoa."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "A respeito de Plano de Benefícios da Previdência Social, beneficiários, espécies de prestações, períodos de carência, salário de benefício e renda mensal do benefício, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 87,
+          "assunto": "Facultativo vinculado a RPPS",
+          "gabarito": "E",
+          "enunciado": "O servidor público estadual efetivo vinculado a RPPS poderá se filiar ao RGPS na condição de segurado facultativo, ainda que não esteja afastado sem vencimentos.",
+          "explicacao": "A CF (art. 201, § 5º) **veda** a filiação ao RGPS, como facultativo, de quem participa de regime próprio. A exceção é o servidor **afastado sem vencimentos**, quando o regime próprio não permite contribuir nesse período."
+        },
+        {
+          "numero": 88,
+          "assunto": "Salário-maternidade na adoção",
+          "gabarito": "C",
+          "enunciado": "O indivíduo segurado do RGPS que obtiver a guarda judicial de uma criança de cinco anos de idade para fins de adoção terá direito ao benefício do salário-maternidade, o qual será pago diretamente pelo INSS.",
+          "explicacao": "Lei 8.213/1991, art. 71-A: ao segurado ou segurada que adotar ou obtiver **guarda judicial para fins de adoção** de criança é devido salário-maternidade por 120 dias, **pago diretamente pela previdência social** (§ 1º)."
+        },
+        {
+          "numero": 89,
+          "assunto": "Aposentadoria programada: cálculo",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Maria, que contribui para o RGPS na condição de empregada doméstica há dezessete anos ininterruptos, recentemente completou sessenta e dois anos de idade. Assertiva: Nessa situação, Maria tem direito ao benefício da aposentadoria, cujo valor do benefício será equivalente a 100% da média aritmética simples das últimas trinta e seis contribuições mensais efetivamente recolhidas.",
+          "explicacao": "Maria tem a idade (62) e mais de 15 anos de contribuição, então tem direito. Mas, após a EC 103/2019, o valor é **60% da média de todos os salários de contribuição** desde julho de 1994, **mais 2%** por ano que exceder 15 anos (para a mulher): 17 anos → **64%**. Não é 100% das últimas 36 contribuições."
+        },
+        {
+          "numero": 90,
+          "assunto": "Manutenção da qualidade de segurado",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Cláudio contribuiu paro o RGPS pelo período de sete anos e seis meses, quando então ficou incapacitado para o trabalho e entrou em gozo do benefício de auxílio por incapacidade temporária, condição na qual ele permaneceu por dois anos e dez meses. Assertiva: Nessa situação, devido ao tempo que ficou sem contribuir para o INSS em decorrência do benefício, Cláudio perdeu a sua qualidade de segurado, mas poderá recuperá-la após doze contribuições mensais ininterruptas.",
+          "explicacao": "Mantém a qualidade de segurado, **sem limite de prazo**, quem está em gozo de benefício (Lei 8.213/1991, art. 15, I), e o período de auxílio por incapacidade intercalado com contribuição conta como tempo de contribuição. Cláudio não perdeu a qualidade de segurado."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "contexto": "Determinada região, sob a vigência de período de defeso de camarão e de lagosta fixado pelo IBAMA, conta, entre outros, com os seguintes segurados:\n\n- I. Manoel, pescador artesanal de camarão;\n- II. José, pescador artesanal de crustáceo e músico empregado;\n- III. Flávio, pescador profissional de tainha;\n- IV. Maria, pescadora artesanal e beneficiária de pensão por morte.",
+      "comando": "Nessa situação hipotética, durante o período em apreço,",
+      "itens": [
+        {
+          "numero": 91,
+          "assunto": "Seguro-defeso: pescador artesanal",
+          "gabarito": "C",
+          "enunciado": "Manoel está habilitado para usufruir o seguro-desemprego.",
+          "explicacao": "A Lei 10.779/2003 garante seguro-desemprego, durante o período de defeso, ao **pescador profissional que exerce a atividade de forma artesanal**. Manoel pesca camarão de forma artesanal durante o defeso do camarão: tem direito."
+        },
+        {
+          "numero": 92,
+          "assunto": "Seguro-defeso: outra fonte de renda",
+          "gabarito": "E",
+          "enunciado": "José, ainda que empregado, tem direito ao seguro-desemprego.",
+          "explicacao": "Um requisito é **não dispor de outra fonte de renda** diversa da atividade pesqueira (Lei 10.779/2003). José tem emprego de músico: não tem direito."
+        },
+        {
+          "numero": 93,
+          "assunto": "Seguro-defeso: cumulação",
+          "gabarito": "C",
+          "enunciado": "Maria, ainda que beneficiária de pensão por morte, tem direito ao seguro-desemprego.",
+          "explicacao": "A Lei 10.779/2003 proíbe acumular o seguro-defeso com benefício previdenciário ou assistencial de natureza continuada, **exceto pensão por morte e auxílio-acidente**. Maria pode receber."
+        },
+        {
+          "numero": 94,
+          "assunto": "Seguro-defeso: onde requerer",
+          "gabarito": "E",
+          "enunciado": "Manoel, José e Maria, ao pleitearem o seguro-desemprego, deverão solicitá-lo ao IBAMA, ao passo que Flávio deverá solicitá-lo ao INSS.",
+          "explicacao": "Desde a Lei 13.134/2015, o requerimento do seguro-defeso é feito ao **INSS**, e não ao IBAMA. Além disso, Flávio não tem direito ao benefício (ver item 95)."
+        },
+        {
+          "numero": 95,
+          "assunto": "Seguro-defeso: pescador profissional",
+          "gabarito": "E",
+          "enunciado": "Flávio poderá usufruir o seguro-desemprego se o IBAMA declarar o defeso da tainha.",
+          "explicacao": "O seguro-defeso é do pescador que exerce a atividade **de forma artesanal**. Flávio é descrito apenas como pescador **profissional** de tainha, não artesanal; a declaração de defeso da tainha não lhe daria o benefício."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "A respeito do RPPS, em especial das regras sobre contagem recíproca e compensação previdenciária, julgue os itens seguintes.",
+      "itens": [
+        {
+          "numero": 96,
+          "assunto": "Contagem recíproca: tempo rural",
+          "gabarito": "E",
+          "enunciado": "O tempo de atividade rural reconhecido pelo INSS por intermédio de certidão de tempo de serviço é reconhecido para fins de compensação financeira previdenciária entre o RGPS e o RPPS, independentemente de indenização a cargo do servidor.",
+          "explicacao": "O tempo de atividade rural anterior à Lei 8.213/1991, sem contribuição, só pode ser contado em regime próprio mediante **indenização** das contribuições (art. 96, IV), e a compensação financeira pressupõe contribuição ao regime de origem."
+        },
+        {
+          "numero": 97,
+          "assunto": "Contagem recíproca: tempo concomitante",
+          "gabarito": "C",
+          "enunciado": "O tempo de contribuição concomitante não gera direito adquirido à compensação financeira para efeito de aposentadoria.",
+          "explicacao": "É vedada a contagem de tempo de serviço público com o de atividade privada **quando concomitantes** (Lei 8.213/1991, art. 96, II). Esse tempo não gera direito à compensação financeira entre regimes."
+        },
+        {
+          "numero": 98,
+          "assunto": "Regime de origem e regime instituidor",
+          "gabarito": "C",
+          "enunciado": "Situação hipotética: Carlos contribuiu durante quinze anos para o RGPS, mas se aposentou como servidor vinculado ao RPPS da União. Assertiva: Nessa situação, o RGPS e o RPPS são considerados, respectivamente, como regime de origem e regime instituidor.",
+          "explicacao": "Lei 9.796/1999, art. 2º: **regime de origem** é aquele ao qual o segurado esteve vinculado sem dele receber aposentadoria (o RGPS); **regime instituidor** é o que concede o benefício computando tempo do outro (o RPPS da União)."
+        },
+        {
+          "numero": 99,
+          "assunto": "Tempo fictício e contagem recíproca",
+          "gabarito": "C",
+          "enunciado": "Veda-se a contagem de tempo de contribuição fictício, mas se permite a acumulação de tempo de contribuição municipal ou distrital com tempo de contribuição estadual ou federal.",
+          "explicacao": "A CF (art. 201, § 14, incluído pela EC 103/2019) **veda a contagem de tempo de contribuição fictício**. A contagem recíproca entre regimes de entes diferentes (municipal, distrital, estadual, federal) é permitida (art. 201, § 9º)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os próximos itens, referentes à organização da assistência social.",
+      "itens": [
+        {
+          "numero": 100,
+          "assunto": "Assistência social: proteção especial",
+          "gabarito": "C",
+          "enunciado": "A proteção social especial é um tipo de proteção que, entre outros objetivos, visa contribuir para a reconstrução de vínculos familiares e comunitários e a proteção de famílias e indivíduos para o enfrentamento de situações de violação de direitos.",
+          "explicacao": "LOAS (Lei 8.742/1993), art. 6º-A, II: a **proteção social especial** tem por objetivo contribuir para a **reconstrução de vínculos familiares e comunitários**, a defesa de direitos e a proteção de famílias e indivíduos para o enfrentamento das **situações de violação de direitos**."
+        },
+        {
+          "numero": 101,
+          "assunto": "Auxílio-inclusão",
+          "gabarito": "C",
+          "enunciado": "Terá direito ao auxílio-inclusão a pessoa com deficiência física moderada ou grave, qualificada como segurado obrigatório do RGPS ou filiado a RPPS, que receba o BPC e passe a exercer atividade com remuneração limitada a dois salários mínimos.",
+          "explicacao": "LOAS, art. 26-A (Lei 14.176/2021): tem direito ao auxílio-inclusão a pessoa com deficiência **moderada ou grave** que receba o BPC e passe a exercer atividade com **remuneração de até 2 salários mínimos**, enquadrando-se como segurado obrigatório do RGPS ou filiado a RPPS (além de cadastro atualizado no CadÚnico)."
+        },
+        {
+          "numero": 102,
+          "assunto": "Benefícios eventuais",
+          "gabarito": "E",
+          "enunciado": "No âmbito do Sistema Único de Assistência Social, compete à União efetuar o pagamento dos auxílios natalidade e funeral.",
+          "explicacao": "Os auxílios por **natalidade** e **funeral** são benefícios eventuais (LOAS, art. 22), cujo custeio e pagamento cabem aos **Municípios e ao DF**, com participação dos Estados (arts. 13 a 15). Não é competência da União."
+        },
+        {
+          "numero": 103,
+          "assunto": "BPC: estrangeiro residente",
+          "gabarito": "E",
+          "enunciado": "Situação hipotética: Carlos, estrangeiro, idoso maior de 65 anos, residente no país, é comprovadamente incapaz de prover a própria subsistência e não tem família no Brasil. Assertiva: Nessa situação, o fato de Carlos ser estrangeiro impede-lhe o direito ao BPC.",
+          "explicacao": "O STF (RE 587.970, Tema 173) decidiu que os **estrangeiros residentes no país** têm direito ao BPC, preenchidos os demais requisitos. Ser estrangeiro não impede Carlos."
+        },
+        {
+          "numero": 104,
+          "assunto": "BPC: renda de outro idoso",
+          "gabarito": "X",
+          "enunciado": "Situação hipotética: Jorge, com 65 anos de idade, e Márcia, também com 65 anos de idade, vivem em coabitação. Ela recebe benefício previdenciário cujo montante ultrapassa um quarto do salário mínimo. Assertiva: Nessa situação, o fato de Márcia receber benefício previdenciário no referido montante não retira de Jorge o direito ao BPC.",
+          "explicacao": "Item anulado: não se especificou o valor exato do benefício de Márcia. Pela LOAS (art. 20, § 14), o BPC ou benefício previdenciário **de até um salário mínimo** pago a idoso acima de 65 anos ou a pessoa com deficiência **não entra** no cálculo da renda familiar para outro BPC; acima disso, entra.",
+          "justificativaBanca": "Por não se especificar na redação do item o valor exato do salário percebido por Márcia, prejudicou-se seu julgamento objetivo."
+        },
+        {
+          "numero": 105,
+          "assunto": "BPC: critério de renda",
+          "gabarito": "E",
+          "enunciado": "O critério de aferição da percepção da renda familiar é considerado suficiente pela lei para a concessão do BPC.",
+          "explicacao": "A renda *per capita* não basta: a lei exige também idade (65 anos) ou deficiência, e admite **outros elementos probatórios** da miserabilidade e da vulnerabilidade (LOAS, art. 20, §§ 11 e 11-A). O STF já havia declarado o critério fixo de ¼ do salário mínimo insuficiente (RE 567.985)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "A respeito das inovações trazidas pela Emenda Constitucional (EC) n.º 103/2019, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 106,
+          "assunto": "EC 103: limite dos proventos",
+          "gabarito": "X",
+          "enunciado": "Os proventos de aposentadoria e as pensões estão limitados à remuneração do respectivo servidor no cargo efetivo em que se deu a aposentadoria ou que serviu de referência para a concessão da pensão.",
+          "explicacao": "Item anulado: segundo a banca, a redação permitia mais de uma interpretação (a limitação à remuneração do cargo efetivo e a relação com o teto do RGPS e a previdência complementar).",
+          "justificativaBanca": "A redação do item possibilita mais de uma interpretação, fato que prejudicou seu julgamento objetivo."
+        },
+        {
+          "numero": 107,
+          "assunto": "EC 103: novos regimes próprios",
+          "gabarito": "E",
+          "enunciado": "Desde a promulgação da referida EC, passou a ser obrigatória a instituição de RPPS por todos os entes federativos.",
+          "explicacao": "A EC 103/2019 fez o contrário: incluiu na CF a **vedação à instituição de novos regimes próprios** de previdência social (art. 40, § 22). Não há obrigatoriedade de criar RPPS."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "No tocante à aposentadoria da pessoa com deficiência segurada do RGPS julgue os seguintes itens.",
+      "itens": [
+        {
+          "numero": 108,
+          "assunto": "Pessoa com deficiência: conceito",
+          "gabarito": "C",
+          "enunciado": "Considera-se pessoa com deficiência aquela que tem impedimentos de longo prazo de diversas naturezas, inclusive sensorial, os quais, em interação com diversas barreiras, podem obstruir sua participação plena e efetiva na sociedade em igualdade de condições com as demais pessoas.",
+          "explicacao": "LC 142/2013, art. 2º: pessoa com deficiência é aquela com impedimentos **de longo prazo** de natureza física, mental, intelectual ou **sensorial**, que, em interação com diversas barreiras, podem obstruir sua participação plena e efetiva na sociedade em igualdade de condições."
+        },
+        {
+          "numero": 109,
+          "assunto": "Aposentadoria da pessoa com deficiência: tempo",
+          "gabarito": "E",
+          "enunciado": "É assegurada a concessão de aposentadoria pelo RGPS ao segurado com deficiência aos 29 anos de tempo de contribuição, se homem, e aos 24 anos de tempo de contribuição, se mulher, no caso de segurado com deficiência leve.",
+          "explicacao": "LC 142/2013, art. 3º: deficiência **grave** 25 anos (homem) e 20 (mulher); **moderada 29 e 24**; **leve 33 e 28**. Os números do item são os da deficiência **moderada**."
+        },
+        {
+          "numero": 110,
+          "assunto": "Aposentadoria por idade da pessoa com deficiência",
+          "gabarito": "C",
+          "enunciado": "É garantida a concessão de aposentadoria pelo RGPS à segurada com deficiência com 55 anos de idade, desde que cumprido tempo mínimo de contribuição de quinze anos e comprovada deficiência durante igual período.",
+          "explicacao": "LC 142/2013, art. 3º, IV: aos **60 anos (homem) e 55 (mulher)**, **independentemente do grau**, com **15 anos** de contribuição e deficiência comprovada por igual período."
+        },
+        {
+          "numero": 111,
+          "assunto": "Comprovação da deficiência",
+          "gabarito": "E",
+          "enunciado": "O grau de deficiência para fins de concessão de aposentadoria poderá ser comprovado por diferentes meios, inclusive o testemunhal.",
+          "explicacao": "O grau de deficiência é aferido por **avaliação médica e funcional** do INSS (LC 142/2013, art. 4º). A lei **não admite prova exclusivamente testemunhal** para comprovar o tempo na condição de pessoa com deficiência anterior à sua vigência (art. 6º, § 2º)."
+        },
+        {
+          "numero": 112,
+          "assunto": "Renda da aposentadoria da pessoa com deficiência",
+          "gabarito": "E",
+          "enunciado": "A renda mensal da aposentadoria por idade devida ao segurado com deficiência é calculada, em qualquer situação, aplicando-se, sobre o salário de benefício, o percentual de 100%.",
+          "explicacao": "LC 142/2013, art. 8º: na aposentadoria por **tempo** de contribuição, 100% do salário de benefício; na aposentadoria por **idade**, **70% + 1%** por grupo de 12 contribuições, até 100%. Não é 100% \"em qualquer situação\"."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Julgue os itens subsequentes, relativos a aspectos gerais da organização da seguridade social.",
+      "itens": [
+        {
+          "numero": 113,
+          "assunto": "Saúde: princípios",
+          "gabarito": "C",
+          "enunciado": "As atividades de saúde são de relevância pública e sua organização obedecerá diversos princípios reitores, entre os quais o acesso universal; a descentralização, com direção única em cada esfera; e a participação da iniciativa privada na assistência à saúde, desde que obedecidos os princípios constitucionais.",
+          "explicacao": "Lei 8.212/1991, art. 2º, parágrafo único: as ações de saúde, de **relevância pública** (CF, art. 197), obedecem a acesso universal e igualitário, rede regionalizada e hierarquizada, **descentralização com direção única** em cada esfera, atendimento integral, participação da comunidade e **participação da iniciativa privada**, obedecidos os preceitos constitucionais."
+        },
+        {
+          "numero": 114,
+          "assunto": "Assistência social: organização",
+          "gabarito": "E",
+          "enunciado": "A assistência social é política que visa atender as necessidades básicas, independentemente de contribuição, e deve ser organizada de forma centralizada.",
+          "explicacao": "A assistência social é prestada a quem dela necessitar, **independentemente de contribuição**, mas é organizada de forma **descentralizada** (CF, art. 204, I: descentralização político-administrativa), não centralizada."
+        },
+        {
+          "numero": 115,
+          "assunto": "Previdência social: finalidade",
+          "gabarito": "C",
+          "enunciado": "A finalidade da previdência social é assegurar aos seus beneficiários meios de manutenção em situações adversas, tais como desemprego involuntário e encargos de família, garantida a preservação do valor dos benefícios e a universalidade de participação nos planos, mediante contribuição.",
+          "explicacao": "Lei 8.213/1991, art. 1º, e Lei 8.212/1991, art. 3º: a previdência assegura meios de manutenção por incapacidade, idade avançada, **desemprego involuntário**, **encargos de família**, prisão ou morte; entre seus princípios estão a **universalidade de participação** nos planos, **mediante contribuição**, e a preservação do valor real dos benefícios."
+        },
+        {
+          "numero": 116,
+          "assunto": "Seguridade: princípios",
+          "gabarito": "E",
+          "enunciado": "A seguridade social obedecerá a diversos princípios, tais como a vedação à seletividade na prestação dos serviços e à redutibilidade do valor nominal dos benefícios.",
+          "explicacao": "O art. 194 da CF estabelece **seletividade e distributividade** na prestação dos benefícios e serviços como **objetivo** (não vedação) e **irredutibilidade** do valor dos benefícios. O item diz \"vedação à seletividade\", o que está errado."
+        },
+        {
+          "numero": 117,
+          "assunto": "Orçamento da seguridade",
+          "gabarito": "C",
+          "enunciado": "As propostas orçamentárias anuais ou plurianuais da seguridade social são elaboradas por comissão formada necessariamente por representantes das áreas da saúde, da previdência social e da assistência social.",
+          "explicacao": "Lei 8.212/1991, art. 8º: as propostas orçamentárias anuais ou plurianuais da seguridade são elaboradas por comissão integrada por **três representantes**, um da **saúde**, um da **previdência** e um da **assistência social**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Com relação ao Cadastro Nacional de Informações Sociais (CNIS), julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 118,
+          "assunto": "CNIS: informações extemporâneas",
+          "gabarito": "E",
+          "enunciado": "Informações inseridas extemporaneamente no CNIS, excetuadas aquelas que forem retificadoras de dados anteriormente informados, somente serão aceitas se corroboradas por documentos que comprovem a sua regularidade.",
+          "explicacao": "Decreto 3.048/1999, art. 19, § 3º: informações inseridas extemporaneamente no CNIS, **independentemente de serem inéditas ou retificadoras**, só são aceitas se corroboradas por documentos. Não há exceção para as retificadoras."
+        },
+        {
+          "numero": 119,
+          "assunto": "CNIS e CTPS",
+          "gabarito": "C",
+          "enunciado": "Não é prescindível a expedição de ato administrativo fundamentado para que as informações constantes na carteira profissional ou carteira de trabalho e previdência social sejam desconsideradas.",
+          "explicacao": "\"Não é prescindível\" = é **imprescindível**. As anotações da CTPS valem como prova de filiação e de tempo de contribuição e só podem ser desconsideradas por **ato administrativo fundamentado** do INSS, assegurado o contraditório (regulamento da previdência)."
+        },
+        {
+          "numero": 120,
+          "assunto": "CNIS: obtenção de documentos",
+          "gabarito": "E",
+          "enunciado": "O INSS deverá solicitar ao filiado a apresentação de documentos comprobatórios de informações que não constarem no CNIS, inclusive aqueles expedidos por órgãos públicos ou certidões, vedada a sua obtenção diretamente do órgão ou da entidade responsável pela base de dados oficial.",
+          "explicacao": "É o contrário: a legislação de desburocratização (Lei 13.726/2018 e regulamento da previdência) manda o INSS **obter diretamente** de órgãos e bases oficiais os dados e documentos de que precisa, sem exigi-los do cidadão."
+        }
+      ]
+    }
+  ]
+}

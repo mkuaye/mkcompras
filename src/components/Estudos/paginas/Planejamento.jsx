@@ -76,7 +76,7 @@ function Ciclo() {
           <Card className="p-5">
             <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
               <div>
-                <div className="font-syne text-2xl font-black">{calc.pct}%</div>
+                <div className="font-inter text-2xl font-bold">{calc.pct}%</div>
                 <div className="text-xs text-muted">
                   Volta {(ciclo.rodadas || 0) + 1} · {formatMinutos(calc.feito)} de {formatMinutos(calc.total)} · desde {formatDataHora(ciclo.rodadaInicio)}
                 </div>

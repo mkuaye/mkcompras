@@ -13,8 +13,10 @@ import AbaMateriais from './AbaMateriais'
 import AbaQuestoes from './AbaQuestoes'
 import AbaFlashcards from './AbaFlashcards'
 import AbaAnotacoes from './AbaAnotacoes'
+import AbaTeoria from './AbaTeoria'
+import { useTeoriaDoTopico } from '../integracao'
 
-const TIPO_POR_ABA = { aula: 'teoria', materiais: 'teoria', questoes: 'questoes', flashcards: 'revisao', anotacoes: 'resumo' }
+const TIPO_POR_ABA = { teoria: 'teoria', aula: 'teoria', materiais: 'teoria', questoes: 'questoes', flashcards: 'revisao', anotacoes: 'resumo' }
 
 function Cronometro({ topico, aba }) {
   const { timer, rodando, segundos, atingiuMeta, restante } = useTimer()
@@ -36,7 +38,7 @@ function Cronometro({ topico, aba }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="text-center">
-        <div className={cx('font-syne text-4xl font-black tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
+        <div className={cx('font-inter text-4xl font-bold tabular-nums', atingiuMeta && 'text-success')}>{formatRelogio(segundos)}</div>
         <div className="text-[11px] text-muted mt-1">
           {atingiuMeta ? 'Meta atingida! Registre e faça uma pausa.' : restante !== null ? `meta ${timer.metaMin} min · faltam ${formatRelogio(restante)}` : 'modo livre'}
         </div>
@@ -133,6 +135,7 @@ export default function SalaEstudo() {
   const { update, setStatusTopico } = useEstudosStore()
   const [aba, setAba] = useState('questoes')
   const topico = topicoPorId[topicoId]
+  const teoria = useTeoriaDoTopico(topico)
 
   useEffect(() => {
     setAba('questoes')
@@ -164,6 +167,7 @@ export default function SalaEstudo() {
   const exResp = exs.filter((e) => e.resposta != null).length
 
   const abas = [
+    { id: 'teoria', label: 'Teoria', contador: teoria.topicos.length || undefined },
     { id: 'questoes', label: 'Questões', contador: exs.length ? `${exResp}/${exs.length}` : undefined },
     { id: 'aula', label: aula ? (aula.lido ? 'Aula ✓' : 'Aula') : 'Aula' },
     { id: 'materiais', label: 'Materiais', contador: mats.length - (aula ? 1 : 0) || undefined },
@@ -185,7 +189,7 @@ export default function SalaEstudo() {
             <span key={i} className="truncate max-w-[200px]">› {a}</span>
           ))}
         </div>
-        <h1 className="font-syne text-2xl sm:text-3xl font-black leading-tight">
+        <h1 className="font-inter text-2xl sm:text-3xl font-bold leading-tight">
           {numero && <span className="text-muted mr-2">{numero}</span>}
           {topico.nome}
         </h1>
@@ -207,6 +211,7 @@ export default function SalaEstudo() {
         <div className="min-w-0">
           <Abas abas={abas} valor={aba} onChange={setAba} />
           <div key={topico.id}>
+            {aba === 'teoria' && <AbaTeoria topico={topico} />}
             {aba === 'aula' && <AbaAula {...props} materiais={mats} onIrPara={setAba} />}
             {aba === 'materiais' && <AbaMateriais {...props} materiais={mats} />}
             {aba === 'questoes' && <AbaQuestoes {...props} exercicios={exs} />}

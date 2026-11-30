@@ -1,11 +1,5 @@
 import { getAnalyticsSummary } from '../services/analyticsService.js';
-
-function isAdmin(req) {
-  const pw = process.env.ADMIN_PASSWORD;
-  if (!pw) return false;
-  const auth = req.headers['authorization'] || req.headers['Authorization'] || '';
-  return auth === `Bearer ${pw}`;
-}
+import { exigirAdminLoja } from '../services/adminLoja.js';
 
 export default async function analyticsHandler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -14,9 +8,7 @@ export default async function analyticsHandler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  if (!isAdmin(req)) {
-    return res.status(401).json({ error: 'Não autorizado.' });
-  }
+  if (!(await exigirAdminLoja(req, res))) return;
 
   if (req.method === 'GET') {
     const summary = await getAnalyticsSummary();

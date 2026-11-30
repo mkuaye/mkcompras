@@ -3,6 +3,7 @@
 ## Lógica proposicional
 
 ### Proposições e conectivos
+questoes: inss-2022-tecnico#49, bb-2023-escriturario#16
 
 **Proposição** é uma sentença declarativa que pode ser julgada como **verdadeira (V) ou falsa (F)**, nunca as duas ao mesmo tempo.
 
@@ -38,7 +39,7 @@
 - Condicional: só F em V → F.
 
 ### Tabela-verdade, tautologia e contradição
-questoes: pf-2021-agente#54
+questoes: pf-2021-agente#54, inss-2022-tecnico#48, inss-2022-tecnico#50
 
 A tabela-verdade lista **todas as combinações** de valores das proposições simples.
 
@@ -213,7 +214,7 @@ Proposições com **todo, algum e nenhum** (categóricas) se resolvem com **diag
 ## Conjuntos
 
 ### Teoria dos conjuntos
-questoes: pf-2021-agente#58, pf-2021-agente#59, pf-2021-agente#60
+questoes: pf-2021-agente#58, pf-2021-agente#59, pf-2021-agente#60, inss-2022-tecnico#47
 
 #### Relações e operações
 
@@ -297,7 +298,7 @@ Com exatamente 2 delegados, 2 escrivães e 4 agentes: 2 × 2 × C(4,2) = **24 = 
 - Grupos para tarefas ou lugares diferentes são distinguíveis.
 
 ### Combinações e permutações
-questoes: pf-2021-agente#49, pf-2021-agente#51, rfb-2022-auditor-p1#20, rfb-2022-auditor-p1#23, rfb-2022-analista-p1#31
+questoes: pf-2021-agente#49, pf-2021-agente#51, rfb-2022-auditor-p1#20, rfb-2022-auditor-p1#23, rfb-2022-analista-p1#31, bb-2023-escriturario#20
 
 #### Combinação simples
 
@@ -361,7 +362,7 @@ questoes: pf-2021-agente#60, rfb-2022-auditor-p1#25, rfb-2022-analista-p1#26, rf
 ## Matemática aplicada
 
 ### Sequências, progressões e proporcionalidade
-questoes: prf-2021-policial#27, prf-2021-policial#28, prf-2021-policial#29, prf-2021-policial#30, prf-2021-policial#31, prf-2021-policial#32, rfb-2022-auditor-p1#24, rfb-2022-auditor-p1#26, rfb-2022-analista-p1#28, rfb-2022-analista-p1#30
+questoes: prf-2021-policial#27, prf-2021-policial#28, prf-2021-policial#29, prf-2021-policial#30, prf-2021-policial#31, prf-2021-policial#32, rfb-2022-auditor-p1#24, rfb-2022-auditor-p1#26, rfb-2022-analista-p1#28, rfb-2022-analista-p1#30, prf-2019-policial#21, prf-2019-policial#22, prf-2019-policial#23
 
 Em provas policiais, a parte de "raciocínio lógico-matemático" costuma trazer uma situação do dia a dia (fiscalização, notícia que se espalha) com um modelo simples por trás. O segredo é **traduzir o texto em fórmula** e testar os valores.
 

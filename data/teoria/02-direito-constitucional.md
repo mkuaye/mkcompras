@@ -88,7 +88,7 @@ Independência nacional, **prevalência dos direitos humanos**, autodeterminaç�
 ## Direitos e garantias fundamentais
 
 ### Direitos e deveres individuais e coletivos (art. 5º)
-questoes: pf-2021-agente#29, pf-2021-delegado#19, pf-2021-delegado#21, pf-2021-delegado#23, prf-2021-policial#93, prf-2021-policial#94, prf-2021-policial#96, rfb-2022-analista-p2#10, rfb-2022-auditor-p2#12, rfb-2022-auditor-p2#16
+questoes: pf-2021-agente#29, pf-2021-delegado#19, pf-2021-delegado#21, pf-2021-delegado#23, prf-2021-policial#93, prf-2021-policial#94, prf-2021-policial#96, rfb-2022-analista-p2#10, rfb-2022-auditor-p2#12, rfb-2022-auditor-p2#16, inss-2022-tecnico#21, inss-2022-tecnico#22, inss-2022-tecnico#23, prf-2019-policial#96, prf-2019-policial#99, stj-2018-analista-judiciaria#52
 
 O art. 5º garante a brasileiros e estrangeiros residentes no país (o STF estende aos estrangeiros em trânsito) a inviolabilidade do direito à **vida, liberdade, igualdade, segurança e propriedade**.
 
@@ -136,7 +136,7 @@ Não haverá penas: de **morte** (salvo em guerra declarada), de caráter **perp
 - Imprescritíveis: racismo e ação de grupos armados. Inafiançáveis: esses dois e os 3TH.
 
 ### Remédios constitucionais
-questoes: prf-2021-policial#97, pf-2021-delegado#25
+questoes: prf-2021-policial#97, pf-2021-delegado#25, trt10-2024-analista-judiciaria#17, trt10-2024-analista-judiciaria#64, trt10-2024-analista-judiciaria#65, trt10-2024-analista-judiciaria#66, stj-2018-analista-judiciaria#51
 
 São as **garantias** que protegem os direitos quando violados.
 
@@ -157,7 +157,7 @@ São as **garantias** que protegem os direitos quando violados.
 - MI: falta de norma; ação popular: só cidadão.
 
 ### Direitos sociais (arts. 6º a 11)
-questoes: rfb-2022-analista-p2#3
+questoes: rfb-2022-analista-p2#3, inss-2022-tecnico#24
 
 **Art. 6º**: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e à infância e assistência aos desamparados. Mnemônico: os direitos sociais são prestacionais, exigem atuação do Estado (2ª dimensão).
 
@@ -185,7 +185,7 @@ questoes: rfb-2022-analista-p2#3
 ## Nacionalidade e direitos políticos
 
 ### Nacionalidade e extradição
-questoes: pf-2021-agente#30, prf-2021-policial#95
+questoes: pf-2021-agente#30, prf-2021-policial#95, inss-2022-tecnico#26, stj-2018-analista-judiciaria#53
 
 #### Brasileiros natos (art. 12, I)
 
@@ -223,6 +223,7 @@ questoes: pf-2021-agente#30, prf-2021-policial#95
 - Cargos exclusivos de nato: MP3.COM.
 
 ### Direitos políticos
+questoes: inss-2022-tecnico#25, prf-2019-policial#98
 
 #### Alistamento eleitoral e voto (art. 14)
 
@@ -260,7 +261,7 @@ O voto é **direto, secreto, universal e periódico** (cláusula pétrea). A obr
 ## Organização do Estado
 
 ### Organização político-administrativa e competências
-questoes: rfb-2022-auditor-p2#4
+questoes: rfb-2022-auditor-p2#4, trt10-2024-analista-judiciaria#21, trt10-2024-analista-judiciaria#24
 
 A República Federativa do Brasil compreende **União, Estados, Distrito Federal e Municípios**, todos **autônomos** (art. 18). Só a República Federativa (o Estado brasileiro) é **soberana**. Brasília é a Capital Federal.
 
@@ -288,7 +289,7 @@ Os **Municípios** legislam sobre assuntos de **interesse local** e suplementam 
 - Penal: privativa da União; penitenciário: concorrente.
 
 ### Administração pública na Constituição (arts. 37 a 41)
-questoes: pf-2021-delegado#15, rfb-2022-auditor-p2#9, rfb-2022-auditor-p2#11, rfb-2022-auditor-p2#14, rfb-2022-analista-p2#9
+questoes: pf-2021-delegado#15, rfb-2022-auditor-p2#9, rfb-2022-auditor-p2#11, rfb-2022-auditor-p2#14, rfb-2022-analista-p2#9, inss-2022-tecnico#27, inss-2022-tecnico#28, inss-2022-tecnico#29, inss-2022-tecnico#30
 
 #### Princípios expressos (art. 37, caput): **LIMPE**
 
@@ -320,7 +321,7 @@ As pessoas jurídicas de direito público e as de direito privado **prestadoras 
 ## Segurança pública e defesa do Estado
 
 ### Segurança pública (art. 144)
-questoes: pf-2021-agente#28, pf-2021-delegado#22, pf-2021-delegado#24
+questoes: pf-2021-agente#28, pf-2021-delegado#22, pf-2021-delegado#24, prf-2019-policial#97, prf-2019-policial#100
 
 A segurança pública, **dever do Estado, direito e responsabilidade de todos**, é exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio.
 
@@ -357,7 +358,7 @@ As **guardas municipais** não estão no caput, mas os Municípios podem constit
 - Polícias penais foram incluídas pela EC 104/2019.
 
 ### Estado de defesa e estado de sítio
-questoes: prf-2021-policial#98, prf-2021-policial#99, rfb-2022-analista-p2#4
+questoes: prf-2021-policial#98, prf-2021-policial#99, rfb-2022-analista-p2#4, trt10-2024-analista-judiciaria#23
 
 São os mecanismos do **sistema constitucional de crises** (arts. 136 a 141). Princípios: necessidade, temporariedade e proporcionalidade, sempre sob controle político e judicial.
 
@@ -391,7 +392,7 @@ As imunidades **subsistem** durante o estado de sítio. Só podem ser suspensas 
 ## Poderes da República
 
 ### Poder Legislativo e processo legislativo
-questoes: prf-2021-policial#98, rfb-2022-analista-p2#11, rfb-2022-analista-p2#2, rfb-2022-auditor-p2#10, rfb-2022-analista-p2#5, rfb-2022-analista-p2#8
+questoes: prf-2021-policial#98, rfb-2022-analista-p2#11, rfb-2022-analista-p2#2, rfb-2022-auditor-p2#10, rfb-2022-analista-p2#5, rfb-2022-analista-p2#8, trt10-2024-analista-judiciaria#22, trt10-2024-analista-judiciaria#25
 
 #### Composição
 
@@ -433,7 +434,7 @@ Editadas pelo Presidente em caso de **relevância e urgência**, com força de l
 - Cláusulas pétreas: FO-VO-SE-DI. MP: 60 + 60 dias, sem direito penal.
 
 ### Poder Executivo e Poder Judiciário
-questoes: pf-2021-delegado#20, pf-2021-delegado#26, pf-2021-delegado#27, rfb-2022-analista-p2#1, rfb-2022-auditor-p2#13, rfb-2022-analista-p2#6, rfb-2022-analista-p2#7
+questoes: pf-2021-delegado#20, pf-2021-delegado#26, pf-2021-delegado#27, rfb-2022-analista-p2#1, rfb-2022-auditor-p2#13, rfb-2022-analista-p2#6, rfb-2022-analista-p2#7, stj-2018-analista-judiciaria#54, stj-2018-analista-judiciaria#55, stj-2018-analista-judiciaria#56, stj-2018-analista-judiciaria#57, stj-2018-analista-judiciaria#60
 
 #### Presidente da República
 
@@ -469,7 +470,7 @@ A **Câmara** autoriza a instauração do processo por **2/3** dos membros. O ju
 ## Controle de constitucionalidade
 
 ### Controle de constitucionalidade: noções
-questoes: pf-2021-delegado#28, pf-2021-delegado#29, pf-2021-delegado#30, rfb-2022-auditor-p2#15, rfb-2022-analista-p2#12, rfb-2022-analista-p2#14
+questoes: pf-2021-delegado#28, pf-2021-delegado#29, pf-2021-delegado#30, rfb-2022-auditor-p2#15, rfb-2022-analista-p2#12, rfb-2022-analista-p2#14, trt10-2024-analista-judiciaria#16, trt10-2024-analista-judiciaria#18, trt10-2024-analista-judiciaria#19, trt10-2024-analista-judiciaria#20, stj-2018-analista-judiciaria#58, stj-2018-analista-judiciaria#59
 
 Controle de constitucionalidade é a verificação da compatibilidade das leis e atos normativos com a Constituição.
 

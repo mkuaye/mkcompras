@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { randomUUID } from 'crypto';
 
 const BLOB_PATHNAME = 'mkcompras-analytics.json';
+const MAX_EVENTOS = 20000; // ~3 MB: guarda só os eventos mais recentes
 const __dir = dirname(fileURLToPath(import.meta.url));
 
 const STOP_WORDS = new Set([
@@ -64,6 +65,8 @@ export async function recordEvent(event) {
       ...event,
       timestamp: new Date().toISOString(),
     });
+    // O conversor é público: sem limite, qualquer um faria o arquivo crescer para sempre
+    if (analytics.events.length > MAX_EVENTOS) analytics.events = analytics.events.slice(-MAX_EVENTOS);
     await writeAnalytics(analytics);
   } catch (e) {
     console.error('recordEvent error:', e.message);

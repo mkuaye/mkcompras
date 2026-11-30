@@ -3,7 +3,7 @@
 ## Administração geral
 
 ### Processo administrativo e estrutura organizacional
-questoes: rfb-2022-auditor-p1#40, rfb-2022-auditor-p1#42
+questoes: rfb-2022-auditor-p1#40, rfb-2022-auditor-p1#42, trt10-2024-analista-judiciaria#47, trt10-2024-analista-judiciaria#50
 
 #### Funções administrativas (PODC)
 
@@ -58,7 +58,7 @@ questoes: rfb-2022-auditor-p1#44, rfb-2022-auditor-p1#45
 - 360°: inclui externos.
 
 ### Qualidade, estratégia e projetos
-questoes: rfb-2022-auditor-p1#41, rfb-2022-auditor-p1#43, rfb-2022-auditor-p1#46, rfb-2022-analista-p1#46, rfb-2022-analista-p1#48, rfb-2022-analista-p1#49, rfb-2022-analista-p1#50, rfb-2022-analista-p1#54
+questoes: rfb-2022-auditor-p1#41, rfb-2022-auditor-p1#43, rfb-2022-auditor-p1#46, rfb-2022-analista-p1#46, rfb-2022-analista-p1#48, rfb-2022-analista-p1#49, rfb-2022-analista-p1#50, rfb-2022-analista-p1#54, trt10-2024-analista-judiciaria#42, trt10-2024-analista-judiciaria#43, trt10-2024-analista-judiciaria#44, trt10-2024-analista-judiciaria#46, trt10-2024-analista-judiciaria#49
 
 #### Ferramentas da qualidade
 
@@ -110,7 +110,7 @@ questoes: rfb-2022-auditor-p1#39, rfb-2022-analista-p1#47
 ## Administração pública
 
 ### Modelos de administração pública
-questoes: rfb-2022-auditor-p1#47, rfb-2022-auditor-p1#50, rfb-2022-analista-p1#51, rfb-2022-analista-p1#52
+questoes: rfb-2022-auditor-p1#47, rfb-2022-auditor-p1#50, rfb-2022-analista-p1#51, rfb-2022-analista-p1#52, trt10-2024-analista-judiciaria#41
 
 #### Do patrimonialismo ao pós-burocrático
 
@@ -158,7 +158,7 @@ Responsabilização e prestação de contas. Além das dimensões técnicas (bur
 - Efetividade = impacto.
 
 ### Governança, riscos e integridade
-questoes: rfb-2022-auditor-p1#49, rfb-2022-auditor-p1#51, rfb-2022-auditor-p1#54, rfb-2022-analista-p1#55
+questoes: rfb-2022-auditor-p1#49, rfb-2022-auditor-p1#51, rfb-2022-auditor-p1#54, rfb-2022-analista-p1#55, trt10-2024-analista-judiciaria#45
 
 #### Gestão de riscos (ISO 31000, COSO, TCU)
 
@@ -183,7 +183,7 @@ Mecanismos: **prevenção**, **detecção**, **investigação**, **correção** 
 - Eliminar a fonte do risco = tratamento.
 
 ### Compras públicas sustentáveis
-questoes: rfb-2022-auditor-p1#53
+questoes: rfb-2022-auditor-p1#53, trt10-2024-analista-judiciaria#48, stj-2018-analista-judiciaria#31, stj-2018-analista-judiciaria#33, stj-2018-analista-judiciaria#34, stj-2018-analista-judiciaria#35
 
 A Lei 14.133/2021 tem o **desenvolvimento nacional sustentável** como princípio (art. 5º) e objetivo da licitação (art. 11).
 

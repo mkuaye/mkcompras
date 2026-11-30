@@ -3,7 +3,7 @@
 ## Drogas, armas e organizações criminosas
 
 ### Lei de Drogas (Lei 11.343/2006)
-questoes: pf-2021-agente#34, pf-2021-delegado#47, pf-2021-delegado#98, prf-2021-policial#113, pf-2021-agente#29
+questoes: pf-2021-agente#34, pf-2021-delegado#47, pf-2021-delegado#98, prf-2021-policial#113, pf-2021-agente#29, prf-2019-policial#113, stj-2018-analista-judiciaria#90
 
 #### Usuário × traficante
 
@@ -34,7 +34,7 @@ Todo bem de valor econômico apreendido em decorrência do tráfico pode ser con
 - Ação controlada na Lei de Drogas exige autorização judicial.
 
 ### Organizações criminosas (Lei 12.850/2013)
-questoes: pf-2021-delegado#99, pf-2021-delegado#102
+questoes: pf-2021-delegado#99, pf-2021-delegado#102, stj-2018-analista-judiciaria#92, stj-2018-analista-judiciaria#104
 
 #### Conceito (art. 1º, §1º)
 
@@ -65,7 +65,7 @@ Benefícios: perdão judicial, redução da pena em até 2/3 ou substituição p
 - Infiltração sempre com autorização judicial.
 
 ### Estatuto do Desarmamento (Lei 10.826/2003)
-questoes: pf-2021-delegado#49, prf-2021-policial#114
+questoes: pf-2021-delegado#49, prf-2021-policial#114, prf-2019-policial#111
 
 #### Posse × porte
 
@@ -124,7 +124,7 @@ questoes: pf-2021-delegado#79, prf-2021-policial#110
 - Furto com explosivo é hediondo.
 
 ### Abuso de autoridade e tortura
-questoes: pf-2021-delegado#51, prf-2021-policial#111, prf-2021-policial#115
+questoes: pf-2021-delegado#51, prf-2021-policial#111, prf-2021-policial#115, stj-2018-analista-judiciaria#89
 
 #### Lei de Abuso de Autoridade (Lei 13.869/2019)
 
@@ -204,7 +204,7 @@ questoes: pf-2021-delegado#80, pf-2021-delegado#81, pf-2021-delegado#82, pf-2021
 - Pagamento extingue a punibilidade dos crimes tributários, não do descaminho.
 
 ### Identificação criminal (Lei 12.037/2009) e crimes ambientais
-questoes: pf-2021-agente#36, prf-2021-policial#107, prf-2021-policial#112, pf-2021-delegado#50, pf-2021-delegado#74
+questoes: pf-2021-agente#36, prf-2021-policial#107, prf-2021-policial#112, pf-2021-delegado#50, pf-2021-delegado#74, prf-2019-policial#115, stj-2018-analista-judiciaria#88
 
 #### Identificação criminal
 

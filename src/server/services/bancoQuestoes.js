@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { readdir, readFile } from 'fs/promises';
 import { join } from 'path';
 import { SCHEMA_CONTEUDO, semearConteudo } from './conteudoEstudos.js';
+import { SCHEMA_CONTAS } from './acessoEstudos.js';
 
 /**
  * Banco de questões compartilhado (Postgres).
@@ -60,7 +61,7 @@ export function getDb() {
       const db = new PGlite(process.env.BANCO_LOCAL_DIR || join(process.cwd(), 'data', 'banco-questoes'));
       query = async (texto, params = []) => (await db.query(texto, params)).rows;
     }
-    for (const stmt of [...SCHEMA, ...SCHEMA_CONTEUDO]) await query(stmt);
+    for (const stmt of [...SCHEMA, ...SCHEMA_CONTEUDO, ...SCHEMA_CONTAS]) await query(stmt);
     try {
       await semear(query);
     } catch (e) {

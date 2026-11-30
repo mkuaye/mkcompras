@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { apagarArquivos, apagarTodosArquivos } from './estudosArquivos'
+import { acharDisciplina, acharTopico } from './vinculos'
 
 /* ───────────────────────── Helpers ───────────────────────── */
 
@@ -85,6 +86,21 @@ export const INTERVALOS_REVISAO = [1, 7, 30, 90]
 
 /** Intervalos (dias) de cada caixa do sistema Leitner dos flashcards */
 export const INTERVALOS_LEITNER = [0, 1, 3, 7, 15, 30]
+
+/**
+ * Fila de itens de prova errados: cada acerto leva o item para a caixa seguinte (volta em 1, 3, 7, 15 e 30 dias);
+ * um erro devolve à caixa 1. Acertando na última caixa, o item é dado como dominado e sai da fila.
+ */
+export const INTERVALOS_ERROS = [1, 3, 7, 15, 30]
+
+/** Situação de um item de prova diante da resposta: certo, errado, branco ou anulado */
+export const situacaoItem = (item, resposta) =>
+  item.gabarito === 'X' ? 'anulado' : resposta == null ? 'branco' : resposta === item.gabarito ? 'certo' : 'errado'
+
+const ORIGENS_ITEM = {
+  teoria: 'Teoria · itens reais de prova',
+  erros: 'Revisão de erros · itens reais de prova',
+}
 
 /* ───────────────────────── Árvore de tópicos ───────────────────────── */
 
@@ -173,7 +189,20 @@ export const parseEdital = (texto, permitirDisciplinas = false) => {
  * exercicios: questões do banco resolvidas dentro da sala de estudo
  * duvidas:    perguntas ao antigo tutor de IA (mantidas só para não perder o histórico dos backups)
  */
-const COLECOES = ['disciplinas', 'topicos', 'sessoes', 'questoes', 'revisoes', 'simulados', 'flashcards', 'notas', 'materiais', 'exercicios', 'duvidas']
+export const COLECOES = ['disciplinas', 'topicos', 'sessoes', 'questoes', 'revisoes', 'simulados', 'flashcards', 'notas', 'materiais', 'exercicios', 'duvidas']
+
+/**
+ * Dados que não pertencem a um concurso (a teoria e as provas anteriores são as mesmas para todos):
+ * tentativasProva:  provas anteriores feitas, com as respostas (para rever a correção)
+ * teoriaLidos:      ids dos tópicos de teoria marcados como lidos
+ * itensRevisao:     itens de prova errados, na fila de revisão espaçada
+ * questoesOcultas:  ids de questões do banco marcadas com erro (não voltam nas salas nem nos simulados)
+ */
+export const GLOBAIS = ['tentativasProva', 'teoriaLidos', 'itensRevisao', 'questoesOcultas']
+
+/** Antes ficavam soltos no localStorage; são trazidos para o store (e para o backup e a conta) uma única vez */
+const LEGADO = { tentativasProva: 'mk_provas_tentativas', teoriaLidos: 'mk_teoria_lidos', questoesOcultas: 'mk_questoes_ocultas' }
+const LEGADO_IDS = new Set(['teoriaLidos', 'questoesOcultas']) // listas de ids (texto), não de objetos
 
 export const TIPOS_MATERIAL = {
   aula: { label: 'Aula', icone: '📖' },
@@ -195,7 +224,38 @@ const estadoInicial = () => ({
   concursos: [],
   concursoAtivoId: null,
   ...Object.fromEntries(COLECOES.map((c) => [c, []])),
+  ...Object.fromEntries(GLOBAIS.map((c) => [c, []])),
   timer: { ...TIMER_INICIAL },
+})
+
+/** Disciplinas e tópicos do concurso ativo, e o tópico do edital ligado a um item de prova */
+const vinculosDoConcurso = (s) => {
+  const cid = s.concursoAtivoId
+  const disciplinas = cid ? s.disciplinas.filter((d) => d.concursoId === cid) : []
+  const topicos = cid ? s.topicos.filter((t) => t.concursoId === cid) : []
+  const cacheDisc = {}
+  const disciplinaDe = (nome) => (nome in cacheDisc ? cacheDisc[nome] : (cacheDisc[nome] = acharDisciplina(nome, disciplinas)))
+  return {
+    cid,
+    disciplinaDe,
+    /** { disciplina, topico } do edital para um item (topico pode ser null) */
+    doItem: (item) => {
+      const d = disciplinaDe(item.disciplina)
+      if (!d) return { disciplina: null, topico: null }
+      return { disciplina: d, topico: acharTopico(item, topicos.filter((t) => t.disciplinaId === d.id)) }
+    },
+  }
+}
+
+/** Resumo de um item guardado na fila de erros (o texto completo vem do servidor quando for refeito) */
+const itemDaFila = (item, prova) => ({
+  id: item.id,
+  provaId: prova?.id || item.prova?.id || item.id.split('#')[0],
+  numero: item.numero,
+  titulo: prova?.titulo || item.prova?.titulo || '',
+  disciplina: item.disciplina,
+  assunto: item.assunto || '',
+  teoria: (item.teoria || []).map((t) => ({ id: t.id, titulo: t.titulo })),
 })
 
 export const novoConcurso = (dados = {}) => ({
@@ -282,7 +342,7 @@ export const useEstudosStore = create(
       addTopico: (disciplinaId, nome, parentId = null) =>
         get().add('topicos', { disciplinaId, parentId, nome, status: 'pendente', notas: '' }),
 
-      /** Importa itens [{ nome, nivel }] respeitando a hierarquia */
+      /** Importa itens [{ nome, nivel, teoriaId? }] respeitando a hierarquia (teoriaId liga o tópico à Teoria) */
       importarTopicos: (disciplinaId, itens, parentRaiz = null) => {
         const pilha = [] // pilha[nivel] = id do último tópico naquele nível
         const novos = itens.map((it) => {
@@ -294,6 +354,7 @@ export const useEstudosStore = create(
           return {
             id, disciplinaId, parentId, nome: it.nome, status: 'pendente', notas: '',
             concursoId: get().concursoAtivoId, criadoEm: new Date().toISOString(),
+            ...(it.teoriaId ? { teoriaId: it.teoriaId } : {}),
           }
         })
         set((s) => ({ topicos: [...s.topicos, ...novos] }))
@@ -380,6 +441,261 @@ export const useEstudosStore = create(
         })
       },
 
+      /* ───── Teoria e provas anteriores ligadas ao resto da plataforma ───── */
+
+      /** Traz para o store (uma vez) as tentativas e os tópicos lidos que ficavam soltos no localStorage */
+      absorverLegado: () => {
+        const patch = {}
+        for (const [col, chave] of Object.entries(LEGADO)) {
+          let antigo = null
+          try {
+            antigo = JSON.parse(localStorage.getItem(chave))
+            localStorage.removeItem(chave)
+          } catch {
+            /* sem storage */
+          }
+          if (!Array.isArray(antigo) || !antigo.length) continue
+          const atual = get()[col]
+          patch[col] = LEGADO_IDS.has(col) ? [...new Set([...atual, ...antigo])] : [...atual, ...antigo.filter((a) => !atual.some((x) => x.id === a.id))]
+        }
+        if (Object.keys(patch).length) set(patch)
+      },
+
+      marcarTeoriaLida: (id, lido) =>
+        set((s) => ({ teoriaLidos: lido ? [...new Set([...s.teoriaLidos, id])] : s.teoriaLidos.filter((x) => x !== id) })),
+
+      ocultarQuestao: (id) => set((s) => ({ questoesOcultas: [...new Set([...s.questoesOcultas, id])] })),
+
+      /**
+       * Põe um item errado na fila de revisão (caixa 1) ou move um item que já está nela:
+       * acerto → próxima caixa (ou dominado, se estava na última); erro → volta à caixa 1.
+       */
+      registrarNaFila: (item, acertou, prova = null) => {
+        const hoje = diaKey()
+        const agora = new Date().toISOString()
+        const atual = get().itensRevisao.find((x) => x.id === item.id)
+        if (!atual) {
+          if (acertou) return
+          const novo = { ...itemDaFila(item, prova), caixa: 1, proximaRevisao: somaDias(hoje, INTERVALOS_ERROS[0]), erros: 1, acertos: 0, dominado: false, criadoEm: agora, ultimaEm: agora }
+          set((s) => ({ itensRevisao: [...s.itensRevisao, novo] }))
+          return
+        }
+        const max = INTERVALOS_ERROS.length
+        const patch = !acertou
+          ? { caixa: 1, proximaRevisao: somaDias(hoje, INTERVALOS_ERROS[0]), erros: (atual.erros || 0) + 1, dominado: false }
+          : atual.caixa >= max
+            ? { dominado: true, proximaRevisao: null, acertos: (atual.acertos || 0) + 1 }
+            : { caixa: atual.caixa + 1, proximaRevisao: somaDias(hoje, INTERVALOS_ERROS[atual.caixa]), acertos: (atual.acertos || 0) + 1 }
+        set((s) => ({ itensRevisao: s.itensRevisao.map((x) => (x.id === item.id ? { ...x, ...patch, ultimaEm: agora } : x)) }))
+      },
+
+      removerDaFila: (id) => set((s) => ({ itensRevisao: s.itensRevisao.filter((x) => x.id !== id) })),
+
+      /**
+       * Item real respondido fora de uma prova completa (na teoria ou na revisão de erros):
+       * move a fila de erros e soma no lançamento de questões do dia (um por origem/tópico/dia).
+       */
+      responderItemProva: (item, resposta, origem = 'teoria') => {
+        const situacao = situacaoItem(item, resposta)
+        if (situacao !== 'certo' && situacao !== 'errado') return
+        const acertou = situacao === 'certo'
+        get().registrarNaFila(item, acertou)
+        const s = get()
+        const v = vinculosDoConcurso(s)
+        const { disciplina, topico } = v.doItem(item)
+        if (!disciplina) return
+        const hoje = diaKey()
+        const agora = new Date().toISOString()
+        const topicoId = topico?.id || null
+        const log = s.questoes.find(
+          (q) => q.concursoId === v.cid && q.origem === origem && q.disciplinaId === disciplina.id && (q.topicoId || null) === topicoId && diaKey(q.data) === hoje
+        )
+        if (log) get().update('questoes', log.id, { total: log.total + 1, acertos: log.acertos + (acertou ? 1 : 0), data: agora })
+        else get().add('questoes', { disciplinaId: disciplina.id, topicoId, total: 1, acertos: acertou ? 1 : 0, fonte: ORIGENS_ITEM[origem] || origem, origem, data: agora })
+        if (topicoId) get().iniciarTopico(topicoId)
+      },
+
+      /**
+       * Prova anterior finalizada. Além de guardar a tentativa:
+       * - lança as questões por disciplina/tópico do edital (Questões e Estatísticas);
+       * - registra um simulado (Simulados e Painel) e o tempo de prova como sessão (Cronômetro e ciclo);
+       * - agenda revisão para amanhã dos tópicos do edital em que houve erro;
+       * - põe os itens errados na fila de revisão de erros.
+       * Matérias que não estão no edital do concurso ativo só entram na fila de erros.
+       */
+      registrarTentativaProva: ({ tentativa, prova }) => {
+        const v = vinculosDoConcurso(get())
+        const agora = new Date().toISOString()
+        const hoje = diaKey()
+        const itens = prova.itens.map((it) => ({ it, situacao: situacaoItem(it, tentativa.respostas[it.numero]) }))
+        const integracao = { concursoId: v.cid, questoes: 0, foraDoEdital: [], fila: 0, revisoes: 0, simuladoId: null, minutos: 0 }
+
+        if (v.cid) {
+          const grupos = {}
+          const porDisc = {}
+          const fora = new Set()
+          for (const { it, situacao } of itens) {
+            if (situacao === 'anulado') continue
+            const { disciplina, topico } = v.doItem(it)
+            if (!disciplina) {
+              fora.add(it.disciplina)
+              continue
+            }
+            const r = (porDisc[disciplina.id] ||= { disciplinaId: disciplina.id, total: 0, acertos: 0, brancos: 0 })
+            r.total++
+            if (situacao === 'certo') r.acertos++
+            if (situacao === 'branco') {
+              r.brancos++
+              continue
+            }
+            const g = (grupos[`${disciplina.id}|${topico?.id || ''}`] ||= { disciplinaId: disciplina.id, topicoId: topico?.id || null, total: 0, acertos: 0, erros: 0 })
+            g.total++
+            if (situacao === 'certo') g.acertos++
+            else g.erros++
+          }
+          integracao.foraDoEdital = [...fora]
+
+          const fonte = `Prova anterior: ${prova.titulo}`
+          const lancamentos = Object.values(grupos)
+          get().addMuitos('questoes', lancamentos.map(({ erros, ...g }) => ({ ...g, fonte, origem: 'prova', tentativaId: tentativa.id, data: agora })))
+          integracao.questoes = lancamentos.reduce((a, g) => a + g.total, 0)
+
+          const resultados = Object.values(porDisc)
+          // "Refazer só os erros" não é simulado: entra nas questões, no tempo e na fila, mas não no histórico de simulados
+          if (resultados.length && !tentativa.numeros?.length) {
+            const sim = get().add('simulados', {
+              nome: prova.titulo,
+              data: hoje,
+              banca: prova.banca || '',
+              modo: prova.estilo === 'certo_errado' ? 'cebraspe' : 'normal',
+              duracaoMin: tentativa.duracaoMin || 0,
+              obs: 'Prova anterior real, feita em Provas anteriores.',
+              resultados,
+              origem: 'prova',
+              tentativaId: tentativa.id,
+              provaId: prova.id,
+            })
+            integracao.simuladoId = sim.id
+          }
+          if (resultados.length) {
+            // O tempo de prova vira sessão (tipo simulado), dividida entre as matérias; pausas longas não contam
+            const total = resultados.reduce((a, r) => a + r.total, 0)
+            const respondidos = resultados.reduce((a, r) => a + r.total - r.brancos, 0)
+            const minutos = Math.min(tentativa.duracaoMin || 0, respondidos * 3)
+            if (minutos >= 1) {
+              const sessoes = resultados
+                .map((r) => ({ disciplinaId: r.disciplinaId, topicoId: null, tipo: 'simulado', minutos: Math.round((minutos * r.total) / total), data: agora, obs: fonte, origem: 'prova', tentativaId: tentativa.id }))
+                .filter((x) => x.minutos >= 1)
+              get().addMuitos('sessoes', sessoes)
+              integracao.minutos = sessoes.reduce((a, x) => a + x.minutos, 0)
+            }
+          }
+
+          for (const g of lancamentos) {
+            if (!g.erros || !g.topicoId) continue
+            if (get().revisoes.some((r) => r.topicoId === g.topicoId && !r.feita)) continue
+            get().add('revisoes', { disciplinaId: g.disciplinaId, topicoId: g.topicoId, dataPrevista: somaDias(hoje, 1), etapa: null, feita: false, motivo: `${g.erros} erro(s) em ${prova.titulo}` })
+            integracao.revisoes++
+          }
+        }
+
+        for (const { it, situacao } of itens) {
+          if (situacao === 'errado') {
+            get().registrarNaFila(it, false, prova)
+            integracao.fila++
+          } else if (situacao === 'certo') {
+            get().registrarNaFila(it, true, prova)
+          }
+        }
+
+        const salva = { ...tentativa, integracao }
+        set((st) => ({ tentativasProva: [salva, ...st.tentativasProva.filter((t) => t.id !== salva.id)].slice(0, 100) }))
+        return salva
+      },
+
+      /**
+       * Simulado do banco (questoesFeitas = as questões com a resposta dada) ou registrado de fora (só os resultados).
+       * Além do histórico de simulados:
+       * - lança as questões por disciplina e, no do banco, por tópico do edital (Questões, Estatísticas, pontos fracos);
+       * - a duração vira sessão do tipo simulado, dividida entre as matérias (horas, ciclo, sequência, meta da semana);
+       * - no do banco, agenda revisão para amanhã dos tópicos do edital em que houve erro.
+       * Os lançamentos ficam marcados com simuladoId: editar ou excluir o simulado refaz ou apaga junto.
+       */
+      registrarSimulado: (dados, questoesFeitas = null) => {
+        const sim = get().add('simulados', dados)
+        get().lancarSimulado(sim, questoesFeitas)
+        return get().simulados.find((s) => s.id === sim.id) || sim
+      },
+
+      /** Simulado externo editado: os lançamentos antigos dão lugar aos do resultado novo */
+      atualizarSimulado: (id, patch) => {
+        get().update('simulados', id, patch)
+        get().limparLancamentosSimulado(id)
+        const sim = get().simulados.find((s) => s.id === id)
+        if (sim) get().lancarSimulado(sim)
+      },
+
+      removerSimulado: (id) => {
+        get().limparLancamentosSimulado(id)
+        get().remove('simulados', id)
+      },
+
+      limparLancamentosSimulado: (id) =>
+        set((s) => ({
+          questoes: s.questoes.filter((q) => q.simuladoId !== id),
+          sessoes: s.sessoes.filter((x) => x.simuladoId !== id),
+          revisoes: s.revisoes.filter((r) => r.simuladoId !== id || r.feita),
+        })),
+
+      lancarSimulado: (sim, questoesFeitas = null) => {
+        const hoje = diaKey()
+        // Externo com data passada: os lançamentos ficam no dia do simulado
+        const data = sim.data && sim.data !== hoje ? new Date(`${sim.data}T12:00`).toISOString() : new Date().toISOString()
+        const fonte = `Simulado: ${sim.nome}`
+        const marca = { origem: 'simulado', simuladoId: sim.id, concursoId: sim.concursoId }
+        const resultados = (sim.resultados || []).filter((r) => Number(r.total) > 0)
+
+        let lancamentos
+        if (questoesFeitas) {
+          const topicosDe = {}
+          const grupos = {}
+          for (const q of questoesFeitas) {
+            if (q.resposta == null || !q.disciplinaId) continue
+            topicosDe[q.disciplinaId] ||= get().topicos.filter((t) => t.disciplinaId === q.disciplinaId)
+            const topico = q.assunto ? acharTopico({ assunto: q.assunto }, topicosDe[q.disciplinaId]) : null
+            const g = (grupos[`${q.disciplinaId}|${topico?.id || ''}`] ||= { disciplinaId: q.disciplinaId, topicoId: topico?.id || null, total: 0, acertos: 0, erros: 0 })
+            g.total++
+            if (q.resposta === q.correta) g.acertos++
+            else g.erros++
+          }
+          lancamentos = Object.values(grupos)
+        } else {
+          lancamentos = resultados
+            .map((r) => ({ disciplinaId: r.disciplinaId, topicoId: null, total: Number(r.total) - (Number(r.brancos) || 0), acertos: Number(r.acertos) || 0, erros: 0 }))
+            .filter((g) => g.total > 0)
+        }
+        get().addMuitos('questoes', lancamentos.map(({ erros, ...g }) => ({ ...g, ...marca, fonte, data })))
+
+        // Tempo: no do banco, no máximo 5 min por questão respondida (um simulado esquecido aberto não vira horas de estudo)
+        const total = resultados.reduce((a, r) => a + Number(r.total), 0)
+        const respondidas = lancamentos.reduce((a, g) => a + g.total, 0)
+        const minutos = Math.min(Number(sim.duracaoMin) || 0, questoesFeitas ? respondidas * 5 : Infinity)
+        if (minutos >= 1 && total) {
+          get().addMuitos(
+            'sessoes',
+            resultados
+              .map((r) => ({ disciplinaId: r.disciplinaId, topicoId: null, tipo: 'simulado', minutos: Math.round((minutos * Number(r.total)) / total), data, obs: fonte, ...marca }))
+              .filter((x) => x.minutos >= 1)
+          )
+        }
+
+        for (const g of lancamentos) {
+          if (!g.erros || !g.topicoId) continue
+          if (get().revisoes.some((r) => r.topicoId === g.topicoId && !r.feita)) continue
+          get().add('revisoes', { disciplinaId: g.disciplinaId, topicoId: g.topicoId, dataPrevista: somaDias(hoje, 1), etapa: null, feita: false, motivo: `${g.erros} erro(s) em ${sim.nome}`, ...marca })
+        }
+      },
+
       /* Cronômetro global (persiste entre páginas e recarregamentos) */
       timerConfig: (patch) => set((s) => ({ timer: { ...s.timer, ...patch } })),
       timerIniciar: () => set((s) => ({ timer: { ...s.timer, inicio: Date.now() } })),
@@ -397,21 +713,33 @@ export const useEstudosStore = create(
       /* Backup */
       exportar: () => {
         const s = get()
-        return { versao: 2, exportadoEm: new Date().toISOString(), concursos: s.concursos, concursoAtivoId: s.concursoAtivoId, ...Object.fromEntries(COLECOES.map((c) => [c, s[c]])) }
+        return {
+          versao: 2,
+          exportadoEm: new Date().toISOString(),
+          concursos: s.concursos,
+          concursoAtivoId: s.concursoAtivoId,
+          ...Object.fromEntries([...COLECOES, ...GLOBAIS].map((c) => [c, s[c]])),
+        }
       },
       importar: (dados) => {
         if (!dados || !Array.isArray(dados.concursos)) throw new Error('Arquivo inválido')
+        const s = get()
         set({
           ...estadoInicial(),
+          timer: s.timer, // o cronômetro é deste aparelho: importar não o interrompe
           concursos: dados.concursos,
           concursoAtivoId: dados.concursoAtivoId || dados.concursos[0]?.id || null,
           ...Object.fromEntries(COLECOES.map((c) => [c, Array.isArray(dados[c]) ? dados[c] : []])),
+          // Backups antigos não têm teoria/provas: mantém o que já existe neste navegador
+          ...Object.fromEntries(GLOBAIS.map((c) => [c, Array.isArray(dados[c]) ? dados[c] : s[c]])),
         })
       },
       resetar: () => {
         apagarTodosArquivos().catch(() => {})
         set(estadoInicial())
       },
+      /** Ao sair da conta: esvazia o store deste navegador (os dados continuam na conta; PDFs ficam no IndexedDB) */
+      limparLocal: () => set(estadoInicial()),
     }),
     {
       name: 'mk_estudos',
@@ -439,7 +767,7 @@ export const useEstudosStore = create(
         concursos: s.concursos,
         concursoAtivoId: s.concursoAtivoId,
         timer: s.timer,
-        ...Object.fromEntries(COLECOES.map((c) => [c, s[c]])),
+        ...Object.fromEntries([...COLECOES, ...GLOBAIS].map((c) => [c, s[c]])),
       }),
     }
   )

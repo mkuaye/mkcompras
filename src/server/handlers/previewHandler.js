@@ -1,14 +1,5 @@
-// ── Security: block SSRF to private/internal IP ranges ───────────────────────
-const ALLOWED_PROTOCOLS = ['http:', 'https:'];
-const BLOCKED_HOST_RE = /^(localhost|127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/;
-
-function sanitizeUrl(raw) {
-  let parsed;
-  try { parsed = new URL(raw); } catch { throw new Error('URL inválida.'); }
-  if (!ALLOWED_PROTOCOLS.includes(parsed.protocol)) throw new Error('Protocolo não suportado. Use http ou https.');
-  if (BLOCKED_HOST_RE.test(parsed.hostname)) throw new Error('URL interna não permitida.');
-  return parsed;
-}
+// ── Security: block SSRF to private/internal addresses (also after DNS and redirects) ──
+import { buscarSeguro, conferirUrlPublica } from '../services/urlSegura.js';
 
 function detectPlatform(hostname) {
   if (hostname.includes('shopee') || hostname.includes('shp.ee')) return 'shopee';
@@ -66,7 +57,7 @@ async function fetchMLProduct(url) {
   const nameFromSlug = slugMatch ? slugToName(slugMatch[1]) : '';
 
   try {
-    const res = await fetch(url, { headers: BOT_HEADERS, redirect: 'follow' });
+    const { res } = await buscarSeguro(url, { headers: BOT_HEADERS });
     if (!res.ok) return { name: nameFromSlug, price: '', image: '', platform: 'mercadolivre' };
 
     const html = await res.text();
@@ -96,8 +87,7 @@ async function fetchShopeeProduct(url) {
   let effectiveUrl = url;
   if (url.includes('shp.ee')) {
     try {
-      const res = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-      effectiveUrl = res.url || url;
+      effectiveUrl = (await buscarSeguro(url, { method: 'HEAD' })).url;
     } catch {
       effectiveUrl = url;
     }
@@ -235,7 +225,7 @@ export default async function previewHandler(req, res) {
 
   let parsedUrl;
   try {
-    parsedUrl = sanitizeUrl(url);
+    parsedUrl = await conferirUrlPublica(url);
   } catch (e) {
     return res.status(400).json({ error: e.message });
   }

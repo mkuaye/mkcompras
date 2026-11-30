@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useEstudosStore, CORES, diaKey, diasEntre, formatDia, formatMinutos, progressoTopicos } from '../../../store/estudosStore'
+import { carregarIndiceTeoria, itensDaTeoria, materiasDaDisciplina } from '../integracao'
 import { Badge, Barra, Botao, Campo, Card, Input, Modal, PageHeader, Vazio, confirmar, cx } from '../ui'
 
 const MODELOS = [
@@ -12,6 +13,10 @@ const MODELOS = [
   {
     nome: 'Tribunais — Técnico / Analista',
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Constitucional', 'Direito Administrativo', 'Direito Civil', 'Direito Processual Civil', 'Direito Penal', 'Direito Processual Penal', 'Legislação Específica do Tribunal'],
+  },
+  {
+    nome: 'TRT — Analista Judiciário (Área Judiciária)',
+    disciplinas: ['Língua Portuguesa', 'Direito Constitucional', 'Direito Administrativo', 'Direitos Humanos', 'Administração Geral e Pública', 'Direito Civil', 'Direito Processual Civil', 'Direito do Trabalho', 'Direito Processual do Trabalho', 'Direito Previdenciário'],
   },
   {
     nome: 'Área policial',
@@ -30,6 +35,10 @@ const MODELOS = [
     disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico', 'Estatística', 'Contabilidade Geral', 'Administração Geral e Pública', 'Fluência de Dados', 'Direito Constitucional', 'Direito Administrativo', 'Direito Tributário', 'Direito Previdenciário', 'Legislação Tributária', 'Legislação Aduaneira'],
   },
   {
+    nome: 'Bancário — Banco do Brasil / Caixa',
+    disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Matemática', 'Matemática Financeira', 'Atualidades do Mercado Financeiro', 'Conhecimentos Bancários', 'Informática', 'Vendas e Negociação'],
+  },
+  {
     nome: 'INSS / Seguridade',
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Informática', 'Ética no Serviço Público', 'Direito Constitucional', 'Direito Administrativo', 'Direito Previdenciário'],
   },
@@ -40,6 +49,7 @@ const vazio = { nome: '', orgao: '', banca: '', cargo: '', dataProva: '', metaHo
 function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
   const [f, setF] = useState({ ...vazio, ...inicial })
   const [modelo, setModelo] = useState(0)
+  const [comTeoria, setComTeoria] = useState(true)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
   const salvar = (e) => {
@@ -47,7 +57,8 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
     if (!f.nome.trim()) return
     onSalvar(
       { ...f, nome: f.nome.trim(), metaHorasSemana: Number(f.metaHorasSemana) || 0, metaQuestoesSemana: Number(f.metaQuestoesSemana) || 0 },
-      MODELOS[modelo].disciplinas
+      MODELOS[modelo].disciplinas,
+      comTeoria
     )
   }
 
@@ -107,6 +118,15 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
               </button>
             ))}
           </div>
+          {MODELOS[modelo].disciplinas.length > 0 && (
+            <label className="flex items-start gap-2 text-sm mt-3">
+              <input type="checkbox" checked={comTeoria} onChange={(e) => setComTeoria(e.target.checked)} className="w-4 h-4 mt-0.5 accent-[var(--accent)]" />
+              <span>
+                Preencher os tópicos com os da Teoria
+                <span className="block text-[11px] text-muted">Cada tópico já vem ligado ao texto pronto e aos itens de provas anteriores. Depois você ajusta ao seu edital.</span>
+              </span>
+            </label>
+          )}
         </Campo>
       )}
       <div className="flex gap-2 justify-end pt-2">
@@ -139,12 +159,24 @@ export default function Concursos() {
   }, [params, setParams])
 
   const fechar = () => setEditando(null)
-  const salvar = (dados, disciplinasModelo) => {
+  const salvar = (dados, disciplinasModelo, comTeoria) => {
     if (editando === 'novo') {
-      addConcurso(dados)
-      disciplinasModelo.forEach((nome) => addDisciplina({ nome }))
+      const concurso = addConcurso(dados)
+      const criadas = disciplinasModelo.map((nome) => addDisciplina({ nome }))
       fechar()
       navigate('/estudos/edital')
+      // Tópicos prontos da Teoria (ligados por teoriaId); se a teoria não carregar, o edital fica só com as disciplinas
+      if (comTeoria && criadas.length) {
+        carregarIndiceTeoria()
+          .then((indice) => {
+            if (useEstudosStore.getState().concursoAtivoId !== concurso.id) return
+            criadas.forEach((d) => {
+              const itens = itensDaTeoria(materiasDaDisciplina(d.nome, indice))
+              if (itens.length) store.importarTopicos(d.id, itens)
+            })
+          })
+          .catch(() => {})
+      }
     } else {
       updateConcurso(editando.id, dados)
       fechar()
@@ -188,7 +220,7 @@ export default function Concursos() {
                     <span className="w-1.5 self-stretch rounded-full" style={{ background: c.cor }} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-syne font-bold text-lg truncate">{c.nome}</h3>
+                        <h3 className="font-inter font-bold text-lg truncate">{c.nome}</h3>
                         {ativo && <Badge cor="var(--accent)">Ativo</Badge>}
                         {c.arquivado && <Badge>Arquivado</Badge>}
                       </div>
@@ -196,7 +228,7 @@ export default function Concursos() {
                     </div>
                     {dias !== null && (
                       <div className="text-right">
-                        <div className={cx('font-syne text-xl font-black', dias <= 30 && dias >= 0 ? 'text-error' : '')}>{dias >= 0 ? dias : '—'}</div>
+                        <div className={cx('font-inter text-xl font-bold', dias <= 30 && dias >= 0 ? 'text-error' : '')}>{dias >= 0 ? dias : '—'}</div>
                         <div className="text-[10px] text-muted">{dias >= 0 ? `dias · ${formatDia(c.dataProva)}` : 'prova realizada'}</div>
                       </div>
                     )}

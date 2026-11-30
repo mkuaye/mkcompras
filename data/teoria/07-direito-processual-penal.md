@@ -3,7 +3,7 @@
 ## Investigação e ação penal
 
 ### Inquérito policial
-questoes: pf-2021-delegado#100, pf-2021-delegado#102
+questoes: pf-2021-delegado#100, pf-2021-delegado#102, stj-2018-analista-judiciaria#93
 
 O inquérito é o procedimento administrativo, conduzido pelo delegado, que reúne elementos de **autoria e materialidade** para a formação da opinião do Ministério Público (*opinio delicti*).
 
@@ -44,7 +44,7 @@ O delegado, nos autos do inquérito e com manifestação do MP, pode **represent
 - Entrevista informal sem advertência do silêncio é prova ilícita.
 
 ### Ação penal e competência
-questoes: pf-2021-delegado#35, pf-2021-delegado#90, pf-2021-delegado#91, pf-2021-delegado#92
+questoes: pf-2021-delegado#35, pf-2021-delegado#90, pf-2021-delegado#91, pf-2021-delegado#92, stj-2018-analista-judiciaria#94, stj-2018-analista-judiciaria#95, stj-2018-analista-judiciaria#96, stj-2018-analista-judiciaria#100, stj-2018-analista-judiciaria#101, stj-2018-analista-judiciaria#102
 
 #### Espécies de ação penal
 
@@ -79,7 +79,7 @@ questoes: pf-2021-delegado#35, pf-2021-delegado#90, pf-2021-delegado#91, pf-2021
 ## Provas
 
 ### Provas em espécie
-questoes: pf-2021-agente#31, pf-2021-delegado#93, pf-2021-delegado#94, pf-2021-delegado#95, pf-2021-delegado#96, prf-2021-policial#108
+questoes: pf-2021-agente#31, pf-2021-delegado#93, pf-2021-delegado#94, pf-2021-delegado#95, pf-2021-delegado#96, prf-2021-policial#108, stj-2018-analista-judiciaria#97, stj-2018-analista-judiciaria#98, stj-2018-analista-judiciaria#103
 
 #### Princípios
 
@@ -130,7 +130,7 @@ O STJ passou a considerar o procedimento do art. 226 uma **garantia mínima**: o
 - Reconhecimento: "se possível" ao lado de semelhantes, sem número mínimo.
 
 ### Busca e apreensão e inviolabilidade do domicílio
-questoes: pf-2021-delegado#97, pf-2021-delegado#101, prf-2021-policial#105, prf-2021-policial#116
+questoes: pf-2021-delegado#97, pf-2021-delegado#101, prf-2021-policial#105, prf-2021-policial#116, prf-2019-policial#109, prf-2019-policial#110
 
 #### Domicílio (art. 5º, XI, da CF)
 
@@ -159,7 +159,7 @@ Independe de mandado quando houver **fundada suspeita** de que a pessoa oculta a
 ## Prisões e liberdade
 
 ### Prisão em flagrante
-questoes: pf-2021-agente#33, prf-2021-policial#106, prf-2021-policial#109, pf-2021-delegado#88
+questoes: pf-2021-agente#33, prf-2021-policial#106, prf-2021-policial#109, pf-2021-delegado#88, prf-2019-policial#103, prf-2019-policial#104, prf-2019-policial#105
 
 #### Espécies (art. 302 do CPP)
 
@@ -186,7 +186,7 @@ A decisão sobre a prisão é cautelar e provisória: **não faz coisa julgada**
 - Flagrante dispensa mandado: é prisão pré-cautelar.
 
 ### Prisão preventiva, temporária e fiança
-questoes: pf-2021-delegado#86, pf-2021-delegado#87, pf-2021-delegado#89
+questoes: pf-2021-delegado#86, pf-2021-delegado#87, pf-2021-delegado#89, stj-2018-analista-judiciaria#99
 
 #### Preventiva (arts. 311 a 316)
 

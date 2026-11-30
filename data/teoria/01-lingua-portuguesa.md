@@ -3,7 +3,7 @@
 ## Leitura e interpretação
 
 ### Compreensão e interpretação de textos
-questoes: pf-2021-agente#1, pf-2021-agente#9, pf-2021-agente#12, pf-2021-agente#16, prf-2021-policial#9, prf-2021-policial#11, prf-2021-policial#12, prf-2021-policial#13, prf-2021-policial#14, prf-2021-policial#16, rfb-2022-auditor-p1#1, rfb-2022-auditor-p1#2, rfb-2022-analista-p1#1, rfb-2022-analista-p1#7, rfb-2022-analista-p1#13
+questoes: pf-2021-agente#1, pf-2021-agente#9, pf-2021-agente#12, pf-2021-agente#16, prf-2021-policial#9, prf-2021-policial#11, prf-2021-policial#12, prf-2021-policial#13, prf-2021-policial#14, prf-2021-policial#16, rfb-2022-auditor-p1#1, rfb-2022-auditor-p1#2, rfb-2022-analista-p1#1, rfb-2022-analista-p1#7, rfb-2022-analista-p1#13, inss-2022-tecnico#1, inss-2022-tecnico#2, inss-2022-tecnico#4, inss-2022-tecnico#5, prf-2019-policial#2, prf-2019-policial#9, prf-2019-policial#14, prf-2019-policial#17, prf-2019-policial#20, trt10-2024-analista-judiciaria#3, trt10-2024-analista-judiciaria#4, trt10-2024-analista-judiciaria#5, trt10-2024-analista-judiciaria#6, stj-2018-analista-judiciaria#1, stj-2018-analista-judiciaria#10, stj-2018-analista-judiciaria#11, bb-2023-escriturario#1, bb-2023-escriturario#2
 
 Quase metade das questões de Português gira em torno de **entender o que o texto diz** e **o que se pode concluir dele**. Os dois verbos parecem iguais, mas a banca os separa com cuidado.
 
@@ -46,7 +46,7 @@ Mesmo na interpretação, **a conclusão precisa ter apoio no texto**. Inferênc
 - Toda inferência precisa de apoio no próprio texto.
 
 ### Tipologia e gêneros textuais
-questoes: rfb-2022-auditor-p1#7, rfb-2022-auditor-p1#4, rfb-2022-analista-p1#2, rfb-2022-analista-p1#3, rfb-2022-analista-p1#5, rfb-2022-analista-p1#8, rfb-2022-analista-p1#12, rfb-2022-analista-p1#14
+questoes: rfb-2022-auditor-p1#7, rfb-2022-auditor-p1#4, rfb-2022-analista-p1#2, rfb-2022-analista-p1#3, rfb-2022-analista-p1#5, rfb-2022-analista-p1#8, rfb-2022-analista-p1#12, rfb-2022-analista-p1#14, inss-2022-tecnico#3, stj-2018-analista-judiciaria#8
 
 O **tipo textual** é o modo de organizar o texto, e o **gênero** é o formato social em que ele circula (notícia, carta, edital, artigo de opinião, ofício). Um mesmo gênero combina vários tipos.
 
@@ -75,7 +75,7 @@ O **tipo textual** é o modo de organizar o texto, e o **gênero** é o formato 
 ## Semântica e coesão
 
 ### Coesão e referenciação
-questoes: pf-2021-agente#3, pf-2021-agente#4, pf-2021-agente#6, prf-2021-policial#15, prf-2021-policial#19, prf-2021-policial#21, rfb-2022-auditor-p1#5, rfb-2022-auditor-p1#10, rfb-2022-analista-p1#4, rfb-2022-analista-p1#9, rfb-2022-analista-p1#11
+questoes: pf-2021-agente#3, pf-2021-agente#4, pf-2021-agente#6, prf-2021-policial#15, prf-2021-policial#19, prf-2021-policial#21, rfb-2022-auditor-p1#5, rfb-2022-auditor-p1#10, rfb-2022-analista-p1#4, rfb-2022-analista-p1#9, rfb-2022-analista-p1#11, inss-2022-tecnico#7, inss-2022-tecnico#12, prf-2019-policial#10, prf-2019-policial#18, prf-2019-policial#19, trt10-2024-analista-judiciaria#8, stj-2018-analista-judiciaria#12, stj-2018-analista-judiciaria#14, stj-2018-analista-judiciaria#15, bb-2023-escriturario#3
 
 **Coesão** é a ligação entre as partes do texto, feita por palavras que retomam ou anunciam termos (referenciação) e por conectivos (sequenciação).
 
@@ -116,7 +116,7 @@ questoes: pf-2021-agente#3, pf-2021-agente#4, pf-2021-agente#6, prf-2021-policia
 - Troca de conectivo só preserva o sentido se a relação lógica for a mesma.
 
 ### Semântica: sentido das palavras
-questoes: pf-2021-agente#7, pf-2021-agente#17, prf-2021-policial#17, rfb-2022-auditor-p1#3, rfb-2022-analista-p1#10
+questoes: pf-2021-agente#7, pf-2021-agente#17, prf-2021-policial#17, rfb-2022-auditor-p1#3, rfb-2022-analista-p1#10, inss-2022-tecnico#8, inss-2022-tecnico#10, inss-2022-tecnico#13, prf-2019-policial#1, prf-2019-policial#8, prf-2019-policial#12, prf-2019-policial#13, trt10-2024-analista-judiciaria#1, trt10-2024-analista-judiciaria#7, stj-2018-analista-judiciaria#3, stj-2018-analista-judiciaria#6, stj-2018-analista-judiciaria#13, bb-2023-escriturario#5, bb-2023-escriturario#7
 
 A semântica estuda o **significado** das palavras no contexto. As questões pedem para trocar uma palavra "sem prejuízo do sentido".
 
@@ -148,7 +148,7 @@ A semântica estuda o **significado** das palavras no contexto. As questões ped
 - Substituição correta preserva sentido e correção gramatical.
 
 ### Reescrita de frases
-questoes: pf-2021-agente#2, pf-2021-agente#5, prf-2021-policial#10, prf-2021-policial#20, rfb-2022-auditor-p1#6, rfb-2022-analista-p1#6
+questoes: pf-2021-agente#2, pf-2021-agente#5, prf-2021-policial#10, prf-2021-policial#20, rfb-2022-auditor-p1#6, rfb-2022-analista-p1#6, prf-2019-policial#4, prf-2019-policial#7, prf-2019-policial#11, trt10-2024-analista-judiciaria#2, stj-2018-analista-judiciaria#4, stj-2018-analista-judiciaria#9, bb-2023-escriturario#4
 
 Itens de reescrita propõem outra versão de um trecho e perguntam se ela mantém **a correção gramatical** e **o sentido original** (às vezes só um dos dois). Leia o comando com atenção: se ele fala só em correção, o sentido pode mudar.
 
@@ -182,7 +182,7 @@ Itens de reescrita propõem outra versão de um trecho e perguntam se ela manté
 ## Morfologia e sintaxe
 
 ### Classes de palavras e as funções do "se"
-questoes: pf-2021-agente#11, rfb-2022-auditor-p1#9, rfb-2022-analista-p1#15
+questoes: pf-2021-agente#11, rfb-2022-auditor-p1#9, rfb-2022-analista-p1#15, inss-2022-tecnico#6, stj-2018-analista-judiciaria#5, bb-2023-escriturario#10
 
 As dez classes de palavras são substantivo, adjetivo, artigo, numeral, pronome, verbo, advérbio, preposição, conjunção e interjeição. Nas provas, a classificação vale pelo **papel na frase**, não pela palavra isolada: "o **jantar**" (substantivo) × "vamos **jantar**" (verbo).
 
@@ -210,7 +210,7 @@ Transforme em voz passiva com "ser": "Alugam-se salas" vira "Salas são alugadas
 - Verbos pronominais (*queixar-se, arrepender-se, ampliar-se*): parte integrante.
 
 ### Termos da oração
-questoes: pf-2021-agente#8, pf-2021-agente#18, pf-2021-agente#6, rfb-2022-auditor-p1#8
+questoes: pf-2021-agente#8, pf-2021-agente#18, pf-2021-agente#6, rfb-2022-auditor-p1#8, prf-2019-policial#16
 
 A análise sintática identifica a **função** de cada termo. É a base da concordância, da regência e da pontuação.
 
@@ -246,7 +246,7 @@ Quando o termo preposicionado se liga a um **substantivo abstrato**:
 - Adjetivo ou particípio junto ao substantivo é adjunto adnominal; circunstância do verbo é adjunto adverbial.
 
 ### Concordância verbal e nominal
-questoes: pf-2021-agente#13, pf-2021-agente#15, prf-2021-policial#18
+questoes: pf-2021-agente#13, pf-2021-agente#15, prf-2021-policial#18, inss-2022-tecnico#14, bb-2023-escriturario#9
 
 **Regra geral:** o verbo concorda com o núcleo do sujeito em número e pessoa, e o adjetivo concorda com o substantivo em gênero e número.
 
@@ -275,7 +275,7 @@ questoes: pf-2021-agente#13, pf-2021-agente#15, prf-2021-policial#18
 - Expressões partitivas admitem as duas concordâncias.
 
 ### Regência e crase
-questoes: pf-2021-agente#5
+questoes: pf-2021-agente#5, prf-2019-policial#5, bb-2023-escriturario#8
 
 **Regência** é a relação entre um termo e o seu complemento: se exige preposição e qual. **Crase** é a fusão da preposição **a** com o artigo **a** (ou com o "a" inicial de *aquele, aquela, aquilo*).
 
@@ -319,7 +319,7 @@ Troque a palavra feminina por uma masculina. Se aparecer "ao", há crase: "Fui *
 - Teste trocando por uma palavra masculina.
 
 ### Pontuação
-questoes: pf-2021-agente#10, pf-2021-agente#14
+questoes: pf-2021-agente#10, pf-2021-agente#14, inss-2022-tecnico#9, prf-2019-policial#6, prf-2019-policial#15, stj-2018-analista-judiciaria#2, stj-2018-analista-judiciaria#7, bb-2023-escriturario#6
 
 A pontuação marca a estrutura sintática. O Cebraspe cobra se a vírgula é **obrigatória**, **facultativa** ou **proibida**, e se a troca muda o sentido.
 
@@ -359,7 +359,7 @@ Adjunto adverbial curto no início da frase admite vírgula facultativa: "Ontem(
 ## Redação oficial
 
 ### Redação oficial: princípios e comunicações
-questoes: pf-2021-agente#19, pf-2021-agente#20, pf-2021-agente#23, prf-2021-policial#22, prf-2021-policial#25, prf-2021-policial#26
+questoes: pf-2021-agente#19, pf-2021-agente#20, pf-2021-agente#23, prf-2021-policial#22, prf-2021-policial#25, prf-2021-policial#26, trt10-2024-analista-judiciaria#9, trt10-2024-analista-judiciaria#10, stj-2018-analista-judiciaria#16, stj-2018-analista-judiciaria#19
 
 A referência é o **Manual de Redação da Presidência da República** (3ª edição, 2018), cobrado em quase todo edital federal.
 
@@ -403,7 +403,7 @@ O Manual aboliu **Digníssimo (DD)** e **Ilustríssimo (Ilmo.)**: a dignidade é
 - Digníssimo e Ilustríssimo foram abolidos.
 
 ### Redação oficial: pronomes de tratamento e formatação
-questoes: pf-2021-agente#21, pf-2021-agente#22, pf-2021-agente#24, prf-2021-policial#23, prf-2021-policial#24
+questoes: pf-2021-agente#21, pf-2021-agente#22, pf-2021-agente#24, prf-2021-policial#23, prf-2021-policial#24, stj-2018-analista-judiciaria#17, stj-2018-analista-judiciaria#18, stj-2018-analista-judiciaria#20
 
 #### Pronomes de tratamento
 

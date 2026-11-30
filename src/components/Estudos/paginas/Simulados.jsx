@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useConcurso, useEstudosStore, diaKey, formatDia, pct, corDesempenho } from '../../../store/estudosStore'
 import { Badge, Barra, Botao, Campo, Card, CardTitulo, GraficoLinha, Input, Modal, PageHeader, Ponto, Select, Textarea, Vazio, confirmar } from '../ui'
 import FazerSimulado, { CorrecaoSimulado } from '../simulado/FazerSimulado'
@@ -70,6 +71,9 @@ function FormSimulado({ inicial, disciplinas, onSalvar, onCancelar }) {
       <Campo label="Observações (o que errou, gestão de tempo, ajustes)">
         <Textarea rows={2} value={f.obs} onChange={(e) => setF({ ...f, obs: e.target.value })} />
       </Campo>
+      <p className="text-xs text-muted -mt-2">
+        As questões respondidas entram em Questões e Estatísticas, e a duração conta como tempo de estudo (tipo simulado). Não precisa lançá-las de novo.
+      </p>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <span className="text-sm">
           Resultado: <strong style={{ color: n.total ? corDesempenho(n.pct) : undefined }}>{n.liquido} pts · {n.pct}%</strong>
@@ -99,7 +103,7 @@ function FormSimulado({ inicial, disciplinas, onSalvar, onCancelar }) {
 
 export default function Simulados() {
   const { disciplinas, simulados, disciplinaPorId } = useConcurso()
-  const { add, update, remove } = useEstudosStore()
+  const { registrarSimulado, atualizarSimulado, removerSimulado } = useEstudosStore()
   const [editando, setEditando] = useState(null)
   const [aberto, setAberto] = useState(null)
   const [fazendo, setFazendo] = useState(() => {
@@ -168,10 +172,10 @@ export default function Simulados() {
       ) : (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
-            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Simulados</div><div className="font-syne text-2xl font-black mt-1">{simulados.length}</div></Card>
-            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Média</div><div className="font-syne text-2xl font-black mt-1" style={{ color: corDesempenho(media) }}>{media}%</div></Card>
-            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Melhor</div><div className="font-syne text-2xl font-black mt-1">{melhor?.n.pct}%</div><div className="text-xs text-muted truncate">{melhor?.s.nome}</div></Card>
-            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Último</div><div className="font-syne text-2xl font-black mt-1">{notas.at(-1)?.n.pct}%</div><div className="text-xs text-muted">{formatDia(notas.at(-1).s.data)}</div></Card>
+            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Simulados</div><div className="font-inter text-2xl font-bold mt-1">{simulados.length}</div></Card>
+            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Média</div><div className="font-inter text-2xl font-bold mt-1" style={{ color: corDesempenho(media) }}>{media}%</div></Card>
+            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Melhor</div><div className="font-inter text-2xl font-bold mt-1">{melhor?.n.pct}%</div><div className="text-xs text-muted truncate">{melhor?.s.nome}</div></Card>
+            <Card className="p-5"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Último</div><div className="font-inter text-2xl font-bold mt-1">{notas.at(-1)?.n.pct}%</div><div className="text-xs text-muted">{formatDia(notas.at(-1).s.data)}</div></Card>
           </div>
 
           <div className="grid lg:grid-cols-[1fr_320px] gap-5 mb-5">
@@ -201,6 +205,7 @@ export default function Simulados() {
                     <div className="font-semibold text-sm truncate">{s.nome}</div>
                     <div className="text-xs text-muted">{formatDia(s.data)}{s.banca && ` · ${s.banca}`}{s.duracaoMin && ` · ${s.duracaoMin} min`}</div>
                   </div>
+                  {s.origem === 'prova' && <Badge cor="var(--accent2)">prova real</Badge>}
                   {s.modo === 'cebraspe' && <Badge>C/E</Badge>}
                   <span className="text-xs text-muted hidden sm:inline">{n.acertos}✓ {n.erros}✕ {n.brancos}○</span>
                   <strong style={{ color: corDesempenho(n.pct) }}>{n.pct}%</strong>
@@ -221,10 +226,18 @@ export default function Simulados() {
                     <div className="flex gap-2 mt-2">
                       {s.origem === 'banco' ? (
                         <Botao tamanho="sm" onClick={() => setCorrecao(s.id)}>Ver correção comentada</Botao>
+                      ) : s.origem === 'prova' ? (
+                        <Link to={`/estudos/provas/correcao/${s.tentativaId}`}><Botao tamanho="sm">Ver correção da prova</Botao></Link>
                       ) : (
                         <Botao tamanho="sm" variante="secundario" onClick={() => setEditando(s)}>Editar</Botao>
                       )}
-                      <Botao tamanho="sm" variante="fantasma" className="hover:!text-error" onClick={() => confirmar('Excluir este simulado?') && remove('simulados', s.id)}>Excluir</Botao>
+                      <Botao tamanho="sm" variante="fantasma" className="hover:!text-error" onClick={() =>
+                          confirmar(
+                            s.origem === 'prova'
+                              ? 'Tirar esta prova do histórico de simulados? As questões e o tempo dela continuam nas estatísticas (a tentativa fica em Provas anteriores).'
+                              : 'Excluir este simulado? As questões, o tempo e as revisões pendentes que ele lançou saem junto.'
+                          ) && removerSimulado(s.id)
+                        }>Excluir</Botao>
                     </div>
                   </div>
                 )}
@@ -241,8 +254,8 @@ export default function Simulados() {
             disciplinas={disciplinas}
             onCancelar={() => setEditando(null)}
             onSalvar={(dados) => {
-              if (editando === 'novo') add('simulados', dados)
-              else update('simulados', editando.id, dados)
+              if (editando === 'novo') registrarSimulado({ ...dados, origem: 'externo' })
+              else atualizarSimulado(editando.id, dados)
               setEditando(null)
             }}
           />

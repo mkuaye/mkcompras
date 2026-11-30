@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { INTERVALOS_REVISAO, STATUS_TOPICO, useConcurso, useEstudosStore } from '../../../store/estudosStore'
+import { acharDisciplina } from '../../../store/vinculos'
 import { banco } from '../banco'
+import { useFilaErros, useVinculoEdital } from '../integracao'
 import Markdown from '../Markdown'
+import { AcoesDoItem } from '../provas/AcoesDoItem'
 import { ItemProvaAvulso } from '../provas/ItemProva'
-import { Abas, Barra, Botao, Card, CardTitulo, PageHeader, Vazio } from '../ui'
+import { Abas, Barra, Botao, Card, CardTitulo, PageHeader, Ponto, Vazio, cx } from '../ui'
 import { Carregando } from '../sala/comum'
+import { useTimer } from '../useTimer'
 
-const CHAVE_LIDOS = 'mk_teoria_lidos'
 const CHAVE_MATERIA = 'mk_teoria_materia'
+const CHAVE_SO_EDITAL = 'mk_teoria_so_edital'
 
 const lerLocal = (chave, padrao) => {
   try {
@@ -24,18 +29,12 @@ const gravarLocal = (chave, valor) => {
   }
 }
 
-/** Tópicos marcados como lidos (ficam neste navegador) */
+/** Tópicos marcados como lidos (no store: entram no backup) */
 function useLidos() {
-  const [lidos, setLidos] = useState(() => new Set(lerLocal(CHAVE_LIDOS, [])))
-  const alternar = useCallback((id, lido) => {
-    setLidos((atual) => {
-      const novo = new Set(atual)
-      if (lido) novo.add(id)
-      else novo.delete(id)
-      gravarLocal(CHAVE_LIDOS, [...novo])
-      return novo
-    })
-  }, [])
+  const lista = useEstudosStore((s) => s.teoriaLidos)
+  const marcar = useEstudosStore((s) => s.marcarTeoriaLida)
+  const lidos = useMemo(() => new Set(lista), [lista])
+  const alternar = useCallback((id, lido) => marcar(id, lido), [marcar])
   return [lidos, alternar]
 }
 
@@ -51,9 +50,21 @@ function useIndice() {
 }
 
 function Indice() {
-  const { disciplinas, erro } = useIndice()
+  const { disciplinas: todas, erro } = useIndice()
   const [lidos] = useLidos()
   const [materia, setMateria] = useState(() => lerLocal(CHAVE_MATERIA, null))
+  const { concurso, disciplinas: doEdital } = useConcurso()
+  const [soEdital, setSoEdital] = useState(() => lerLocal(CHAVE_SO_EDITAL, true))
+  const fila = useFilaErros()
+
+  // Matérias da teoria que estão no edital do concurso ativo
+  const noEdital = useMemo(() => new Set((todas || []).filter((d) => acharDisciplina(d.nome, doEdital)).map((d) => d.nome)), [todas, doEdital])
+  const filtrando = soEdital && noEdital.size > 0
+  const disciplinas = todas && filtrando ? todas.filter((d) => noEdital.has(d.nome)) : todas
+  const alternarEdital = () => {
+    setSoEdital(!soEdital)
+    gravarLocal(CHAVE_SO_EDITAL, !soEdital)
+  }
 
   const atual = disciplinas?.find((d) => d.nome === materia) || disciplinas?.[0]
   const progresso = useMemo(() => {
@@ -85,6 +96,18 @@ function Indice() {
         <Vazio titulo="Nenhuma teoria cadastrada" texto="Os textos ficam em data/teoria/ (um arquivo Markdown por matéria)." />
       ) : (
         <>
+          {(noEdital.size > 0 || fila.hoje.length > 0) && (
+            <div className="flex items-center gap-3 flex-wrap mb-3 text-xs">
+              {noEdital.size > 0 && (
+                <button onClick={alternarEdital} className={cx('border rounded-full px-3 py-1 transition', filtrando ? 'border-accent text-accent' : 'border-border text-muted hover:text-text')}>
+                  {filtrando ? `✓ Só as ${noEdital.size} matérias de ${concurso.nome}` : `Mostrar só as matérias de ${concurso.nome}`}
+                </button>
+              )}
+              {fila.hoje.length > 0 && (
+                <Link to="/estudos/provas/erros" className="text-accent hover:underline">⟲ {fila.hoje.length} item(ns) errado(s) para refazer hoje</Link>
+              )}
+            </div>
+          )}
           <Abas
             valor={atual.nome}
             onChange={escolher}
@@ -121,11 +144,96 @@ function Indice() {
   )
 }
 
+/** Onde este tópico de teoria está no edital do concurso ativo, com status, sala e cronômetro */
+function NoEdital({ topico, vinculo }) {
+  const { concurso, disciplina, topico: doEdital } = vinculo
+  const { setStatusTopico, timerConfig, timerIniciar } = useEstudosStore()
+  const { timer, segundos, rodando } = useTimer()
+  if (!concurso) return null
+  if (!disciplina) {
+    return (
+      <p className="text-xs text-muted mb-4">
+        {topico.disciplina} não está no edital de {concurso.nome}. <Link to="/estudos/edital" className="text-accent hover:underline">Adicionar no edital</Link>
+      </p>
+    )
+  }
+  const contandoEste = segundos > 0 && timer.disciplinaId === disciplina.id && (timer.topicoId || '') === (doEdital?.id || '')
+  const contandoOutro = segundos > 0 && !contandoEste
+  const cronometrar = () => {
+    timerConfig({ disciplinaId: disciplina.id, topicoId: doEdital?.id || '', tipo: 'teoria' })
+    timerIniciar()
+  }
+
+  return (
+    <Card className="p-4 mb-5 flex flex-col gap-3">
+      <div className="flex items-center gap-2 text-sm flex-wrap">
+        <span className="text-[11px] uppercase tracking-widest text-muted font-semibold">No edital de {concurso.nome}</span>
+      </div>
+      <div className="flex items-center gap-2 text-sm min-w-0">
+        <Ponto cor={disciplina.cor} />
+        <span className="truncate">
+          {disciplina.nome}
+          {doEdital ? <strong> › {doEdital.nome}</strong> : <span className="text-muted"> · nenhum tópico do edital com este assunto</span>}
+        </span>
+      </div>
+      {doEdital && (
+        <div className="flex gap-1.5 flex-wrap">
+          {Object.entries(STATUS_TOPICO).map(([id, s]) => (
+            <button
+              key={id}
+              onClick={() => setStatusTopico(doEdital.id, id)}
+              title={id === 'concluido' ? `Concluir agenda revisões em ${INTERVALOS_REVISAO.join(', ')} dias` : undefined}
+              className={cx('text-[11px] font-semibold px-2.5 py-1 rounded-full border transition', doEdital.status === id ? '' : 'border-border text-muted hover:text-text')}
+              style={doEdital.status === id ? { color: s.cor, borderColor: s.cor } : undefined}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-2 flex-wrap">
+        {contandoEste ? (
+          <Link to="/estudos/cronometro"><Botao tamanho="sm" variante="secundario">◷ {rodando ? 'Cronômetro contando' : 'Cronômetro pausado'} · finalizar lá</Botao></Link>
+        ) : (
+          <Botao tamanho="sm" variante="secundario" disabled={contandoOutro} onClick={cronometrar} title={contandoOutro ? 'O cronômetro está contando outra matéria' : 'Registrar o tempo desta leitura'}>
+            ◷ Cronometrar a leitura
+          </Botao>
+        )}
+        {doEdital ? (
+          <Link to={`/estudos/conteudo/${doEdital.id}`}><Botao tamanho="sm" variante="secundario">✦ Sala do tópico</Botao></Link>
+        ) : (
+          <Link to="/estudos/edital"><Botao tamanho="sm" variante="secundario">☰ Importar tópicos da Teoria no edital</Botao></Link>
+        )}
+      </div>
+    </Card>
+  )
+}
+
 function Topico() {
   const id = useParams()['*']
   const navigate = useNavigate()
   const [estado, setEstado] = useState({ topico: null, erro: null })
-  const [lidos, alternar] = useLidos()
+  const [lidos, marcarLido] = useLidos()
+  const { responderItemProva, iniciarTopico } = useEstudosStore()
+  const alvo = useMemo(
+    () => (estado.topico ? { disciplina: estado.topico.disciplina, teoria: [{ id: estado.topico.id, titulo: estado.topico.titulo }], assunto: estado.topico.titulo } : null),
+    [estado.topico]
+  )
+  const vinculo = useVinculoEdital(alvo)
+  // Itens citados em vários tópicos de teoria: aqui, o tópico aberto vem primeiro (é nele que a resposta conta)
+  const questoes = useMemo(
+    () =>
+      (estado.topico?.questoes || []).map((q) => ({
+        ...q,
+        teoria: [{ id: estado.topico.id, titulo: estado.topico.titulo }, ...(q.teoria || []).filter((t) => t.id !== estado.topico.id)],
+      })),
+    [estado.topico]
+  )
+  // Ler a teoria põe o tópico do edital em "estudando"
+  const alternar = (topicoId, lido) => {
+    marcarLido(topicoId, lido)
+    if (lido && vinculo.topico) iniciarTopico(vinculo.topico.id)
+  }
 
   useEffect(() => {
     setEstado({ topico: null, erro: null })
@@ -149,22 +257,27 @@ function Topico() {
         <span>›</span>
         <span>{topico.secao}</span>
       </div>
-      <h1 className="font-syne text-2xl sm:text-3xl font-black leading-tight mb-5">{topico.titulo}</h1>
+      <h1 className="font-inter text-2xl sm:text-3xl font-bold leading-tight mb-5">{topico.titulo}</h1>
+      <NoEdital topico={topico} vinculo={vinculo} />
 
       <Card className="p-6 sm:p-8">
         <Markdown className="text-[15px]">{topico.conteudo}</Markdown>
       </Card>
 
-      <h2 className="font-syne text-xl font-black mt-8 mb-1">Como caiu em concurso</h2>
+      <h2 className="font-inter text-xl font-bold mt-8 mb-1">Como caiu em concurso</h2>
       {topico.questoes.length ? (
         <>
           <p className="text-sm text-muted mb-4">
-            {topico.questoes.length === 1 ? 'Item real' : 'Itens reais'} de prova anterior, com o texto do caderno oficial e o gabarito definitivo. Responda antes de ver o comentário.
+            {topico.questoes.length === 1 ? 'Item real' : 'Itens reais'} de prova anterior, com o texto do caderno oficial e o gabarito definitivo. Responda antes de ver o comentário: a resposta conta nas suas estatísticas e, se errar, o item entra na revisão de erros.
           </p>
           <div className="flex flex-col gap-4">
-            {topico.questoes.map((q) => (
+            {questoes.map((q) => (
               <Card key={q.id} className="p-5 sm:p-6">
-                <ItemProvaAvulso item={q} />
+                <ItemProvaAvulso
+                  item={q}
+                  onResponder={(r) => responderItemProva(q, r, 'teoria')}
+                  acoes={(r) => <AcoesDoItem item={q} resposta={r} mostrarTeoria={false} />}
+                />
               </Card>
             ))}
           </div>

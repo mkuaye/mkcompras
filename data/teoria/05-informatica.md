@@ -3,7 +3,7 @@
 ## Internet e navegação
 
 ### Internet, intranet e buscadores
-questoes: pf-2021-agente#61, prf-2021-policial#35
+questoes: pf-2021-agente#61, prf-2021-policial#35, prf-2019-policial#30
 
 #### Internet, intranet e extranet
 
@@ -42,7 +42,7 @@ Em `https://www.gov.br/pf/pt-br`:
 - Aspas = frase exata; `site:` = restringe ao domínio; `-` = exclui; `filetype:` = tipo de arquivo.
 
 ### Navegadores e navegação segura
-questoes: pf-2021-agente#62, pf-2021-agente#63, prf-2021-policial#33
+questoes: pf-2021-agente#62, pf-2021-agente#63, prf-2021-policial#33, inss-2022-tecnico#41, inss-2022-tecnico#42, prf-2019-policial#29, bb-2023-escriturario#55
 
 #### Recursos comuns dos navegadores
 
@@ -77,6 +77,7 @@ O **cadeado** ao lado da URL indica que a conexão usa **HTTPS** (HTTP sobre TLS
 - Cadeado: conexão HTTPS criptografada, com certificado; não é sinal de intranet nem de site honesto.
 
 ### Correio eletrônico
+questoes: bb-2023-escriturario#43, bb-2023-escriturario#51
 
 #### Protocolos
 
@@ -103,7 +104,7 @@ O **cadeado** ao lado da URL indica que a conexão usa **HTTPS** (HTTP sobre TLS
 ## Redes de computadores
 
 ### Redes: conceitos, tipos e equipamentos
-questoes: pf-2021-agente#79, pf-2021-agente#82
+questoes: pf-2021-agente#79, pf-2021-agente#82, prf-2019-policial#31
 
 #### Tipos de rede por abrangência
 
@@ -189,7 +190,7 @@ HTTP **80**, HTTPS **443**, FTP **20/21**, SSH **22**, Telnet **23**, SMTP **25*
 ## Segurança da informação
 
 ### Princípios e ameaças (malware)
-questoes: pf-2021-agente#70, prf-2021-policial#37
+questoes: pf-2021-agente#70, prf-2021-policial#37, inss-2022-tecnico#44, prf-2019-policial#32, prf-2019-policial#33, bb-2023-escriturario#46
 
 #### Princípios: **CIDA**
 
@@ -229,7 +230,7 @@ questoes: pf-2021-agente#70, prf-2021-policial#37
 - Ransomware sequestra dados; backdoor permite o retorno do invasor.
 
 ### Ferramentas de proteção e backup
-questoes: pf-2021-agente#69, prf-2021-policial#39
+questoes: pf-2021-agente#69, prf-2021-policial#39, inss-2022-tecnico#45, bb-2023-escriturario#44, bb-2023-escriturario#52
 
 #### Ferramentas
 
@@ -268,7 +269,7 @@ Na restauração: completo + **todos** os incrementais, ou completo + **o últim
 - Incremental: desde o último backup; diferencial: desde o último completo.
 
 ### Computação em nuvem
-questoes: pf-2021-agente#71, pf-2021-agente#72, prf-2021-policial#38
+questoes: pf-2021-agente#71, pf-2021-agente#72, prf-2021-policial#38, prf-2019-policial#34, bb-2023-escriturario#42, bb-2023-escriturario#50
 
 Computação em nuvem é o fornecimento de recursos de TI (servidores, armazenamento, plataformas e programas) **pela Internet, sob demanda**, com pagamento pelo uso.
 
@@ -305,7 +306,7 @@ Computação em nuvem é o fornecimento de recursos de TI (servidores, armazenam
 ## Sistemas e aplicativos
 
 ### Sistemas operacionais: Windows e Linux
-questoes: pf-2021-agente#64, prf-2021-policial#34
+questoes: pf-2021-agente#64, prf-2021-policial#34, bb-2023-escriturario#47
 
 #### Comandos Linux que mais caem
 
@@ -349,7 +350,7 @@ São três grupos (**dono, grupo e outros**), cada um com **r** (leitura = 4), *
 - Permissões: r = 4, w = 2, x = 1, para dono, grupo e outros.
 
 ### Planilhas: Excel e Calc
-questoes: pf-2021-agente#65
+questoes: pf-2021-agente#65, inss-2022-tecnico#43, bb-2023-escriturario#41
 
 #### Referências
 
@@ -435,7 +436,7 @@ questoes: pf-2021-agente#89, pf-2021-agente#90, pf-2021-agente#91, pf-2021-agent
 - DDL (estrutura), DML (dados), DCL (permissões), DTL (transações).
 
 ### Ciência de dados: dados, informação, big data e mineração
-questoes: pf-2021-agente#77, pf-2021-agente#78, pf-2021-agente#86, pf-2021-agente#87, pf-2021-agente#88, prf-2021-policial#36
+questoes: pf-2021-agente#77, pf-2021-agente#78, pf-2021-agente#86, pf-2021-agente#87, pf-2021-agente#88, prf-2021-policial#36, bb-2023-escriturario#49, bb-2023-escriturario#53
 
 #### Pirâmide do conhecimento
 

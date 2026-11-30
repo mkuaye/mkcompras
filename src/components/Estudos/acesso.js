@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Acesso à página de Estudos: o servidor confere a senha e devolve um token de 30 dias,
- * guardado neste navegador. Sem token válido, a página mostra a tela de senha.
+ * Sessão da página de Estudos: cada pessoa entra com a própria conta (e-mail e senha).
+ * O servidor devolve um token de 30 dias, guardado neste navegador junto com { id, email, nome } do usuário.
+ * Sem sessão válida, a página mostra a tela de login.
  */
 const CHAVE = 'mk_estudos_acesso'
 const EVENTO = 'estudos:acesso'
@@ -10,7 +11,8 @@ const EVENTO = 'estudos:acesso'
 const ler = () => {
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null')
-    return salvo?.token && salvo.expira > Date.now() ? salvo : null
+    // Tokens da senha única antiga (sem usuário) não valem mais
+    return salvo?.token && salvo.usuario?.id && salvo.expira > Date.now() ? salvo : null
   } catch {
     return null
   }
@@ -18,7 +20,9 @@ const ler = () => {
 
 let memoria = ler()
 
-export const tokenAcesso = () => (memoria && memoria.expira > Date.now() ? memoria.token : null)
+const valida = () => (memoria && memoria.expira > Date.now() ? memoria : null)
+export const tokenAcesso = () => valida()?.token || null
+export const sessaoAtual = () => valida()
 
 function guardar(valor) {
   memoria = valor
@@ -26,37 +30,72 @@ function guardar(valor) {
     if (valor) localStorage.setItem(CHAVE, JSON.stringify(valor))
     else localStorage.removeItem(CHAVE)
   } catch {
-    /* sem storage: o acesso vale só até fechar a aba */
+    /* sem storage: a sessão vale só até fechar a aba */
   }
   window.dispatchEvent(new Event(EVENTO))
 }
 
-/** Sai da página de Estudos (ou é chamado quando o servidor recusa o token) */
+/** Encerra a sessão (também chamado quando o servidor recusa o token) */
 export const sairEstudos = () => guardar(null)
 
-export async function entrarEstudos(senha) {
-  const resp = await fetch('/api/estudos-banco', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ acao: 'entrar', senha }),
-  })
-  let dados = {}
+/** Erro de uma chamada à API; status 0 = sem conexão */
+export class ErroApi extends Error {
+  constructor(mensagem, status, dados) {
+    super(mensagem)
+    this.status = status
+    this.dados = dados
+  }
+}
+
+/** Chamada à API de Estudos com o token da sessão; 401 encerra a sessão */
+export async function apiEstudos(acao, dados = {}, { signal, keepalive } = {}) {
+  let resp
   try {
-    dados = await resp.json()
+    resp = await fetch('/api/estudos-banco', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenAcesso() || ''}` },
+      body: JSON.stringify({ acao, ...dados }),
+      signal,
+      keepalive,
+    })
+  } catch (e) {
+    if (e.name === 'AbortError') throw e
+    throw new ErroApi('Sem conexão com o servidor.', 0)
+  }
+  let corpo = {}
+  try {
+    corpo = await resp.json()
   } catch {
     /* resposta sem JSON */
   }
-  if (!resp.ok) throw new Error(dados.error || `Erro ${resp.status}`)
-  guardar({ token: dados.token, expira: dados.expira })
+  if (resp.status === 401 && acao !== 'entrar') sairEstudos()
+  if (!resp.ok) throw new ErroApi(corpo.error || `Erro ${resp.status}`, resp.status, corpo)
+  return corpo
 }
 
-/** true enquanto houver um token válido */
-export function useAcessoEstudos() {
-  const [liberado, setLiberado] = useState(() => !!tokenAcesso())
+/** Guarda a sessão devolvida pelo servidor (ao entrar, ou o token novo depois de trocar a senha) */
+export const iniciarSessao = ({ token, expira, usuario }) => guardar({ token, expira, usuario })
+
+export async function entrarConta(email, senha) {
+  iniciarSessao(await apiEstudos('entrar', { email, senha }))
+}
+
+/** { precisaConfigurar }: true enquanto o master não foi criado */
+export const situacaoLogin = () => apiEstudos('situacao')
+
+/** Cria o usuário master (só funciona uma vez, com o código de acesso) */
+export async function configurarMaster({ nome, email, senha, codigo }) {
+  iniciarSessao(await apiEstudos('configurar-master', { nome, email, senha, codigo }))
+}
+
+export const ehMaster = (sessao) => sessao?.usuario?.papel === 'master'
+
+/** Sessão atual ({ token, expira, usuario }) ou null; atualiza quando entra/sai (inclusive em outra aba) */
+export function useSessaoEstudos() {
+  const [sessao, setSessao] = useState(sessaoAtual)
   useEffect(() => {
-    const atualizar = () => setLiberado(!!tokenAcesso())
+    const atualizar = () => setSessao(sessaoAtual())
     window.addEventListener(EVENTO, atualizar)
-    // Outra aba entrou ou saiu
     const outraAba = (e) => {
       if (e.key === CHAVE) {
         memoria = ler()
@@ -69,5 +108,5 @@ export function useAcessoEstudos() {
       window.removeEventListener('storage', outraAba)
     }
   }, [])
-  return liberado
+  return sessao
 }

@@ -1,0 +1,1062 @@
+{
+  "id": "trt10-2024-analista-judiciaria",
+  "titulo": "TRT 10ª Região 2024 · Analista Judiciário – Área Judiciária",
+  "orgao": "Tribunal Regional do Trabalho da 10ª Região (TRT 10)",
+  "cargo": "Analista Judiciário – Área Judiciária",
+  "banca": "Cebraspe",
+  "ano": 2025,
+  "edital": "Edital nº 1 – TRT 10ª Região, de 19 de dezembro de 2024 · prova aplicada em 16/3/2025",
+  "estilo": "certo_errado",
+  "correcao": "Cada item certo vale 1 ponto e cada item errado desconta 1 ponto; item em branco não pontua. Itens anulados não entram na conta deste simulado. Itens 1 a 50: Conhecimentos Básicos (cargos 12 e 13); 51 a 120: Conhecimentos Específicos do cargo 12.",
+  "fontes": [
+    {
+      "rotulo": "Caderno de Conhecimentos Básicos, cargos 12 e 13 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_CB3_01.pdf"
+    },
+    {
+      "rotulo": "Caderno de Conhecimentos Específicos, cargo 12 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_012_01.pdf"
+    },
+    {
+      "rotulo": "Gabarito definitivo, Conhecimentos Básicos (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/Gab_Definitivo_050_TRT10_CB3_01.pdf"
+    },
+    {
+      "rotulo": "Gabarito definitivo, cargo 12 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/Gab_Definitivo_050_TRT10_012_01.pdf"
+    },
+    {
+      "rotulo": "Justificativas de alteração de gabarito (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/TRT10_24_Justificativas_de_altera%C3%A7%C3%B5es_de_gabarito.pdf"
+    }
+  ],
+  "direitos": "Questões reproduzidas dos cadernos oficiais divulgados pelo Cebraspe (CEBRASPE – TRT 10ª REGIÃO – Edital: 2024), com citação da fonte, para fins didáticos. Os comentários são do site, não da banca, e levam em conta as normas e a jurisprudência vigentes na data da prova.",
+  "textos": {
+    "A": "**Texto**\n\nEm um mundo cada vez mais acelerado e hiperconectado, que recompensa o imediatismo, a cultura da urgência obscurece a linha entre o que é realmente importante e o que não é. No trabalho, a cultura da urgência pode envolver lidar com solicitações frequentes de última hora, prazos ou carga de trabalho irrealistas e estimular a expectativa de que se esteja disponível mesmo depois do expediente. Na vida pessoal, as manifestações da cultura da urgência incluem estender-se demais nos relacionamentos, verificar com frequência as atualizações das mídias sociais, por medo de perder alguma coisa, e responder imediatamente a chamadas e mensagens de texto, mesmo quando isso for inconveniente.\n\nFazer parte da cultura do “sempre ligado” muitas vezes exige a realização de várias tarefas. No entanto, pesquisas mostram que o cérebro humano não tem a arquitetura neurocognitiva para realizar duas ou mais tarefas simultaneamente. Portanto, toda vez que realizamos uma multitarefa, o cérebro fica mais lento e sua produtividade pode ser reduzida em até 40%.\n\nAlém disso, “a atração pela distração que impulsiona a maioria das multitarefas pode ser difícil de ser desligada”, afirma a neurocientista Friederike Fabritius. “Como resultado, você pode achar difícil se concentrar mesmo quando não está realizando multitarefas”, ela diz.\n\nEnquanto isso, a superestimulação constante — um contribuinte significativo para a cultura da urgência — dessensibiliza o sistema de dopamina. Em resumo, “quanto mais superestimulada uma pessoa estiver, menos alegria poderá sentir”, diz Fabritius.\n\nA superestimulação constante também impede o pensamento reflexivo. Quando o cérebro está sobrecarregado pela necessidade constante de processar informações e tomar decisões rapidamente, ele geralmente recorre ao pensamento superficial. Isso compromete sua capacidade de se envolver em um trabalho profundo que exija longos períodos de concentração sem distrações.\n\nPor fim, a cultura da urgência, com o passar do tempo, também pode ser prejudicial à saúde física, contribuindo para hipertensão, privação do sono, colesterol alto e distúrbios inflamatórios.\n\n*Internet: <nationalgeographicbrasil.com> (com adaptações).*"
+  },
+  "grupos": [
+    {
+      "disciplina": "Língua Portuguesa",
+      "texto": "A",
+      "comando": "A respeito das ideias veiculadas no texto apresentado e de seus aspectos linguísticos, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 1,
+          "assunto": "Conectivos: \"por fim\"",
+          "gabarito": "X",
+          "enunciado": "A expressão “Por fim”, no início do último parágrafo, introduz uma conclusão.",
+          "explicacao": "Item anulado: segundo a banca, \"Por fim\" admite mais de uma leitura — pode introduzir o último efeito de uma enumeração (sentido de \"finalmente\", \"por último\") ou uma conclusão.",
+          "justificativaBanca": "A expressão “Por fim”, no início do último parágrafo, possibilita mais de uma interpretação, o que prejudicou o julgamento objetivo do item."
+        },
+        {
+          "numero": 2,
+          "assunto": "Reescrita e concordância",
+          "gabarito": "E",
+          "enunciado": "O trecho ‘a atração pela distração que impulsiona a maioria das multitarefas pode ser difícil de ser desligada’ (primeiro período do terceiro parágrafo) poderia ser reescrito, sem prejuízo das ideias originais e da correção gramatical do texto, da seguinte forma: a atração pela distração impulsionada pela maioria das multitarefas podem ser difíceis de desligar.",
+          "explicacao": "A reescrita tem dois problemas: \"podem ser difíceis\" está no plural, mas o sujeito (\"a atração pela distração\") é singular; e \"impulsionada pela maioria das multitarefas\" inverte a relação original (no texto, é a atração que **impulsiona** as multitarefas)."
+        },
+        {
+          "numero": 3,
+          "assunto": "Interpretação de textos",
+          "gabarito": "E",
+          "enunciado": "O tema central do texto é a chamada “cultura da urgência”, cuja definição é apresentada no primeiro período do texto e cujas manifestações são exemplificadas nos períodos subsequentes.",
+          "explicacao": "O tema é mesmo a cultura da urgência, mas o primeiro período não a **define**: diz que, num mundo acelerado, ela \"obscurece a linha entre o que é realmente importante e o que não é\" — uma consequência, não uma definição."
+        },
+        {
+          "numero": 4,
+          "assunto": "Interpretação: posicionamento",
+          "gabarito": "C",
+          "enunciado": "No texto, são expostos efeitos da cultura da urgência, mas não se observa um posicionamento explícito quanto à necessidade de combatê-la.",
+          "explicacao": "O texto expõe efeitos da cultura da urgência (perda de produtividade, menos alegria, pensamento superficial, danos à saúde), mas não defende explicitamente que ela deva ser combatida."
+        },
+        {
+          "numero": 5,
+          "assunto": "Interpretação de textos",
+          "gabarito": "C",
+          "enunciado": "De acordo com o texto, a superestimulação constante concorre para a cultura da urgência.",
+          "explicacao": "O quarto parágrafo diz que a superestimulação constante é \"um contribuinte significativo para a cultura da urgência\": ela **concorre** (contribui) para essa cultura."
+        },
+        {
+          "numero": 6,
+          "assunto": "Interpretação: extrapolação",
+          "gabarito": "E",
+          "enunciado": "Conclui-se do texto que a cultura da urgência se manifesta de forma mais frequente na vida pessoal do que no ambiente de trabalho.",
+          "explicacao": "O texto dá exemplos no trabalho e na vida pessoal, sem comparar a frequência. A conclusão não se apoia no texto."
+        },
+        {
+          "numero": 7,
+          "assunto": "Semântica: substituição",
+          "gabarito": "C",
+          "enunciado": "Seria coerente com as ideias do texto a substituição da palavra ‘ligado’ (primeiro período do segundo parágrafo) pela expressão a postos.",
+          "explicacao": "\"Sempre ligado\" significa sempre atento, disponível, pronto para responder. \"Sempre a postos\" mantém esse sentido."
+        },
+        {
+          "numero": 8,
+          "assunto": "Coesão: pronome possessivo",
+          "gabarito": "E",
+          "enunciado": "No último período do segundo parágrafo, dado o emprego da primeira pessoa do plural em “realizamos”, entende-se que o referente da forma pronominal “sua” corresponde ao autor do texto e ao leitor.",
+          "explicacao": "\"O cérebro fica mais lento e **sua** produtividade pode ser reduzida\": \"sua\" retoma \"o cérebro\". A primeira pessoa de \"realizamos\" não muda esse referente."
+        }
+      ]
+    },
+    {
+      "disciplina": "Língua Portuguesa",
+      "comando": "Em relação à redação oficial e ao uso de linguagem simples no âmbito do Poder Judiciário, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 9,
+          "assunto": "Linguagem simples no Judiciário",
+          "gabarito": "C",
+          "enunciado": "O Pacto Nacional do Judiciário pela Linguagem Simples visa, entre outros objetivos, à adoção de linguagem simples, direta e compreensível a todas as pessoas nas decisões judiciais, em todos os segmentos da justiça e em todos os graus de jurisdição.",
+          "explicacao": "O Pacto Nacional do Judiciário pela Linguagem Simples (CNJ, 2023) busca a adoção de linguagem simples, direta e compreensível nos atos judiciais, em todos os segmentos da Justiça e graus de jurisdição."
+        },
+        {
+          "numero": 10,
+          "assunto": "Redação oficial: atributos",
+          "gabarito": "X",
+          "enunciado": "De acordo com o Manual de Redação Oficial da Presidência da República, a redação oficial deve primar, entre outros atributos, pela concisão, pela objetividade, pela formalidade e pelo uso da variedade padrão da língua portuguesa.",
+          "explicacao": "Item anulado: segundo a banca, a expressão \"uso da variedade padrão\" prejudicou o julgamento (o Manual fala em uso da **norma padrão** da língua).",
+          "justificativaBanca": "O emprego do termo “uso da variedade padrão” prejudicou o julgamento objetivo do item."
+        }
+      ]
+    },
+    {
+      "disciplina": "Noções de Direito",
+      "comando": "No que diz respeito às fontes do direito, às normas jurídicas e às disposições da Lei de Introdução às Normas do Direito Brasileiro (LINDB), julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 11,
+          "assunto": "LINDB: consequencialismo",
+          "gabarito": "C",
+          "enunciado": "Nas esferas administrativa, controladora e judicial, é defeso decidir com fundamento em valores jurídicos abstratos sem que as consequências práticas da decisão sejam consideradas.",
+          "explicacao": "LINDB, art. 20: nas esferas administrativa, controladora e judicial, não se decidirá com base em **valores jurídicos abstratos** sem que sejam consideradas as **consequências práticas** da decisão. \"Defeso\" = proibido."
+        },
+        {
+          "numero": 12,
+          "assunto": "LINDB: repristinação",
+          "gabarito": "E",
+          "enunciado": "Segundo a LINDB, a repristinação tácita é a regra no ordenamento jurídico pátrio.",
+          "explicacao": "É o contrário: a repristinação **não** é automática. Salvo disposição em contrário, a lei revogada não se restaura por ter a lei revogadora perdido a vigência (art. 2º, § 3º)."
+        },
+        {
+          "numero": 13,
+          "assunto": "Fontes do direito: costumes",
+          "gabarito": "E",
+          "enunciado": "O ordenamento jurídico brasileiro é regido pela primazia da lei, razão pela qual os costumes não são considerados uma fonte do direito.",
+          "explicacao": "Os costumes **são** fonte do direito: a própria LINDB (art. 4º) manda o juiz decidir, nas lacunas, de acordo com a analogia, os **costumes** e os princípios gerais."
+        },
+        {
+          "numero": 14,
+          "assunto": "Regras e princípios",
+          "gabarito": "C",
+          "enunciado": "As regras e os princípios das normas jurídicas não se confundem, já que estes são dotados de mais abstração e flexibilidade que aquelas, as quais, por sua vez, estabelecem padrões específicos e definidos de comportamento.",
+          "explicacao": "Princípios são mais abstratos e flexíveis (mandamentos de otimização, aplicados por ponderação); regras descrevem condutas específicas e definidas (aplicadas por subsunção, \"tudo ou nada\")."
+        },
+        {
+          "numero": 15,
+          "assunto": "Integração e subsunção",
+          "gabarito": "C",
+          "enunciado": "A integração da norma jurídica é um método utilizado na hipótese de existência de lacuna normativa, ao passo que a subsunção é a aplicação direta da norma jurídica.",
+          "explicacao": "**Integração** é o preenchimento de lacunas (analogia, costumes, princípios); **subsunção** é o enquadramento do fato concreto na norma, sua aplicação direta."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "A respeito de habeas corpus, da atuação do Conselho Nacional de Justiça (CNJ) e do controle de constitucionalidade, julgue os itens seguintes, de acordo com a Constituição Federal de 1988 (CF) e a jurisprudência do Supremo Tribunal Federal (STF).",
+      "itens": [
+        {
+          "numero": 16,
+          "assunto": "ADO: inertia deliberandi",
+          "gabarito": "E",
+          "enunciado": "A existência de projeto de lei em trâmite no Congresso Nacional com o objetivo de regulamentar determinada norma constitucional de eficácia contida torna incabível ação direta de inconstitucionalidade por omissão por meio da qual se pretenda reconhecer a ausência de regulamentação da referida norma.",
+          "explicacao": "Para o STF, a mera existência de projeto de lei em tramitação **não afasta** a omissão inconstitucional quando há demora excessiva na deliberação (*inertia deliberandi*, ADI 3.682). Além disso, a ADO se volta contra normas que **dependem** de regulamentação."
+        },
+        {
+          "numero": 17,
+          "assunto": "Habeas corpus e pessoa jurídica",
+          "gabarito": "E",
+          "enunciado": "É cabível a impetração de habeas corpus em favor de pessoa jurídica que esteja respondendo a ação penal pela prática de crime ambiental.",
+          "explicacao": "O gabarito passou de C para E: o STF entende **incabível** habeas corpus em favor de pessoa jurídica, mesmo ré em ação por crime ambiental, porque o HC protege a **liberdade de locomoção**, que a pessoa jurídica não tem.",
+          "justificativaBanca": "A redação do item não pode ser considerada correta, pois, de acordo com o STF, é incabível a impetração de habeas corpus em favor de pessoa jurídica que esteja respondendo a ação penal pela prática de crime ambiental."
+        },
+        {
+          "numero": 18,
+          "assunto": "CNJ e controle de constitucionalidade",
+          "gabarito": "E",
+          "enunciado": "O CNJ pode realizar os controles difuso e concentrado de constitucionalidade no desempenho das funções que constitucionalmente lhe são estabelecidas.",
+          "explicacao": "O CNJ é órgão **administrativo** do Judiciário: não exerce controle de constitucionalidade, nem difuso nem concentrado. O STF admite apenas que deixe de aplicar, em casos concretos, lei manifestamente inconstitucional já assim reconhecida."
+        },
+        {
+          "numero": 19,
+          "assunto": "ADI x ADPF: subsidiariedade",
+          "gabarito": "E",
+          "enunciado": "A subsidiariedade constitui pressuposto de admissibilidade da ação direta de inconstitucionalidade, sem o qual a ação deve ser rejeitada de plano.",
+          "explicacao": "A **subsidiariedade** é requisito da **ADPF** (Lei 9.882/1999, art. 4º, § 1º), não da ADI."
+        },
+        {
+          "numero": 20,
+          "assunto": "Controle difuso: efeitos",
+          "gabarito": "E",
+          "enunciado": "Retrata o exercício do controle difuso de constitucionalidade a situação em que uma decisão proferida em mandado de segurança, ao declarar a inconstitucionalidade de determinada lei ou ato normativo em face da CF, gera efeitos erga omnes e os retira do ordenamento jurídico.",
+          "explicacao": "No controle **difuso** (como num mandado de segurança), a declaração de inconstitucionalidade vale **entre as partes** (*inter partes*) e não retira a norma do ordenamento. Efeitos *erga omnes* são do controle concentrado."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Constitucional",
+      "comando": "No que diz respeito aos direitos e às garantias fundamentais, à defesa do Estado e das instituições democráticas, à organização dos Poderes do Estado e às funções essenciais à justiça, julgue os itens que se seguem, consoante o disposto na CF e o entendimento do STF.",
+      "itens": [
+        {
+          "numero": 21,
+          "assunto": "Terras indígenas na faixa de fronteira",
+          "gabarito": "C",
+          "enunciado": "A validade da demarcação de terras indígenas, mesmo daquelas que estejam situadas em região de fronteira, independe de manifestação do Conselho de Defesa Nacional.",
+          "explicacao": "No caso Raposa Serra do Sol (Pet 3.388), o STF afirmou que a demarcação em faixa de fronteira **independe** de manifestação prévia do Conselho de Defesa Nacional, garantida a atuação das Forças Armadas e da Polícia Federal."
+        },
+        {
+          "numero": 22,
+          "assunto": "Tribunais de contas: iniciativa",
+          "gabarito": "C",
+          "enunciado": "Os tribunais de contas têm competência privativa para propor ao Poder Legislativo normas referentes à própria organização e ao seu funcionamento, sendo vedado à casa legislativa formalizar emendas que sejam estranhas à proposta original ou que impliquem aumento de despesa.",
+          "explicacao": "O STF reconhece aos tribunais de contas a iniciativa privativa de leis sobre sua organização e funcionamento (CF, arts. 73 e 96). Emendas parlamentares não podem ser estranhas ao projeto nem aumentar a despesa."
+        },
+        {
+          "numero": 23,
+          "assunto": "Estado de defesa: prisão",
+          "gabarito": "E",
+          "enunciado": "Exceto na vigência do estado de defesa, a liberdade de locomoção do indivíduo submete-se ao controle pelo Poder Judiciário, quer para a determinação da prisão em flagrante delito, quer para a autorização da sua continuidade.",
+          "explicacao": "Mesmo no estado de defesa a prisão continua sujeita ao Judiciário: a prisão por crime contra o Estado deve ser **comunicada imediatamente ao juiz**, que a relaxará se ilegal (CF, art. 136, § 3º). E a prisão em flagrante não depende de determinação judicial."
+        },
+        {
+          "numero": 24,
+          "assunto": "Judiciário e MP do Distrito Federal",
+          "gabarito": "E",
+          "enunciado": "Compete ao Distrito Federal instituir e manter o respectivo Poder Judiciário e o Ministério Público do Distrito Federal e Territórios (MPDFT).",
+          "explicacao": "Compete à **União** organizar e manter o Poder Judiciário e o Ministério Público do Distrito Federal e dos Territórios (CF, art. 21, XIII)."
+        },
+        {
+          "numero": 25,
+          "assunto": "TCU: prescrição",
+          "gabarito": "C",
+          "enunciado": "A pretensão punitiva do Tribunal de Contas da União prescreve em cinco anos, contudo essa prescrição será interrompida se os atos de investigação implicarem diretamente os responsáveis, que deverão ser cientificados de forma tempestiva.",
+          "explicacao": "O STF fixou prazo de **5 anos** para a pretensão punitiva e ressarcitória do TCU (Lei 9.873/1999, por analogia). A prescrição é interrompida por atos que impliquem apuração dos fatos, com ciência dos responsáveis."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "Em relação aos agentes públicos, aos atos administrativos e ao controle da administração pública, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 26,
+          "assunto": "Criação de cargos",
+          "gabarito": "C",
+          "enunciado": "A criação de cargos públicos, em observância ao princípio da legalidade, exige a existência de lei em sentido formal.",
+          "explicacao": "A criação de cargos públicos exige **lei** (CF, art. 48, X; art. 61, § 1º, II, *a*). (Na Câmara e no Senado, a criação de cargos de seus serviços se faz por resolução, uma exceção constitucional.)"
+        },
+        {
+          "numero": 27,
+          "assunto": "Lei 8.112: posse",
+          "gabarito": "E",
+          "enunciado": "A posse de determinado agente em cargo público depende, em regra, de prévia inspeção médica oficial, no entanto, a critério da administração pública, essa inspeção pode ser dispensada.",
+          "explicacao": "A posse **depende de prévia inspeção médica oficial** (art. 14). A lei não prevê dispensa a critério da administração: só pode ser empossado quem for julgado apto física e mentalmente."
+        },
+        {
+          "numero": 28,
+          "assunto": "Controle judicial de atos discricionários",
+          "gabarito": "E",
+          "enunciado": "Os atos administrativos discricionários, em razão de sua natureza, não são passíveis de controle pelo Poder Judiciário, na medida em que envolvem juízo de conveniência e oportunidade da administração pública.",
+          "explicacao": "Atos discricionários **podem** ser controlados pelo Judiciário quanto à **legalidade** (competência, forma, finalidade, motivos, razoabilidade e proporcionalidade). O que não se revê é o mérito (conveniência e oportunidade) válido."
+        },
+        {
+          "numero": 29,
+          "assunto": "Autotutela: controle interno",
+          "gabarito": "C",
+          "enunciado": "A anulação de um ato administrativo pela própria administração pública, quando constatada alguma ilegalidade, configura forma de controle interno cuja realização independe de provocação.",
+          "explicacao": "A anulação de ato ilegal pela própria administração é **controle interno**, exercido de ofício, por força da autotutela (Súmula 473 do STF)."
+        },
+        {
+          "numero": 30,
+          "assunto": "Controle hierárquico",
+          "gabarito": "C",
+          "enunciado": "O controle hierárquico caracteriza-se pela existência de subordinação e pode ser exercido tanto pela administração direta quanto por entidade da administração indireta, desde que em seu âmbito interno, sendo permitida a verificação de aspectos relativos à legalidade e ao mérito do ato objeto de controle.",
+          "explicacao": "O controle hierárquico pressupõe **subordinação**, existe dentro de qualquer pessoa jurídica (da administração direta ou de uma entidade da indireta, internamente) e alcança **legalidade e mérito**."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Administrativo",
+      "comando": "No que se refere às autarquias, à vinculação dos atos administrativos, aos princípios expressos e implícitos da administração pública e à organização administrativa do Estado, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 31,
+          "assunto": "Autarquias: criação e extinção",
+          "gabarito": "C",
+          "enunciado": "Tanto a criação quanto a extinção das autarquias, cuja atuação é voltada para o desempenho de serviço público descentralizado, dependem da edição de lei específica, em razão da aplicação do princípio da paridade de formas.",
+          "explicacao": "Autarquia é **criada** por lei específica (CF, art. 37, XIX) e, pelo paralelismo das formas, só pode ser **extinta** por lei."
+        },
+        {
+          "numero": 32,
+          "assunto": "Desconcentração x descentralização",
+          "gabarito": "E",
+          "enunciado": "Entende-se por desconcentração a repartição de competências entre pessoas jurídicas distintas.",
+          "explicacao": "**Desconcentração** é a distribuição de competências **dentro** da mesma pessoa jurídica (entre órgãos). A repartição entre pessoas jurídicas distintas é **descentralização**."
+        },
+        {
+          "numero": 33,
+          "assunto": "Ato vinculado",
+          "gabarito": "C",
+          "enunciado": "O ato administrativo vinculado caracteriza-se, entre outros aspectos, por ter os elementos e as condições para o seu exercício previamente estabelecidos por lei.",
+          "explicacao": "No ato **vinculado**, a lei já estabelece todos os elementos e condições: presentes os requisitos, a administração deve praticá-lo, sem margem de escolha."
+        },
+        {
+          "numero": 34,
+          "assunto": "Autotutela: motivação e contraditório",
+          "gabarito": "E",
+          "enunciado": "A autotutela é um princípio administrativo que permite à administração pública rever e anular, de forma unilateral, seus próprios atos quando eivados de vício de legalidade, não havendo necessidade de motivação, ainda que direitos individuais sejam afetados.",
+          "explicacao": "A autotutela permite anular atos ilegais, mas exige **motivação** (Lei 9.784/1999, art. 50) e, quando a anulação afeta interesses individuais, **contraditório e ampla defesa** (STF, Tema 138)."
+        },
+        {
+          "numero": 35,
+          "assunto": "Delegação de competência",
+          "gabarito": "C",
+          "enunciado": "No âmbito da administração pública, admite-se a delegação de competências desde que ela não implique a transferência de prerrogativas essenciais à atividade estatal e que o delegante responda pelos atos praticados.",
+          "explicacao": "A Lei 9.784/1999 (arts. 11 a 14) admite a delegação, salvo para edição de atos normativos, decisão de recursos e matérias de competência exclusiva. O gabarito foi \"certo\". Atenção: a lei considera o ato **editado pelo delegado** (art. 14, § 3º), e contra ele cabe mandado de segurança (Súmula 510 do STF)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direitos Humanos",
+      "comando": "Julgue os itens seguintes, considerando a Resolução n.º 492/2023 do Conselho Nacional de Justiça (CNJ), a Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher (Decreto n.º 4.377/2002), o controle de convencionalidade e os direitos humanos na Constituição Federal de 1988 (CF).",
+      "itens": [
+        {
+          "numero": 36,
+          "assunto": "Tratados com status de emenda",
+          "gabarito": "E",
+          "enunciado": "Os tratados e as convenções internacionais sobre direitos humanos que forem aprovados, em cada Casa do Congresso Nacional, em dois turnos, por dois quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais.",
+          "explicacao": "O quórum é de **três quintos** (não dois quintos) dos votos dos membros de cada Casa, em dois turnos (CF, art. 5º, § 3º)."
+        },
+        {
+          "numero": 37,
+          "assunto": "Resolução CNJ 492/2023",
+          "gabarito": "E",
+          "enunciado": "O Comitê de Incentivo à Participação Institucional Feminina no Poder Judiciário é responsável pela elaboração de estudos, análise de cenários, diálogo com os tribunais e proposições concretas para a ampliação da representação feminina, atuando de forma totalmente autônoma e independente do Comitê de Acompanhamento e Capacitação sobre Julgamento com Perspectiva de Gênero, cujas funções não se assemelham às daquele.",
+          "explicacao": "A resolução institui comitês que atuam de forma **articulada** na política de equidade de gênero no Judiciário. Dizer que o comitê de participação feminina atua de modo totalmente autônomo e sem semelhança de funções com o de julgamento com perspectiva de gênero não corresponde ao desenho da norma."
+        },
+        {
+          "numero": 38,
+          "assunto": "CEDAW: padrões socioculturais",
+          "gabarito": "C",
+          "enunciado": "Os Estados-partes da Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher devem tomar as medidas apropriadas para a modificação de padrões socioculturais de conduta de homens e mulheres, com vistas a alcançar a eliminação dos preconceitos fundados na ideia de inferioridade ou superioridade de qualquer dos sexos.",
+          "explicacao": "Art. 5º, *a*, da Convenção (Decreto 4.377/2002): os Estados-partes devem modificar os padrões socioculturais de conduta de homens e mulheres para eliminar preconceitos baseados na ideia de inferioridade ou superioridade de um dos sexos."
+        },
+        {
+          "numero": 39,
+          "assunto": "Tratados de direitos humanos: supralegalidade",
+          "gabarito": "C",
+          "enunciado": "O STF reconheceu que os tratados e as convenções internacionais sobre direitos humanos não aprovados na forma prevista na CF, mas já incorporados ao direito pátrio, têm natureza supralegal.",
+          "explicacao": "No RE 466.343 (prisão do depositário infiel), o STF fixou que tratados de direitos humanos incorporados sem o rito do art. 5º, § 3º, têm status **supralegal**: abaixo da Constituição e acima das leis."
+        },
+        {
+          "numero": 40,
+          "assunto": "Controle de convencionalidade",
+          "gabarito": "C",
+          "enunciado": "O controle de convencionalidade pode ser definido como a confrontação, para fins de compatibilização, entre as normas produzidas no âmbito interno e os tratados e as convenções internacionais sobre direitos humanos que tenham sido incorporados ao direito brasileiro.",
+          "explicacao": "É a verificação da compatibilidade das normas internas com os tratados de direitos humanos incorporados, podendo levar à inaplicação da norma interna incompatível."
+        }
+      ]
+    },
+    {
+      "disciplina": "Administração Geral e Pública",
+      "comando": "Acerca de modelos de gestão pública e de ferramentas para o gerenciamento de processos, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 41,
+          "assunto": "Modelos de administração pública",
+          "gabarito": "E",
+          "enunciado": "Na administração pública brasileira, três modelos de gestão se destacaram ao longo do tempo: o patrimonialista, o burocrático e o gerencial, que se distingue dos demais por ser caracterizado pela impessoalidade e pelo formalismo.",
+          "explicacao": "**Impessoalidade e formalismo** caracterizam o modelo **burocrático**. O gerencial se distingue pelo foco em **resultados**, eficiência e no cidadão como usuário."
+        },
+        {
+          "numero": 42,
+          "assunto": "Gestão de processos",
+          "gabarito": "C",
+          "enunciado": "As ferramentas utilizadas na gestão de processos visam à garantia da qualidade dos produtos e serviços executados para a satisfação das necessidades do cliente final.",
+          "explicacao": "As ferramentas de gestão de processos buscam padronizar, medir e melhorar processos para garantir a qualidade dos produtos e serviços e satisfazer o cliente (no setor público, o cidadão)."
+        },
+        {
+          "numero": 43,
+          "assunto": "Benchmarking no setor público",
+          "gabarito": "E",
+          "enunciado": "No setor público, a ferramenta benchmarking é utilizada para comparação e aprimoramento baseados na concorrência entre órgãos governamentais, visando-se obter vantagem competitiva e liderança no mercado.",
+          "explicacao": "No setor público, o *benchmarking* serve para **aprender com as melhores práticas** de outras organizações e aprimorar serviços — não para vencer a concorrência ou liderar mercado."
+        },
+        {
+          "numero": 44,
+          "assunto": "Ciclo PDCA",
+          "gabarito": "C",
+          "enunciado": "A metodologia PDCA (plan-do-check-act) pode ser utilizada como ferramenta de gestão para definir, implementar e controlar ações corretivas e melhorias, sendo aplicável tanto a processos estratégicos de alto nível quanto a atividades operacionais simples.",
+          "explicacao": "O PDCA (planejar, fazer, checar, agir) é um ciclo de melhoria contínua aplicável a qualquer nível, do estratégico ao operacional."
+        }
+      ]
+    },
+    {
+      "disciplina": "Administração Geral e Pública",
+      "comando": "No que se refere ao processo organizacional, à gestão de projetos, às teorias da administração, à sustentabilidade pública e à gestão estratégica do Poder Judiciário estabelecida pela Resolução CNJ n.º 325/2020, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 45,
+          "assunto": "Gestão estratégica do Judiciário",
+          "gabarito": "C",
+          "enunciado": "A gestão estratégica do Poder Judiciário visa aprimorar a governança judicial, de forma a garantir maior eficiência, transparência e alinhamento das ações dos tribunais às necessidades da sociedade.",
+          "explicacao": "A Resolução CNJ 325/2020 (Estratégia Nacional do Poder Judiciário 2021-2026) busca aprimorar a governança, a eficiência, a transparência e o alinhamento da atuação dos tribunais às demandas da sociedade."
+        },
+        {
+          "numero": 46,
+          "assunto": "Planejamento estratégico",
+          "gabarito": "E",
+          "enunciado": "O planejamento estratégico é um processo contínuo e dinâmico que envolve a definição de objetivos organizacionais de longo prazo e a análise dos ambientes interno e externo, sendo desenvolvido apenas pelo nível operacional da organização.",
+          "explicacao": "O planejamento estratégico é conduzido pela **alta administração** (nível estratégico), com visão de longo prazo. O nível operacional cuida do planejamento de curto prazo das tarefas."
+        },
+        {
+          "numero": 47,
+          "assunto": "Função controle",
+          "gabarito": "C",
+          "enunciado": "Para garantir a consecução dos objetivos organizacionais, o processo de controle envolve a comparação dos resultados alcançados com os resultados esperados, ação que possibilita a realização de ajustes contínuos nas ações da organização.",
+          "explicacao": "Controlar é comparar o resultado alcançado com o esperado (padrões e metas) e corrigir desvios, retroalimentando o planejamento."
+        },
+        {
+          "numero": 48,
+          "assunto": "Sustentabilidade na administração pública",
+          "gabarito": "C",
+          "enunciado": "No contexto dos tribunais regionais do trabalho, a sustentabilidade pública pode ser atendida por meio da adoção de práticas e políticas que promovam o uso eficiente dos recursos públicos e de critérios socioambientais nas contratações formalizadas.",
+          "explicacao": "Uso racional de recursos (energia, água, papel) e critérios socioambientais nas contratações (como prevê a Lei 14.133/2021 com o desenvolvimento nacional sustentável) são práticas de sustentabilidade pública."
+        },
+        {
+          "numero": 49,
+          "assunto": "Gestão de projetos",
+          "gabarito": "C",
+          "enunciado": "A elaboração, a análise, a avaliação e o gerenciamento de projetos são etapas fundamentais da gestão de projetos para que os objetivos propostos sejam realizados de acordo com o prazo, o orçamento e os recursos disponíveis.",
+          "explicacao": "Elaborar, analisar, avaliar e gerenciar o projeto são etapas para cumprir os objetivos dentro do **prazo, orçamento e recursos** previstos."
+        },
+        {
+          "numero": 50,
+          "assunto": "Teoria clássica",
+          "gabarito": "E",
+          "enunciado": "Eficiência operacional, organização formal e bem-estar dos funcionários são algumas das contribuições da teoria clássica da administração para a administração pública.",
+          "explicacao": "Eficiência e organização formal são contribuições da abordagem clássica (Taylor, Fayol). O **bem-estar dos funcionários** e os fatores humanos são marca da **Escola das Relações Humanas** (Mayo)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Civil",
+      "comando": "Com base no Estatuto da Pessoa com Deficiência, na Lei de Introdução às Normas do Direito Brasileiro (LINDB) e na Lei Geral de Proteção de Dados (LGPD), julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 51,
+          "assunto": "LGPD: dados sensíveis",
+          "gabarito": "C",
+          "enunciado": "Quando for indispensável para o exercício regular de direitos, inclusive em contrato e em processo judicial e administrativo, o tratamento de dados pessoais sensíveis pode ser realizado sem o consentimento do titular dos dados pessoais.",
+          "explicacao": "LGPD (Lei 13.709/2018), art. 11, II, *d*: dados sensíveis podem ser tratados **sem consentimento** quando indispensável para o **exercício regular de direitos**, inclusive em contrato e em processo judicial, administrativo e arbitral."
+        },
+        {
+          "numero": 52,
+          "assunto": "Incapacidade absoluta",
+          "gabarito": "E",
+          "enunciado": "Com o advento do Estatuto da Pessoa com Deficiência, a faixa etária e a existência de deficiência mental deixaram de ser consideradas critérios para a configuração da incapacidade civil absoluta.",
+          "explicacao": "Após o Estatuto da Pessoa com Deficiência, a deficiência mental deixou de ser causa de incapacidade absoluta — mas a **faixa etária continua**: são absolutamente incapazes os **menores de 16 anos** (CC, art. 3º)."
+        },
+        {
+          "numero": 53,
+          "assunto": "LINDB: competência internacional",
+          "gabarito": "X",
+          "enunciado": "De acordo com a LINDB, caso determinada obrigação cumprida tenha de ser cumprida no exterior, a autoridade judiciária brasileira será competente para analisar a causa se a parte autora for domiciliada no Brasil.",
+          "explicacao": "Item anulado por erro de redação (\"cumprida\" duas vezes). Pela LINDB (art. 12), a autoridade brasileira é competente quando o **réu** for domiciliado no Brasil ou aqui tiver de ser cumprida a obrigação.",
+          "justificativaBanca": "O emprego do termo “cumprida” duas vezes prejudicou o julgamento objetivo do item."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Civil",
+      "comando": "Com relação ao contrato de compra e venda, ao empresário e aos privilégios e preferências creditórios, julgue os itens seguintes.",
+      "itens": [
+        {
+          "numero": 54,
+          "assunto": "Empresário casado",
+          "gabarito": "C",
+          "enunciado": "Permite-se ao empresário casado, sem necessidade de outorga conjugal, alienar os bens imóveis que integrem o patrimônio de sua empresa, independentemente do regime de bens adotado.",
+          "explicacao": "CC, art. 978: o empresário casado pode, **sem outorga conjugal**, qualquer que seja o regime de bens, alienar os imóveis que integrem o patrimônio da empresa ou gravá-los de ônus real."
+        },
+        {
+          "numero": 55,
+          "assunto": "Compra e venda: vedações",
+          "gabarito": "X",
+          "enunciado": "É vedada aos serventuários da justiça a compra de bens imóveis que estejam sob administração da justiça e que sejam objeto de litígio no tribunal em que servirem, ainda que essa compra ocorra em hasta pública e vise ao pagamento de dívida.",
+          "explicacao": "Item anulado: segundo a banca, a redação ficou dúbia. O CC (art. 497, III) proíbe serventuários e auxiliares da justiça de comprar bens em litígio no tribunal ou juízo onde servirem; o art. 498 ressalva a compra ou cessão entre coerdeiros, em pagamento de dívidas ou para garantia de bens já pertencentes a essas pessoas.",
+          "justificativaBanca": "A redação do item está dúbia, o que prejudicou seu julgamento objetivo."
+        },
+        {
+          "numero": 56,
+          "assunto": "Concurso de credores",
+          "gabarito": "E",
+          "enunciado": "Na hipótese em que dois ou mais credores da mesma classe, especialmente privilegiados, concorram aos mesmos bens, e por título igual, será dada preferência ao credor cujo crédito tenha maior valor, sem necessidade de rateio.",
+          "explicacao": "CC, art. 962: concorrendo credores da mesma classe aos mesmos bens, por título igual, há **rateio proporcional** ao valor dos créditos, se o produto não bastar para todos. Não há preferência pelo maior crédito."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Civil",
+      "comando": "Considerando o Código Civil e a jurisprudência dos tribunais superiores, julgue os itens a seguir, relativos à doação, aos direitos reais e aos direitos das sucessões.",
+      "itens": [
+        {
+          "numero": 57,
+          "assunto": "Despesas condominiais e herdeiros",
+          "gabarito": "C",
+          "enunciado": "Caso o condomínio sobre um bem imóvel permaneça após a partilha, em razão de ato voluntário dos coerdeiros que aceitaram a herança, os sucessores coproprietários do imóvel são solidariamente responsáveis pelas despesas condominiais correspondentes, ainda que o formal de partilha não tenha sido expedido, assegurado o direito de regresso.",
+          "explicacao": "O STJ entende que, mantido o condomínio sobre o imóvel após a partilha por ato voluntário dos coerdeiros, eles respondem **solidariamente** pelas despesas condominiais, mesmo sem expedição do formal de partilha, com direito de regresso entre si."
+        },
+        {
+          "numero": 58,
+          "assunto": "Doação inoficiosa",
+          "gabarito": "C",
+          "enunciado": "O excesso configurador da doação inoficiosa deve ser verificado no momento da liberalidade, e não na data do falecimento do doador nem na data da abertura da sucessão.",
+          "explicacao": "A doação é nula na parte que exceder o que o doador poderia dispor em testamento (CC, art. 549). Para o STJ, o excesso é aferido **no momento da liberalidade**, com base no patrimônio de então."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "Com relação aos sujeitos processuais, aos recursos e à ordem dos processos nos tribunais, julgue os itens a seguir, de acordo com o Código de Processo Civil (CPC) e com a jurisprudência dos tribunais superiores.",
+      "itens": [
+        {
+          "numero": 59,
+          "assunto": "Embargos de declaração: órgão julgador",
+          "gabarito": "E",
+          "enunciado": "Os embargos de declaração devem ser julgados pelo órgão prolator da decisão embargada, devendo ser respeitada a sua composição originária, em observância aos princípios do juiz natural e da identidade física do juiz.",
+          "explicacao": "Os embargos são julgados pelo **órgão** prolator, mas não se exige a **mesma composição** (os julgadores podem ter mudado). O CPC/2015 não reproduziu o princípio da identidade física do juiz."
+        },
+        {
+          "numero": 60,
+          "assunto": "Ação contra réu falecido",
+          "gabarito": "E",
+          "enunciado": "Considere que uma ação tenha sido ajuizada contra uma pessoa já falecida, sem que o autor tivesse conhecimento dessa circunstância na ocasião do ajuizamento. Nesse caso, ainda que, antes da citação válida do réu, o autor tome conhecimento do seu falecimento, não lhe será oportunizado emendar a petição inicial para incluir o espólio ou os herdeiros do réu no polo passivo da demanda.",
+          "explicacao": "O STJ admite que o autor, antes da citação válida, **emende a inicial** para incluir o espólio ou os herdeiros no polo passivo, em vez de extinguir o processo."
+        },
+        {
+          "numero": 61,
+          "assunto": "Alienação da coisa litigiosa",
+          "gabarito": "C",
+          "enunciado": "A legitimidade das partes não é modificada em razão da alienação, por ato entre vivos, da coisa litigiosa ou do direito litigioso.",
+          "explicacao": "CPC, art. 109: a alienação da coisa ou do direito litigioso, por ato entre vivos, **não altera a legitimidade** das partes; o adquirente pode ingressar como assistente ou, com consentimento da parte contrária, suceder o alienante."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "No que se refere aos processos de execução, julgue os próximos itens, em conformidade com a jurisprudência do Superior Tribunal de Justiça (STJ).",
+      "itens": [
+        {
+          "numero": 62,
+          "assunto": "CNIB: medida atípica subsidiária",
+          "gabarito": "C",
+          "enunciado": "Por ser medida executiva atípica, a utilização do sistema Central Nacional de Indisponibilidade de Bens (CNIB) será admissível somente quando exauridos os meios executivos típicos, ante sua subsidiariedade.",
+          "explicacao": "Para o STJ, a indisponibilidade pela Central Nacional de Indisponibilidade de Bens, fora das hipóteses legais, é medida executiva **atípica** (CPC, art. 139, IV) e, por isso, **subsidiária**: exige o esgotamento dos meios típicos."
+        },
+        {
+          "numero": 63,
+          "assunto": "Execução fiscal: demonstrativo do débito",
+          "gabarito": "E",
+          "enunciado": "A instrução da petição inicial com o demonstrativo de cálculo do débito é requisito indispensável às ações de execução fiscal.",
+          "explicacao": "Súmula 559 do STJ: é **desnecessária** a instrução da petição inicial da execução fiscal com o demonstrativo de cálculo do débito; basta a certidão de dívida ativa."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "A respeito da ação civil pública, do mandado de injunção e do habeas data, julgue os itens seguintes, conforme a jurisprudência dos tribunais superiores.",
+      "itens": [
+        {
+          "numero": 64,
+          "assunto": "Habeas data: interesse de agir",
+          "gabarito": "C",
+          "enunciado": "A prova do anterior indeferimento de pedido de informações relativo a dados pessoais, ou da omissão em atendê-lo, constitui requisito indispensável para que se configure o interesse de agir do impetrante no habeas data.",
+          "explicacao": "Súmula 2 do STJ e Lei 9.507/1997, art. 8º: o habeas data exige prova da **recusa** (ou da demora) no fornecimento das informações. Sem isso, falta interesse de agir."
+        },
+        {
+          "numero": 65,
+          "assunto": "Ação civil pública: pertinência temática",
+          "gabarito": "C",
+          "enunciado": "Ao examinar se uma associação demonstra pertinência temática para propor ação civil pública, o juiz deve adotar uma interpretação flexível e ampla.",
+          "explicacao": "O STJ adota interpretação **flexível e ampla** da pertinência temática das associações, para não esvaziar a tutela coletiva."
+        },
+        {
+          "numero": 66,
+          "assunto": "Mandado de injunção coletivo",
+          "gabarito": "E",
+          "enunciado": "Por ser um instrumento processual de natureza constitucional destinado a resguardar o exercício de liberdades individuais, o mandado de injunção não pode ser impetrado, na forma coletiva, por entidades sindicais.",
+          "explicacao": "A Lei 13.300/2016 (art. 12, III) admite mandado de injunção coletivo impetrado por **organização sindical**, entidade de classe ou associação, em defesa dos interesses de seus membros."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "Acerca de procedimentos especiais, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 67,
+          "assunto": "Embargos de terceiro e desconsideração",
+          "gabarito": "C",
+          "enunciado": "Para o ajuizamento de embargos de terceiro, é considerado terceiro aquele que sofre constrição judicial de seus bens em razão de desconsideração da personalidade jurídica de cujo incidente não fez parte.",
+          "explicacao": "CPC, art. 674, § 2º, III: considera-se terceiro quem sofre constrição judicial de seus bens por força de **desconsideração da personalidade jurídica** de cujo incidente **não fez parte**."
+        },
+        {
+          "numero": 68,
+          "assunto": "Possessória: falta de idoneidade",
+          "gabarito": "E",
+          "enunciado": "Em uma ação possessória, caso fique comprovada a falta de idoneidade financeira do autor para, no caso de sucumbência, responder por perdas e danos, o juiz poderá determinar, de imediato, a perda da posse da coisa litigiosa.",
+          "explicacao": "CPC, art. 559: provada a falta de idoneidade financeira do autor, o juiz dá **5 dias** para ele prestar **caução** real ou fidejussória, sob pena de a coisa ser **depositada** — não há perda imediata da posse."
+        },
+        {
+          "numero": 69,
+          "assunto": "Cumulação de inventários",
+          "gabarito": "C",
+          "enunciado": "No caso de haver identidade de pessoas entre as quais os bens devam ser repartidos, é lícita a cumulação de inventários para a partilha de heranças de pessoas diversas.",
+          "explicacao": "CPC, art. 672, I: é lícita a cumulação de inventários para a partilha de heranças de pessoas diversas quando houver **identidade de pessoas** entre as quais os bens devam ser repartidos."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual Civil",
+      "comando": "No que concerne a jurisdição e competência, julgue os itens que se seguem, de acordo com o CPC e a jurisprudência do STF.",
+      "itens": [
+        {
+          "numero": 70,
+          "assunto": "Servidor celetista: verbas administrativas",
+          "gabarito": "C",
+          "enunciado": "A justiça comum é o juízo competente para julgar ação ajuizada por servidor celetista contra a administração pública com pedido de verba de natureza administrativa.",
+          "explicacao": "O STF (Tema 1.143) fixou que compete à **Justiça comum** julgar ação de servidor celetista contra o poder público quando o pedido é de verba de **natureza administrativa**."
+        },
+        {
+          "numero": 71,
+          "assunto": "Perpetuação da jurisdição",
+          "gabarito": "E",
+          "enunciado": "Consiste no marco temporal para a determinação da competência de uma ação o momento do registro ou da distribuição da petição inicial, salvo na ocorrência de modificações posteriores do estado de fato ou de direito, hipótese em que estas serão relevantes para determinar o deslocamento da competência da ação.",
+          "explicacao": "CPC, art. 43: a competência se fixa no registro ou na distribuição, sendo **irrelevantes** as modificações posteriores de fato ou de direito, **salvo** quando suprimirem o órgão judiciário ou alterarem a competência absoluta. O item inverte a regra."
+        },
+        {
+          "numero": 72,
+          "assunto": "Litispendência internacional",
+          "gabarito": "C",
+          "enunciado": "Salvo disposição em contrário prevista em tratado internacional internalizado no ordenamento pátrio e em vigor no Brasil, uma ação ajuizada em tribunal estrangeiro não gera litispendência nem impede que a autoridade judiciária brasileira conheça da mesma causa e das que lhe sejam conexas.",
+          "explicacao": "CPC, art. 24: a ação proposta em tribunal estrangeiro **não induz litispendência** nem impede que a autoridade brasileira conheça da mesma causa e das conexas, ressalvadas disposições de tratados em vigor no Brasil."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito do Trabalho",
+      "contexto": "Um garçom ajuizou ação trabalhista com pedido de integração à remuneração das gorjetas percebidas e do veículo fornecido pelo empregador. Ele requereu anotação na carteira de trabalho e previdência social (CTPS) da estimativa das gorjetas, o que nunca havia sido feito. Na defesa, o reclamado alegou não ser devida a integração das gorjetas oferecidas espontaneamente pelos clientes. Alegou, ainda, que o veículo fornecido era necessário ao trabalho, uma vez que o transporte público não cobria o percurso ao labor.",
+      "comando": "Considerando a situação hipotética precedente, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 73,
+          "assunto": "Salário-utilidade: veículo",
+          "gabarito": "E",
+          "enunciado": "Uma vez que é indispensável para a realização do trabalho, o veículo fornecido ao garçom pelo empregador tem natureza salarial.",
+          "explicacao": "Súmula 367, I, do TST: o veículo fornecido pelo empregador **indispensável para a realização do trabalho** não tem natureza salarial, ainda que também usado em atividades particulares. É utilidade \"para\" o trabalho."
+        },
+        {
+          "numero": 74,
+          "assunto": "Gorjetas",
+          "gabarito": "C",
+          "enunciado": "As gorjetas oferecidas espontaneamente pelos clientes ao garçom devem integrar a remuneração dele.",
+          "explicacao": "CLT, art. 457, § 3º, e Súmula 354 do TST: considera-se gorjeta não só a cobrada na nota, mas também a **dada espontaneamente** pelo cliente; ela **integra a remuneração**."
+        },
+        {
+          "numero": 75,
+          "assunto": "Anotação das gorjetas na CTPS",
+          "gabarito": "X",
+          "enunciado": "De acordo com a CLT, as anotações concernentes à remuneração devem especificar o salário, seja ele em dinheiro ou em utilidades, bem como a estimativa da gorjeta, estando equivocado o empregador ao, no caso em apreço, não realizar a anotação das estimativas das gorjetas.",
+          "explicacao": "Item anulado: segundo a banca, o tema extrapolou o edital. A CLT (art. 29, § 1º) manda que as anotações da remuneração especifiquem o salário, em dinheiro ou utilidades, e a **estimativa da gorjeta**.",
+          "justificativaBanca": "A cobrança do item extrapola o conteúdo programático previsto no Edital do certame."
+        },
+        {
+          "numero": 76,
+          "assunto": "Gorjetas: reflexos",
+          "gabarito": "E",
+          "enunciado": "As gorjetas percebidas pelo garçom servem de base de cálculo para as parcelas de aviso prévio, adicional noturno, horas extras e repouso semanal remunerado.",
+          "explicacao": "Súmula 354 do TST: as gorjetas integram a remuneração, mas **não servem de base** para aviso prévio, adicional noturno, horas extras e repouso semanal remunerado (refletem em férias, 13º e FGTS, por exemplo)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito do Trabalho",
+      "contexto": "Caio mantinha contrato de emprego com determinada autarquia estadual, mas foi dispensado sem justa causa, e o pagamento das verbas rescisórias não foi realizado no prazo legal. Inconformado, Caio ajuizou ação trabalhista, requerendo a movimentação do FGTS e o pagamento da multa a que se refere o art. 477 da CLT, em cujo caput se determina que, em caso de extinção do contrato de trabalho, o empregador deve proceder à anotação na CTPS, comunicar a dispensa aos órgãos competentes e realizar o pagamento das verbas rescisórias na forma e no prazo estabelecidos em lei.",
+      "comando": "A partir dessa situação hipotética, e considerando aspectos atinentes à rescisão do contrato de trabalho, julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 77,
+          "assunto": "Movimentação do FGTS",
+          "gabarito": "C",
+          "enunciado": "Uma vez que Caio foi despedido sem justa causa, sua conta vinculada no FGTS poderá ser movimentada.",
+          "explicacao": "Lei 8.036/1990, art. 20, I: a dispensa **sem justa causa** permite movimentar a conta vinculada do FGTS."
+        },
+        {
+          "numero": 78,
+          "assunto": "Multa do art. 477 da CLT",
+          "gabarito": "C",
+          "enunciado": "A multa cujo pagamento foi requerido por Caio decorre da inobservância do prazo legal para pagamento das verbas rescisórias, que é de até dez dias, contados a partir do término do contrato.",
+          "explicacao": "As verbas rescisórias devem ser pagas em até **10 dias** do término do contrato (art. 477, § 6º); o atraso gera a multa de um salário (§ 8º)."
+        },
+        {
+          "numero": 79,
+          "assunto": "Multa do art. 477 e ente público",
+          "gabarito": "E",
+          "enunciado": "Segundo o entendimento jurisprudencial do TST, a multa prevista no art. 477 da CLT não é aplicável a pessoa jurídica de direito público.",
+          "explicacao": "OJ 238 da SDI-1 do TST: a pessoa jurídica de direito público que não observa o prazo **submete-se** à multa do art. 477, porque, ao contratar pela CLT, age como empregador comum."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito do Trabalho",
+      "comando": "Acerca do FGTS e do PIS/PASEP, julgue os seguintes itens, considerando, no que couber, o entendimento jurisprudencial do TST.",
+      "itens": [
+        {
+          "numero": 80,
+          "assunto": "PIS/PASEP",
+          "gabarito": "C",
+          "enunciado": "A arrecadação decorrente das contribuições para o PIS/PASEP financia o programa do seguro-desemprego e o abono salarial.",
+          "explicacao": "CF, art. 239: a arrecadação do PIS/PASEP financia o **programa do seguro-desemprego**, outras ações da previdência social e o **abono salarial**."
+        },
+        {
+          "numero": 81,
+          "assunto": "FGTS: interrupção da prescrição",
+          "gabarito": "C",
+          "enunciado": "A notificação do empregador relativa aos débitos com o FGTS interrompe o prazo prescricional.",
+          "explicacao": "Lei 8.036/1990, art. 23-A (incluído pela Lei 13.932/2019): a **notificação** do empregador relativa aos débitos com o FGTS, o início de procedimento administrativo ou medida de fiscalização **interrompem** a prescrição."
+        },
+        {
+          "numero": 82,
+          "assunto": "FGTS sobre aviso prévio",
+          "gabarito": "C",
+          "enunciado": "O pagamento relativo ao período de aviso prévio, trabalhado ou não, está sujeito a contribuição para o FGTS.",
+          "explicacao": "Súmula 305 do TST: o pagamento relativo ao aviso prévio, **trabalhado ou não**, está sujeito à contribuição para o FGTS."
+        },
+        {
+          "numero": 83,
+          "assunto": "Base do FGTS",
+          "gabarito": "C",
+          "enunciado": "A contribuição para o FGTS incide sobre a remuneração mensal devida ao empregado, incluídos horas extras e eventuais adicionais.",
+          "explicacao": "O FGTS incide sobre a remuneração mensal (Lei 8.036/1990, art. 15), incluídas **horas extras e adicionais eventuais** (Súmula 63 do TST)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito do Trabalho",
+      "comando": "No que se refere ao direito coletivo do trabalho e ao direito de greve, julgue os seguintes itens.",
+      "itens": [
+        {
+          "numero": 84,
+          "assunto": "Greve sem negociação prévia",
+          "gabarito": "E",
+          "enunciado": "Ainda que as partes não tenham tentado solucionar, direta e pacificamente, o conflito que constituiu o objeto de determinada greve, esta ainda poderá ser legalmente levada a efeito, conforme entendimento jurisprudencial do TST.",
+          "explicacao": "OJ 11 da SDC do TST: é **abusiva** a greve deflagrada sem que as partes tenham tentado, direta e pacificamente, solucionar o conflito."
+        },
+        {
+          "numero": 85,
+          "assunto": "Duração dos instrumentos coletivos",
+          "gabarito": "C",
+          "enunciado": "Não é permitido estipular duração superior a dois anos para convenção coletiva ou acordo coletivo de trabalho.",
+          "explicacao": "CLT, art. 614, § 3º: não é permitido estipular duração de convenção ou acordo coletivo **superior a dois anos**, vedada a ultratividade."
+        },
+        {
+          "numero": 86,
+          "assunto": "Negociação coletiva: objeto ilícito",
+          "gabarito": "C",
+          "enunciado": "Constituem objeto ilícito de convenção coletiva de trabalho a supressão ou a redução da definição legal sobre atividades essenciais acerca do atendimento das necessidades inadiáveis da comunidade em caso de greve.",
+          "explicacao": "CLT, art. 611-B, XXVIII: é objeto ilícito suprimir ou reduzir a definição legal sobre os **serviços ou atividades essenciais** e o atendimento das necessidades inadiáveis da comunidade em caso de greve."
+        },
+        {
+          "numero": 87,
+          "assunto": "Semana espanhola",
+          "gabarito": "E",
+          "enunciado": "Segundo o entendimento jurisprudencial do TST, a chamada semana espanhola, que alterna a prestação de 48 horas em uma semana e 40 horas em outra, viola o texto constitucional, não podendo ser ajustada mediante acordo ou convenção coletiva de trabalho.",
+          "explicacao": "OJ 323 da SDI-1 do TST: é **válida** a \"semana espanhola\" (48 horas numa semana e 40 na outra), desde que ajustada por **acordo ou convenção coletiva**; não viola o art. 7º, XIII, da CF."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito do Trabalho",
+      "comando": "Com relação às atividades insalubres ou perigosas e à proteção ao trabalho da mulher, julgue os seguintes itens.",
+      "itens": [
+        {
+          "numero": 88,
+          "assunto": "Proteção ao trabalho da mulher",
+          "gabarito": "C",
+          "enunciado": "A adoção de medidas de proteção ao trabalho das mulheres é considerada de ordem pública, sendo vedada a exigência de atestado ou exame de gravidez na admissão ao emprego.",
+          "explicacao": "A proteção ao trabalho da mulher é de **ordem pública** (CLT, art. 377), e é vedado exigir atestado ou exame de gravidez para admissão ou permanência no emprego (art. 373-A, IV; Lei 9.029/1995)."
+        },
+        {
+          "numero": 89,
+          "assunto": "Insalubridade x periculosidade",
+          "gabarito": "E",
+          "enunciado": "São consideradas atividades perigosas as que exponham os empregados a agentes nocivos à saúde, acima dos limites de tolerância fixados em razão da natureza e da intensidade do agente e do tempo de exposição aos seus efeitos.",
+          "explicacao": "O item descreve atividade **insalubre** (agentes nocivos à saúde acima dos limites de tolerância — CLT, art. 189). **Perigosas** são as que implicam risco acentuado por exposição a inflamáveis, explosivos, energia elétrica, roubos ou violência na segurança e motocicleta (art. 193)."
+        },
+        {
+          "numero": 90,
+          "assunto": "Adicional de periculosidade: base",
+          "gabarito": "E",
+          "enunciado": "O trabalho em condições de periculosidade assegura ao empregado um adicional de 30% sobre a sua remuneração.",
+          "explicacao": "O adicional é de **30% sobre o salário**, **sem** os acréscimos de gratificações, prêmios ou participação nos lucros (CLT, art. 193, § 1º) — não sobre a remuneração."
+        },
+        {
+          "numero": 91,
+          "assunto": "Gestante em contrato a termo",
+          "gabarito": "C",
+          "enunciado": "Desde a confirmação da gravidez até cinco meses após o parto, a empregada gestante tem direito à estabilidade provisória, ainda que ela tenha sido admitida mediante contrato por tempo determinado.",
+          "explicacao": "Súmula 244, III, do TST: a empregada gestante tem direito à estabilidade (da confirmação da gravidez até cinco meses após o parto) **mesmo no contrato por tempo determinado**. (O TST excepcionou o trabalho temporário da Lei 6.019/1974.)"
+        },
+        {
+          "numero": 92,
+          "assunto": "EPI e adicional de insalubridade",
+          "gabarito": "C",
+          "enunciado": "Segundo entendimento jurisprudencial do TST, a eliminação da insalubridade mediante fornecimento de aparelhos protetores aprovados pelo órgão competente do Poder Executivo exclui a percepção do respectivo adicional.",
+          "explicacao": "Súmula 80 do TST: a **eliminação** da insalubridade pelo fornecimento de aparelhos protetores aprovados exclui o adicional. (Se apenas reduzir, o adicional continua devido — Súmula 289.)"
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual do Trabalho",
+      "comando": "Em cada um dos itens a seguir, é apresentada uma situação hipotética seguida de uma assertiva a ser julgada no que se refere ao direito processual do trabalho.",
+      "itens": [
+        {
+          "numero": 93,
+          "assunto": "Honorários de sucumbência",
+          "gabarito": "C",
+          "enunciado": "Considere que Pedro, advogado, ajuíze ação trabalhista, atuando em causa própria. Nessa situação, ao final da demanda, Pedro fará jus ao recebimento de honorários de sucumbência, que devem ser arbitrados entre os percentuais de 5% e 15%, devendo o juiz observar, para a fixação dos honorários, a natureza e a importância da causa, entre outros aspectos.",
+          "explicacao": "CLT, art. 791-A: ao advogado, **ainda que atue em causa própria**, são devidos honorários de sucumbência de **5% a 15%**, considerando o grau de zelo, o lugar, a natureza e a importância da causa, o trabalho e o tempo exigido."
+        },
+        {
+          "numero": 94,
+          "assunto": "Sumaríssimo e administração pública",
+          "gabarito": "E",
+          "enunciado": "Considere que José, visando ao recebimento de horas extras prestadas e não recebidas, tenha ajuizado ação contra determinada autarquia e submetido ao valor da causa quantia referente a 20 salários mínimos vigentes. Nesse caso, a tramitação do processo de José deve ocorrer sob o procedimento sumaríssimo.",
+          "explicacao": "CLT, art. 852-A, parágrafo único: estão **excluídas** do procedimento sumaríssimo as demandas em que é parte a administração pública direta, **autárquica** e fundacional."
+        },
+        {
+          "numero": 95,
+          "assunto": "Jus postulandi: limites",
+          "gabarito": "E",
+          "enunciado": "Suponha que Maria, com vistas a anular sentença improcedente já transitada em julgado de ação que postulou contra seu ex-empregador, pretenda ajuizar ação rescisória, mas deseje fazê-lo pessoalmente, sem representação de advogado. Nesse caso, Maria poderá postular em juízo sem ser representada por advogado, por força da aplicação do jus postulandi.",
+          "explicacao": "Súmula 425 do TST: o *jus postulandi* limita-se às varas e aos TRTs e **não alcança a ação rescisória**, a ação cautelar, o mandado de segurança e os recursos de competência do TST."
+        },
+        {
+          "numero": 96,
+          "assunto": "Petição inicial sem documentos",
+          "gabarito": "E",
+          "enunciado": "Considere que um juiz do trabalho, ao receber certa petição inicial, tenha identificado que ela não estava acompanhada de documentos indispensáveis à propositura da ação, tendo decidido de pronto por indeferir a referida petição inicial. Nessa situação, a decisão tomada pelo juiz está em conformidade com a legislação e a jurisprudência do TST.",
+          "explicacao": "Súmula 263 do TST: o indeferimento da inicial por falta de documento indispensável só cabe se, **intimada para suprir a falta em 15 dias**, a parte não o fizer."
+        },
+        {
+          "numero": 97,
+          "assunto": "Representação do empregado em audiência",
+          "gabarito": "C",
+          "enunciado": "Suponha que Hugo ajuíze ação contra seu ex-empregador, mas, no dia da audiência, não consiga comparecer em decorrência de internação para a realização de cirurgia de emergência. Nessa situação, Hugo poderá, após comprovar o motivo da ausência, ser representado em audiência por outro empregado que exerça a mesma profissão que ele.",
+          "explicacao": "CLT, art. 843, § 2º: se, por **doença ou outro motivo poderoso** comprovado, o empregado não puder comparecer, pode fazer-se representar por **outro empregado da mesma profissão** ou pelo sindicato — para evitar o arquivamento."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual do Trabalho",
+      "comando": "Julgue os itens seguintes, relativos a revelia e confissão e a sentença e coisa julgada.",
+      "itens": [
+        {
+          "numero": 98,
+          "assunto": "Sentença: natureza das parcelas",
+          "gabarito": "C",
+          "enunciado": "Nas reclamações trabalhistas, quando proferida sentença, seja de natureza cognitiva, seja homologatória, deve o juiz sempre indicar a natureza jurídica das parcelas constantes da condenação ou do acordo homologado, inclusive o limite de responsabilidade de cada parte pelo recolhimento da contribuição previdenciária, se for o caso.",
+          "explicacao": "CLT, art. 832, § 3º: as decisões cognitivas ou homologatórias devem indicar a **natureza jurídica** das parcelas da condenação ou do acordo, inclusive o limite de responsabilidade de cada parte pela contribuição previdenciária."
+        },
+        {
+          "numero": 99,
+          "assunto": "Revelia: efeitos afastados",
+          "gabarito": "C",
+          "enunciado": "Empresa que deixe de comparecer a audiência ou não apresente defesa estará submetida aos efeitos da revelia, que implicam a confissão ficta dos fatos, porém o juiz não aplicará tais efeitos caso o reclamante deixe de apresentar juntamente com sua petição inicial instrumentos indispensáveis à prova do ato, e caso suas alegações estejam em desacordo com as provas dos autos.",
+          "explicacao": "A revelia gera confissão ficta, mas seus efeitos não se aplicam quando a inicial não está acompanhada de instrumento que a lei considere indispensável à prova do ato ou quando as alegações são inverossímeis ou contrárias à prova dos autos (CPC, art. 345, III e IV, aplicado ao processo do trabalho)."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual do Trabalho",
+      "comando": "Em relação à justiça do trabalho, julgue os próximos itens.",
+      "itens": [
+        {
+          "numero": 100,
+          "assunto": "Competência: acidente de trabalho",
+          "gabarito": "E",
+          "enunciado": "A justiça do trabalho tem competência para processar e julgar demandas em que o empregado busque ser indenizado por danos causados em decorrência da relação de trabalho, exceto no caso de demandas oriundas de acidente de trabalho.",
+          "explicacao": "A Justiça do Trabalho **é** competente para as ações de indenização por danos morais e materiais decorrentes de **acidente de trabalho** movidas pelo empregado contra o empregador (Súmula Vinculante 22; CF, art. 114, VI)."
+        },
+        {
+          "numero": 101,
+          "assunto": "Juiz de direito com jurisdição trabalhista",
+          "gabarito": "C",
+          "enunciado": "Em localidade não abrangida por jurisdição da justiça do trabalho, a parte interessada poderá ajuizar ação trabalhista perante o juiz de direito, porém, em caso de interposição de recurso, este deverá ser submetido ao respectivo tribunal regional do trabalho.",
+          "explicacao": "Nas comarcas não abrangidas pela jurisdição trabalhista, a lei pode atribuí-la aos **juízes de direito**, com recurso para o respectivo **TRT** (CF, art. 112)."
+        },
+        {
+          "numero": 102,
+          "assunto": "Oficial de justiça ad hoc",
+          "gabarito": "C",
+          "enunciado": "Quando houver a nomeação para o exercício das funções de oficial de justiça ad hoc, ainda que de forma reiterada, não haverá possibilidade de reconhecimento de vínculo empregatício.",
+          "explicacao": "OJ 164 da SDI-1 do TST: a nomeação para exercer as funções de oficial de justiça *ad hoc*, ainda que reiterada, **não configura vínculo empregatício**."
+        },
+        {
+          "numero": 103,
+          "assunto": "Composição dos TRTs",
+          "gabarito": "E",
+          "enunciado": "Os tribunais regionais do trabalho compõem-se de, no mínimo, sete juízes, recrutados, quando possível, na respectiva região e nomeados pelo presidente da República após aprovação pela maioria absoluta do Senado Federal.",
+          "explicacao": "CF, art. 115: os TRTs têm, no mínimo, **sete juízes**, recrutados quando possível na região e **nomeados pelo Presidente da República** entre brasileiros com mais de 30 e menos de 70 anos. **Não há** aprovação pelo Senado."
+        },
+        {
+          "numero": 104,
+          "assunto": "Oficial de justiça: prazo",
+          "gabarito": "C",
+          "enunciado": "Para o fim de execução de suas funções, o oficial de justiça funcionará perante determinada vara do trabalho, exceto quando em sua jurisdição houver órgão específico, destinado a distribuição de mandados judiciais; nas localidades onde houver mais de uma vara, o oficial de justiça deverá cumprir suas atribuições no prazo de 9 dias, sob pena de estas serem transferidas a outro oficial de justiça, quando não houver motivos que justifiquem o atraso.",
+          "explicacao": "CLT, art. 721, §§ 1º e 2º: nas localidades com mais de uma vara, o oficial de justiça cumpre os atos no prazo de **9 dias**; se não o fizer sem motivo justificado, a diligência é atribuída a outro oficial."
+        },
+        {
+          "numero": 105,
+          "assunto": "Órgãos da Justiça do Trabalho",
+          "gabarito": "E",
+          "enunciado": "São órgãos que compõem a justiça do trabalho o Tribunal Superior do Trabalho, os tribunais regionais do trabalho, os juízes do trabalho e o Supremo Tribunal Federal.",
+          "explicacao": "CF, art. 111: são órgãos da Justiça do Trabalho o **TST**, os **TRTs** e os **juízes do trabalho**. O STF não integra a Justiça do Trabalho."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Processual do Trabalho",
+      "comando": "Com base na CLT, na jurisprudência do Tribunal Superior do Trabalho (TST) e na doutrina majoritária de direito processual do trabalho, julgue os itens subsequentes.",
+      "itens": [
+        {
+          "numero": 106,
+          "assunto": "Agravo de petição",
+          "gabarito": "E",
+          "enunciado": "Suponha que, em determinada reclamação trabalhista, o juiz profira, em fase de execução, decisão definitiva rejeitando embargos à execução. Nessa situação, não é cabível recurso de agravo de petição, uma vez que a decisão dos embargos é interlocutória.",
+          "explicacao": "CLT, art. 897, *a*: cabe **agravo de petição** das decisões do juiz **nas execuções**, como a que julga embargos à execução — decisão terminativa da fase, não meramente interlocutória."
+        },
+        {
+          "numero": 107,
+          "assunto": "Recurso ordinário",
+          "gabarito": "C",
+          "enunciado": "Cabe recurso ordinário contra decisões definitivas proferidas tanto no âmbito das varas do trabalho quanto dos tribunais regionais do trabalho, nos casos relativos à sua competência originária.",
+          "explicacao": "CLT, art. 895: cabe recurso ordinário das decisões **definitivas ou terminativas** das varas e juízos (I) e dos TRTs em processos de sua **competência originária** (II)."
+        },
+        {
+          "numero": 108,
+          "assunto": "Acordo extrajudicial",
+          "gabarito": "E",
+          "enunciado": "Empregado e empregador podem, em comum acordo, requerer perante a justiça do trabalho a homologação de acordo extrajudicial, o qual deve ser apresentado por petição conjunta, admitindo-se que as partes sejam representadas por advogado comum.",
+          "explicacao": "CLT, art. 855-B: o processo de homologação de acordo extrajudicial começa por petição conjunta, sendo obrigatória a representação por advogado, mas **as partes não podem ser representadas por advogado comum** (§ 1º)."
+        },
+        {
+          "numero": 109,
+          "assunto": "Testemunha que litiga contra a empresa",
+          "gabarito": "C",
+          "enunciado": "Considere que Davi tenha ajuizado reclamação trabalhista em face de seu ex-empregador, oportunidade em que levou como testemunha Joana, que também postula contra mesma empresa, visando receber verbas não pagas. Considere, ainda, que, ao ser apresentada a testemunha, o advogado da empresa a tenha impugnado sob alegação de ela postular em outra ação contra a empresa. Nessa situação hipotética, o juiz não deve reconhecer a suspeição da referida testemunha, por não haver qualquer irregularidade ou impedimento.",
+          "explicacao": "Súmula 357 do TST: **não torna suspeita** a testemunha o simples fato de estar litigando ou de ter litigado contra o mesmo empregador."
+        },
+        {
+          "numero": 110,
+          "assunto": "Depósito recursal: prazo",
+          "gabarito": "E",
+          "enunciado": "Considere que a pessoa jurídica Alfa Atacadista tenha interposto recurso contra determinada sentença, porém somente tenha comprovado recolhimento do depósito recursal no último dia do prazo do respectivo recurso. Nesse caso, seu recurso não deve ser conhecido, por deserção, uma vez que o recolhimento do depósito recursal deveria ter ocorrido no ato da interposição do recurso.",
+          "explicacao": "Súmula 245 do TST: o depósito recursal deve ser feito e **comprovado no prazo alusivo ao recurso**. A interposição antecipada não prejudica a dilação legal: comprovado no último dia do prazo, o recurso é conhecido."
+        },
+        {
+          "numero": 111,
+          "assunto": "Agravo de instrumento trabalhista",
+          "gabarito": "C",
+          "enunciado": "Considere que um juiz do trabalho da 15.ª Vara do Trabalho de Brasília tenha proferido despacho denegando recurso interposto pela empresa Beta Ltda. Nesse caso, cabe agravo de instrumento da referida decisão do juiz, a ser interposto no prazo de oito dias, devendo o agravado ser intimado a oferecer resposta tanto ao agravo quanto ao recurso principal.",
+          "explicacao": "CLT, art. 897, *b* e § 6º: cabe agravo de instrumento, em **8 dias**, contra despacho que denega seguimento a recurso; o agravado é intimado para responder **ao agravo e ao recurso principal**."
+        },
+        {
+          "numero": 112,
+          "assunto": "Recurso de revista: transcendência",
+          "gabarito": "C",
+          "enunciado": "O juízo de admissibilidade de recurso de revista exercido pela presidência dos tribunais regionais do trabalho limita-se à análise dos pressupostos intrínsecos e extrínsecos do apelo, não abrangendo o critério da transcendência das questões nele veiculadas.",
+          "explicacao": "CLT, art. 896-A, § 6º: o juízo de admissibilidade do recurso de revista no TRT limita-se aos **pressupostos intrínsecos e extrínsecos**, sem abranger a **transcendência**, que é examinada pelo TST."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Acerca dos princípios da seguridade social e da previdência complementar dos servidores públicos, julgue os itens a seguir.",
+      "itens": [
+        {
+          "numero": 113,
+          "assunto": "Funpresp: adesão",
+          "gabarito": "E",
+          "enunciado": "Os servidores públicos federais titulares de cargos efetivos do Poder Executivo são segurados obrigatórios do regime de previdência complementar administrado pela Fundação de Previdência Complementar do Servidor Público Federal do Poder Executivo (FUNPRESP-EXE).",
+          "explicacao": "A adesão à previdência complementar é **facultativa** (CF, art. 202). Desde a Lei 13.183/2015, servidores que ganham acima do teto do RGPS são **inscritos automaticamente** na Funpresp-Exe, mas podem cancelar — não são \"segurados obrigatórios\"."
+        },
+        {
+          "numero": 114,
+          "assunto": "Universalidade da cobertura",
+          "gabarito": "E",
+          "enunciado": "O princípio constitucional que institui a universalidade da cobertura e do atendimento na seguridade social não se aplica aos trabalhadores autônomos e tampouco aos avulsos.",
+          "explicacao": "O princípio da universalidade da cobertura e do atendimento (CF, art. 194, I) alcança **todos**, inclusive autônomos e avulsos, que são segurados obrigatórios do RGPS."
+        },
+        {
+          "numero": 115,
+          "assunto": "Previdência complementar abaixo do teto",
+          "gabarito": "C",
+          "enunciado": "Considere que Maria tenha sido aprovada em concurso público e tenha sido nomeada para cargo técnico efetivo do Tribunal de Contas da União, com remuneração de aproximadamente R$ 5.000 mensais. Nesse caso, mesmo sendo segurada obrigatória do regime próprio de previdência social e tendo remuneração inferior ao teto máximo estabelecido para os benefícios do regime geral de previdência social, Maria poderá aderir ao plano de benefício mantido pela Fundação de Previdência Complementar do Servidor Público Federal do Poder Legislativo (FUNPRESP-LEG).",
+          "explicacao": "O servidor com remuneração **abaixo do teto** do RGPS pode aderir ao plano da Funpresp (no caso, a Funpresp-Leg, que atende o Legislativo e o TCU), mas **sem contrapartida** do patrocinador (Lei 12.618/2012)."
+        },
+        {
+          "numero": 116,
+          "assunto": "Previdência complementar: carência",
+          "gabarito": "E",
+          "enunciado": "Independentemente do cumprimento do tempo de carência, é devida a concessão de benefício de prestação que seja continuada aos servidores públicos federais filiados a uma entidade fechada de previdência complementar.",
+          "explicacao": "Os benefícios da previdência complementar seguem o **regulamento do plano**, que pode exigir carência e depende das contribuições acumuladas. Não há garantia de benefício continuado \"independentemente de carência\"."
+        },
+        {
+          "numero": 117,
+          "assunto": "Funpresp: finalidade",
+          "gabarito": "E",
+          "enunciado": "As entidades fechadas de previdência complementar dos servidores públicos efetivos da União estão autorizadas a atuar na administração e execução de planos de benefícios de natureza previdenciária, assim como na gestão de planos de saúde, no financiamento de bens e na concessão de empréstimos consignados aos seus assistidos.",
+          "explicacao": "As fundações de previdência complementar dos servidores da União têm por finalidade **administrar e executar planos de benefícios de caráter previdenciário** (Lei 12.618/2012). Gestão de planos de saúde e financiamento de bens não fazem parte dessa finalidade."
+        }
+      ]
+    },
+    {
+      "disciplina": "Direito Previdenciário",
+      "comando": "Acerca do regime próprio de previdência social (RPPS) e do regime geral de previdência social (RGPS), julgue os itens que se seguem.",
+      "itens": [
+        {
+          "numero": 118,
+          "assunto": "Filiação simultânea RPPS e RGPS",
+          "gabarito": "C",
+          "enunciado": "Considere que Flávio exerça o cargo de juiz do trabalho e concomitantemente atue como professor do curso de direito em uma instituição privada de ensino superior. Nesse caso, em decorrência das atividades por ele realizadas, Flávio é considerado segurado obrigatório tanto do RPPS quanto do RGPS.",
+          "explicacao": "O juiz é segurado do **RPPS** pelo cargo efetivo; como professor em instituição privada, é segurado obrigatório do **RGPS** (empregado). Atividades distintas geram filiação a ambos os regimes."
+        },
+        {
+          "numero": 119,
+          "assunto": "Contribuição do aposentado do RPPS",
+          "gabarito": "E",
+          "enunciado": "Considere que Roberta seja servidora pública de determinado estado da federação, e que contribua, nessa condição, para o respectivo RPPS; considere, ainda, que após cumprir todos os requisitos legais, Roberta tenha se aposentado por esse regime. Nesse caso, a partir da concessão de sua aposentadoria, Roberta ficará isenta da contribuição previdenciária para o RPPS.",
+          "explicacao": "O aposentado do RPPS **continua contribuindo** sobre a parcela dos proventos que supera o teto do RGPS (CF, art. 40, § 18); com déficit atuarial, a base pode alcançar valores acima do salário mínimo (art. 149, § 1º-A)."
+        },
+        {
+          "numero": 120,
+          "assunto": "Aposentado que volta a trabalhar",
+          "gabarito": "C",
+          "enunciado": "Suponha que, após anos de trabalho como empregada doméstica, Maria tenha se aposentado pelo RGPS, e que tenha continuado a trabalhar como diarista, realizando contribuições para o referido regime, na condição de contribuinte individual. Nessa situação, se ficar temporariamente incapacitada para o trabalho, Maria não terá direito de receber o auxílio por incapacidade temporária cumulado com a sua aposentadoria.",
+          "explicacao": "O aposentado do RGPS que volta a trabalhar contribui, mas só tem direito a salário-família e reabilitação profissional (Lei 8.213/1991, art. 18, § 2º); e é vedado acumular aposentadoria com auxílio por incapacidade (art. 124, I)."
+        }
+      ]
+    }
+  ]
+}

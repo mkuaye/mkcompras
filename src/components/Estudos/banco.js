@@ -1,46 +1,15 @@
-import { sairEstudos, tokenAcesso } from './acesso'
+import { useEstudosStore } from '../../store/estudosStore'
+import { apiEstudos } from './acesso'
 
-const CHAVE_OCULTAS = 'mk_questoes_ocultas'
+/** Questões que você escondeu por terem erro (ficam no progresso: valem em todo aparelho da conta) */
+export const questoesOcultas = () => useEstudosStore.getState().questoesOcultas || []
 
-/** Questões que você escondeu por terem erro (ficam só neste navegador) */
-export function questoesOcultas() {
-  try {
-    const lista = JSON.parse(localStorage.getItem(CHAVE_OCULTAS) || '[]')
-    return Array.isArray(lista) ? lista : []
-  } catch {
-    return []
-  }
-}
-
-export function ocultarQuestao(id) {
-  try {
-    localStorage.setItem(CHAVE_OCULTAS, JSON.stringify([...new Set([...questoesOcultas(), id])]))
-  } catch {
-    /* sem storage: a questão só some desta tela */
-  }
-}
+export const ocultarQuestao = (id) => useEstudosStore.getState().ocultarQuestao(id)
 
 /** Banco de questões prontas (arquivos de data/questoes), somente leitura */
-export async function banco(acao, dados = {}, signal) {
-  const excluir = [...(dados.excluir || []), ...questoesOcultas()]
-  const resp = await fetch('/api/estudos-banco', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenAcesso() || ''}` },
-    body: JSON.stringify({ acao, ...dados, excluir }),
-    signal,
-  })
-  // Token vencido ou senha trocada: volta para a tela de senha
-  if (resp.status === 401) sairEstudos()
-  if (!resp.ok) {
-    let msg = `Erro ${resp.status}`
-    try {
-      msg = (await resp.json()).error || msg
-    } catch {
-      /* resposta sem JSON */
-    }
-    throw new Error(msg)
-  }
-  return resp.json()
+export function banco(acao, dados = {}, signal) {
+  // Sessão vencida (401): apiEstudos volta para a tela de login
+  return apiEstudos(acao, { ...dados, excluir: [...(dados.excluir || []), ...questoesOcultas()] }, { signal })
 }
 
 /** Converte uma questão do banco para o formato local de exercício da sala de estudo */

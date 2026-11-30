@@ -88,7 +88,7 @@ function Biblioteca() {
         )}
         <Card className="p-5 flex flex-col gap-2">
           <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">Aulas</div>
-          <div className="font-syne text-2xl font-black">{lidas}<span className="text-muted text-base font-semibold"> / {topicos.length} lidas</span></div>
+          <div className="font-inter text-2xl font-bold">{lidas}<span className="text-muted text-base font-semibold"> / {topicos.length} lidas</span></div>
           <Barra pct={pct(lidas, topicos.length)} />
           <div className="text-xs text-muted">
             {comAula} com aula · {totalResp} questões resolvidas{totalResp ? <> · <strong style={{ color: corDesempenho(pct(totalOk, totalResp)) }}>{pct(totalOk, totalResp)}%</strong></> : null}

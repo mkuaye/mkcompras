@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useFilaErros } from '../integracao'
 import { useConcurso, useEstudosStore, diaKey, diasEntre, formatDia, formatDiaCurto, somaDias } from '../../../store/estudosStore'
 import { Abas, Badge, Botao, Card, CardTitulo, Input, PageHeader, Ponto, SelectDisciplina, SelectTopico, Vazio } from '../ui'
 
@@ -7,6 +8,7 @@ export default function Revisoes() {
   const { revisoes, disciplinas, topicos, disciplinaPorId, topicoPorId } = useConcurso()
   const { update, remove, add, timerConfig } = useEstudosStore()
   const navigate = useNavigate()
+  const filaErros = useFilaErros()
   const [aba, setAba] = useState('pendentes')
   const [nova, setNova] = useState({ disciplinaId: '', topicoId: '', data: somaDias(diaKey(), 1) })
   const hoje = diaKey()
@@ -34,7 +36,7 @@ export default function Revisoes() {
         <Ponto cor={d?.cor} />
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold truncate">{t?.nome || 'Disciplina inteira'}</div>
-          <div className="text-xs text-muted truncate">{d?.nome}</div>
+          <div className="text-xs text-muted truncate">{d?.nome}{r.motivo && <span className="text-error"> · {r.motivo}</span>}</div>
         </div>
         {r.etapa && <Badge cor="var(--accent2)">R{r.etapa}</Badge>}
         <span className="text-xs text-muted w-28 text-right">
@@ -69,8 +71,18 @@ export default function Revisoes() {
     <div>
       <PageHeader
         titulo="Revisões"
-        descricao="Revisões espaçadas (1, 7, 30 e 90 dias) são criadas automaticamente quando você conclui um tópico do edital. Você também pode agendar revisões avulsas."
+        descricao="Revisões espaçadas (1, 7, 30 e 90 dias) são criadas automaticamente quando você conclui um tópico do edital, e para o dia seguinte quando você erra itens de um tópico numa prova anterior. Você também pode agendar revisões avulsas."
       />
+      {(filaErros.hoje.length > 0 || filaErros.ativos.length > 0) && (
+        <Link to="/estudos/provas/erros" className="bg-surface border border-border rounded-2xl px-5 py-3 mb-5 flex items-center gap-3 hover:border-accent transition">
+          <span className="text-lg">⟲</span>
+          <span className="flex-1 text-sm">
+            {filaErros.hoje.length ? <strong className="text-accent">{filaErros.hoje.length} item(ns) de prova errado(s) para refazer hoje</strong> : 'Nenhum item errado para hoje'}
+            <span className="text-muted"> · {filaErros.ativos.length} na fila de erros</span>
+          </span>
+          <span className="text-xs text-accent whitespace-nowrap">Revisão de erros →</span>
+        </Link>
+      )}
       <div className="grid lg:grid-cols-[1fr_300px] gap-5">
         <div>
           <Abas valor={aba} onChange={setAba} abas={[{ id: 'pendentes', label: 'Pendentes', contador: pendentes.length }, { id: 'feitas', label: 'Concluídas', contador: feitas.length }]} />

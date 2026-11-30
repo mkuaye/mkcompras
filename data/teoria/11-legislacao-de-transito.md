@@ -3,7 +3,7 @@
 ## Código de Trânsito Brasileiro (Lei 9.503/1997)
 
 ### Normas gerais de circulação e conduta
-questoes: prf-2021-policial#56, prf-2021-policial#57, prf-2021-policial#69
+questoes: prf-2021-policial#56, prf-2021-policial#57, prf-2021-policial#69, prf-2019-policial#67, prf-2019-policial#68, prf-2019-policial#76, prf-2019-policial#77, prf-2019-policial#78, prf-2019-policial#86, prf-2019-policial#87
 
 #### Velocidades máximas sem sinalização (art. 61)
 
@@ -69,7 +69,7 @@ O aprovado recebe **permissão** válida por **1 ano**. Recebe a CNH definitiva 
 - Permissão de 1 ano sem infração grave ou gravíssima.
 
 ### Infrações, penalidades e medidas administrativas
-questoes: prf-2021-policial#58, prf-2021-policial#61, prf-2021-policial#66
+questoes: prf-2021-policial#58, prf-2021-policial#61, prf-2021-policial#66, prf-2019-policial#60, prf-2019-policial#61, prf-2019-policial#62, prf-2019-policial#63, prf-2019-policial#64, prf-2019-policial#65, prf-2019-policial#66, prf-2019-policial#69, prf-2019-policial#70, prf-2019-policial#71, prf-2019-policial#88, prf-2019-policial#89, prf-2019-policial#90
 
 #### Gravidade, pontos e valores (art. 258 e 259)
 
@@ -108,7 +108,7 @@ Em 12 meses: **20 pontos** se houver 2 ou mais gravíssimas; **30 pontos** se ho
 - Acidente sem vítima: remover o veículo; com vítima: socorro e remoção sem perícia prévia.
 
 ### Crimes de trânsito
-questoes: prf-2021-policial#59
+questoes: prf-2021-policial#59, prf-2019-policial#51, prf-2019-policial#52, prf-2019-policial#53, prf-2019-policial#54, prf-2019-policial#55, prf-2019-policial#56, prf-2019-policial#57, prf-2019-policial#58, prf-2019-policial#59
 
 #### Disposições gerais (arts. 291 a 301)
 
@@ -138,7 +138,7 @@ questoes: prf-2021-policial#59
 ## Resoluções do CONTRAN
 
 ### Transporte de cargas: pesos, dimensões e amarração
-questoes: prf-2021-policial#74, prf-2021-policial#75, prf-2021-policial#76, prf-2021-policial#81, prf-2021-policial#82, prf-2021-policial#84, prf-2021-policial#85
+questoes: prf-2021-policial#74, prf-2021-policial#75, prf-2021-policial#76, prf-2021-policial#81, prf-2021-policial#82, prf-2021-policial#84, prf-2021-policial#85, prf-2019-policial#81, prf-2019-policial#82, prf-2019-policial#83, prf-2019-policial#84
 
 As provas da PRF cobram números das resoluções. Os abaixo eram os vigentes na prova de 2021; confira sempre a versão atual da norma.
 
@@ -170,7 +170,7 @@ As provas da PRF cobram números das resoluções. Os abaixo eram os vigentes na
 - Amarração: resistência mínima de 2 vezes o peso da carga.
 
 ### Tempo de direção e registrador de velocidade
-questoes: prf-2021-policial#71, prf-2021-policial#72, prf-2021-policial#73, prf-2021-policial#77, prf-2021-policial#78, prf-2021-policial#79
+questoes: prf-2021-policial#71, prf-2021-policial#72, prf-2021-policial#73, prf-2021-policial#77, prf-2021-policial#78, prf-2021-policial#79, prf-2019-policial#79, prf-2019-policial#80
 
 #### Tempo de direção do motorista profissional (art. 67-C do CTB)
 
@@ -194,7 +194,7 @@ questoes: prf-2021-policial#71, prf-2021-policial#72, prf-2021-policial#73, prf-
 - Tacógrafo registra velocidade, distância e tempo, inclusive as paradas.
 
 ### Documentos, placas e equipamentos
-questoes: prf-2021-policial#62, prf-2021-policial#63, prf-2021-policial#64, prf-2021-policial#65, prf-2021-policial#70, prf-2021-policial#80
+questoes: prf-2021-policial#62, prf-2021-policial#63, prf-2021-policial#64, prf-2021-policial#65, prf-2021-policial#70, prf-2021-policial#80, prf-2019-policial#72, prf-2019-policial#73, prf-2019-policial#74, prf-2019-policial#75, prf-2019-policial#85
 
 #### Documentos do veículo
 

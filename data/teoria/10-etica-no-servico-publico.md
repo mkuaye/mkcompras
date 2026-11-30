@@ -3,7 +3,7 @@
 ## Normas de conduta
 
 ### Código de Ética do Servidor (Decreto 1.171/1994)
-questoes: prf-2021-policial#46
+questoes: prf-2021-policial#46, inss-2022-tecnico#15, inss-2022-tecnico#16, inss-2022-tecnico#17, prf-2019-policial#41, prf-2019-policial#42, prf-2019-policial#43, prf-2019-policial#44, stj-2018-analista-judiciaria#27, stj-2018-analista-judiciaria#28
 
 O Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal é cobrado quase sempre **na literalidade**. As pegadinhas trocam ou omitem uma palavra.
 
@@ -33,7 +33,7 @@ Toda entidade da Administração federal deve criar uma comissão de ética. A *
 - Pena da comissão de ética: só censura.
 
 ### Sistema de Gestão da Ética (Decreto 6.029/2007)
-questoes: prf-2021-policial#48
+questoes: prf-2021-policial#48, inss-2022-tecnico#18, inss-2022-tecnico#19, inss-2022-tecnico#20
 
 #### Estrutura
 

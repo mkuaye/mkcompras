@@ -192,7 +192,7 @@ export default function AbaQuestoes({ topico, ctx, concurso, exercicios }) {
         {erro && <p className="text-sm text-error">{erro}</p>}
         {respondidas.length > 0 && (
           <div className="flex items-center gap-4 text-sm pt-3 border-t border-border">
-            <span className="font-syne text-2xl font-black" style={{ color: corDesempenho(p) }}>{p}%</span>
+            <span className="font-inter text-2xl font-bold" style={{ color: corDesempenho(p) }}>{p}%</span>
             <span className="text-muted">
               {acertos} de {respondidas.length} respondidas · {exercicios.length - respondidas.length} pendentes. Cada resposta entra nas suas estatísticas de questões.
             </span>

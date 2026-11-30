@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { banco, questoesOcultas } from '../banco'
+import { banco } from '../banco'
+import { useEstudosStore } from '../../../store/estudosStore'
 import { Botao, Card, CardTitulo, PageHeader } from '../ui'
 import { Carregando } from '../sala/comum'
 
 export default function BancoQuestoes() {
   const [stats, setStats] = useState({ dados: null, carregando: true, erro: null })
-  const ocultas = useMemo(() => questoesOcultas().length, [])
+  const ocultas = useEstudosStore((s) => s.questoesOcultas.length)
 
   useEffect(() => {
     banco('estatisticas')

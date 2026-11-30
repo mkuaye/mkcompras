@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { randomUUID } from 'crypto';
 import { convertByPlatform } from '../services/platformConverters.js';
 import { recordEvent, extractTags } from '../services/analyticsService.js';
+import { exigirAdminLoja } from '../services/adminLoja.js';
 
 const BLOB_PATHNAME = 'mkcompras-products.json';
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -51,12 +52,19 @@ function detectPlatform(hostname) {
   return 'outros';
 }
 
-function isAdmin(req) {
-  const pw = process.env.ADMIN_PASSWORD;
-  if (!pw) return false;
-  const auth = req.headers['authorization'] || req.headers['Authorization'] || '';
-  return auth === `Bearer ${pw}`;
-}
+// Campos de produto que o admin pode alterar (o resto, como id e createdAt, fica como está)
+const CAMPOS_EDITAVEIS = ['name', 'description', 'image', 'price', 'platform', 'originalUrl', 'affiliateUrl', 'category', 'featured'];
+
+/** Links do produto só podem ser http(s): um "javascript:" viraria script no clique do visitante */
+const linkSeguro = (v) => {
+  if (v == null || v === '') return true;
+  try {
+    return ['http:', 'https:'].includes(new URL(String(v)).protocol);
+  } catch {
+    return false;
+  }
+};
+const linksValidos = (p) => ['originalUrl', 'affiliateUrl', 'image'].every((k) => linkSeguro(p[k]));
 
 export default async function productsHandler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -88,15 +96,16 @@ export default async function productsHandler(req, res) {
     return res.status(200).json({ products: filtered, categories });
   }
 
-  if (!isAdmin(req)) {
-    return res.status(401).json({ error: 'Não autorizado.' });
-  }
+  if (!(await exigirAdminLoja(req, res))) return;
 
   if (req.method === 'POST') {
     const { originalUrl, name, description, image, price, category, featured, affiliateUrl: given } = req.body || {};
 
     if (!originalUrl || !name) {
       return res.status(400).json({ error: 'URL original e nome são obrigatórios.' });
+    }
+    if (!linksValidos({ originalUrl, affiliateUrl: given, image })) {
+      return res.status(400).json({ error: 'Os links do produto precisam começar com http:// ou https://.' });
     }
 
     let affiliateUrl = given || '';
@@ -149,8 +158,10 @@ export default async function productsHandler(req, res) {
   }
 
   if (req.method === 'PUT') {
-    const { id, ...updates } = req.body || {};
+    const { id, ...corpo } = req.body || {};
     if (!id) return res.status(400).json({ error: 'ID obrigatório.' });
+    const updates = Object.fromEntries(CAMPOS_EDITAVEIS.filter((k) => Object.hasOwn(corpo, k)).map((k) => [k, corpo[k]]));
+    if (!linksValidos(updates)) return res.status(400).json({ error: 'Os links do produto precisam começar com http:// ou https://.' });
 
     const products = await readProducts();
     const idx = products.findIndex((p) => p.id === id);

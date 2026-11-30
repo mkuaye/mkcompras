@@ -3,6 +3,9 @@ import { useCallback, useEffect, useState } from 'react'
 /**
  * Conteúdo pesado dos materiais (texto das aulas e PDFs) fica no IndexedDB do navegador,
  * fora do localStorage, que tem limite de ~5 MB. O store guarda só os metadados.
+ *
+ * Com a conta conectada, os textos também vão para o servidor (o "espelho", ver nuvem.js): o que falta
+ * aqui é buscado lá e guardado neste navegador. PDFs (Blob) ficam só neste navegador.
  */
 
 const DB = 'mk_estudos_arquivos'
@@ -34,22 +37,66 @@ async function transacao(modo, fn) {
   })
 }
 
-export const salvarArquivo = (id, valor) => transacao('readwrite', (s) => s.put(valor, id))
-export const lerArquivo = (id) => transacao('readonly', (s) => s.get(id))
-export const apagarArquivos = (ids) => (ids.length ? transacao('readwrite', (s) => ids.forEach((id) => s.delete(id))) : Promise.resolve())
-export const apagarTodosArquivos = () => transacao('readwrite', (s) => s.clear())
+/** { salvar(id, texto), ler(ids) → { id: texto }, apagar(ids), apagarTodos() } — ou null sem conta conectada */
+let espelho = null
+export const definirEspelho = (e) => {
+  espelho = e
+}
 
+const salvarLocal = (id, valor) => transacao('readwrite', (s) => s.put(valor, id))
+export const lerLocal = (id) => transacao('readonly', (s) => s.get(id))
+
+export async function salvarArquivo(id, valor) {
+  await salvarLocal(id, valor)
+  if (espelho && typeof valor === 'string') espelho.salvar(id, valor)
+}
+
+export async function lerArquivo(id) {
+  const local = await lerLocal(id)
+  if (local !== undefined || !espelho) return local
+  return (await lerVarios([id]))[id]
+}
+
+export async function apagarArquivos(ids) {
+  if (!ids.length) return
+  if (espelho) espelho.apagar(ids)
+  await transacao('readwrite', (s) => ids.forEach((id) => s.delete(id)))
+}
+
+export async function apagarTodosArquivos() {
+  if (espelho) espelho.apagarTodos()
+  await transacao('readwrite', (s) => s.clear())
+}
+
+/** Lê vários; os textos que não estão neste navegador vêm da conta (e ficam guardados aqui) */
 export async function lerVarios(ids) {
   const out = {}
+  const faltam = []
   for (const id of ids) {
-    const v = await lerArquivo(id)
+    const v = await lerLocal(id)
     if (v !== undefined) out[id] = v
+    else faltam.push(id)
+  }
+  if (faltam.length && espelho) {
+    try {
+      const remotos = await espelho.ler(faltam)
+      if (Object.keys(remotos).length) {
+        await transacao('readwrite', (s) => Object.entries(remotos).forEach(([id, v]) => s.put(v, id)))
+        Object.assign(out, remotos)
+      }
+    } catch {
+      /* sem conexão: fica só o que há neste navegador */
+    }
   }
   return out
 }
 
-export const salvarVarios = (mapa) =>
-  transacao('readwrite', (s) => Object.entries(mapa || {}).forEach(([id, v]) => typeof v === 'string' && s.put(v, id)))
+/** Guarda textos (de um backup); com conta conectada, também vão para o servidor */
+export async function salvarVarios(mapa) {
+  const textos = Object.entries(mapa || {}).filter(([, v]) => typeof v === 'string')
+  await transacao('readwrite', (s) => textos.forEach(([id, v]) => s.put(v, id)))
+  if (espelho) textos.forEach(([id, v]) => espelho.salvar(id, v))
+}
 
 /** Lê (e permite salvar) o texto de um material. */
 export function useConteudo(id) {

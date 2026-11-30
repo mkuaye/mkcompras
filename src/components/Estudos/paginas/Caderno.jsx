@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useConcurso, useEstudosStore, TIPOS_NOTA, formatDataHora } from '../../../store/estudosStore'
+import Markdown from '../Markdown'
 import { Abas, Badge, Botao, Campo, Card, Input, Modal, PageHeader, Ponto, Select, SelectDisciplina, SelectTopico, Textarea, Vazio, confirmar } from '../ui'
 
 const tipoPorId = Object.fromEntries(TIPOS_NOTA.map((t) => [t.id, t]))
+
+/** Prévia em texto puro de anotações em Markdown (as que vêm de itens de prova) */
+const previa = (n) => (n.formato === 'md' ? n.conteudo.replace(/\*\*/g, '').replace(/^\|.*\|$/gm, '').replace(/\n{3,}/g, '\n\n') : n.conteudo)
 
 function FormNota({ inicial, onSalvar, onCancelar }) {
   const { disciplinas, topicos } = useConcurso()
@@ -94,7 +98,7 @@ export default function Caderno() {
                   {n.fixada && <span className="text-xs">📌</span>}
                 </div>
                 <div className="font-semibold text-sm">{n.titulo}</div>
-                <p className="text-xs text-muted line-clamp-4 whitespace-pre-wrap flex-1">{n.conteudo}</p>
+                <p className="text-xs text-muted line-clamp-4 whitespace-pre-wrap flex-1">{previa(n)}</p>
                 <div className="flex items-center gap-1.5 text-[11px] text-muted mt-1">
                   {d && <><Ponto cor={d.cor} /><span className="truncate">{d.nome}</span></>}
                   {topicoPorId[n.topicoId] && <span className="truncate">· {topicoPorId[n.topicoId].nome}</span>}
@@ -121,10 +125,17 @@ export default function Caderno() {
               {topicoPorId[aberta.topicoId] && ` · ${topicoPorId[aberta.topicoId].nome}`}
               <span className="ml-auto">{formatDataHora(aberta.atualizadoEm || aberta.criadoEm)}</span>
             </div>
-            <div className="text-sm whitespace-pre-wrap leading-relaxed">{aberta.conteudo || <span className="text-muted">Sem conteúdo.</span>}</div>
+            {aberta.formato === 'md' ? (
+              <Markdown className="text-sm">{aberta.conteudo}</Markdown>
+            ) : (
+              <div className="text-sm whitespace-pre-wrap leading-relaxed">{aberta.conteudo || <span className="text-muted">Sem conteúdo.</span>}</div>
+            )}
             <div className="flex gap-2 justify-between pt-3 border-t border-border">
               <Botao variante="fantasma" className="hover:!text-error" onClick={() => confirmar('Excluir anotação?') && (remove('notas', aberta.id), setAberta(null))}>Excluir</Botao>
-              <div className="flex gap-2">
+              <div className="flex gap-2 flex-wrap justify-end">
+                {aberta.itemProvaId && (
+                  <Link to={`/estudos/provas/erros?item=${encodeURIComponent(aberta.itemProvaId)}`}><Botao variante="secundario">⟲ Refazer o item</Botao></Link>
+                )}
                 {topicoPorId[aberta.topicoId] && (
                   <Link to={`/estudos/conteudo/${aberta.topicoId}`}><Botao variante="secundario">📖 Sala do tópico</Botao></Link>
                 )}

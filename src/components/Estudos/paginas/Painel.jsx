@@ -5,6 +5,8 @@ import { Barra, Botao, Card, CardTitulo, GraficoBarras, PageHeader, Ponto, Vazio
 import { calcularCiclo, DIAS } from './Planejamento'
 import { calcularSequencia } from './Estatisticas'
 import { notaSimulado } from './Simulados'
+import { topicosDaMateria, useFilaErros, useIndiceTeoria } from '../integracao'
+import { acharDisciplina } from '../../../store/vinculos'
 
 const inicioDaSemana = () => {
   const hoje = diaKey()
@@ -15,8 +17,20 @@ const inicioDaSemana = () => {
 export default function Painel() {
   const { concurso, disciplinas, disciplinaPorId, topicos, topicoPorId, sessoes, questoes, revisoes, flashcards, simulados } = useConcurso()
   const { timerConfig } = useEstudosStore()
+  const filaErros = useFilaErros()
+  const indiceTeoria = useIndiceTeoria()
+  const teoriaLidos = useEstudosStore((s) => s.teoriaLidos)
   const navigate = useNavigate()
   const hoje = diaKey()
+
+  // Progresso na teoria das matérias que estão no edital
+  const teoria = useMemo(() => {
+    if (!indiceTeoria?.length) return null
+    const ids = indiceTeoria.filter((m) => acharDisciplina(m.nome, disciplinas)).flatMap((m) => topicosDaMateria(m).map((t) => t.id))
+    if (!ids.length) return null
+    const lidos = new Set(teoriaLidos)
+    return { total: ids.length, lidos: ids.filter((id) => lidos.has(id)).length }
+  }, [indiceTeoria, disciplinas, teoriaLidos])
 
   const dados = useMemo(() => {
     const semana = inicioDaSemana()
@@ -82,7 +96,8 @@ export default function Painel() {
         acoes={<Botao onClick={() => estudar(ciclo.atual?.disciplinaId || disciplinas[0].id)}>◷ Começar a estudar</Botao>}
       />
 
-      {/* Atalho para o conteúdo */}
+      {/* Atalhos: conteúdo do edital e teoria pronta */}
+      <div className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-3">
       <Link
         to={ultimoTopico ? `/estudos/conteudo/${ultimoTopico.id}` : '/estudos/conteudo'}
         className="bg-surface border border-border rounded-2xl px-5 py-4 flex items-center gap-3 hover:border-accent transition"
@@ -103,6 +118,16 @@ export default function Painel() {
         </div>
         <span className="text-xs text-accent whitespace-nowrap">{ultimoTopico ? 'Abrir sala →' : 'Ver conteúdo →'}</span>
       </Link>
+      <Link to="/estudos/teoria" className="bg-surface border border-border rounded-2xl px-5 py-4 flex items-center gap-3 hover:border-accent transition">
+        <span className="text-xl">❖</span>
+        <div className="flex-1 min-w-0">
+          <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Teoria</div>
+          <div className="text-sm font-semibold truncate">{teoria ? `${teoria.lidos} de ${teoria.total} tópicos lidos` : 'Texto pronto por assunto'}</div>
+          {teoria && <div className="text-[11px] text-muted truncate">nas matérias do seu edital</div>}
+        </div>
+        <span className="text-xs text-accent whitespace-nowrap">Ler →</span>
+      </Link>
+      </div>
 
       {/* Indicadores principais */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -112,7 +137,7 @@ export default function Painel() {
             <Link to="/estudos/concursos" className="text-sm text-accent mt-2 block">Definir data →</Link>
           ) : (
             <>
-              <div className={`font-syne text-2xl font-black mt-1.5 ${diasProva <= 30 && diasProva >= 0 ? 'text-error' : ''}`}>
+              <div className={`font-inter text-2xl font-bold mt-1.5 ${diasProva <= 30 && diasProva >= 0 ? 'text-error' : ''}`}>
                 {diasProva > 0 ? `${diasProva} dias` : diasProva === 0 ? 'Hoje!' : 'Realizada'}
               </div>
               <div className="text-xs text-muted mt-1">{formatDia(concurso.dataProva)}</div>
@@ -121,12 +146,12 @@ export default function Painel() {
         </Card>
         <Card className="p-5">
           <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Hoje</div>
-          <div className="font-syne text-2xl font-black mt-1.5">{formatMinutos(dados.minHoje)}</div>
+          <div className="font-inter text-2xl font-bold mt-1.5">{formatMinutos(dados.minHoje)}</div>
           <div className="text-xs text-muted mt-1">{sequencia > 0 ? `🔥 ${sequencia} dia${sequencia > 1 ? 's' : ''} seguidos` : 'Comece sua sequência hoje'}</div>
         </Card>
         <Card className="p-5">
           <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Semana</div>
-          <div className="font-syne text-2xl font-black mt-1.5">{formatMinutos(dados.minSemana)}</div>
+          <div className="font-inter text-2xl font-bold mt-1.5">{formatMinutos(dados.minSemana)}</div>
           {metaSemanaMin > 0 && (
             <div className="mt-2">
               <Barra pct={pct(dados.minSemana, metaSemanaMin)} cor={dados.minSemana >= metaSemanaMin ? 'var(--success)' : 'var(--accent)'} />
@@ -136,7 +161,7 @@ export default function Painel() {
         </Card>
         <Card className="p-5">
           <div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Questões na semana</div>
-          <div className="font-syne text-2xl font-black mt-1.5">{dados.qSemana}</div>
+          <div className="font-inter text-2xl font-bold mt-1.5">{dados.qSemana}</div>
           {concurso.metaQuestoesSemana > 0 && (
             <div className="mt-2">
               <Barra pct={pct(dados.qSemana, concurso.metaQuestoesSemana)} cor={dados.qSemana >= concurso.metaQuestoesSemana ? 'var(--success)' : 'var(--accent2)'} />
@@ -153,17 +178,21 @@ export default function Painel() {
         {/* Agenda de hoje */}
         <Card className="p-5 lg:col-span-2">
           <CardTitulo>Para hoje</CardTitulo>
-          <div className="grid sm:grid-cols-3 gap-3 mb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
             <Link to="/estudos/revisoes" className="bg-bg border border-border rounded-xl p-3 hover:border-accent transition">
-              <div className="font-syne text-xl font-black" style={{ color: revHoje.length ? 'var(--accent)' : undefined }}>{revHoje.length}</div>
+              <div className="font-inter text-xl font-bold" style={{ color: revHoje.length ? 'var(--accent)' : undefined }}>{revHoje.length}</div>
               <div className="text-xs text-muted">revisões pendentes</div>
             </Link>
+            <Link to="/estudos/provas/erros" className="bg-bg border border-border rounded-xl p-3 hover:border-accent transition">
+              <div className="font-inter text-xl font-bold" style={{ color: filaErros.hoje.length ? 'var(--accent)' : undefined }}>{filaErros.hoje.length}</div>
+              <div className="text-xs text-muted">itens errados para refazer</div>
+            </Link>
             <Link to="/estudos/flashcards" className="bg-bg border border-border rounded-xl p-3 hover:border-accent transition">
-              <div className="font-syne text-xl font-black" style={{ color: cardsHoje ? 'var(--accent)' : undefined }}>{cardsHoje}</div>
+              <div className="font-inter text-xl font-bold" style={{ color: cardsHoje ? 'var(--accent)' : undefined }}>{cardsHoje}</div>
               <div className="text-xs text-muted">flashcards para revisar</div>
             </Link>
             <Link to="/estudos/planejamento" className="bg-bg border border-border rounded-xl p-3 hover:border-accent transition">
-              <div className="font-syne text-xl font-black">{ciclo.itens.length ? `${ciclo.pct}%` : '—'}</div>
+              <div className="font-inter text-xl font-bold">{ciclo.itens.length ? `${ciclo.pct}%` : '—'}</div>
               <div className="text-xs text-muted">{ciclo.itens.length ? `do ciclo (volta ${(concurso.ciclo.rodadas || 0) + 1})` : 'ciclo não criado'}</div>
             </Link>
           </div>

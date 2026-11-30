@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Markdown from '../Markdown'
 import { Badge, cx } from '../ui'
 
@@ -68,7 +68,7 @@ export function ItemProva({ item, prova, resposta, onResponder, revelado, fonte 
   return (
     <div className={cx('flex flex-col gap-3', className)}>
       <div className="flex items-start gap-3">
-        <span className="font-syne font-black text-accent text-lg leading-6 w-9 flex-shrink-0 text-right">{item.numero}</span>
+        <span className="font-inter font-bold text-accent text-lg leading-6 w-9 flex-shrink-0 text-right">{item.numero}</span>
         <div className="flex-1 min-w-0">
           {fonte && <div className="text-[11px] uppercase tracking-widest text-muted font-semibold mb-1">{rotuloFonte(prova || item.prova, item.numero)}</div>}
           <Markdown className="text-[15px]">{item.enunciado}</Markdown>
@@ -133,13 +133,18 @@ export function ItemProva({ item, prova, resposta, onResponder, revelado, fonte 
   )
 }
 
-/** Item de prova para praticar sozinho (teoria): mostra a correção ao responder */
-export function ItemProvaAvulso({ item }) {
+/**
+ * Item de prova para praticar sozinho (teoria, revisão de erros): mostra a correção ao responder.
+ * - onResponder(r): chamado só na primeira resposta (responder de novo depois de ver o gabarito não conta)
+ * - acoes(resposta): atalhos mostrados depois da correção
+ */
+export function ItemProvaAvulso({ item, onResponder, acoes, recolherTexto = true }) {
   const [resposta, setResposta] = useState(null)
   const [revelado, setRevelado] = useState(false)
+  const contou = useRef(false)
   return (
     <div className="flex flex-col gap-4">
-      <ApoioDoGrupo textoApoio={item.textoApoio} contexto={item.contexto} comando={item.comando} recolherTexto />
+      <ApoioDoGrupo textoApoio={item.textoApoio} contexto={item.contexto} comando={item.comando} recolherTexto={recolherTexto} />
       <ItemProva
         item={item}
         fonte
@@ -150,10 +155,16 @@ export function ItemProvaAvulso({ item }) {
             ? null
             : (r) => {
                 setResposta(r)
-                if (r) setRevelado(true)
+                if (!r) return
+                setRevelado(true)
+                if (!contou.current) {
+                  contou.current = true
+                  onResponder?.(r)
+                }
               }
         }
       />
+      {revelado && acoes && <div className="ml-12">{acoes(resposta)}</div>}
       {revelado ? (
         <button className="ml-12 text-xs text-muted hover:text-text self-start" onClick={() => { setResposta(null); setRevelado(false) }}>
           ↻ Responder de novo

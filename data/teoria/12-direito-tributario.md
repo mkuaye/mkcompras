@@ -3,7 +3,7 @@
 ## Sistema Tributário Nacional
 
 ### Conceito de tributo e espécies tributárias
-questoes: rfb-2022-analista-p2#28, rfb-2022-analista-p2#29, rfb-2022-analista-p2#33, rfb-2022-auditor-p2#27
+questoes: rfb-2022-analista-p2#28, rfb-2022-analista-p2#29, rfb-2022-analista-p2#33, rfb-2022-auditor-p2#27, stj-2018-analista-judiciaria#113
 
 **Tributo** é "toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada" (CTN, art. 3º).
 
@@ -34,7 +34,7 @@ questoes: rfb-2022-analista-p2#28, rfb-2022-analista-p2#29, rfb-2022-analista-p2
 - CIDE por lei ordinária; contribuição residual por lei complementar.
 
 ### Competência tributária e reserva de lei complementar
-questoes: rfb-2022-analista-p2#1, rfb-2022-analista-p2#29, rfb-2022-analista-p2#36
+questoes: rfb-2022-analista-p2#1, rfb-2022-analista-p2#29, rfb-2022-analista-p2#36, stj-2018-analista-judiciaria#120
 
 **Competência tributária** é o poder de **criar** tributos por lei. É indelegável, irrenunciável e não se perde pelo não exercício. Já a **capacidade tributária ativa** (arrecadar, fiscalizar) pode ser delegada a pessoas jurídicas de direito público.
 
@@ -53,7 +53,7 @@ O Executivo pode alterar, nos limites da lei, as alíquotas do **II, IE, IPI e I
 - II, IE, IPI e IOF: alíquotas por ato do Executivo, nos limites da lei.
 
 ### Limitações ao poder de tributar: legalidade e anterioridade
-questoes: rfb-2022-auditor-p2#26, rfb-2022-analista-p2#36, rfb-2022-analista-p2#46
+questoes: rfb-2022-auditor-p2#26, rfb-2022-analista-p2#36, rfb-2022-analista-p2#46, stj-2018-analista-judiciaria#117
 
 #### Legalidade (art. 150, I)
 
@@ -114,7 +114,7 @@ Entidades **beneficentes de assistência social** (incluindo saúde e educação
 ## Obrigação e crédito tributário
 
 ### Obrigação tributária e responsabilidade
-questoes: rfb-2022-analista-p2#34, rfb-2022-auditor-p2#28
+questoes: rfb-2022-analista-p2#34, rfb-2022-auditor-p2#28, stj-2018-analista-judiciaria#116, stj-2018-analista-judiciaria#119
 
 #### Obrigação
 
@@ -141,7 +141,7 @@ Quem adquire fundo de comércio ou estabelecimento e continua a exploração res
 - Falência: adquirente não sucede, salvo laços com o falido; depósito por 1 ano.
 
 ### Lançamento tributário e decadência
-questoes: rfb-2022-analista-p2#32, rfb-2022-auditor-p2#30
+questoes: rfb-2022-analista-p2#32, rfb-2022-auditor-p2#30, stj-2018-analista-judiciaria#115
 
 O **lançamento** constitui o crédito tributário (CTN, art. 142): verifica o fato gerador, determina a matéria tributável, calcula o montante, identifica o sujeito passivo e, se for o caso, propõe a penalidade. É **atividade vinculada e obrigatória**.
 
@@ -166,7 +166,7 @@ O **lançamento** constitui o crédito tributário (CTN, art. 142): verifica o f
 - Pagou parte → 5 anos do fato gerador. Não pagou nada → 1º dia do exercício seguinte.
 
 ### Suspensão, extinção e exclusão do crédito
-questoes: rfb-2022-auditor-p2#29, rfb-2022-analista-p2#35
+questoes: rfb-2022-auditor-p2#29, rfb-2022-analista-p2#35, stj-2018-analista-judiciaria#118
 
 #### Suspensão da exigibilidade (art. 151) — "MODERECOPA"
 
@@ -194,7 +194,7 @@ Só **isenção** e **anistia** (perdão de infrações cometidas antes da lei).
 - Pagou crédito prescrito ou decaído? Tem direito à restituição.
 
 ### Garantias, certidões e falência
-questoes: rfb-2022-auditor-p2#33, rfb-2022-auditor-p2#34, rfb-2022-analista-p2#30
+questoes: rfb-2022-auditor-p2#33, rfb-2022-auditor-p2#34, rfb-2022-analista-p2#30, stj-2018-analista-judiciaria#114
 
 #### Classificação na falência (Lei 11.101/2005, art. 83, após a Lei 14.112/2020)
 
