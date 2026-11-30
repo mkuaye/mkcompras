@@ -222,7 +222,8 @@ function AreaEstudos({ sessao }) {
 
   return (
     <div className="w-full max-w-7xl self-stretch px-4 sm:px-5 py-6 md:py-10 flex flex-col md:flex-row gap-6">
-      <aside className="md:w-60 flex-shrink-0 flex flex-col gap-4 md:sticky md:top-6 md:self-start">
+      {/* Desktop: o menu fixo tem altura da tela e rola sozinho (sem depender do fim do conteúdo) */}
+      <aside className="md:w-60 flex-shrink-0 flex flex-col gap-4 md:sticky md:top-6 md:self-start md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain md:pr-1 menu-estudos">
         {!semConcurso && <SeletorConcurso />}
         {/* Mobile: navegação horizontal */}
         <nav className="md:hidden flex gap-1 overflow-x-auto pb-1 -mx-1 px-1">{todas.map(renderLink)}</nav>

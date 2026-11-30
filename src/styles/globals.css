@@ -60,3 +60,12 @@ body {
   0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
   40% { opacity: 1; transform: scale(1); }
 }
+
+/* Menu lateral da área de Estudos: barra de rolagem fina e discreta */
+.menu-estudos {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.menu-estudos::-webkit-scrollbar { width: 6px; }
+.menu-estudos::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.menu-estudos::-webkit-scrollbar-track { background: transparent; }
