@@ -34,7 +34,7 @@ export function linkDoGrupo(nicho) {
   const cfg = getConfig();
   const env = nicho ? process.env[`GRUPO_LINK_${nicho.toUpperCase()}`] : '';
   const link = env || (nicho && cfg.grupos?.[nicho]) || '';
-  return /^https:\/\/(chat\.whatsapp\.com|wa\.me|linktr\.ee)\//.test(link) ? link : cfg.fallback;
+  return /^https:\/\/(chat\.whatsapp\.com|wa\.me|linktr\.ee|achadinho\.pro)\//.test(link) ? link : cfg.fallback;
 }
 
 let conexao = null;
