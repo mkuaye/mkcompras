@@ -1,0 +1,11 @@
+{
+  "_instrucoes": "Cole aqui o link de convite de cada grupo (https://chat.whatsapp.com/...). Enquanto um link estiver vazio, /g/<nicho> redireciona para o Linktree.",
+  "fallback": "https://linktr.ee/mkcompr4s",
+  "grupos": {
+    "geral": "",
+    "beleza": "",
+    "fitness": "",
+    "eletronicos": "",
+    "casa": ""
+  }
+}

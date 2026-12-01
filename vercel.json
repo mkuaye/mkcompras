@@ -4,9 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/estudos-banco.js": { "maxDuration": 60, "includeFiles": "data/{questoes,teoria,provas}/**" }
+    "api/estudos-banco.js": { "maxDuration": 60, "includeFiles": "data/{questoes,teoria,provas}/**" },
+    "api/g.js": { "includeFiles": "data/grupos-whatsapp.json" }
   },
   "rewrites": [
+    { "source": "/g/:nicho", "destination": "/api/g?nicho=:nicho" },
     { "source": "/loja", "destination": "/index.html" },
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/estudos", "destination": "/index.html" },
