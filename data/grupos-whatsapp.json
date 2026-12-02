@@ -1,0 +1,11 @@
+{
+  "_instrucoes": "Link de cada grupo (página do Achadinho Pro ou convite https://chat.whatsapp.com/...). Se um link ficar vazio, /g/<nicho> redireciona para o Linktree.",
+  "fallback": "https://linktr.ee/mkcompr4s",
+  "grupos": {
+    "geral": "https://achadinho.pro/mkcompras-geral",
+    "beleza": "https://achadinho.pro/mkcompras-beleza",
+    "fitness": "https://achadinho.pro/mkcompras-fitness",
+    "eletronicos": "https://achadinho.pro/mkcompras-eletroeletronicos",
+    "casa": "https://achadinho.pro/mkcompras-casa"
+  }
+}
