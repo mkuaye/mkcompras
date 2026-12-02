@@ -98,6 +98,73 @@ Se os juros americanos **caem** em relação aos brasileiros, o diferencial a fa
 - Juros lá fora em queda = real valorizado.
 - Câmbio real constante: desvalorização = inflação BR − inflação EUA.
 
+## Produtos e operações
+
+### Produtos e investimentos bancários
+
+#### Garantia do FGC
+
+- Entidade **privada sem fins lucrativos**, mantida pelas instituições associadas.
+- Cobre até **R$ 250 mil por CPF/CNPJ por instituição ou conglomerado**, com teto global de **R$ 1 milhão a cada 4 anos**.
+- **Cobre:** depósitos à vista, **poupança**, **CDB**, **LCI**, **LCA**, LC, entre outros.
+- **Não cobre:** fundos de investimento, ações, **debêntures**, previdência, títulos públicos.
+
+#### Principais aplicações
+
+| Produto | Características |
+|---|---|
+| **Poupança** | Selic > 8,5% a.a.: 0,5% a.m. + TR; Selic ≤ 8,5%: **70% da Selic** + TR; isenta de IR para pessoa física |
+| **CDB** | título de renda fixa emitido por **bancos**; IR pela tabela regressiva |
+| **LCI / LCA** | lastro imobiliário / do agronegócio; **isentas de IR** para pessoa física |
+| **Debêntures** | dívida de **S.A.**; as **incentivadas** (Lei 12.431/2011, infraestrutura) são isentas de IR para PF |
+| **Tesouro Direto** | **Selic (LFT)** — pós-fixado, baixa volatilidade; **Prefixado (LTN)**; **IPCA+ (NTN-B)** — inflação + taxa |
+| **Ações** | renda variável; dividendos e juros sobre capital próprio |
+
+#### Tributação da renda fixa
+
+- **IR regressivo:** até 180 dias **22,5%**; 181–360 **20%**; 361–720 **17,5%**; acima de 720 **15%**.
+- **IOF** regressivo só para resgates em **menos de 30 dias**.
+- **Come-cotas:** antecipação semestral do IR em fundos (últimos dias úteis de **maio e novembro**); não se aplica a fundos de ações.
+
+#### Mercado financeiro
+
+- Segmentos: **monetário**, de **crédito**, de **capitais** e de **câmbio**.
+- **Mercado primário:** primeira emissão, o dinheiro vai para o emissor. **Secundário:** negociação entre investidores.
+- **Banco múltiplo:** no mínimo 2 carteiras, uma comercial ou de investimento. **Banco de investimento** não capta depósito à vista. **Caixa** e **BNDES** são empresas públicas federais. **Copom:** 8 reuniões ordinárias por ano.
+
+#### Resumo
+
+- FGC: R$ 250 mil; não cobre fundos nem debêntures.
+- LCI/LCA e poupança: isentas para PF.
+- IR renda fixa: 22,5% → 15%.
+
+### Operações de crédito e garantias
+
+#### Garantias
+
+| Garantia | Natureza | Observação |
+|---|---|---|
+| **Aval** | pessoal, em títulos de crédito | avalista é devedor solidário |
+| **Fiança** | pessoal, acessória de contrato | fiador tem **benefício de ordem**, salvo renúncia ou solidariedade |
+| **Alienação fiduciária** | real | o credor tem a propriedade resolúvel; o devedor fica com a **posse direta** |
+| **Hipoteca** | real, em regra sobre **imóveis** | o devedor mantém a posse |
+| **Penhor** | real, sobre **móveis** | em regra, a posse passa ao credor |
+
+#### Operações e regras de proteção
+
+- **Consignado:** parcela descontada em folha ou benefício → menor risco e juros mais baixos.
+- **Desconto de títulos:** antecipação de duplicatas e outros recebíveis; o cliente responde se o devedor não pagar.
+- **Leasing financeiro:** ao final, o arrendatário pode comprar o bem pelo valor residual, devolvê-lo ou renovar.
+- **Cheque especial:** juros limitados a **8% ao mês** (Resolução CMN 4.765/2019).
+- **Rotativo do cartão:** só até o vencimento da fatura seguinte; depois, parcelamento (Resolução CMN 4.549/2017). Juros e encargos limitados a **100% da dívida** (Lei 14.690/2023).
+- **CET:** custo efetivo total, que inclui juros, tarifas, IOF e seguros.
+
+#### Resumo
+
+- Fiança tem benefício de ordem; aval não.
+- Alienação fiduciária: devedor com a posse direta.
+- Cheque especial: até 8% a.m.
+
 ## Compliance e relacionamento
 
 ### Prevenção à lavagem de dinheiro, segurança e ouvidoria

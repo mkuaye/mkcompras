@@ -12,6 +12,7 @@ import { join } from 'path';
  *     questoes: pf-2021-agente#29, pf-2021-agente#30   (opcional, logo abaixo do título)
  *     texto do tópico (Markdown; use #### para subtítulos dentro do tópico)
  * - data/provas/*.json: provas reais, com o texto do caderno oficial, o gabarito definitivo e comentários.
+ * - data/discursivas/*.json: questões discursivas, com quesitos de correção e padrão de resposta.
  *
  * Os arquivos são carregados no banco na primeira conexão e recarregados sempre que mudam.
  */
@@ -37,6 +38,13 @@ export const SCHEMA_CONTEUDO = [
     dados jsonb not null
   )`,
   `create index if not exists provas_itens_prova_idx on provas_itens (prova_id, numero)`,
+  `create table if not exists discursivas (
+    id text primary key,
+    disciplina text not null,
+    disciplina_ordem integer not null,
+    ordem integer not null,
+    dados jsonb not null
+  )`,
 ];
 
 const dirDados = (pasta) => join(process.env.BANCO_CONTEUDO_DIR || join(process.cwd(), 'data'), pasta);
@@ -94,22 +102,43 @@ export function lerArquivoTeoria(texto, nome = '') {
   return topicos;
 }
 
-/** Lê teoria e provas dos arquivos; versao muda quando qualquer arquivo muda */
+const lerJson = (a) => {
+  try {
+    return JSON.parse(a.texto);
+  } catch (e) {
+    throw new Error(`${a.nome}: JSON inválido (${e.message})`);
+  }
+};
+
+/**
+ * Converte um arquivo de data/discursivas na lista de questões discursivas.
+ * Formato: { disciplina, banca?, questoes: [{ id, assunto, titulo, tipo?, enunciado, linhas, tempo?, quesitos: [{ descricao, pontos, esperado }], padrao }] }
+ */
+export function lerArquivoDiscursivas(arquivo, nome = '') {
+  if (!arquivo.disciplina) throw new Error(`${nome}: falta "disciplina"`);
+  return (arquivo.questoes || []).map((q, ordem) => ({
+    tipo: 'questao',
+    banca: arquivo.banca || '',
+    ...q,
+    disciplina: arquivo.disciplina,
+    ordem,
+    pontos: (q.quesitos || []).reduce((a, x) => a + (Number(x.pontos) || 0), 0),
+  }));
+}
+
+/** Lê teoria, provas e discursivas dos arquivos; versao muda quando qualquer arquivo muda */
 export async function lerConteudo() {
   const arqTeoria = await lerPasta('teoria', '.md');
   const arqProvas = await lerPasta('provas', '.json');
+  const arqDiscursivas = await lerPasta('discursivas', '.json');
+  const todos = [...arqTeoria, ...arqProvas, ...arqDiscursivas];
   const versao = createHash('sha1');
-  [...arqTeoria, ...arqProvas].forEach((a) => versao.update(`${a.nome}\n${a.texto}\n`));
+  todos.forEach((a) => versao.update(`${a.nome}\n${a.texto}\n`));
 
   const teoria = arqTeoria.flatMap((a, i) => lerArquivoTeoria(a.texto, a.nome).map((t, j) => ({ ...t, disciplinaOrdem: i, ordem: j })));
-  const provas = arqProvas.map((a) => {
-    try {
-      return JSON.parse(a.texto);
-    } catch (e) {
-      throw new Error(`${a.nome}: JSON inválido (${e.message})`);
-    }
-  });
-  return { versao: arqTeoria.length + arqProvas.length ? versao.digest('hex') : '', teoria, provas };
+  const provas = arqProvas.map(lerJson);
+  const discursivas = arqDiscursivas.flatMap((a, i) => lerArquivoDiscursivas(lerJson(a), a.nome).map((q) => ({ ...q, disciplinaOrdem: i })));
+  return { versao: todos.length ? versao.digest('hex') : '', teoria, provas, discursivas };
 }
 
 /** Itens de uma prova, já com o enunciado de grupo (texto de apoio, contexto e comando) */
@@ -135,13 +164,21 @@ async function inserirJson(query, sql, linhas) {
 }
 
 export async function semearConteudo(query) {
-  const { versao, teoria, provas } = await lerConteudo();
+  const { versao, teoria, provas, discursivas } = await lerConteudo();
   const [atual] = await query(`select valor from banco_meta where chave = 'conteudo'`);
   if ((atual?.valor || '') === versao) return;
 
   await query(`delete from teoria_topicos`);
   await query(`delete from provas_itens`);
   await query(`delete from provas`);
+  await query(`delete from discursivas`);
+  await inserirJson(
+    query,
+    `insert into discursivas (id, disciplina, disciplina_ordem, ordem, dados)
+     select id, disciplina, "disciplinaOrdem", ordem, dados
+     from jsonb_to_recordset($1::jsonb) as x(id text, disciplina text, "disciplinaOrdem" int, ordem int, dados jsonb)`,
+    discursivas.map((q) => ({ id: q.id, disciplina: q.disciplina, disciplinaOrdem: q.disciplinaOrdem, ordem: q.ordem, dados: q }))
+  );
   await inserirJson(
     query,
     `insert into teoria_topicos (id, disciplina, disciplina_ordem, secao, ordem, titulo, conteudo, questoes)
@@ -164,7 +201,32 @@ export async function semearConteudo(query) {
     )
   );
   await query(`insert into banco_meta (chave, valor) values ('conteudo', $1) on conflict (chave) do update set valor = excluded.valor`, [versao]);
-  console.log(`conteúdo de estudos: ${teoria.length} tópicos de teoria e ${provas.length} prova(s) carregados`);
+  console.log(`conteúdo de estudos: ${teoria.length} tópicos de teoria, ${provas.length} prova(s) e ${discursivas.length} discursiva(s) carregados`);
+}
+
+/** Questões discursivas, sem o enunciado completo nem o padrão de resposta (para a lista) */
+export async function listarDiscursivas(query) {
+  const linhas = await query(`select dados from discursivas order by disciplina_ordem, ordem`);
+  return {
+    discursivas: linhas.map(({ dados: d }) => ({
+      id: d.id,
+      disciplina: d.disciplina,
+      assunto: d.assunto || '',
+      titulo: d.titulo,
+      tipo: d.tipo,
+      banca: d.banca,
+      linhas: d.linhas,
+      tempo: d.tempo || null,
+      pontos: d.pontos,
+      quesitos: (d.quesitos || []).length,
+    })),
+  };
+}
+
+/** Uma questão discursiva completa (enunciado, quesitos e padrão de resposta) */
+export async function discursivaPorId(query, id) {
+  const [l] = await query(`select dados from discursivas where id = $1`, [String(id || '')]);
+  return l?.dados || null;
 }
 
 /* ───────────── Consultas ───────────── */

@@ -1,0 +1,84 @@
+{
+  "disciplina": "Fluência de Dados",
+  "assuntos": {
+    "Tipos de análise e técnicas de aprendizado": [
+      ["O tipo de análise de dados que responde à pergunta 'o que devemos fazer?', recomendando a melhor ação por meio de otimização ou simulação, é a análise:", ["descritiva", "prescritiva", "preditiva", "diagnóstica", "exploratória"], "B", "Descritiva: o que aconteceu; diagnóstica: por quê; preditiva: o que vai acontecer; prescritiva: o que fazer.", "f"],
+      ["Painéis com médias e tendências de vendas dos últimos meses são exemplos de análise descritiva.", null, "C", "Mostram o que aconteceu.", "f"],
+      ["A análise diagnóstica busca prever o que acontecerá no futuro com base em dados históricos.", null, "E", "Prever o futuro é a análise preditiva. A diagnóstica procura explicar por que algo aconteceu.", "f"],
+      ["É técnica de aprendizado não supervisionado:", ["regressão linear", "Naive Bayes", "Random Forest", "K-Means", "regressão logística"], "D", "K-Means é algoritmo de agrupamento. Os demais são supervisionados (classificação ou regressão).", "f"],
+      ["A regressão linear é uma técnica de agrupamento (clustering) usada para separar os dados em grupos semelhantes.", null, "E", "Regressão linear é aprendizado supervisionado que prevê um valor numérico.", "f"],
+      ["O classificador Naive Bayes baseia-se no teorema de Bayes e supõe que os atributos são independentes entre si, dada a classe.", null, "C", "Calcula as probabilidades a priori de cada classe e as condicionais de cada atributo e escolhe a classe mais provável.", "m"],
+      ["O algoritmo DBSCAN forma grupos com base na:", ["densidade de pontos na vizinhança", "distância a centroides fixados previamente", "árvore de decisão treinada com rótulos", "projeção nas direções de maior variância", "média móvel dos valores"], "A", "DBSCAN agrupa regiões densas e identifica ruído; não exige informar o número de grupos.", "m"],
+      ["A Análise de Componentes Principais (PCA) é uma técnica de redução de dimensionalidade que projeta os dados nas direções de maior variância.", null, "C", "Permite representar os dados com menos variáveis, perdendo pouca informação.", "m"],
+      ["No aprendizado supervisionado, o modelo é treinado com:", ["dados sem rótulo, buscando padrões ocultos", "recompensas e punições por ações em um ambiente", "dados rotulados, com a resposta correta conhecida", "apenas dados textuais", "somente séries temporais"], "C", "Classificação e regressão são tarefas supervisionadas.", "f"],
+      ["As vendas de uma loja nos últimos 4 meses foram 100, 120, 110 e 130. A previsão para o próximo mês pela média móvel simples de 3 pontos é:", ["110", "115", "120", "125", "130"], "C", "Média dos 3 últimos valores: (120 + 110 + 130) / 3 = 120.", "m"],
+      ["Os modelos de mistura gaussiana (GMM) e o agrupamento hierárquico são técnicas de aprendizado não supervisionado.", null, "C", "Ambos são métodos de clustering.", "m"]
+    ],
+    "Avaliação de modelos de classificação": [
+      ["Na matriz de confusão, o falso positivo corresponde ao erro do:", ["de medição", "tipo II", "tipo III", "de amostragem", "tipo I"], "E", "Falso positivo = erro tipo I; falso negativo = erro tipo II.", "f"],
+      ["A sensibilidade (recall) de um classificador é calculada por:", ["VP / (VP + FN)", "VP / (VP + FP)", "VN / (VN + FP)", "(VP + VN) / total", "FP / (FP + VN)"], "A", "Dos positivos reais, quantos o modelo encontrou.", "f"],
+      ["A precisão de um modelo de classificação é dada por VP / (VP + FP).", null, "C", "Dos casos que o modelo apontou como positivos, quantos realmente eram.", "f"],
+      ["Um modelo de detecção de fraude teve VP = 40, FN = 10, FP = 20 e VN = 930. Sua sensibilidade (recall) é:", ["40%", "66,7%", "80%", "96%", "97%"], "C", "Recall = 40 / (40 + 10) = 0,80.", "m"],
+      ["Com os dados VP = 40, FN = 10, FP = 20 e VN = 930, a precisão do modelo é de aproximadamente:", ["50%", "66,7%", "80%", "93%", "97%"], "B", "Precisão = 40 / (40 + 20) ≈ 0,667.", "m"],
+      ["Com VP = 40, FN = 10, FP = 20 e VN = 930, a acurácia é de 97%.", null, "C", "Acurácia = (40 + 930) / 1000 = 0,97. Note que a acurácia alta pode esconder desempenho fraco na classe rara.", "m"],
+      ["Em um modelo de triagem de câncer, em que deixar de detectar um doente é muito mais grave que gerar um alarme falso, deve-se priorizar a:", ["precisão", "especificidade", "taxa de falsos negativos alta", "acurácia", "sensibilidade (recall)"], "E", "Quando o falso negativo é caro, prioriza-se o recall.", "f"],
+      ["Em um filtro de spam, em que bloquear um e-mail legítimo é muito prejudicial, deve-se priorizar a precisão.", null, "C", "Quando o falso positivo é caro, prioriza-se a precisão.", "m"],
+      ["A especificidade mede a proporção de negativos reais corretamente identificados: VN / (VN + FP).", null, "C", "É o 'recall' da classe negativa.", "m"],
+      ["O F1-score corresponde à média harmônica entre precisão e recall.", null, "C", "F1 = 2 · precisão · recall / (precisão + recall).", "m"],
+      ["Para combater o overfitting, a melhor estratégia é aumentar indefinidamente o número de épocas de treinamento, até o erro de treino chegar a zero.", null, "E", "Treinar mais a qualquer custo agrava o overfitting. Usam-se validação, regularização e parada antecipada.", "f"],
+      ["Reduzir o limiar de decisão de um classificador para diminuir os falsos negativos tende a aumentar os falsos positivos.", null, "C", "Há trade-off entre precisão e recall.", "m"]
+    ],
+    "IA responsável e processamento de linguagem natural": [
+      ["A IA explicável (XAI) é sinônimo de IA responsável.", null, "E", "A explicabilidade é um dos componentes da IA responsável, que abrange também justiça, privacidade, segurança e responsabilização.", "m"],
+      ["Não é princípio usual da IA responsável:", ["justiça e não discriminação", "transparência", "privacidade", "maximização do lucro a qualquer custo", "responsabilização"], "D", "Os princípios usuais são justiça, transparência, explicabilidade, privacidade, segurança e robustez e responsabilização.", "f"],
+      ["A IA responsável considera aspectos éticos e legais ao longo de todo o ciclo de vida do sistema, incluindo seus impactos sociais.", null, "C", "Não se limita à fase de desenvolvimento.", "f"],
+      ["Na frase 'o banco estava cheio', determinar se 'banco' se refere a instituição financeira ou a assento é tarefa da análise:", ["morfológica", "sintática", "semântica", "fonética", "léxica de tokenização"], "C", "A desambiguação de sentido é tarefa da análise semântica.", "m"],
+      ["O processamento de linguagem natural envolve tanto a compreensão quanto a geração de linguagem humana.", null, "C", "Inclui tradução, sumarização, análise de sentimentos, perguntas e respostas.", "f"],
+      ["A tokenização consiste em dividir o texto em unidades menores, como palavras ou subpalavras.", null, "C", "É normalmente a primeira etapa do PLN.", "f"],
+      ["São aplicações típicas de PLN:", ["compressão de imagens e vídeos", "assistentes virtuais, chatbots e buscadores", "controle de acesso físico por crachá", "balanceamento de carga em servidores", "criptografia de discos"], "B", "PLN também se integra a reconhecimento e síntese de voz.", "f"],
+      ["Um sistema de IA pode atender a vários princípios de IA responsável e, ainda assim, ser pouco explicável.", null, "C", "Explicabilidade é apenas um dos componentes.", "d"]
+    ],
+    "Big Data e computação em nuvem": [
+      ["São 'Vs' do Big Data:", ["valor, vazão, vida útil, versão e veracidade", "volume, validade, visão, versão e valor", "variedade, vetor, virtualização, verificação e volume", "velocidade, viabilidade, vínculo, volume e visão", "volume, velocidade, variedade, veracidade e valor"], "E", "Os 5 Vs mais citados.", "f"],
+      ["O Apache Spark processa dados principalmente em memória, o que o torna mais rápido que o MapReduce em tarefas iterativas.", null, "C", "O MapReduce grava os resultados intermediários em disco.", "f"],
+      ["O Spark não pode ser executado sobre o HDFS, pois exige sistema de arquivos próprio.", null, "E", "O Spark pode ler e gravar no HDFS e rodar em clusters Hadoop.", "m"],
+      ["No ecossistema Hadoop, o componente responsável pelo armazenamento distribuído é o:", ["MapReduce", "Kafka", "Spark SQL", "HDFS", "Hive Metastore"], "D", "HDFS = Hadoop Distributed File System; o MapReduce é o modelo de processamento.", "f"],
+      ["O serviço do Google Cloud voltado a consultas analíticas em grandes volumes de dados é o:", ["BigQuery", "App Engine", "Cloud Functions", "Compute Engine", "Firebase Hosting"], "A", "BigQuery é data warehouse serverless.", "f"],
+      ["AWS Elastic Beanstalk, Azure App Service e Google App Engine são serviços de processamento distribuído de Big Data.", null, "E", "São plataformas (PaaS) para hospedar aplicações. Para Hadoop/Spark: EMR, HDInsight e Dataproc.", "m"],
+      ["O Amazon S3, o Azure Blob Storage e o Google Cloud Storage são serviços de armazenamento de objetos.", null, "C", "Usados com frequência como base de data lakes.", "f"],
+      ["O serviço da AWS para executar clusters Hadoop e Spark gerenciados é o:", ["S3", "EMR", "Lambda", "Elastic Beanstalk", "Route 53"], "B", "Equivalentes: Azure HDInsight e Google Dataproc.", "m"]
+    ],
+    "Programação em Python e R": [
+      ["Em Python, list(range(10, 1, -2)) produz:", ["[10, 8, 6, 4]", "[10, 8, 6, 4, 2, 0]", "[10, 8, 6, 4, 2]", "[1, 3, 5, 7, 9]", "[]"], "C", "O fim (1) é exclusivo; com passo −2: 10, 8, 6, 4, 2.", "f"],
+      ["Em Python, se L = [5, 10, 15, 20, 25], então L[1:3] é:", ["[10, 15]", "[5, 10, 15]", "[10, 15, 20]", "[15, 20]", "[5, 10]"], "A", "Do índice 1 até o 2 (o 3 é exclusivo); índices começam em 0.", "f"],
+      ["Em Python, a instrução a, b = b, a % b, repetida enquanto b for diferente de zero, implementa o algoritmo de Euclides para o cálculo do MDC.", null, "C", "A atribuição simultânea usa os valores antigos de a e b.", "m"],
+      ["Em Python, list(range(0, 5)) inclui o número 5.", null, "E", "O valor final do range é exclusivo: 0, 1, 2, 3, 4.", "f"],
+      ["Para que um objeto Python seja iterável por um laço for com um iterador próprio, sua classe deve implementar os métodos __iter__ e __next__.", null, "C", "iter(obj) chama __iter__; next(it) chama __next__, que levanta StopIteration ao final.", "m"],
+      ["Em Python, f = lambda a: a - int(a/2) aplicada a 10 devolve:", ["2", "5", "8", "10", "20"], "B", "10 − int(5,0) = 5.", "m"],
+      ["Em R, a função usada para criar um vetor é:", ["vector[]", "c()", "list.new()", "array{}", "v()"], "B", "Ex.: palavras <- c(\"manga\", \"pera\").", "f"],
+      ["Em R, grep(\"an\", c(\"manga\", \"pera\", \"banana\")) devolve os próprios elementos \"manga\" e \"banana\".", null, "E", "grep devolve os índices (1 e 3). Para obter os elementos, usa-se vetor[grep(...)] ou grep(..., value = TRUE).", "m"],
+      ["Em R, uma função devolve, por padrão, o valor da última expressão avaliada, caso não haja return().", null, "C", "Ex.: f <- function(x) { x * 2 } devolve o dobro.", "m"],
+      ["Em uma função recursiva, os comandos de impressão executados após a chamada recursiva aparecem na ordem inversa, do caso base para a chamada inicial.", null, "C", "Eles só são executados na 'volta' da recursão.", "d"]
+    ],
+    "SQL: NULL, subconsultas e divisão relacional": [
+      ["Em SQL, a cláusula WHERE coluna = NULL devolve as linhas em que a coluna é nula.", null, "E", "Comparar com NULL resulta em unknown, e o WHERE só devolve linhas com resultado verdadeiro. Deve-se usar IS NULL.", "f"],
+      ["Na lógica de três valores do SQL, o resultado de FALSE AND UNKNOWN é:", ["TRUE", "NULL convertido em TRUE", "UNKNOWN", "FALSE", "erro de execução"], "D", "Se um dos operandos do AND é falso, o resultado é falso.", "m"],
+      ["Na lógica de três valores do SQL, TRUE OR UNKNOWN resulta em:", ["UNKNOWN", "FALSE", "TRUE", "NULL", "erro"], "C", "Basta um operando verdadeiro para o OR ser verdadeiro.", "m"],
+      ["Na lógica de três valores, NOT UNKNOWN resulta em UNKNOWN.", null, "C", "A negação do desconhecido continua desconhecida.", "m"],
+      ["O predicado EXISTS (subconsulta) é verdadeiro quando a subconsulta devolve ao menos uma linha.", null, "C", "Não importa o conteúdo das colunas devolvidas.", "f"],
+      ["Para listar os tenistas que venceram todos os torneios, a forma usual em SQL, que não possui o quantificador 'para todo', é:", ["usar GROUP BY com HAVING COUNT(*) > 0", "usar ORDER BY com LIMIT", "usar a cláusula FOR ALL", "usar UNION ALL entre os torneios", "usar a dupla negação com NOT EXISTS aninhados"], "E", "'Não existe torneio para o qual não exista vitória do tenista' — divisão relacional.", "d"],
+      ["Para testar se uma coluna não é nula, utiliza-se IS NOT NULL.", null, "C", "O operador <> NULL também resulta em unknown.", "f"],
+      ["Em um comando DELETE com subconsulta correlacionada, as linhas a serem apagadas são determinadas sobre o estado inicial da tabela.", null, "C", "As exclusões feitas durante a execução não alteram a avaliação da condição.", "d"]
+    ],
+    "Triggers, NoSQL e teorema CAP": [
+      ["Para registrar automaticamente em uma tabela de auditoria toda inclusão ou alteração feita em outra tabela, por qualquer aplicação ou usuário, o recurso mais adequado é:", ["view", "stored procedure chamada pela aplicação", "trigger", "índice clusterizado", "sequence"], "C", "O trigger dispara automaticamente em INSERT, UPDATE ou DELETE.", "f"],
+      ["As stored procedures são executadas automaticamente sempre que ocorre um INSERT na tabela a que estão associadas.", null, "E", "Stored procedures precisam ser chamadas explicitamente. Quem dispara automaticamente é o trigger.", "f"],
+      ["O tipo de banco NoSQL mais simples e rápido, que associa um valor opaco a uma chave e não exige esquema, é o:", ["orientado a documentos", "colunar", "orientado a grafos", "chave-valor", "relacional"], "D", "Exemplos: Redis e DynamoDB.", "f"],
+      ["O MongoDB é um banco de dados NoSQL orientado a documentos.", null, "C", "Armazena documentos JSON/BSON com estrutura consultável.", "f"],
+      ["O Neo4j é exemplo de banco NoSQL:", ["orientado a grafos", "colunar", "orientado a documentos", "chave-valor", "relacional distribuído"], "A", "Bancos de grafos focam em relacionamentos (nós e arestas).", "f"],
+      ["Cassandra e HBase são exemplos de bancos NoSQL de famílias de colunas (wide-column).", null, "C", "Voltados a grandes volumes distribuídos.", "m"],
+      ["Segundo o teorema CAP, um sistema distribuído não pode garantir simultaneamente:", ["cache, autenticação e paginação", "atomicidade, consistência e isolamento", "chave, atributo e particionamento", "concorrência, auditoria e persistência", "consistência, disponibilidade e tolerância a partição"], "E", "Como partições acontecem, escolhe-se entre consistência e disponibilidade durante a falha.", "f"],
+      ["De acordo com o teorema CAP, durante uma partição de rede o sistema distribuído precisa escolher entre consistência e disponibilidade.", null, "C", "A tolerância a partição é, na prática, obrigatória.", "m"]
+    ]
+  }
+}

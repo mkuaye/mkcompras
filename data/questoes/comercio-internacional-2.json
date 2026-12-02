@@ -1,0 +1,65 @@
+{
+  "disciplina": "Comércio Internacional e Legislação Aduaneira",
+  "assuntos": {
+    "Integração econômica e Mercosul": [
+      ["O órgão superior do Mercosul, ao qual incumbe a condução política do processo de integração, é o:", ["Grupo Mercado Comum", "Tribunal Permanente de Revisão", "Comissão de Comércio do Mercosul", "Parlamento do Mercosul", "Conselho do Mercado Comum"], "E", "O GMC é o órgão executivo; a CCM assiste o GMC e zela pela política comercial comum.", "m"],
+      ["As decisões dos órgãos do Mercosul com capacidade decisória são tomadas por consenso e com a presença de todos os Estados Partes.", null, "C", "Art. 37 do Protocolo de Ouro Preto.", "m"],
+      ["A Tarifa Externa Comum do Mercosul é aplicada pelos Estados Partes sem nenhuma lista de exceções.", null, "E", "Há listas nacionais de exceção à TEC, o que faz do Mercosul uma união aduaneira imperfeita.", "f"],
+      ["O art. XXIV do GATT admite a formação de uniões aduaneiras e áreas de livre comércio como exceção à cláusula da nação mais favorecida, desde que abranjam o essencial do comércio entre os membros.", null, "C", "Permite preferências entre membros de blocos sem estendê-las a todos.", "d"],
+      ["A Venezuela está suspensa do Mercosul desde 2016/2017.", null, "C", "Foi suspensa por descumprimento de compromissos e, depois, com base no Protocolo de Ushuaia (cláusula democrática).", "m"],
+      ["A etapa de integração que acrescenta ao mercado comum a harmonização das políticas econômicas e, eventualmente, a adoção de moeda única é a:", ["zona de livre comércio", "união aduaneira", "zona de preferência tarifária", "união econômica e monetária", "área de cooperação técnica"], "D", "A União Europeia, com o euro, é o exemplo mais avançado.", "f"]
+    ],
+    "OMC, GATT e defesa comercial": [
+      ["A Organização Mundial do Comércio foi criada em 1995, como resultado da Rodada Uruguai, pelo Acordo de Marraqueche.", null, "C", "Substituiu o GATT como organização, mantendo o GATT 1994 como acordo.", "f"],
+      ["A cláusula de habilitação (enabling clause), de 1979, permite:", ["a aplicação de cotas por qualquer país", "o dumping em setores estratégicos", "tratamento diferenciado e mais favorável aos países em desenvolvimento", "a suspensão unilateral dos acordos da OMC", "o fim da cláusula da nação mais favorecida"], "C", "Base do Sistema Geral de Preferências (SGP).", "m"],
+      ["O Órgão de Apelação da OMC está com seu funcionamento paralisado desde dezembro de 2019, por falta de nomeação de membros.", null, "C", "Alguns membros criaram o arranjo provisório de arbitragem (MPIA) como alternativa.", "d"],
+      ["No Brasil, as investigações de defesa comercial (antidumping, subsídios e salvaguardas) são conduzidas pela Secretaria de Comércio Exterior (Secex), e a aplicação das medidas é decidida pelo Gecex da Camex.", null, "C", "O Departamento de Defesa Comercial da Secex conduz as investigações.", "d"],
+      ["O direito antidumping pode ser aplicado sem que se comprove dano à indústria doméstica, bastando a prática de preço inferior ao valor normal.", null, "E", "É preciso comprovar dumping, dano e nexo causal.", "f"],
+      ["O Acordo sobre Barreiras Técnicas ao Comércio (TBT) busca evitar que regulamentos técnicos, normas e procedimentos de avaliação da conformidade criem obstáculos desnecessários ao comércio.", null, "C", "O Acordo SPS trata das medidas sanitárias e fitossanitárias.", "m"]
+    ],
+    "Balanço de pagamentos, câmbio e transporte": [
+      ["No Incoterm EXW, o vendedor:", ["entrega a mercadoria a bordo do navio no porto de embarque", "coloca a mercadoria à disposição do comprador em seu estabelecimento, sem desembaraço para exportação", "contrata frete e seguro até o destino", "entrega a mercadoria desembaraçada para importação no destino", "entrega a mercadoria ao transportador indicado pelo comprador, desembaraçada para exportação"], "B", "EXW é o termo de menor obrigação para o vendedor; DDP, o de maior.", "m"],
+      ["No Incoterm DDP, o vendedor assume todos os custos e riscos até a entrega no destino, inclusive o desembaraço de importação e os tributos devidos na importação.", null, "C", "Delivered Duty Paid.", "m"],
+      ["Os Incoterms FAS, FOB, CFR e CIF são utilizados exclusivamente no transporte marítimo e por vias navegáveis interiores.", null, "C", "Os demais (EXW, FCA, CPT, CIP, DAP, DPU, DDP) servem para qualquer modal.", "m"],
+      ["Nos Incoterms 2020, o termo DPU (entregue no local desembarcado) substituiu o:", ["DAT", "DDU", "DAF", "DES", "DEQ"], "A", "O DPU permite a entrega em qualquer local, não apenas em terminal.", "d"],
+      ["No Incoterm CIF, o vendedor contrata o seguro com cobertura mínima, enquanto no CIP, a partir dos Incoterms 2020, a cobertura exigida passou a ser ampla.", null, "C", "Cláusulas C (mínima) e A (ampla) do Institute Cargo Clauses.", "d"],
+      ["O Adiantamento sobre Contrato de Câmbio (ACC) é uma antecipação de recursos ao exportador:", ["depois do embarque da mercadoria", "antes do embarque, para financiar a produção", "somente após o recebimento do pagamento", "exclusivamente para importadores", "em moeda estrangeira, para viagens"], "B", "O ACE (Adiantamento sobre Cambiais Entregues) ocorre após o embarque.", "m"],
+      ["Na carta de crédito, o banco emissor assume o compromisso de pagar ao exportador desde que este apresente os documentos exigidos, nas condições estabelecidas.", null, "C", "Dá segurança ao exportador, que depende do banco, e não só do importador.", "m"],
+      ["O conhecimento de embarque (bill of lading) é o documento que comprova o recebimento da mercadoria pelo transportador marítimo e pode representar a propriedade da carga.", null, "C", "No transporte aéreo, o documento equivalente é o AWB.", "m"]
+    ],
+    "Território aduaneiro e controle": [
+      ["O Programa Brasileiro de Operador Econômico Autorizado (OEA) certifica intervenientes da cadeia logística que demonstram atender a requisitos de segurança e conformidade, concedendo-lhes procedimentos mais ágeis.", null, "C", "Baseado na Estrutura Normativa SAFE da Organização Mundial das Aduanas.", "m"],
+      ["O alfandegamento de um local consiste na autorização para que nele se realizem, sob controle aduaneiro, movimentação, armazenagem e despacho de mercadorias procedentes do exterior ou a ele destinadas.", null, "C", "Regulamento Aduaneiro.", "m"],
+      ["A administração do Siscomex é integrada pela Receita Federal e pela Secex, entre outros órgãos.", null, "C", "O Portal Único de Comércio Exterior centraliza os processos.", "m"],
+      ["A Nomenclatura Comum do Mercosul (NCM) tem:", ["8 dígitos, dos quais os 6 primeiros seguem o Sistema Harmonizado", "6 dígitos, idênticos ao Sistema Harmonizado", "10 dígitos, definidos pela OMC", "4 dígitos, fixados pelo Mercosul", "12 dígitos, definidos pela Receita"], "A", "O SH é mantido pela Organização Mundial das Aduanas.", "m"]
+    ],
+    "Imposto de importação e imposto de exportação": [
+      ["O regime de ex-tarifário permite a redução temporária da alíquota do imposto de importação de bens de capital, de informática e de telecomunicações sem produção nacional equivalente.", null, "C", "Estimula investimentos com bens sem similar nacional.", "m"],
+      ["O imposto de importação tem função predominantemente:", ["fiscal, voltada apenas à arrecadação", "parafiscal", "extrafiscal, como instrumento de política comercial", "redistributiva entre os Estados", "vinculada à seguridade social"], "C", "Por isso suas alíquotas podem ser alteradas pelo Executivo, nos limites da lei.", "f"],
+      ["A revisão aduaneira, que apura a regularidade do pagamento dos tributos e do cumprimento das obrigações na importação, pode ser feita no prazo de 5 anos.", null, "C", "Decreto-Lei 37/1966, art. 54, e Regulamento Aduaneiro.", "m"],
+      ["O imposto de exportação tem a arrecadação de sua receita vinculada a fundos de seguridade.", null, "E", "Não há essa vinculação; o imposto de exportação tem função essencialmente extrafiscal.", "m"]
+    ],
+    "Despacho aduaneiro e Taxa Siscomex": [
+      ["Na importação selecionada para o canal verde, o desembaraço é registrado automaticamente, dispensados o exame documental e a verificação física.", null, "C", "Amarelo: exame documental; vermelho: documental e físico; cinza: também procedimento especial de controle do valor aduaneiro.", "f"],
+      ["A conferência aduaneira na importação tem por finalidade identificar o importador, verificar a mercadoria e a correção das informações sobre sua natureza, classificação fiscal, quantificação e valor, e confirmar o cumprimento das obrigações fiscais.", null, "C", "Regulamento Aduaneiro, art. 564.", "m"],
+      ["A Declaração Única de Importação (Duimp), do Portal Único de Comércio Exterior, está substituindo gradualmente a:", ["Declaração de Exportação", "Licença de Importação para todos os produtos", "nota fiscal de entrada", "Declaração de Importação (DI) e a Declaração Simplificada de Importação", "fatura comercial"], "D", "A DU-E já substituiu as declarações de exportação.", "m"],
+      ["O licenciamento de importação pode ser automático ou não automático, este exigido para produtos sujeitos a controle de órgãos anuentes, como Anvisa e Mapa.", null, "C", "No Novo Processo de Importação, os licenciamentos passam a ser feitos via LPCO.", "d"]
+    ],
+    "Regimes aduaneiros especiais e áreas especiais": [
+      ["O entreposto aduaneiro na importação permite armazenar mercadoria em recinto alfandegado com suspensão do pagamento de tributos.", null, "C", "O imposto é pago quando a mercadoria é despachada para consumo.", "m"],
+      ["O Recof é o regime que permite à empresa habilitada importar ou adquirir no mercado interno, com suspensão de tributos, mercadorias a serem submetidas a industrialização, com o produto resultante destinado à exportação ou ao mercado interno.", null, "C", "Regime de entreposto industrial sob controle informatizado.", "d"],
+      ["O Repetro é o regime aduaneiro especial voltado às atividades de:", ["exportação de café", "produção de energia eólica", "importação de veículos", "comércio em lojas francas", "pesquisa e lavra de jazidas de petróleo e gás natural"], "E", "Hoje existem as modalidades Repetro-Sped, Repetro-Industrialização e Repetro-Temporário.", "m"],
+      ["As Zonas de Processamento de Exportação (ZPEs) são áreas de livre comércio com o exterior destinadas à instalação de empresas voltadas à produção de bens a serem comercializados no exterior, com tratamento tributário e cambial especial.", null, "C", "Lei 11.508/2007.", "m"],
+      ["A Zona Franca de Manaus foi criada pelo Decreto-Lei 288/1967, e a EC 83/2014 prorrogou seus incentivos fiscais até 2073.", null, "C", "Art. 92-A do ADCT.", "d"],
+      ["A loja franca (duty free) pode vender mercadoria nacional ou estrangeira com isenção de tributos a passageiros de viagens internacionais.", null, "C", "Inclui lojas em portos, aeroportos e cidades de fronteira terrestre.", "m"],
+      ["No drawback suspensão, os tributos incidentes na importação de insumos ficam suspensos, sendo dispensados se os insumos forem empregados em produtos efetivamente exportados.", null, "C", "Se não houver exportação, os tributos são devidos com acréscimos.", "f"],
+      ["A admissão temporária com suspensão total de tributos aplica-se a bens destinados à utilização econômica, como máquinas usadas na produção.", null, "E", "Bens para utilização econômica pagam tributos proporcionais (1% ao mês). A suspensão total vale, por exemplo, para feiras, eventos e uso não econômico.", "m"]
+    ],
+    "Infrações e penalidades aduaneiras": [
+      ["Considera-se abandonada, sujeitando-se a pena de perdimento, a mercadoria que permanecer em recinto alfandegado de zona primária sem que seu despacho de importação seja iniciado no prazo de:", ["30 dias da descarga", "45 dias da descarga", "180 dias da descarga", "90 dias da descarga", "1 ano da descarga"], "D", "Decreto-Lei 1.455/1976, art. 23, II.", "m"],
+      ["Aplica-se a pena de perdimento do veículo que conduzir mercadoria sujeita a perdimento, se pertencente ao responsável pela infração.", null, "C", "Decreto-Lei 37/1966, art. 104, V.", "d"],
+      ["Na importação, constatado que a mercadoria foi classificada incorretamente na NCM, aplica-se multa de 1% sobre o valor aduaneiro da mercadoria.", null, "C", "Medida Provisória 2.158-35/2001, art. 84, I, observado o valor mínimo previsto em lei.", "d"],
+      ["O contrabando consiste em importar ou exportar mercadoria proibida, enquanto o descaminho é iludir, no todo ou em parte, o pagamento de direito ou imposto devido pela entrada, saída ou consumo de mercadoria permitida.", null, "C", "Arts. 334-A e 334 do Código Penal.", "f"]
+    ]
+  }
+}

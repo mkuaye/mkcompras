@@ -1,0 +1,20 @@
+{
+  "disciplina": "Ética no Serviço Público",
+  "banca": "estilo Cebraspe",
+  "questoes": [
+    {
+      "id": "etica-01",
+      "assunto": "Código de Ética do Servidor Público Civil Federal",
+      "titulo": "Código de Ética do Decreto 1.171/1994 e as comissões de ética",
+      "enunciado": "Um servidor federal costuma deixar cidadãos aguardando longamente no balcão de atendimento enquanto resolve assuntos pessoais ao telefone e, em certa ocasião, divulgou nas redes sociais informações sobre um processo em que atuava.\n\nCom base nessa situação hipotética e no Decreto 1.171/1994, redija um texto dissertativo abordando:\n\n1. as regras deontológicas do Código de Ética relacionadas à conduta do servidor;\n2. deveres e vedações descumpridos no caso;\n3. a atuação da comissão de ética e a penalidade que ela pode aplicar.",
+      "linhas": 25,
+      "tempo": 35,
+      "quesitos": [
+        { "descricao": "Regras deontológicas", "pontos": 3, "esperado": "Dignidade, decoro, zelo, eficácia e consciência dos princípios morais; o servidor deve decidir entre o legal e o ilegal, o justo e o injusto, o conveniente e o inconveniente, o oportuno e o inoportuno, e entre o honesto e o desonesto; a moralidade não se limita à distinção entre o bem e o mal; a cortesia e a boa vontade integram o serviço; deixar o cidadão esperando é dano moral." },
+        { "descricao": "Deveres e vedações", "pontos": 4, "esperado": "Deveres: desempenhar com rapidez e rendimento as atribuições, tratar com cortesia os usuários, ser assíduo, não usar o tempo de serviço para fins particulares. Vedações: divulgar informação de que tenha conhecimento em razão do cargo, prejudicar deliberadamente o andamento de processos, usar o cargo para obter favorecimento." },
+        { "descricao": "Comissão de ética e penalidade", "pontos": 3, "esperado": "Cada órgão deve ter comissão de ética para orientar e apurar condutas. A pena aplicável pela comissão é a de censura, fundamentada em parecer assinado por todos os integrantes, com ciência do faltoso. Pode mencionar o Decreto 6.029/2007 e o acordo de conduta pessoal e profissional." }
+      ],
+      "padrao": "O Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto 1.171/1994) estabelece **regras deontológicas** segundo as quais a **dignidade**, o **decoro**, o **zelo**, a **eficácia** e a **consciência dos princípios morais** são primados maiores que devem nortear o servidor, no cargo e fora dele. O servidor não pode desprezar o elemento ético de sua conduta: deve decidir não somente entre o legal e o ilegal, o justo e o injusto, o conveniente e o inconveniente, o oportuno e o inoportuno, mas principalmente entre o **honesto e o desonesto**. O Código afirma ainda que a **cortesia** e a **boa vontade** integram o serviço e que deixar o cidadão esperando em filas ou atrasar a prestação do serviço caracteriza **atitude contra a ética** e causa **dano moral** aos usuários.\n\nNo caso, o servidor descumpriu **deveres** como desempenhar com **rapidez, perfeição e rendimento** as atribuições do cargo, **tratar cuidadosamente os usuários** e ser assíduo, além de usar o tempo de serviço para assuntos particulares. Ao divulgar informações de processo em que atuava, violou a **vedação** de divulgar ou facilitar a divulgação de informação de que tenha conhecimento em razão do cargo, em prejuízo do interesse público e do sigilo devido às partes.\n\nCada órgão e entidade da administração federal deve ter uma **comissão de ética**, encarregada de orientar os servidores e de **apurar** condutas em desacordo com o Código, de ofício ou mediante representação. Segundo o inciso XXII do Código, a **pena aplicável** pela comissão de ética é a de **censura**, cuja fundamentação constará do respectivo **parecer, assinado por todos os seus integrantes**, com **ciência do faltoso**. O Decreto 6.029/2007, que instituiu o Sistema de Gestão da Ética, prevê também a possibilidade de **acordo de conduta pessoal e profissional**. A apuração ética não impede a responsabilização disciplinar, civil e penal, se cabível."
+    }
+  ]
+}

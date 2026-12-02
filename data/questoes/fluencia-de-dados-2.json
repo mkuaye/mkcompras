@@ -1,0 +1,78 @@
+{
+  "disciplina": "Fluência de Dados",
+  "assuntos": {
+    "Tipos de análise e técnicas de aprendizado": [
+      ["No algoritmo K-Means, o número de grupos (k) deve ser informado previamente pelo analista.", null, "C", "Métodos como o do cotovelo e o coeficiente de silhueta ajudam a escolher k.", "f"],
+      ["O Random Forest combina várias árvores de decisão treinadas em amostras diferentes dos dados (bagging) e decide por votação ou média.", null, "C", "Reduz a variância em relação a uma árvore isolada.", "m"],
+      ["As técnicas de boosting, como o gradient boosting, treinam modelos em sequência, em que cada novo modelo procura corrigir os erros dos anteriores.", null, "C", "Diferem do bagging, em que os modelos são treinados de forma independente.", "m"],
+      ["O aprendizado por reforço caracteriza-se por:", ["dados rotulados com a resposta correta", "agrupamento de dados sem rótulo", "um agente que aprende por tentativa e erro, recebendo recompensas ou penalidades por suas ações", "redução de dimensionalidade", "regras definidas manualmente por especialistas"], "C", "Usado em jogos, robótica e sistemas de recomendação.", "f"],
+      ["Prever o valor de venda de um imóvel a partir de suas características é um problema de:", ["classificação", "associação", "agrupamento", "regressão", "redução de dimensionalidade"], "D", "A saída é um valor numérico contínuo.", "f"],
+      ["Classificar uma transação como fraudulenta ou legítima é um problema de classificação binária.", null, "C", "Há duas classes possíveis.", "f"],
+      ["A técnica de regras de associação, como o algoritmo Apriori, é usada para descobrir itens que costumam ocorrer juntos, como na análise de cesta de compras.", null, "C", "Medidas usuais: suporte, confiança e lift.", "m"],
+      ["Na regressão linear simples, o coeficiente de determinação R² indica:", ["a inclinação da reta", "a probabilidade de a hipótese nula ser verdadeira", "o erro médio absoluto", "o número de variáveis do modelo", "a proporção da variância da variável dependente explicada pelo modelo"], "E", "Varia de 0 a 1; quanto mais próximo de 1, melhor o ajuste.", "m"],
+      ["O k-NN (k vizinhos mais próximos) classifica um novo exemplo de acordo com a classe predominante entre os k exemplos de treino mais próximos dele.", null, "C", "É sensível à escala das variáveis, que costumam ser normalizadas.", "m"],
+      ["A normalização ou padronização das variáveis é desnecessária em algoritmos baseados em distância, como k-NN e K-Means.", null, "E", "Nesses algoritmos, variáveis com escalas maiores dominam a distância; por isso se normalizam os dados.", "m"]
+    ],
+    "Avaliação de modelos de classificação": [
+      ["Na validação cruzada k-fold, os dados são divididos em k partes; o modelo é treinado k vezes, cada vez usando uma parte diferente para teste e as demais para treino.", null, "C", "O desempenho final é a média das k avaliações.", "m"],
+      ["O underfitting ocorre quando:", ["o modelo é simples demais e não captura os padrões nem nos dados de treino", "o modelo memoriza os dados de treino", "a base de teste é maior que a de treino", "o modelo tem acurácia de 100% no teste", "há vazamento de dados"], "A", "Underfitting = alto viés; overfitting = alta variância.", "m"],
+      ["Um modelo com erro muito baixo nos dados de treino e erro alto nos dados de teste apresenta sinal típico de overfitting.", null, "C", "Generaliza mal para dados novos.", "f"],
+      ["A curva ROC relaciona a taxa de verdadeiros positivos com a taxa de falsos positivos para diferentes limiares; quanto maior a área sob a curva (AUC), melhor a capacidade de discriminação do modelo.", null, "C", "AUC de 0,5 equivale a um classificador aleatório.", "m"],
+      ["Em uma base em que 99% das transações são legítimas, um modelo que classifica todas como legítimas terá acurácia de 99% e, ainda assim, será inútil para detectar fraudes.", null, "C", "Em classes desbalanceadas, a acurácia engana; usam-se recall, precisão, F1 e AUC.", "m"],
+      ["A regularização L1 (Lasso) pode zerar coeficientes de variáveis pouco relevantes, funcionando também como seleção de variáveis.", null, "C", "A L2 (Ridge) reduz os coeficientes, mas não os zera.", "d"],
+      ["Um modelo teve VP = 30, FN = 20, FP = 10 e VN = 140. O F1-score é aproximadamente:", ["0,60", "0,67", "0,75", "0,85", "0,90"], "B", "Precisão = 30/40 = 0,75; recall = 30/50 = 0,60; F1 = 2·0,75·0,60/1,35 ≈ 0,667.", "d"],
+      ["O vazamento de dados (data leakage) ocorre quando informações que não estariam disponíveis no momento da previsão são usadas no treinamento, inflando artificialmente o desempenho.", null, "C", "Ex.: normalizar usando estatísticas de toda a base antes de separar treino e teste.", "d"]
+    ],
+    "IA responsável e processamento de linguagem natural": [
+      ["O viés algorítmico pode surgir quando os dados de treinamento refletem discriminações históricas, levando o modelo a reproduzi-las.", null, "C", "Por isso a IA responsável exige avaliar e mitigar vieses.", "f"],
+      ["Os grandes modelos de linguagem (LLMs) podem gerar respostas fluentes, porém factualmente incorretas, fenômeno conhecido como:", ["overfitting", "alucinação", "tokenização", "lematização", "clusterização"], "B", "Recomenda-se verificar as informações e usar técnicas como recuperação de documentos (RAG).", "f"],
+      ["A lematização reduz as palavras à sua forma canônica, como 'correram' para 'correr'.", null, "C", "O stemming apenas corta sufixos, podendo gerar radicais que não são palavras.", "m"],
+      ["Stopwords são palavras muito frequentes e de pouco valor semântico, como artigos e preposições, que muitas vezes são removidas no pré-processamento de textos.", null, "C", "Ex.: 'o', 'de', 'para'.", "f"],
+      ["A análise de sentimentos é a tarefa de PLN que identifica nomes de pessoas, lugares e organizações em um texto.", null, "E", "Essa é a tarefa de reconhecimento de entidades nomeadas. A análise de sentimentos identifica opinião positiva, negativa ou neutra.", "f"],
+      ["O modelo bag of words representa um texto:", ["pela ordem exata das palavras", "pela contagem das palavras, desconsiderando a ordem", "por imagens das letras", "pela árvore sintática completa", "apenas pelo título"], "B", "O TF-IDF pondera as contagens pela raridade do termo no conjunto de documentos.", "m"],
+      ["No TF-IDF, um termo que aparece em quase todos os documentos da coleção recebe peso alto.", null, "E", "O IDF reduz o peso de termos muito comuns na coleção.", "m"]
+    ],
+    "Big Data e computação em nuvem": [
+      ["O data lake armazena grandes volumes de dados brutos, estruturados ou não, no formato original, enquanto o data warehouse armazena dados tratados, integrados e estruturados para análise.", null, "C", "No data lake aplica-se schema on read; no data warehouse, schema on write.", "m"],
+      ["No processo ETL, as etapas são, nesta ordem:", ["extração, tokenização e limpeza", "exportação, teste e liberação", "entrada, tratamento e leitura", "extração, transformação e carga", "estruturação, tradução e leitura"], "D", "No ELT, os dados são carregados antes de transformados, comum em nuvem.", "f"],
+      ["As operações OLAP permitem analisar dados multidimensionais; o drill-down passa de um nível mais agregado para um mais detalhado.", null, "C", "O roll-up faz o caminho inverso; slice e dice selecionam fatias do cubo.", "m"],
+      ["No modelo de serviço IaaS, o provedor de nuvem oferece:", ["aplicações prontas para o usuário final", "apenas plataformas de desenvolvimento", "infraestrutura como servidores virtuais, armazenamento e redes", "somente bancos de dados gerenciados", "licenças de software de escritório"], "C", "PaaS oferece plataforma para desenvolver e hospedar; SaaS, o software pronto.", "f"],
+      ["No Apache Spark, as transformações são avaliadas de forma preguiçosa (lazy evaluation), sendo executadas somente quando uma ação, como count ou collect, é chamada.", null, "C", "Isso permite otimizar o plano de execução.", "d"],
+      ["O Apache Kafka é uma plataforma de streaming distribuído usada para publicar, armazenar e consumir fluxos de eventos em tempo real.", null, "C", "Equivalentes gerenciados: Kinesis (AWS), Event Hubs (Azure), Pub/Sub (Google).", "m"],
+      ["O modelo de esquema em estrela, típico de data warehouses, tem uma tabela fato central ligada a tabelas de dimensão.", null, "C", "No floco de neve (snowflake), as dimensões são normalizadas.", "m"],
+      ["Na computação em nuvem, a elasticidade é a capacidade de aumentar ou reduzir recursos automaticamente conforme a demanda.", null, "C", "Paga-se pelo que se usa.", "f"]
+    ],
+    "Programação em Python e R": [
+      ["Em Python, [x * 2 for x in range(4)] resulta em:", ["[0, 2, 4, 6]", "[2, 4, 6, 8]", "[0, 1, 2, 3]", "[0, 2, 4, 6, 8]", "[1, 2, 3, 4]"], "A", "Compreensão de lista sobre 0, 1, 2, 3.", "f"],
+      ["Em Python, len('dados') retorna 5.", null, "C", "Conta os caracteres da string.", "f"],
+      ["Em Python, d = {'a': 1}; d.get('b', 0) retorna 0, em vez de gerar erro.", null, "C", "O método get devolve o valor padrão quando a chave não existe; d['b'] geraria KeyError.", "m"],
+      ["Em Python, as tuplas são mutáveis, permitindo alterar seus elementos após a criação.", null, "E", "Tuplas são imutáveis; listas são mutáveis.", "f"],
+      ["Em Python, o resultado de 7 // 2 e de 7 % 2 é, respectivamente:", ["3,5 e 1", "3 e 2", "3 e 0,5", "4 e 1", "3 e 1"], "E", "// é divisão inteira (piso); % é o resto.", "f"],
+      ["Na biblioteca pandas, a estrutura tabular bidimensional, com linhas e colunas rotuladas, é o:", ["ndarray", "dict", "Series", "DataFrame", "tuple"], "D", "Series é unidimensional.", "f"],
+      ["Em pandas, df.groupby('estado')['vendas'].sum() soma as vendas para cada estado.", null, "C", "Agrupa e agrega, como o GROUP BY do SQL.", "m"],
+      ["Em pandas, o método merge permite combinar DataFrames com base em colunas-chave, de forma semelhante ao JOIN do SQL.", null, "C", "O parâmetro how define o tipo: inner, left, right ou outer.", "m"],
+      ["Em R, a estrutura tabular em que cada coluna pode ter um tipo diferente é o data.frame.", null, "C", "Na matriz, todos os elementos têm o mesmo tipo.", "f"],
+      ["Em R, os índices de vetores começam em 0, como em Python.", null, "E", "Em R, a indexação começa em 1.", "f"],
+      ["Em R, sum(c(1, 2, NA)) retorna:", ["3", "0", "NULL", "erro de sintaxe", "NA"], "E", "Para ignorar valores ausentes, usa-se sum(..., na.rm = TRUE), que retorna 3.", "m"]
+    ],
+    "SQL: NULL, subconsultas e divisão relacional": [
+      ["A cláusula HAVING filtra grupos formados pelo GROUP BY, podendo usar funções de agregação, enquanto o WHERE filtra linhas antes do agrupamento.", null, "C", "Ex.: HAVING COUNT(*) > 5.", "f"],
+      ["O LEFT JOIN entre as tabelas A e B retorna:", ["todas as linhas de A e as correspondentes de B, preenchendo com NULL quando não há correspondência", "somente as linhas com correspondência nas duas tabelas", "todas as linhas de B e as correspondentes de A", "o produto cartesiano de A e B", "somente as linhas de A sem correspondência em B"], "A", "O INNER JOIN retorna só as correspondências.", "f"],
+      ["A função COUNT(coluna) conta todas as linhas, inclusive aquelas em que a coluna é NULL.", null, "E", "COUNT(coluna) ignora os NULL; COUNT(*) conta todas as linhas.", "m"],
+      ["As funções de agregação SUM e AVG ignoram os valores NULL.", null, "C", "AVG divide pela quantidade de valores não nulos.", "m"],
+      ["Em SQL, o operador UNION remove as linhas duplicadas do resultado, enquanto UNION ALL as mantém.", null, "C", "Por isso UNION ALL costuma ser mais rápido.", "f"],
+      ["A primeira forma normal (1FN) exige que:", ["não haja dependências transitivas", "toda dependência funcional tenha superchave como determinante", "todos os atributos sejam atômicos, sem grupos repetitivos", "não haja chave estrangeira", "a tabela tenha no máximo três colunas"], "C", "2FN elimina dependências parciais da chave; 3FN, dependências transitivas.", "m"],
+      ["Uma chave estrangeira garante a integridade referencial, pois seus valores devem corresponder a valores existentes da chave referenciada ou ser nulos.", null, "C", "Ações como ON DELETE CASCADE definem o que acontece quando a linha referenciada é removida.", "m"],
+      ["A consulta SELECT * FROM T WHERE x NOT IN (SELECT y FROM U) não retorna nenhuma linha se a subconsulta devolver algum valor NULL.", null, "C", "x NOT IN (..., NULL) nunca é verdadeiro: resulta em falso ou unknown.", "d"]
+    ],
+    "Triggers, NoSQL e teorema CAP": [
+      ["As propriedades ACID das transações são:", ["acesso, controle, integridade e disponibilidade", "atomicidade, consistência, isolamento e durabilidade", "agregação, consulta, índice e dados", "autenticação, criptografia, integridade e disponibilidade", "atomicidade, cache, isolamento e distribuição"], "B", "Garantidas pelos bancos relacionais tradicionais.", "f"],
+      ["Muitos bancos NoSQL adotam o modelo BASE (basicamente disponível, estado flexível e consistência eventual), em vez das propriedades ACID estritas.", null, "C", "Favorecem disponibilidade e escalabilidade horizontal.", "m"],
+      ["A consistência eventual significa que, sem novas atualizações, todas as réplicas acabarão convergindo para o mesmo valor depois de algum tempo.", null, "C", "Durante o intervalo, leituras podem retornar dados desatualizados.", "m"],
+      ["A escalabilidade horizontal consiste em aumentar a capacidade de um único servidor, com mais memória e processadores.", null, "E", "Isso é escalabilidade vertical. A horizontal adiciona mais servidores ao cluster.", "f"],
+      ["O sharding consiste em particionar os dados entre vários servidores, cada um armazenando parte do conjunto.", null, "C", "Técnica comum em bancos NoSQL distribuídos.", "m"],
+      ["Um trigger BEFORE pode ser usado para validar ou alterar os dados antes que a operação de inserção ou atualização seja gravada.", null, "C", "O AFTER é executado depois da operação, por exemplo para registrar auditoria.", "m"],
+      ["Uma view é:", ["uma cópia física e independente dos dados", "um tipo de trigger", "uma consulta armazenada que se comporta como tabela virtual", "um índice sobre colunas", "um backup do banco"], "C", "A view materializada, por sua vez, guarda fisicamente o resultado.", "f"]
+    ]
+  }
+}

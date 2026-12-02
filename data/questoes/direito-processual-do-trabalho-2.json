@@ -1,0 +1,58 @@
+{
+  "disciplina": "Direito Processual do Trabalho",
+  "assuntos": {
+    "Justiça do Trabalho: organização e competência": [
+      ["A competência territorial das varas do trabalho é determinada, em regra, pela localidade onde o empregado presta serviços ao empregador, ainda que tenha sido contratado em outro local ou no estrangeiro.", null, "C", "Art. 651 da CLT.", "f"],
+      ["Quando o empregador promove atividades fora do lugar do contrato, é assegurado ao empregado apresentar reclamação:", ["apenas no local da sede da empresa", "no TST, originariamente", "apenas no domicílio do empregado", "no foro da celebração do contrato ou no da prestação dos serviços", "em qualquer vara do país, à sua escolha"], "D", "Art. 651, §3º, da CLT.", "m"],
+      ["Recusando-se qualquer das partes à negociação coletiva ou à arbitragem, é facultado a elas, de comum acordo, ajuizar dissídio coletivo de natureza econômica.", null, "C", "Art. 114, §2º, da Constituição (EC 45/2004).", "m"],
+      ["A Justiça do Trabalho é competente para julgar as ações relativas às penalidades administrativas impostas aos empregadores pelos órgãos de fiscalização das relações de trabalho.", null, "C", "Art. 114, VII, da Constituição.", "m"],
+      ["Compete à Justiça do Trabalho julgar a ação de cobrança de honorários proposta por profissional liberal contra seu cliente.", null, "E", "Pela Súmula 363 do STJ, compete à Justiça estadual processar e julgar essa ação.", "d"],
+      ["Os conflitos de competência entre TRTs vinculados a regiões diferentes são julgados pelo:", ["TST", "STJ", "STF", "TRT de maior jurisdição", "Conselho Superior da Justiça do Trabalho"], "A", "Art. 808 da CLT. Conflito entre juiz do trabalho e juiz estadual não investido de jurisdição trabalhista vai ao STJ.", "d"],
+      ["A submissão da demanda à comissão de conciliação prévia é condição obrigatória para o ajuizamento da reclamação trabalhista.", null, "E", "O STF (ADIs 2.139 e 2.160) afastou a obrigatoriedade: a passagem pela CCP é facultativa.", "m"]
+    ],
+    "Partes, advogados, custas e honorários": [
+      ["Nas ações da Justiça do Trabalho, as custas incidem à base de 2%, observado o mínimo legal e o máximo de quatro vezes o limite máximo dos benefícios do RGPS.", null, "C", "Art. 789 da CLT.", "m"],
+      ["Em caso de recurso, as custas devem ser pagas e comprovadas:", ["somente após o trânsito em julgado", "antes da audiência inicial", "em até 30 dias após a interposição", "apenas se o recurso for provido", "dentro do prazo recursal"], "E", "Art. 789, §1º, da CLT.", "f"],
+      ["A notificação inicial é presumida recebida 48 horas depois de sua postagem, constituindo ônus do destinatário a prova do não recebimento ou da entrega após esse prazo.", null, "C", "Súmula 16 do TST.", "m"],
+      ["Entre o recebimento da notificação e a audiência deve haver intervalo mínimo de:", ["48 horas", "5 dias", "3 dias", "10 dias", "15 dias"], "B", "Art. 841 da CLT. Para entes públicos, o prazo é quádruplo (20 dias).", "m"],
+      ["Segundo o entendimento atual do STF, o beneficiário da justiça gratuita sucumbente na pretensão objeto da perícia deve pagar os honorários periciais com os créditos obtidos no próprio processo.", null, "E", "O STF (ADI 5.766) declarou inconstitucional a cobrança do beneficiário da justiça gratuita com créditos obtidos no processo; nesse caso, a União arca com os honorários periciais.", "d"],
+      ["O juiz não poderá exigir adiantamento de valores para realização de perícias.", null, "C", "Art. 790-B, §3º, da CLT.", "m"],
+      ["Responde por dano processual aquele que litigar de má-fé como reclamante, reclamado ou interveniente, podendo ser condenado a multa superior a 1% e inferior a 10% do valor corrigido da causa.", null, "C", "Arts. 793-A a 793-C da CLT.", "m"]
+    ],
+    "Petição inicial, audiência e provas": [
+      ["Na audiência, não havendo acordo, o reclamado terá vinte minutos para aduzir sua defesa oralmente, após a leitura da reclamação, quando esta não for dispensada.", null, "C", "Art. 847 da CLT. A defesa também pode ser apresentada por escrito pelo PJe até a audiência.", "f"],
+      ["Terminada a instrução, as partes podem aduzir razões finais em prazo não excedente de:", ["5 minutos cada uma", "20 minutos cada uma", "10 minutos cada uma", "30 minutos cada uma", "1 hora no total"], "C", "Art. 850 da CLT. Em seguida, renova-se a proposta de conciliação.", "m"],
+      ["No procedimento sumaríssimo, não se fará citação por edital, incumbindo ao autor a correta indicação do nome e do endereço do reclamado.", null, "C", "Art. 852-B, II, da CLT.", "m"],
+      ["No procedimento sumaríssimo, a apreciação da reclamação deve ocorrer no prazo máximo de:", ["5 dias do ajuizamento", "15 dias do ajuizamento", "30 dias do ajuizamento", "60 dias do ajuizamento", "90 dias do ajuizamento"], "B", "Art. 852-B, III, da CLT.", "m"],
+      ["Oferecida a contestação, ainda que eletronicamente, o reclamante não poderá, sem o consentimento do reclamado, desistir da ação.", null, "C", "Art. 841, §3º, da CLT.", "m"],
+      ["A parte que não comparece à audiência em prosseguimento, na qual deveria depor, sofre a aplicação da confissão ficta, desde que tenha sido expressamente intimada com essa cominação.", null, "C", "Súmula 74, I, do TST.", "d"],
+      ["As testemunhas comparecerão à audiência independentemente de notificação ou intimação, e as que não comparecerem serão intimadas de ofício ou a requerimento da parte.", null, "C", "Art. 825 da CLT. No sumaríssimo, a intimação só ocorre se comprovado o convite.", "m"],
+      ["O inquérito para apuração de falta grave deve ser ajuizado no prazo decadencial de 30 dias contados da suspensão do empregado.", null, "C", "Art. 853 da CLT e Súmula 403 do STF.", "m"],
+      ["No inquérito para apuração de falta grave, cada parte pode indicar até:", ["2 testemunhas", "3 testemunhas", "4 testemunhas", "6 testemunhas", "10 testemunhas"], "D", "Art. 821 da CLT.", "m"],
+      ["É admissível a reconvenção no processo do trabalho.", null, "C", "Aplica-se subsidiariamente o CPC (art. 769 da CLT).", "m"]
+    ],
+    "Sentença, acordo extrajudicial e prescrição intercorrente": [
+      ["A ação rescisória no processo do trabalho está sujeita ao depósito prévio de 20% do valor da causa, salvo prova de miserabilidade jurídica do autor.", null, "C", "Art. 836 da CLT.", "m"],
+      ["Elaborada a conta e tornada líquida, o juiz deverá abrir às partes prazo comum para impugnação fundamentada, com indicação dos itens e valores objeto da discordância, de:", ["5 dias", "8 dias", "10 dias", "15 dias", "30 dias"], "B", "Art. 879, §2º, da CLT, com a redação da Reforma Trabalhista.", "m"],
+      ["A sentença ilíquida pode ser liquidada por cálculo, por arbitramento ou pelo procedimento comum.", null, "C", "Art. 879 da CLT combinado com o CPC.", "m"],
+      ["A homologação do acordo extrajudicial é obrigatória para o juiz, que não pode recusá-la.", null, "E", "O juiz pode recusar a homologação por decisão fundamentada; a Súmula 418 do TST diz que a homologação de acordo é faculdade do juiz.", "m"]
+    ],
+    "Recursos trabalhistas": [
+      ["No procedimento sumaríssimo, o recurso de revista só é admitido por contrariedade a súmula de jurisprudência uniforme do TST ou a súmula vinculante do STF e por violação direta da Constituição.", null, "C", "Art. 896, §9º, da CLT.", "d"],
+      ["Os embargos de declaração interrompem o prazo para interposição de outros recursos, por qualquer das partes, salvo quando intempestivos, irregular a representação ou ausente a assinatura.", null, "C", "Art. 897-A, §3º, da CLT.", "m"],
+      ["O recurso adesivo é compatível com o processo do trabalho e cabe no recurso ordinário, no agravo de petição, no recurso de revista e nos embargos.", null, "C", "Súmula 283 do TST; o prazo é de 8 dias.", "m"],
+      ["Das decisões interlocutórias de TRT contrárias a súmula ou orientação jurisprudencial do TST cabe recurso imediato.", null, "C", "Súmula 214, a, do TST.", "d"],
+      ["É recorrível de imediato, no processo do trabalho, a decisão interlocutória que:", ["indefere a oitiva de testemunha", "nega tutela de urgência em primeiro grau", "designa perícia", "acolhe exceção de incompetência territorial com remessa dos autos para TRT distinto daquele a que se vincula o juízo excepcionado", "indefere a juntada de documento"], "D", "Súmula 214, c, do TST.", "d"],
+      ["O valor do depósito recursal não pode ser utilizado para garantir a execução, sendo devolvido ao recorrente ao final do processo.", null, "E", "O depósito recursal garante a execução e, transitada a condenação, é liberado ao credor.", "m"],
+      ["O agravo de instrumento interposto contra despacho que nega seguimento a recurso exige depósito recursal correspondente a 50% do valor do depósito do recurso que se pretende destrancar.", null, "C", "Art. 899, §7º, da CLT.", "d"]
+    ],
+    "Execução trabalhista": [
+      ["A execução trabalhista pode ser promovida pelas partes ou, quando não representadas por advogado, de ofício pelo juiz ou presidente do tribunal.", null, "C", "Art. 878 da CLT.", "f"],
+      ["Na execução trabalhista, o executado é citado para pagar ou garantir a execução em:", ["24 horas", "5 dias", "48 horas", "8 dias", "15 dias"], "C", "Art. 880 da CLT.", "f"],
+      ["A Fazenda Pública tem prazo de 30 dias para opor embargos à execução.", null, "C", "Art. 1º-B da Lei 9.494/1997, aplicado ao processo do trabalho.", "m"],
+      ["Os embargos de terceiro na execução trabalhista são julgados pelo juízo da execução.", null, "C", "Arts. 674 e seguintes do CPC, aplicados subsidiariamente.", "m"],
+      ["A garantia da execução pode ser feita por depósito em dinheiro, por nomeação de bens à penhora ou por seguro garantia judicial.", null, "C", "Art. 882 da CLT.", "m"],
+      ["Na execução trabalhista, a responsabilidade do sócio retirante pelas obrigações trabalhistas da sociedade relativas ao período em que figurou como sócio limita-se às ações ajuizadas até:", ["6 meses depois de averbada a modificação do contrato", "2 anos depois de averbada a modificação do contrato", "1 ano depois de averbada a modificação do contrato", "5 anos depois da saída", "qualquer tempo, sem limite"], "B", "Art. 10-A da CLT; há ordem de preferência: empresa devedora, sócios atuais e, depois, sócios retirantes.", "d"]
+    ]
+  }
+}

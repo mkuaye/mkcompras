@@ -212,3 +212,26 @@ questoes: rfb-2022-auditor-p2#41, rfb-2022-analista-p2#49, rfb-2022-analista-p2#
 
 - CIDE-Combustíveis: específica, sem exportação, pode ser reduzida e restabelecida por decreto.
 - CIDE-Tecnologia: PJ, sem incidência sobre licença de software comum.
+
+### Contribuições previdenciárias
+
+#### Contribuições da empresa (Lei 8.212/1991, art. 22)
+
+- **20%** sobre o total das remunerações pagas aos segurados empregados e avulsos.
+- **RAT** (riscos ambientais do trabalho): **1%, 2% ou 3%**, conforme o risco da atividade preponderante, ajustado pelo **FAP** (de **0,5 a 2,0**), que reflete o histórico de acidentes da empresa.
+- Contribuições a terceiros (Senai, Sesi, Sesc, Senac, salário-educação etc.), arrecadadas pela Receita.
+
+#### Contribuição do segurado empregado
+
+Após a **EC 103/2019**: alíquotas **progressivas de 7,5% a 14%**, aplicadas por faixa do salário de contribuição, até o teto do RGPS.
+
+#### Regras constitucionais
+
+- Sujeitas só à **anterioridade nonagesimal** (art. 195, § 6º), não à anual.
+- O **empregador doméstico** também contribui (8% patronal + 0,8% de seguro contra acidentes, no Simples Doméstico).
+
+#### Resumo
+
+- Patronal 20% + RAT (1 a 3%) × FAP (0,5 a 2).
+- Empregado: 7,5% a 14%, progressivo.
+- Só noventena.

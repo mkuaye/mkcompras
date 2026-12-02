@@ -1,0 +1,86 @@
+{
+  "disciplina": "Legislação Tributária",
+  "assuntos": {
+    "Tributos federais e a reforma tributária": [
+      ["A reforma tributária do consumo (EC 132/2023 e LC 214/2025) criou a CBS, de competência federal, e o IBS, de competência compartilhada entre Estados e Municípios, além do Imposto Seletivo.", null, "C", "A CBS substitui PIS e Cofins; o IBS substitui gradualmente ICMS e ISS.", "f"],
+      ["Pelo cronograma da reforma tributária, a CBS substitui o PIS e a Cofins a partir de:", ["2025", "2026", "2027", "2029", "2033"], "C", "2026 é ano de teste (CBS 0,9% e IBS 0,1%, compensáveis); em 2027 a CBS substitui PIS e Cofins.", "m"],
+      ["A partir de 2027, o IPI terá alíquota zerada, exceto para os produtos que também sejam industrializados na Zona Franca de Manaus.", null, "C", "A manutenção do IPI nesses casos preserva a vantagem competitiva da ZFM.", "m"],
+      ["A transição do ICMS e do ISS para o IBS ocorre de forma gradual entre:", ["2024 e 2025", "2029 e 2032", "2026 e 2027", "2035 e 2040", "2027 e 2028"], "B", "De 2029 a 2032, com extinção desses impostos em 2033.", "m"],
+      ["Em 2026, ano de teste da reforma, a CBS e o IBS são cobrados com alíquotas de 0,9% e 0,1%, respectivamente, compensáveis com o PIS e a Cofins devidos.", null, "C", "O ano de teste serve para calibrar sistemas e alíquotas.", "d"]
+    ],
+    "IRPF: rendimentos tributáveis, isentos e ganho de capital": [
+      ["Os serventuários de justiça, como tabeliães e oficiais de registro, e os leiloeiros são tributados como pessoas físicas, e não equiparados a empresas individuais.", null, "C", "Pagam IRPF pelo carnê-leão e na declaração anual.", "m"],
+      ["São isentos do imposto de renda os proventos de pensão recebidos por portador de moléstia grave listada em lei, ainda que a doença tenha sido contraída depois da concessão da pensão, exceto no caso de moléstia profissional.", null, "C", "Art. 6º, XXI, da Lei 7.713/1988.", "d"],
+      ["É rendimento isento ou não tributável para a pessoa física:", ["salário recebido de empregador", "aluguel de imóvel residencial", "quotas do PIS/Pasep creditadas em contas individuais", "prêmio de produtividade pago em dinheiro", "pró-labore de sócio administrador"], "C", "Também são isentos a assistência médica paga pelo empregador e as contribuições do empregador a planos de previdência privada em favor dos empregados.", "m"],
+      ["O valor da assistência médica, hospitalar e odontológica paga pelo empregador em favor do empregado é rendimento tributável do empregado.", null, "E", "É rendimento isento.", "m"],
+      ["O ganho de capital é apurado pela diferença entre:", ["o valor de mercado e o valor venal do bem", "o preço de venda e o imposto pago", "o valor declarado e o valor do IPTU", "a receita bruta e a despesa operacional", "o valor de alienação e o custo de aquisição"], "E", "Ganho = valor de alienação − custo de aquisição.", "f"],
+      ["Na regra vigente à época da prova de 2023, era isento o ganho de capital na alienação de bens de pequeno valor quando o total alienado no mês, por espécie de bem, não excedesse R$ 35 mil, limite aplicado também aos criptoativos.", null, "C", "Limite por espécie de bem. Confira mudanças posteriores na legislação.", "d"],
+      ["É isento o ganho na venda de ações no mercado à vista da bolsa quando o total das alienações no mês não ultrapassar:", ["R$ 10 mil", "R$ 20 mil", "R$ 35 mil", "R$ 40 mil", "R$ 50 mil"], "B", "Para ações à vista em bolsa, o limite é R$ 20 mil por mês.", "m"],
+      ["O ganho de capital da pessoa física é tributado por alíquotas progressivas que vão de 15% a 22,5%, conforme o montante do ganho.", null, "C", "Lei 13.259/2016.", "m"],
+      ["As contribuições pagas pelo empregador a planos de previdência privada em favor de seus empregados não são consideradas rendimento tributável do empregado no momento do pagamento.", null, "C", "A tributação ocorre no resgate ou no recebimento do benefício.", "d"]
+    ],
+    "IRPJ e CSLL: regimes de apuração": [
+      ["O imposto de renda da pessoa jurídica é apurado, em regra, em períodos:", ["trimestrais", "mensais", "semestrais", "anuais, sem exceção", "bienais"], "A", "Lei 9.430/1996, art. 1º. No lucro real pode-se optar pela apuração anual com pagamentos mensais por estimativa.", "f"],
+      ["A pessoa jurídica tributada pelo lucro real pode optar pela apuração anual, com pagamentos mensais por estimativa calculados sobre a receita bruta mensal.", null, "C", "Deduzidas devoluções, vendas canceladas e descontos incondicionais (art. 2º da Lei 9.430/1996).", "m"],
+      ["O adicional de IRPJ, à alíquota de 10%, incide sobre a parcela do lucro que exceder:", ["R$ 10 mil por mês", "R$ 240 mil por trimestre", "R$ 60 mil por mês", "R$ 20 mil por mês", "R$ 78 milhões por ano"], "D", "R$ 20 mil × número de meses do período de apuração.", "f"],
+      ["Está obrigada à apuração pelo lucro real a pessoa jurídica cuja receita total no ano anterior tenha sido superior a R$ 78 milhões.", null, "C", "Também as instituições financeiras e quem tem lucros, rendimentos ou ganhos do exterior, entre outros.", "m"],
+      ["No lucro presumido, o percentual de presunção do IRPJ para a atividade de prestação de serviços em geral é de:", ["1,6%", "8%", "16%", "32%", "38,4%"], "D", "Em regra, 8% para comércio e indústria e 32% para serviços.", "m"],
+      ["O lucro arbitrado é aplicável quando a escrituração do contribuinte é imprestável ou quando não há opção válida por outro regime, entre outras hipóteses.", null, "C", "É forma de apuração usada pelo fisco ou pelo próprio contribuinte em situações excepcionais.", "m"],
+      ["O valor da CSLL pode ser deduzido para fins de determinação do lucro real.", null, "E", "A CSLL não é dedutível do lucro real (Lei 9.316/1996), o que o STF considerou constitucional (Tema 75).", "m"],
+      ["A compensação de prejuízos fiscais e de bases negativas de CSLL é vedada quando houver, cumulativamente, modificação do controle societário e do ramo de atividade.", null, "C", "Basta uma das mudanças isolada para não haver vedação; precisam ocorrer as duas.", "d"],
+      ["A compensação de prejuízos fiscais no lucro real está limitada a:", ["30% do lucro líquido ajustado do período", "10% do lucro líquido ajustado do período", "50% do lucro líquido ajustado do período", "100% do lucro, sem limite", "5 anos, sem limite de valor"], "A", "A trava de 30% vale para IRPJ e CSLL; o prejuízo pode ser compensado sem prazo.", "m"],
+      ["Os lucros auferidos por filial ou sucursal no exterior consideram-se disponibilizados para a pessoa jurídica no Brasil apenas quando efetivamente remetidos.", null, "E", "Por força da tributação em bases universais, consideram-se disponibilizados na data do balanço em que forem apurados.", "d"],
+      ["A alíquota geral da CSLL é de 9%, sendo maior para as instituições financeiras.", null, "C", "Bancos e outras instituições financeiras têm alíquotas mais elevadas.", "f"]
+    ],
+    "IPI": [
+      ["Considera-se industrialização, para fins de IPI, a operação que importe alteração da apresentação do produto pela colocação de embalagem, ainda que em substituição da original.", null, "C", "É o acondicionamento ou reacondicionamento (RIPI, art. 4º, IV).", "m"],
+      ["Não se considera industrialização, para fins de IPI:", ["a montagem de peças que resulte em novo produto", "o acondicionamento em embalagem de apresentação", "o beneficiamento que aperfeiçoe o produto", "a renovação de produto usado para revenda", "a manipulação de medicamentos em farmácia, mediante receita médica"], "E", "O art. 5º do RIPI exclui a manipulação em farmácia mediante receita, o preparo de refeições não acondicionadas e o conserto de produtos usados, entre outros.", "m"],
+      ["O preparo de produtos alimentares não acondicionados em embalagem de apresentação, em restaurantes, para venda direta ao consumidor, não é considerado industrialização.", null, "C", "RIPI, art. 5º.", "m"],
+      ["Na importação, o fato gerador do IPI é:", ["a entrada do produto no território nacional", "o registro da declaração de importação", "o desembaraço aduaneiro", "a saída do estabelecimento importador, exclusivamente", "a emissão da fatura comercial"], "C", "O desembaraço aduaneiro é o fato gerador na importação; a saída do estabelecimento do importador também é fato gerador, por equiparação.", "m"],
+      ["Nas saídas de produtos usados recondicionados adquiridos de particulares, o IPI incide sobre a diferença entre o preço de aquisição e o de revenda.", null, "C", "Regra especial de base de cálculo prevista no RIPI.", "d"],
+      ["O IPI será seletivo, em função da essencialidade do produto, e não cumulativo.", null, "C", "Art. 153, §3º, I e II, da Constituição.", "f"],
+      ["O aumento das alíquotas do IPI por decreto está sujeito à anterioridade anual e à nonagesimal.", null, "E", "O IPI é exceção à anterioridade anual, mas respeita a nonagesimal (art. 150, §1º, da Constituição).", "m"],
+      ["A confecção de roupas por encomenda direta do consumidor ou usuário, em oficina ou na residência do confeccionador, é considerada industrialização para fins de IPI.", null, "E", "É uma das hipóteses que não se consideram industrialização (RIPI, art. 5º).", "d"]
+    ],
+    "PIS/Pasep e Cofins": [
+      ["No regime cumulativo, as alíquotas de PIS e Cofins são, respectivamente:", ["1,65% e 7,6%", "0,65% e 7,6%", "1% e 3%", "0,65% e 3%", "1,65% e 3%"], "D", "Total de 3,65%, sem créditos (Lei 9.718/1998).", "f"],
+      ["No regime não cumulativo, as alíquotas de PIS e Cofins são de 1,65% e 7,6%, com direito a créditos sobre insumos, energia, aluguéis e depreciação, entre outros.", null, "C", "Leis 10.637/2002 e 10.833/2003; total de 9,25%.", "f"],
+      ["Segundo o STF (Tema 69), o ICMS não compõe a base de cálculo do PIS e da Cofins.", null, "C", "Exclui-se o ICMS destacado na nota fiscal.", "f"],
+      ["No regime não cumulativo, as devoluções de vendas são excluídas da base de cálculo do PIS e da Cofins, não gerando crédito.", null, "E", "No regime não cumulativo, os bens recebidos em devolução geram crédito.", "d"],
+      ["Pagam PIS sobre a folha de salários, à alíquota de 1%, e não sobre a receita:", ["bancos comerciais", "sindicatos, condomínios e serviços sociais autônomos como Senac e Sesi", "indústrias em geral", "empresas do lucro presumido", "cooperativas de crédito"], "B", "MP 2.158-35/2001, art. 13, também templos, partidos políticos e fundações.", "m"],
+      ["Vendas canceladas e descontos incondicionais são excluídos da base de cálculo do PIS e da Cofins.", null, "C", "Também o IPI e a receita de revenda de bens sob substituição tributária.", "m"],
+      ["O regime cumulativo de PIS e Cofins é típico das empresas tributadas pelo lucro real.", null, "E", "O cumulativo é típico do lucro presumido; o não cumulativo, do lucro real.", "f"]
+    ],
+    "IOF": [
+      ["O fato gerador do IOF nas operações de crédito é:", ["a assinatura do contrato, apenas", "a quitação da dívida", "o vencimento da primeira parcela", "o registro do contrato em cartório", "a efetivação da operação pela entrega total ou parcial do valor, ou sua colocação à disposição do interessado"], "E", "Art. 63, I, do CTN.", "m"],
+      ["O mútuo de recursos financeiros entre pessoa jurídica e pessoa física sujeita-se ao IOF-Crédito.", null, "C", "Lei 9.779/1999, art. 13.", "m"],
+      ["No IOF sobre operações de seguro, o contribuinte é o segurado, e a seguradora é responsável pela cobrança e pelo recolhimento.", null, "C", "O fato gerador é a emissão da apólice ou o recebimento do prêmio.", "m"],
+      ["Nas operações de factoring, o contribuinte do IOF é:", ["o alienante dos direitos creditórios", "o devedor do título", "a empresa de factoring", "o banco que custodia os títulos", "o Banco Central"], "A", "Quem aliena os direitos creditórios à empresa de factoring.", "d"],
+      ["Nas compras no exterior com cartão de crédito internacional, a administradora do cartão é contribuinte de direito do IOF, e o titular do cartão suporta o encargo.", null, "C", "IOF-Câmbio.", "d"],
+      ["O aumento das alíquotas do IOF por decreto deve respeitar a anterioridade anual e a nonagesimal.", null, "E", "O IOF é exceção às duas anterioridades, dada a sua função extrafiscal.", "m"],
+      ["O IOF tem forte função extrafiscal, sendo usado para regular o crédito e o câmbio.", null, "C", "Por isso suas alíquotas podem ser alteradas por decreto, nos limites da lei.", "f"],
+      ["A operação de crédito externo está sujeita ao IOF-Crédito, sem prejuízo da incidência do IOF-Câmbio.", null, "E", "A operação de crédito externo fica fora do IOF-Crédito, sem prejuízo do IOF-Câmbio.", "d"]
+    ],
+    "ITR": [
+      ["O fato gerador do ITR é a propriedade, o domínio útil ou a posse de imóvel por natureza, localizado fora da zona urbana do município, apurado em:", ["31 de dezembro de cada ano", "data da aquisição do imóvel", "30 de abril de cada ano", "1º de janeiro de cada ano", "data da entrega da declaração"], "D", "Lei 9.393/1996, art. 1º.", "f"],
+      ["Segundo o STJ, o imóvel situado em zona urbana, mas comprovadamente utilizado em exploração extrativa vegetal, agrícola, pecuária ou agroindustrial, sujeita-se ao ITR, e não ao IPTU.", null, "C", "O STJ aplica também o critério da destinação (Decreto-Lei 57/1966).", "m"],
+      ["O imóvel rural que pertença a mais de um município terá como domicílio tributário:", ["o município de maior área", "o município do domicílio do proprietário", "o município onde fica a sede do imóvel", "o município escolhido pelo contribuinte", "a capital do Estado"], "C", "Se não houver sede, o município onde estiver a maior parte do imóvel.", "m"],
+      ["A área de reserva legal é excluída da área tributável do imóvel para fins de cálculo do ITR.", null, "C", "Assim como a área de preservação permanente.", "m"],
+      ["A alíquota do ITR é definida com base na área total do imóvel e no seu grau de utilização.", null, "C", "Quanto maior o grau de utilização, menor a alíquota (progressividade extrafiscal).", "f"],
+      ["O Ato Declaratório Ambiental (ADA) é apresentado à Receita Federal, que realiza vistoria nas áreas de preservação.", null, "E", "O ADA é apresentado ao Ibama. Se a vistoria constatar dados diferentes, o Ibama lavra novo ADA e o envia à Receita.", "m"],
+      ["O município que optar, na forma da lei, por fiscalizar e cobrar o ITR ficará com 100% da arrecadação, desde que isso não implique:", ["perda de receita do FPM", "redução do imposto ou qualquer outra forma de renúncia fiscal", "contratação de servidores", "alteração do cadastro CAFIR", "transferência da competência legislativa"], "B", "Art. 153, §4º, III, da Constituição. A legislação do ITR continua federal.", "m"],
+      ["O lançamento do ITR é feito por homologação.", null, "C", "O contribuinte apura e paga, sujeito a posterior homologação pela Receita.", "f"],
+      ["A opção do município pela fiscalização e cobrança do ITR pode ser feita por ofício em papel ou por meio eletrônico.", null, "E", "A opção é feita exclusivamente por meio eletrônico, com certificado digital.", "d"]
+    ],
+    "CIDEs": [
+      ["A CIDE-Combustíveis não incide sobre as receitas decorrentes de exportação.", null, "C", "Art. 149, §2º, I, da Constituição.", "f"],
+      ["As alíquotas da CIDE-Combustíveis são específicas (em reais por unidade de medida) e podem ser reduzidas e restabelecidas por ato do Poder Executivo.", null, "C", "Art. 177, §4º, I, b, da Constituição.", "m"],
+      ["São contribuintes da CIDE-Combustíveis:", ["os postos revendedores varejistas", "o produtor, o formulador e o importador dos combustíveis", "os consumidores finais", "as distribuidoras exclusivamente", "os transportadores de cargas"], "B", "Lei 10.336/2001. O formulador é sempre pessoa jurídica autorizada pela ANP.", "m"],
+      ["O álcool etílico combustível está entre os produtos sobre os quais incide a CIDE-Combustíveis.", null, "C", "Ao lado de gasolina, diesel, querosene, óleos combustíveis e GLP.", "m"],
+      ["A administração e a fiscalização da CIDE-Combustíveis cabem à:", ["Receita Federal", "Petrobras", "ANP", "Secretaria de Fazenda estadual", "CVM"], "A", "Lei 10.336/2001.", "f"],
+      ["A CIDE-Tecnologia (Lei 10.168/2000) incide sobre a remuneração pela licença de uso ou comercialização de software, ainda que sem transferência da correspondente tecnologia.", null, "E", "Não incide sobre licença de uso ou comercialização de software, salvo se houver transferência de tecnologia.", "m"],
+      ["É contribuinte da CIDE-Tecnologia a pessoa jurídica signatária de contratos de assistência técnica, transferência de tecnologia ou royalties com residentes ou domiciliados no exterior.", null, "C", "Os recursos financiam o programa de estímulo à interação universidade-empresa.", "m"],
+      ["Na importação de combustíveis, a CIDE é devida na data:", ["da saída da refinaria", "da venda ao consumidor final", "do registro da declaração de importação", "do embarque no exterior", "do pagamento ao fornecedor estrangeiro"], "C", "Lei 10.336/2001.", "m"]
+    ]
+  }
+}

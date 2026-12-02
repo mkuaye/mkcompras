@@ -197,8 +197,9 @@ export const COLECOES = ['disciplinas', 'topicos', 'sessoes', 'questoes', 'revis
  * teoriaLidos:      ids dos tópicos de teoria marcados como lidos
  * itensRevisao:     itens de prova errados, na fila de revisão espaçada
  * questoesOcultas:  ids de questões do banco marcadas com erro (não voltam nas salas nem nos simulados)
+ * respostasDiscursivas: respostas escritas às questões discursivas, com a nota da autocorreção
  */
-export const GLOBAIS = ['tentativasProva', 'teoriaLidos', 'itensRevisao', 'questoesOcultas']
+export const GLOBAIS = ['tentativasProva', 'teoriaLidos', 'itensRevisao', 'questoesOcultas', 'respostasDiscursivas']
 
 /** Antes ficavam soltos no localStorage; são trazidos para o store (e para o backup e a conta) uma única vez */
 const LEGADO = { tentativasProva: 'mk_provas_tentativas', teoriaLidos: 'mk_teoria_lidos', questoesOcultas: 'mk_questoes_ocultas' }
@@ -465,6 +466,68 @@ export const useEstudosStore = create(
         set((s) => ({ teoriaLidos: lido ? [...new Set([...s.teoriaLidos, id])] : s.teoriaLidos.filter((x) => x !== id) })),
 
       ocultarQuestao: (id) => set((s) => ({ questoesOcultas: [...new Set([...s.questoesOcultas, id])] })),
+
+      /**
+       * Resposta a uma questão discursiva, já corrigida pelo espelho (nota = soma dos quesitos − desconto de língua).
+       * Se a matéria está no edital do concurso ativo:
+       * - o tempo de escrita vira sessão de questões (horas, ciclo, meta da semana);
+       * - nota abaixo de 60% agenda revisão do tópico do edital para amanhã (se não houver uma pendente).
+       */
+      registrarDiscursiva: ({ discursiva, texto, notas, desconto = 0, minutos = 0, linhas = 0 }) => {
+        const v = vinculosDoConcurso(get())
+        const agora = new Date().toISOString()
+        const bruto = notas.reduce((a, n) => a + (Number(n) || 0), 0)
+        const nota = Math.max(0, Math.round((bruto - desconto) * 100) / 100)
+        const resposta = {
+          id: uid(),
+          discursivaId: discursiva.id,
+          titulo: discursiva.titulo,
+          disciplina: discursiva.disciplina,
+          assunto: discursiva.assunto || '',
+          tipo: discursiva.tipo,
+          texto,
+          notas,
+          desconto,
+          nota,
+          maximo: discursiva.pontos,
+          linhas,
+          minutos,
+          data: agora,
+          integracao: { concursoId: v.cid, disciplinaId: null, sessao: false, revisao: false },
+        }
+        const { disciplina, topico } = v.cid ? v.doItem(discursiva) : { disciplina: null, topico: null }
+        if (disciplina) {
+          const marca = { origem: 'discursiva', respostaId: resposta.id }
+          resposta.integracao.disciplinaId = disciplina.id
+          if (minutos > 0) {
+            get().add('sessoes', { disciplinaId: disciplina.id, topicoId: topico?.id || null, tipo: 'questoes', minutos, data: agora, obs: `Discursiva: ${discursiva.titulo}`, ...marca })
+            resposta.integracao.sessao = true
+          }
+          const pendente = topico && get().revisoes.some((r) => r.topicoId === topico.id && !r.feita)
+          if (topico && !pendente && discursiva.pontos > 0 && nota / discursiva.pontos < 0.6) {
+            get().add('revisoes', {
+              disciplinaId: disciplina.id,
+              topicoId: topico.id,
+              dataPrevista: somaDias(diaKey(), 1),
+              etapa: null,
+              feita: false,
+              motivo: `Discursiva com ${Math.round((100 * nota) / discursiva.pontos)}%: ${discursiva.titulo}`,
+              ...marca,
+            })
+            resposta.integracao.revisao = true
+          }
+        }
+        set((s) => ({ respostasDiscursivas: [resposta, ...s.respostasDiscursivas].slice(0, 300) }))
+        return resposta
+      },
+
+      /** Apaga uma resposta discursiva e o que ela lançou (sessão e revisão ainda não feita) */
+      removerRespostaDiscursiva: (id) =>
+        set((s) => ({
+          respostasDiscursivas: s.respostasDiscursivas.filter((r) => r.id !== id),
+          sessoes: s.sessoes.filter((x) => x.respostaId !== id),
+          revisoes: s.revisoes.filter((x) => x.respostaId !== id || x.feita),
+        })),
 
       /**
        * Põe um item errado na fila de revisão (caixa 1) ou move um item que já está nela:

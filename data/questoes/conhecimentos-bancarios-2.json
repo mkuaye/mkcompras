@@ -1,0 +1,55 @@
+{
+  "disciplina": "Conhecimentos Bancários",
+  "assuntos": {
+    "Estrutura do SFN: CMN, Banco Central e CVM": [
+      ["O banco múltiplo deve ser constituído com, no mínimo, duas carteiras, sendo uma delas obrigatoriamente comercial ou de investimento.", null, "C", "Resolução CMN 2.099/1994.", "m"],
+      ["Os bancos de investimento não podem captar depósitos à vista do público.", null, "C", "Captam por depósitos a prazo e se dedicam a operações de participação e financiamento de médio e longo prazos.", "m"],
+      ["A Caixa Econômica Federal é:", ["autarquia federal", "sociedade de economia mista", "empresa pública federal", "fundação pública", "cooperativa de crédito"], "C", "É instituição financeira sob a forma de empresa pública, com papel relevante em habitação e programas sociais.", "f"],
+      ["O BNDES é empresa pública federal e o principal instrumento do governo para o financiamento de longo prazo e investimentos na economia.", null, "C", "Opera também por meio de agentes financeiros repassadores.", "f"],
+      ["As cooperativas de crédito são supervisionadas pela CVM.", null, "E", "Cooperativas de crédito são instituições financeiras autorizadas e supervisionadas pelo Banco Central.", "f"],
+      ["O Comitê de Política Monetária (Copom) realiza, ordinariamente, por ano:", ["4 reuniões", "6 reuniões", "8 reuniões", "12 reuniões", "24 reuniões"], "C", "Oito reuniões ordinárias anuais, cada uma em dois dias.", "m"],
+      ["As corretoras de títulos e valores mobiliários são fiscalizadas pela CVM e pelo Banco Central.", null, "C", "Dependem de autorização do BC e atuam no mercado de valores mobiliários sob fiscalização da CVM.", "m"],
+      ["O mercado em que ocorre a primeira emissão de um título, com recursos indo diretamente para a empresa emissora, é o mercado:", ["secundário", "de derivativos", "de balcão", "primário", "à vista"], "D", "No secundário os títulos já emitidos são negociados entre investidores.", "f"],
+      ["O mercado de capitais destina-se principalmente ao financiamento de médio e longo prazos das empresas, por meio de ações e debêntures, por exemplo.", null, "C", "Os segmentos do mercado financeiro são: monetário, de crédito, de capitais e de câmbio.", "f"]
+    ],
+    "Produtos e investimentos bancários": [
+      ["O Fundo Garantidor de Créditos (FGC) garante os depósitos e créditos cobertos até o limite de:", ["R$ 100 mil por CPF, sem limite de instituições", "todo o valor aplicado, sem limite", "R$ 500 mil por conta", "R$ 1 milhão por instituição", "R$ 250 mil por CPF ou CNPJ, por instituição ou conglomerado"], "E", "Há também um teto global de R$ 1 milhão a cada período de 4 anos para garantias pagas a um mesmo credor.", "m"],
+      ["O FGC cobre, entre outros, depósitos à vista, poupança, CDB, LCI e LCA.", null, "C", "Não cobre, por exemplo, fundos de investimento, debêntures, ações e previdência.", "f"],
+      ["As cotas de fundos de investimento são garantidas pelo FGC até R$ 250 mil.", null, "E", "Fundos de investimento não têm garantia do FGC.", "m"],
+      ["O FGC é:", ["entidade privada sem fins lucrativos, mantida pelas instituições associadas", "autarquia vinculada ao Ministério da Fazenda", "órgão do Banco Central", "empresa pública", "fundo do Tesouro Nacional"], "A", "As instituições financeiras contribuem para o fundo.", "m"],
+      ["Os rendimentos da LCI e da LCA são isentos de imposto de renda para pessoas físicas.", null, "C", "São títulos lastreados em créditos imobiliários e do agronegócio.", "f"],
+      ["Quando a meta da Selic está igual ou abaixo de 8,5% ao ano, a remuneração da poupança passa a ser de:", ["0,5% ao mês + TR", "70% da Selic + TR", "100% do CDI", "IPCA + 6% ao ano", "a própria Selic"], "B", "Acima de 8,5%, a poupança rende 0,5% ao mês + TR.", "m"],
+      ["Os rendimentos da poupança de pessoas físicas são isentos de imposto de renda.", null, "C", "A poupança também conta com garantia do FGC.", "f"],
+      ["Nas aplicações de renda fixa, o imposto de renda segue tabela regressiva. Para resgate após mais de 720 dias, a alíquota é de:", ["22,5%", "20%", "15%", "17,5%", "10%"], "C", "Até 180 dias: 22,5%; de 181 a 360: 20%; de 361 a 720: 17,5%; acima de 720: 15%.", "m"],
+      ["O come-cotas é a antecipação semestral do imposto de renda nos fundos de investimento, cobrada nos últimos dias úteis de maio e de novembro.", null, "C", "Incide sobre fundos abertos de renda fixa e multimercado, por exemplo; não sobre fundos de ações.", "m"],
+      ["O IOF sobre aplicações de renda fixa incide de forma regressiva apenas nos resgates feitos em menos de 30 dias.", null, "C", "Após 30 dias não há IOF sobre o rendimento.", "m"],
+      ["O CDB é título emitido por:", ["empresas não financeiras de capital aberto", "o Banco Central", "o Tesouro Nacional", "bancos, para captar recursos", "seguradoras"], "D", "Certificado de Depósito Bancário: renda fixa com garantia do FGC.", "f"],
+      ["As debêntures são títulos de dívida emitidos por sociedades anônimas, e as debêntures incentivadas, ligadas a projetos de infraestrutura, são isentas de imposto de renda para pessoas físicas.", null, "C", "Lei 12.431/2011. Debêntures não têm garantia do FGC.", "m"],
+      ["No Tesouro Direto, o título que acompanha a variação da taxa Selic é o:", ["Tesouro Prefixado (LTN)", "Tesouro Selic (LFT)", "Tesouro IPCA+ (NTN-B Principal)", "Tesouro Prefixado com juros semestrais (NTN-F)", "Tesouro RendA+"], "B", "É o título de menor volatilidade, indicado para reserva de emergência.", "f"],
+      ["O Tesouro IPCA+ remunera o investidor com uma taxa prefixada mais a variação da inflação medida pelo IPCA.", null, "C", "Protege o poder de compra no longo prazo.", "f"],
+      ["Nas ações, o acionista recebe juros fixos definidos na emissão.", null, "E", "Ações são renda variável: o acionista participa dos resultados (dividendos e JCP) e da valorização ou desvalorização dos papéis.", "f"]
+    ],
+    "Operações de crédito e garantias": [
+      ["Na fiança, o fiador pode, em regra, exigir que primeiro sejam executados os bens do devedor principal, o chamado benefício de ordem.", null, "C", "Arts. 827 e 828 do Código Civil. O benefício não vale se o fiador renunciar expressamente a ele ou se obrigar como devedor solidário.", "m"],
+      ["O aval é garantia típica dos títulos de crédito, enquanto a fiança é garantia acessória de contratos.", null, "C", "O avalista é devedor solidário; o fiador, em regra, tem benefício de ordem.", "m"],
+      ["Na alienação fiduciária em garantia:", ["o devedor transfere ao credor a propriedade resolúvel do bem, permanecendo com a posse direta", "o credor fica com a posse direta do bem", "o bem é sempre um imóvel", "não há possibilidade de retomada do bem", "a garantia é pessoal, e não real"], "A", "Muito usada em financiamentos de veículos e imóveis. Quitada a dívida, a propriedade volta ao devedor.", "m"],
+      ["A hipoteca é garantia real que recai, em regra, sobre imóveis, e o devedor mantém a posse do bem.", null, "C", "O penhor recai sobre bens móveis, em regra com entrega da posse ao credor.", "m"],
+      ["O crédito consignado tem taxas mais baixas porque as parcelas são descontadas diretamente da folha de pagamento ou do benefício previdenciário, reduzindo o risco de inadimplência.", null, "C", "Há limite de margem consignável sobre a remuneração.", "f"],
+      ["Os juros do cheque especial para pessoas físicas e microempreendedores individuais são limitados a:", ["2% ao mês", "4% ao mês", "não há limite", "12% ao mês", "8% ao mês"], "E", "Resolução CMN 4.765/2019.", "m"],
+      ["Desde a Lei 14.690/2023, os juros e encargos do crédito rotativo do cartão de crédito não podem ultrapassar o valor original da dívida.", null, "C", "O teto de 100% do valor da dívida passou a valer em janeiro de 2024.", "m"],
+      ["O saldo devedor da fatura do cartão de crédito pode permanecer no crédito rotativo:", ["até o vencimento da fatura seguinte; depois deve ser parcelado em condições mais vantajosas", "indefinidamente", "por 12 meses", "somente com autorização judicial", "até atingir o limite do cartão"], "A", "Resolução CMN 4.549/2017.", "d"],
+      ["O desconto de títulos é a operação em que o banco antecipa ao cliente o valor de títulos a receber, como duplicatas, descontando os juros e encargos.", null, "C", "O cliente continua responsável se o devedor do título não pagar.", "m"],
+      ["No leasing financeiro, o arrendatário pode, ao final do contrato, adquirir o bem pelo valor residual.", null, "C", "Também pode devolver o bem ou renovar o contrato.", "m"],
+      ["O Custo Efetivo Total (CET) de uma operação de crédito inclui apenas a taxa de juros nominal contratada.", null, "E", "O CET inclui juros, tarifas, tributos (como IOF), seguros e outras despesas cobradas.", "f"]
+    ],
+    "Prevenção à lavagem de dinheiro, segurança e ouvidoria": [
+      ["Após a Lei 12.683/2012, qualquer infração penal pode ser antecedente do crime de lavagem de dinheiro.", null, "C", "O rol taxativo de crimes antecedentes foi eliminado.", "m"],
+      ["O COAF (Conselho de Controle de Atividades Financeiras) está atualmente vinculado administrativamente ao:", ["Ministério da Justiça", "Ministério Público Federal", "Banco Central do Brasil", "Tribunal de Contas da União", "Senado Federal"], "C", "Lei 13.974/2020.", "m"],
+      ["As instituições financeiras devem comunicar ao COAF as operações em espécie de valor igual ou superior a R$ 50 mil, independentemente de suspeita.", null, "C", "Circular BCB 3.978/2020.", "d"],
+      ["Pessoas expostas politicamente (PEP) são agentes públicos que desempenham ou desempenharam, nos últimos 5 anos, cargos, empregos ou funções públicas relevantes, assim como seus familiares e estreitos colaboradores.", null, "C", "Exigem diligência reforçada no relacionamento.", "m"],
+      ["A comunicação de operações suspeitas ao COAF feita de boa-fé configura quebra de sigilo bancário e sujeita o funcionário a responsabilização.", null, "E", "A LC 105/2001 e a Lei 9.613/1998 afastam a violação de sigilo nessa comunicação.", "m"],
+      ["A Lei Geral de Proteção de Dados considera dado pessoal sensível, entre outros:", ["o nome completo", "o número da conta bancária", "o endereço de e-mail profissional", "o dado sobre origem racial ou étnica, convicção religiosa, opinião política e saúde", "o CNPJ da empresa"], "D", "Art. 5º, II, da Lei 13.709/2018.", "m"],
+      ["O financiamento do terrorismo também deve ser prevenido pelas instituições financeiras, que devem monitorar e comunicar operações suspeitas relacionadas.", null, "C", "Lei 13.260/2016 e Circular BCB 3.978/2020.", "f"]
+    ]
+  }
+}

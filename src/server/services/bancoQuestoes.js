@@ -150,7 +150,13 @@ function mesmaDisciplina(a, b) {
 async function disciplinasDoBanco(query, disciplina) {
   const alvo = termosDisciplina(disciplina);
   const linhas = await query(`select distinct disciplina, disciplina_norm from banco_questoes where ${DISPONIVEL}`);
-  return [...new Set(linhas.filter((l) => mesmaDisciplina(alvo, termosDisciplina(l.disciplina))).map((l) => l.disciplina_norm))];
+  const casadas = linhas
+    .map((l) => ({ norm: l.disciplina_norm, termos: termosDisciplina(l.disciplina) }))
+    .filter((l) => mesmaDisciplina(alvo, l.termos));
+  // Se uma disciplina do banco tem exatamente os mesmos termos, fica só ela: assim "Direito Penal"
+  // não puxa "Direito Processual Penal", nem "Direito Tributário" puxa "Legislação Tributária"
+  const exatas = casadas.filter((l) => l.termos.size === alvo.size);
+  return [...new Set((exatas.length ? exatas : casadas).map((l) => l.norm))];
 }
 
 /** Assunto: qualquer termo conta; o ranking põe primeiro as que batem mais */

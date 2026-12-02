@@ -4,7 +4,7 @@
  * Gera o link de afiliado para cada plataforma.
  *
  * - Shopee  : offerLink já vem pronto da productOfferV2 — retorna direto.
- * - Amazon  : injeta ?tag=mkcompras-20 na URL limpa do produto.
+ * - Amazon  : injeta ?tag=mkcompras03-20 na URL limpa do produto.
  * - ML      : injeta ?matt_word=mkuaye&matt_tool=41938087 na URL do produto.
  *
  * Lógica portada de src/server/services/platformConverters.js do site principal.
@@ -71,7 +71,7 @@ function converterML(originalUrl) {
 // ─── Amazon ───────────────────────────────────────────────────────────────────
 
 function converterAmazon(originalUrl) {
-  const tag = process.env.AMAZON_TAG ?? 'mkcompras-20';
+  const tag = process.env.AMAZON_TAG ?? 'mkcompras03-20';
   const url = new URL(originalUrl);
 
   // Remove tags anteriores para não empilhar

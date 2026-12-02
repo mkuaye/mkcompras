@@ -1,0 +1,67 @@
+{
+  "disciplina": "Legislação Tributária",
+  "assuntos": {
+    "IRPF: rendimentos tributáveis, isentos e ganho de capital": [
+      ["As despesas médicas comprovadas do contribuinte e de seus dependentes podem ser deduzidas na declaração de ajuste anual do IRPF sem limite de valor.", null, "C", "Diferentemente das despesas com instrução, que têm limite anual por pessoa.", "m"],
+      ["Na declaração de ajuste anual do IRPF, as despesas com instrução do contribuinte e de seus dependentes:", ["são dedutíveis até um limite anual individual fixado em lei", "não são dedutíveis em hipótese alguma", "são dedutíveis sem limite", "só são dedutíveis para cursos no exterior", "são dedutíveis apenas para cursos livres e de idiomas"], "A", "Cursos de idiomas e cursos livres não são dedutíveis.", "m"],
+      ["O carnê-leão é o recolhimento mensal obrigatório do IRPF sobre rendimentos recebidos de pessoas físicas ou do exterior, como aluguéis pagos por pessoa física.", null, "C", "É antecipação do imposto apurado na declaração anual.", "f"],
+      ["O imposto retido na fonte sobre o salário é definitivo e não é considerado na declaração de ajuste anual.", null, "E", "A retenção sobre salários é antecipação; o imposto retido é compensado na declaração anual.", "f"],
+      ["São tributados exclusivamente na fonte, não compondo a base da declaração de ajuste, entre outros:", ["salários e aluguéis", "o 13º salário e os rendimentos de aplicações financeiras de renda fixa", "pró-labore e honorários", "pensão alimentícia recebida", "rendimentos do exterior"], "B", "Tributação exclusiva: o imposto retido é definitivo.", "m"],
+      ["A pensão alimentícia paga em cumprimento de decisão judicial ou acordo homologado judicialmente, ou de escritura pública, é dedutível na declaração do alimentante.", null, "C", "Lei 9.250/1995, art. 8º, II, f.", "m"],
+      ["Segundo o STF (ADI 5.422), não incide imposto de renda sobre valores recebidos a título de pensão alimentícia decorrentes do direito de família.", null, "C", "O STF afastou a incidência do IR sobre esses valores em 2022.", "d"],
+      ["É isento do imposto de renda o ganho de capital na venda do único imóvel que o contribuinte possua, desde que o valor de alienação seja de até R$ 440 mil e não tenha havido outra alienação de imóvel nos últimos 5 anos.", null, "C", "Lei 9.250/1995, art. 23.", "d"],
+      ["O ganho na venda de imóvel residencial é isento se o vendedor aplicar o produto da venda na aquisição de outro imóvel residencial no país no prazo de:", ["30 dias", "90 dias", "2 anos", "1 ano", "180 dias"], "E", "Lei 11.196/2005, art. 39.", "d"]
+    ],
+    "IRPJ e CSLL: regimes de apuração": [
+      ["Os juros sobre capital próprio pagos aos sócios podem ser deduzidos na apuração do lucro real, observados os limites legais calculados com base na TJLP.", null, "C", "Lei 9.249/1995, art. 9º. Sujeitam-se à retenção de imposto de renda na fonte.", "m"],
+      ["No lucro real, as adições correspondem a:", ["receitas não tributáveis excluídas do lucro contábil", "prejuízos fiscais de períodos anteriores", "despesas contabilizadas que não são dedutíveis para fins fiscais, entre outros ajustes que aumentam a base", "dividendos recebidos de outras empresas", "a provisão para o imposto de renda do período"], "C", "Ex.: multas punitivas e brindes. As exclusões reduzem a base (ex.: dividendos recebidos, avaliados por equivalência patrimonial).", "m"],
+      ["O resultado positivo da equivalência patrimonial deve ser adicionado ao lucro líquido para apuração do lucro real.", null, "E", "O resultado positivo da equivalência patrimonial é excluído do lucro líquido; o negativo é adicionado.", "d"],
+      ["O LALUR (Livro de Apuração do Lucro Real) é o registro em que se fazem os ajustes de adição, exclusão e compensação ao lucro líquido para apurar o lucro real.", null, "C", "Atualmente é escriturado na ECF (Escrituração Contábil Fiscal).", "m"],
+      ["Podem optar pelo lucro presumido as pessoas jurídicas cuja receita bruta total, no ano-calendário anterior, tenha sido igual ou inferior a R$ 78 milhões e que não estejam obrigadas ao lucro real.", null, "C", "Lei 9.718/1998, art. 13.", "m"],
+      ["O percentual de presunção do IRPJ aplicável à revenda de combustíveis é de:", ["1,6%", "8%", "16%", "32%", "38,4%"], "A", "Lei 9.249/1995, art. 15, §1º, I. Serviços de transporte de passageiros: 16%; demais serviços: 32%.", "d"],
+      ["Os dividendos pagos com base nos lucros apurados a partir de 1996 eram, na sistemática da Lei 9.249/1995, isentos de imposto de renda para o beneficiário.", null, "C", "A reforma do imposto de renda aprovada em 2025 criou retenção sobre dividendos elevados a partir de 2026; confira a lei vigente.", "m"],
+      ["As multas por infrações fiscais de natureza punitiva são dedutíveis na apuração do lucro real.", null, "E", "Só são dedutíveis as multas de natureza compensatória e as impostas por infrações de que não resulte falta ou insuficiência de pagamento de tributo.", "d"]
+    ],
+    "IPI": [
+      ["É imune ao IPI o produto industrializado destinado ao exterior.", null, "C", "Art. 153, §3º, III, da Constituição.", "f"],
+      ["O importador de produtos de procedência estrangeira é equiparado a estabelecimento industrial para fins de IPI.", null, "C", "Assim, a saída do produto importado do estabelecimento do importador também é fato gerador.", "m"],
+      ["Sobre o livro, o jornal, o periódico e o papel destinado à sua impressão:", ["incide IPI à alíquota reduzida", "há isenção concedida por lei ordinária", "incide IPI apenas na importação", "há imunidade de impostos, inclusive do IPI", "incide IPI com crédito presumido"], "D", "Art. 150, VI, d, da Constituição.", "f"],
+      ["A Constituição determina que o IPI tenha reduzido o seu impacto sobre a aquisição de bens de capital pelo contribuinte do imposto.", null, "C", "Art. 153, §3º, IV.", "m"],
+      ["Pelo princípio da não cumulatividade, o IPI devido em cada operação é compensado com o montante cobrado nas operações anteriores.", null, "C", "Art. 153, §3º, II, da Constituição.", "f"],
+      ["A classificação fiscal dos produtos para fins de IPI segue a TIPI, baseada na Nomenclatura Comum do Mercosul (NCM).", null, "C", "Cada código NCM tem alíquota própria na TIPI.", "m"]
+    ],
+    "PIS/Pasep e Cofins": [
+      ["O PIS/Pasep-Importação e a Cofins-Importação incidem sobre a importação de bens e sobre o pagamento a residentes no exterior por serviços prestados.", null, "C", "Lei 10.865/2004.", "m"],
+      ["As receitas de exportação de mercadorias para o exterior:", ["são imunes às contribuições sociais e de intervenção no domínio econômico", "sofrem PIS e Cofins com alíquota dobrada", "são tributadas pelo regime cumulativo", "pagam PIS sobre a folha", "são tributadas apenas na Cofins"], "A", "Art. 149, §2º, I, da Constituição.", "m"],
+      ["No regime monofásico, a tributação do PIS e da Cofins concentra-se em uma etapa da cadeia, geralmente no fabricante ou no importador, com alíquota zero nas etapas seguintes.", null, "C", "Aplica-se, por exemplo, a combustíveis, medicamentos e bebidas.", "m"],
+      ["As empresas do lucro presumido estão obrigadas ao regime não cumulativo de PIS e Cofins.", null, "E", "Empresas do lucro presumido ficam no regime cumulativo.", "f"],
+      ["No regime não cumulativo, é possível descontar créditos sobre a energia elétrica consumida nos estabelecimentos da pessoa jurídica.", null, "C", "Leis 10.637/2002 e 10.833/2003.", "m"]
+    ],
+    "IOF": [
+      ["O IOF incidente sobre o ouro, quando definido em lei como ativo financeiro ou instrumento cambial, tem alíquota mínima de 1% e sua arrecadação é transferida 30% para o Estado e 70% para o Município de origem.", null, "C", "Art. 153, §5º, da Constituição.", "d"],
+      ["O ouro, quando definido em lei como ativo financeiro ou instrumento cambial, sujeita-se:", ["ao ICMS e ao IOF", "ao IPI e ao IOF", "exclusivamente ao IOF", "ao imposto de importação apenas", "a nenhum tributo"], "C", "Art. 153, §5º, da Constituição.", "m"],
+      ["O IOF sobre operações de câmbio tem como fato gerador a entrega de moeda nacional ou estrangeira, ou de documento que a represente, ou sua colocação à disposição do interessado.", null, "C", "Art. 63, II, do CTN.", "m"],
+      ["A arrecadação do IOF é integralmente repartida com Estados e Municípios.", null, "E", "Em regra, o IOF pertence à União; só o IOF-ouro é repartido.", "m"]
+    ],
+    "ITR": [
+      ["O ITR não incide sobre pequenas glebas rurais, definidas em lei, quando as explore o proprietário que não possua outro imóvel.", null, "C", "Art. 153, §4º, II, da Constituição.", "m"],
+      ["As alíquotas do ITR, conforme a área total e o grau de utilização do imóvel, variam de:", ["2% a 30%", "1% a 5%", "0,5% a 2%", "0,03% a 20%", "5% a 50%"], "D", "Tabela da Lei 9.393/1996: quanto maior a área e menor o grau de utilização, maior a alíquota.", "d"],
+      ["O Valor da Terra Nua (VTN) inclui as construções, as benfeitorias, as culturas e as pastagens cultivadas.", null, "E", "O VTN exclui construções, instalações, benfeitorias, culturas permanentes e temporárias, pastagens cultivadas e florestas plantadas.", "m"],
+      ["A declaração do ITR é composta pelo Documento de Informação e Atualização Cadastral (DIAC) e pelo Documento de Informação e Apuração (DIAT).", null, "C", "Lei 9.393/1996.", "d"]
+    ],
+    "CIDEs": [
+      ["A arrecadação da CIDE-Combustíveis deve ser destinada, entre outros fins, ao pagamento de subsídios a preços ou transporte de combustíveis, ao financiamento de projetos ambientais relacionados à indústria do petróleo e do gás e a programas de infraestrutura de transportes.", null, "C", "Art. 177, §4º, II, da Constituição.", "m"],
+      ["Parte da arrecadação da CIDE-Combustíveis é repartida com Estados e Distrito Federal, que devem destinar parte do recebido aos Municípios.", null, "C", "Art. 159, III, e §4º, da Constituição: 29% para Estados e DF, e 25% desse montante para os Municípios.", "d"],
+      ["As contribuições de intervenção no domínio econômico são de competência:", ["dos Estados", "exclusiva da União", "dos Municípios", "comum de todos os entes", "do Distrito Federal apenas"], "B", "Art. 149 da Constituição.", "f"],
+      ["As CIDEs podem incidir sobre a importação de produtos estrangeiros ou serviços.", null, "C", "Art. 149, §2º, II, da Constituição.", "m"]
+    ],
+    "Contribuições previdenciárias": [
+      ["A contribuição previdenciária patronal básica das empresas em geral sobre o total das remunerações pagas aos segurados empregados e trabalhadores avulsos é de:", ["8%", "11%", "15%", "20%", "27,5%"], "D", "Art. 22, I, da Lei 8.212/1991.", "f"],
+      ["A contribuição para o financiamento dos benefícios decorrentes dos riscos ambientais do trabalho (RAT) tem alíquotas de 1%, 2% ou 3%, conforme o grau de risco da atividade preponderante.", null, "C", "Art. 22, II, da Lei 8.212/1991.", "m"],
+      ["O Fator Acidentário de Prevenção (FAP) pode reduzir à metade ou dobrar a alíquota do RAT, variando de 0,5 a 2,0.", null, "C", "Considera o desempenho da empresa em acidentes de trabalho dentro da sua atividade.", "m"],
+      ["Após a EC 103/2019, as alíquotas de contribuição do segurado empregado ao RGPS são:", ["fixas em 11%", "de 5% para todos", "progressivas, de 8% a 11%", "fixas em 20%", "progressivas, de 7,5% a 14%, aplicadas por faixa salarial"], "E", "Cada alíquota incide sobre a faixa correspondente do salário de contribuição.", "m"],
+      ["As contribuições sociais previdenciárias sujeitam-se à anterioridade nonagesimal, mas não à anterioridade anual.", null, "C", "Art. 195, §6º, da Constituição.", "m"],
+      ["O empregador doméstico está dispensado de contribuir para a previdência social.", null, "E", "O empregador doméstico contribui (8% de contribuição patronal mais 0,8% de seguro contra acidentes, entre outros recolhimentos do Simples Doméstico).", "m"]
+    ]
+  }
+}

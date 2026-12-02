@@ -1,0 +1,20 @@
+{
+  "disciplina": "Arquivologia",
+  "banca": "estilo Cebraspe",
+  "questoes": [
+    {
+      "id": "arq-01",
+      "assunto": "Gestão de documentos",
+      "titulo": "Teoria das três idades e tabela de temporalidade",
+      "enunciado": "Um órgão público acumulou, ao longo de anos, grande volume de documentos em salas sem organização. A nova gestão pretende eliminar parte desse acervo para liberar espaço.\n\nCom base nessa situação hipotética, redija um texto dissertativo abordando:\n\n1. a teoria das três idades dos arquivos;\n2. a tabela de temporalidade de documentos e sua função na avaliação documental;\n3. os requisitos legais para a eliminação de documentos públicos e o regime dos documentos de guarda permanente.",
+      "linhas": 25,
+      "tempo": 35,
+      "quesitos": [
+        { "descricao": "Teoria das três idades", "pontos": 4, "esperado": "Arquivo corrente (uso frequente, junto aos setores produtores), intermediário (uso esporádico, aguardando prazos de guarda por razões administrativas ou legais) e permanente (valor histórico, probatório ou informativo; guarda definitiva). Ciclo de vida dos documentos." },
+        { "descricao": "Tabela de temporalidade", "pontos": 3, "esperado": "Instrumento resultante da avaliação que define prazos de guarda nas fases corrente e intermediária e a destinação final (eliminação ou guarda permanente) de cada tipo de documento." },
+        { "descricao": "Eliminação e guarda permanente", "pontos": 3, "esperado": "Lei 8.159/1991: a eliminação de documentos de instituições públicas depende de autorização da instituição arquivística pública na sua esfera de competência, segundo a tabela de temporalidade, com listagem e edital de ciência. Documentos permanentes são inalienáveis e imprescritíveis. A eliminação indevida é ilícita." }
+      ],
+      "padrao": "A **teoria das três idades** descreve o **ciclo de vida** dos documentos, conforme sua frequência de uso e seus valores. Na **fase corrente**, os documentos são usados com **frequência** nas atividades do órgão e ficam junto aos setores que os produziram. Na **fase intermediária**, são consultados **esporadicamente**, mas ainda precisam ser guardados por razões **administrativas, legais ou fiscais**, aguardando o fim dos prazos de guarda. Na **fase permanente**, conservam-se em definitivo os documentos que têm **valor histórico, probatório ou informativo**, já sem uso administrativo frequente.\n\nA **tabela de temporalidade** é o instrumento de destinação resultante da **avaliação documental**, aprovado pela autoridade competente. Para cada tipo ou assunto de documento, ela define os **prazos de guarda** nas fases corrente e intermediária e a **destinação final**: **eliminação** ou **guarda permanente**. Com ela, o órgão reduz o acervo de forma segura, sem perder documentos de valor.\n\nNo caso, a eliminação não pode ser feita de forma aleatória. Nos termos da **Lei 8.159/1991** (art. 9º), a eliminação de documentos produzidos por instituições públicas depende de **autorização da instituição arquivística pública**, na sua esfera de competência, observada a **tabela de temporalidade**; o procedimento envolve **listagem de eliminação** e **edital de ciência**. Os documentos de valor permanente são **inalienáveis e imprescritíveis** (art. 10), e quem desfigurar ou destruir documentos de valor permanente ou considerados de interesse público e social fica sujeito a responsabilização penal, civil e administrativa (art. 25)."
+    }
+  ]
+}

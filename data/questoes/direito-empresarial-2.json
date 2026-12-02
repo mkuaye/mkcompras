@@ -1,0 +1,55 @@
+{
+  "disciplina": "Direito Empresarial",
+  "assuntos": {
+    "Empresário, registro e estabelecimento": [
+      ["O nome empresarial pode adotar a forma de firma ou de denominação.", null, "C", "Art. 1.155 do Código Civil. A firma é formada pelo nome civil; a denominação pode usar elemento de fantasia.", "f"],
+      ["A sociedade anônima opera sob:", ["firma, obrigatoriamente", "nome civil do acionista controlador", "firma ou denominação, à escolha dos sócios", "denominação, integrada pelas expressões 'sociedade anônima' ou 'companhia'", "título de estabelecimento"], "D", "Art. 1.160 do Código Civil. 'Companhia' não pode ser usada ao final.", "m"],
+      ["O empresário individual responde ilimitadamente com seus bens pessoais pelas obrigações da empresa.", null, "C", "Não há separação patrimonial no empresário individual.", "f"],
+      ["Segundo a Lei Complementar 123/2006, considera-se microempresa a que aufere, em cada ano-calendário, receita bruta igual ou inferior a:", ["R$ 81 mil", "R$ 78 milhões", "R$ 1,2 milhão", "R$ 4,8 milhões", "R$ 360 mil"], "E", "Empresa de pequeno porte: acima de R$ 360 mil até R$ 4,8 milhões.", "m"],
+      ["O livro Diário é obrigatório para o empresário e a sociedade empresária, salvo o pequeno empresário dispensado por lei.", null, "C", "Art. 1.180 e art. 1.179, §2º, do Código Civil.", "m"],
+      ["O título do estabelecimento e o nome empresarial são expressões sinônimas.", null, "E", "Nome empresarial identifica o empresário; título do estabelecimento (nome fantasia) identifica o ponto de negócios.", "m"],
+      ["A patente de invenção vigora pelo prazo de 20 anos e a de modelo de utilidade pelo prazo de 15 anos, contados da data do depósito.", null, "C", "Art. 40 da Lei 9.279/1996.", "m"],
+      ["O registro de marca vigora pelo prazo de:", ["5 anos, improrrogável", "10 anos, prorrogável por períodos iguais e sucessivos", "15 anos, prorrogável uma vez", "20 anos, improrrogável", "indefinidamente, sem necessidade de prorrogação"], "B", "Art. 133 da Lei 9.279/1996.", "m"],
+      ["No Brasil, o direito de uso exclusivo da marca adquire-se pelo registro validamente expedido pelo INPI.", null, "C", "Art. 129 da Lei 9.279/1996 (sistema atributivo).", "m"],
+      ["O registro de desenho industrial vigora por 10 anos contados do depósito, prorrogável por até três períodos sucessivos de 5 anos.", null, "C", "Art. 108 da Lei 9.279/1996.", "d"]
+    ],
+    "Sociedades e sociedade limitada": [
+      ["Na sociedade limitada, o contrato social pode instituir conselho fiscal, que é facultativo.", null, "C", "Art. 1.066 do Código Civil.", "m"],
+      ["Na omissão do contrato social, o sócio da limitada pode ceder sua quota a quem já é sócio, independentemente de audiência dos outros, ou a estranho, se não houver oposição de titulares de mais de:", ["um quarto do capital social", "metade do capital social", "um terço do capital social", "três quartos do capital social", "dois terços do capital social"], "A", "Art. 1.057 do Código Civil.", "d"],
+      ["A administração da sociedade limitada pode ser atribuída a pessoa não sócia, nos termos do contrato social.", null, "C", "Art. 1.061 do Código Civil.", "m"],
+      ["Na sociedade limitada, a exclusão extrajudicial de sócio minoritário por justa causa, que ponha em risco a continuidade da empresa, depende de previsão no contrato social e de deliberação da maioria dos sócios representativa de mais da metade do capital.", null, "C", "Art. 1.085 do Código Civil.", "d"],
+      ["As deliberações dos sócios da limitada devem ser tomadas sempre em assembleia presencial, vedada a deliberação por escrito.", null, "E", "A reunião ou assembleia torna-se dispensável quando todos os sócios decidirem, por escrito, sobre a matéria (art. 1.072, §3º).", "m"],
+      ["Na sociedade em conta de participação, a atividade constitutiva do objeto social é exercida:", ["por todos os sócios, solidariamente", "pelo sócio participante, perante terceiros", "unicamente pelo sócio ostensivo, em seu nome individual e sob sua exclusiva responsabilidade", "por administrador nomeado pela Junta Comercial", "pela própria sociedade, que tem personalidade jurídica"], "C", "Art. 991 do Código Civil. O sócio participante obriga-se apenas perante o ostensivo.", "m"],
+      ["A desconsideração inversa da personalidade jurídica permite alcançar bens da sociedade para responder por obrigações do sócio que esvaziou seu patrimônio pessoal transferindo-o à pessoa jurídica.", null, "C", "Art. 50, §3º, do Código Civil e art. 133, §2º, do CPC.", "m"],
+      ["Na sociedade simples, o sócio que transmite suas quotas continua respondendo solidariamente com o cessionário, perante a sociedade e terceiros, pelas obrigações que tinha como sócio, até 2 anos depois de averbada a modificação do contrato.", null, "C", "Art. 1.003, parágrafo único, do Código Civil.", "d"]
+    ],
+    "Sociedades anônimas": [
+      ["As debêntures conferem aos seus titulares direito de crédito contra a companhia, nas condições da escritura de emissão.", null, "C", "Art. 52 da Lei 6.404/1976.", "f"],
+      ["O acionista dissidente de certas deliberações da assembleia, como a fusão ou a cisão em determinadas hipóteses, tem direito de retirar-se da companhia mediante reembolso do valor de suas ações. Esse direito é chamado de:", ["direito de preferência", "direito de recesso", "direito de voto múltiplo", "tag along", "dividendo prioritário"], "B", "Art. 137 da Lei 6.404/1976.", "m"],
+      ["O acordo de acionistas sobre compra e venda de ações, preferência para adquiri-las, exercício do direito de voto ou do poder de controle deve ser observado pela companhia quando arquivado na sua sede.", null, "C", "Art. 118 da Lei 6.404/1976.", "m"],
+      ["Nas companhias abertas, a alienação do controle obriga o adquirente a fazer oferta pública para adquirir as ações com direito a voto dos minoritários, por no mínimo 80% do valor pago pelas ações do bloco de controle.", null, "C", "Art. 254-A da Lei 6.404/1976 (tag along).", "d"],
+      ["A sociedade de economia mista é necessariamente sociedade anônima.", null, "C", "Art. 235 da Lei 6.404/1976 e art. 5º da Lei 13.303/2016.", "m"],
+      ["Os membros do conselho de administração devem ser, obrigatoriamente, acionistas da companhia.", null, "E", "Desde a Lei 12.431/2011, não se exige que os conselheiros sejam acionistas.", "d"],
+      ["São direitos essenciais do acionista, que nem o estatuto nem a assembleia podem suprimir:", ["direito de voto e de eleger a diretoria", "receber juros fixos sobre o capital investido", "participar dos lucros, participar do acervo em caso de liquidação, fiscalizar a gestão, preferência na subscrição e retirar-se nos casos previstos em lei", "ocupar cargo no conselho fiscal", "vetar a distribuição de dividendos"], "C", "Art. 109 da Lei 6.404/1976. O voto não é direito essencial.", "m"]
+    ],
+    "Recuperação judicial e falência": [
+      ["Será decretada a falência do devedor que, sem relevante razão de direito, não paga, no vencimento, obrigação líquida materializada em título executivo protestado cuja soma ultrapasse:", ["10 salários mínimos", "20 salários mínimos", "40 salários mínimos", "100 salários mínimos", "150 salários mínimos"], "C", "Art. 94, I, da Lei 11.101/2005 (impontualidade).", "m"],
+      ["A execução frustrada, em que o executado não paga, não deposita nem nomeia bens à penhora no prazo legal, é hipótese de decretação de falência.", null, "C", "Art. 94, II, da Lei 11.101/2005.", "m"],
+      ["A assembleia geral de credores na recuperação judicial é composta pelas classes de:", ["credores trabalhistas, apenas", "acionistas e administradores", "credores tributários e trabalhistas", "trabalhistas; com garantia real; quirografários, com privilégio especial, geral ou subordinados; e microempresas e empresas de pequeno porte", "credores extraconcursais"], "D", "Art. 41 da Lei 11.101/2005.", "d"],
+      ["O devedor pode propor e negociar com credores plano de recuperação extrajudicial, que pode ser homologado judicialmente.", null, "C", "Arts. 161 a 167 da Lei 11.101/2005.", "m"],
+      ["Os créditos tributários estão sujeitos aos efeitos da recuperação judicial e devem ser incluídos no plano.", null, "E", "Os créditos tributários não se sujeitam à recuperação judicial; há parcelamentos especiais previstos em lei.", "m"],
+      ["Com a decretação da falência, o falido fica inabilitado para exercer qualquer atividade empresarial a partir da decretação e até a sentença que extinga suas obrigações.", null, "C", "Art. 102 da Lei 11.101/2005.", "m"],
+      ["O administrador judicial é nomeado pelo juiz e deve ser, preferencialmente, profissional idôneo, como advogado, economista, administrador de empresas ou contador, ou pessoa jurídica especializada.", null, "C", "Art. 21 da Lei 11.101/2005.", "m"]
+    ],
+    "Títulos de crédito": [
+      ["O cheque apresentado ao banco antes da data nele indicada como de emissão (cheque pós-datado) deve ser pago no dia da apresentação.", null, "C", "Art. 32 da Lei 7.357/1985. A apresentação antecipada pode gerar dano moral (Súmula 370 do STJ), mas o banco paga.", "m"],
+      ["O endosso em branco é aquele que:", ["consiste apenas na assinatura do endossante, sem indicar o beneficiário", "contém o nome do endossatário", "é feito por instrumento separado", "transfere apenas parte do crédito", "é vedado pela lei"], "A", "O título endossado em branco circula como ao portador.", "m"],
+      ["O endosso-mandato não transfere a propriedade do título; apenas confere ao endossatário poderes para cobrá-lo em nome do endossante.", null, "C", "Usa-se a cláusula 'por procuração' ou 'valor em cobrança'.", "m"],
+      ["O endosso posterior ao vencimento produz os mesmos efeitos do anterior; já o endosso posterior ao protesto por falta de pagamento produz efeitos de cessão civil.", null, "C", "Art. 20 da Lei Uniforme e art. 920 do Código Civil.", "d"],
+      ["O protesto do título contra os coobrigados (endossantes e avalistas) para garantir o direito de regresso é chamado de protesto:", ["facultativo", "falimentar", "por indicação", "especial", "necessário"], "E", "Contra o devedor principal e seu avalista, o protesto é facultativo.", "d"],
+      ["A ação de execução da nota promissória contra o emitente prescreve em 3 anos, contados do vencimento.", null, "C", "Art. 70 da Lei Uniforme.", "m"],
+      ["O cheque admite aceite pelo banco sacado.", null, "E", "O cheque não admite aceite; qualquer declaração de aceite considera-se não escrita (art. 6º da Lei 7.357/1985).", "m"],
+      ["A duplicata pode ser protestada por falta de aceite, de devolução ou de pagamento.", null, "C", "Art. 13 da Lei 5.474/1968.", "d"]
+    ]
+  }
+}

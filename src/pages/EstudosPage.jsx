@@ -24,6 +24,7 @@ import Conteudo from '../components/Estudos/paginas/Conteudo'
 import BancoQuestoes from '../components/Estudos/paginas/BancoQuestoes'
 import Teoria from '../components/Estudos/paginas/Teoria'
 import Provas from '../components/Estudos/paginas/Provas'
+import Discursivas from '../components/Estudos/paginas/Discursivas'
 import Admin from '../components/Estudos/paginas/Admin'
 
 const SECOES = [
@@ -57,6 +58,7 @@ const SECOES = [
     itens: [
       { to: 'questoes', label: 'Questões', icone: '✓', Componente: Questoes },
       { to: 'provas', label: 'Provas anteriores', icone: '⧉', Componente: Provas, badge: 'erros' },
+      { to: 'discursivas', label: 'Discursivas', icone: '✍', Componente: Discursivas },
       { to: 'simulados', label: 'Simulados', icone: '◎', Componente: Simulados },
       { to: 'banco', label: 'Banco de questões', icone: '▥', Componente: BancoQuestoes },
     ],
@@ -197,8 +199,8 @@ function AreaEstudos({ sessao }) {
   }, [revisoes, flashcards, filaErros])
 
   const semConcurso = concursos.length === 0
-  // Teoria e provas anteriores não dependem de concurso cadastrado
-  const livres = ['/estudos/concursos', '/estudos/dados', '/estudos/teoria', '/estudos/provas', '/estudos/admin']
+  // Teoria, provas anteriores e discursivas não dependem de concurso cadastrado
+  const livres = ['/estudos/concursos', '/estudos/dados', '/estudos/teoria', '/estudos/provas', '/estudos/discursivas', '/estudos/admin']
   if (semConcurso && !livres.some((p) => location.pathname.startsWith(p))) {
     // O master que ainda não estuda cai na administração; os outros vão cadastrar o concurso
     return <Navigate to={master ? '/estudos/admin' : '/estudos/concursos?novo=1'} replace />

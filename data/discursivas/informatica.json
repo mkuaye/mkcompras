@@ -1,0 +1,20 @@
+{
+  "disciplina": "Informática",
+  "banca": "estilo Cebraspe",
+  "questoes": [
+    {
+      "id": "info-01",
+      "assunto": "Segurança da informação",
+      "titulo": "Backup e proteção contra ransomware",
+      "enunciado": "Um órgão público teve seus servidores de arquivos atacados por ransomware, que criptografou documentos e exigiu pagamento para liberá-los. O órgão fazia backups apenas em um disco conectado permanentemente ao próprio servidor, que também foi criptografado.\n\nCom base nessa situação hipotética, redija um texto dissertativo abordando:\n\n1. os princípios básicos da segurança da informação afetados pelo ataque;\n2. os tipos de backup (completo, incremental e diferencial) e como cada um é restaurado;\n3. boas práticas de backup que teriam evitado a perda dos dados.",
+      "linhas": 25,
+      "tempo": 35,
+      "quesitos": [
+        { "descricao": "Princípios afetados", "pontos": 3, "esperado": "Confidencialidade, integridade e disponibilidade (tríade CID), podendo citar autenticidade e não repúdio. O ransomware compromete principalmente a disponibilidade e a integridade; se houver vazamento, também a confidencialidade." },
+        { "descricao": "Tipos de backup", "pontos": 4, "esperado": "Completo: copia todos os dados. Incremental: copia o que mudou desde o último backup de qualquer tipo; restauração: último completo + todos os incrementais em ordem. Diferencial: copia o que mudou desde o último completo; restauração: último completo + último diferencial. Comparar tempo de cópia e de restauração." },
+        { "descricao": "Boas práticas", "pontos": 3, "esperado": "Regra 3-2-1 (três cópias, em duas mídias diferentes, uma fora do local), cópia offline ou imutável, isolamento da rede, testes periódicos de restauração, criptografia das cópias e controle de acesso." }
+      ],
+      "padrao": "A segurança da informação baseia-se na tríade **confidencialidade** (acesso só por pessoas autorizadas), **integridade** (informação não alterada indevidamente) e **disponibilidade** (informação acessível quando necessário), à qual se somam **autenticidade** e **não repúdio**. O ransomware, ao criptografar os arquivos, compromete diretamente a **disponibilidade** e a **integridade** dos dados; muitos ataques atuais também copiam as informações antes de criptografá-las, afetando a **confidencialidade**.\n\nO **backup completo** copia **todos** os dados selecionados; é o mais demorado e ocupa mais espaço, mas é o mais simples de restaurar. O **backup incremental** copia apenas o que mudou desde o **último backup de qualquer tipo**; é rápido e econômico, mas a restauração exige o **último completo mais todos os incrementais** posteriores, na ordem. O **backup diferencial** copia o que mudou desde o **último backup completo**; cresce a cada dia, mas a restauração exige apenas o **último completo e o último diferencial**.\n\nA perda dos dados ocorreu porque a única cópia estava **conectada ao servidor atacado**. Boas práticas incluem a **regra 3-2-1** — ao menos **três cópias**, em **duas mídias** diferentes, com **uma fora do local** (ou em nuvem) —, a manutenção de cópias **offline** ou **imutáveis**, que o malware não consegue alterar, a **segmentação da rede**, o controle rigoroso de acesso às cópias, a **criptografia** dos backups e, sobretudo, **testes periódicos de restauração**, para garantir que as cópias funcionem quando necessário."
+    }
+  ]
+}

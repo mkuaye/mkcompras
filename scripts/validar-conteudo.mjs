@@ -1,11 +1,31 @@
 /**
- * Confere os arquivos de teoria (data/teoria/*.md) e de provas anteriores (data/provas/*.json).
+ * Confere os arquivos de teoria (data/teoria/*.md), de provas anteriores (data/provas/*.json)
+ * e de questões discursivas (data/discursivas/*.json).
  * Uso: npm run conteudo:validar
  */
 import { itensDaProva, lerConteudo } from '../src/server/services/conteudoEstudos.js'
 
 const problemas = []
-const { teoria, provas } = await lerConteudo()
+const { teoria, provas, discursivas } = await lerConteudo()
+
+// Discursivas
+const idsDiscursivas = new Set()
+for (const q of discursivas) {
+  const onde = `discursiva ${q.id || `${q.disciplina} #${q.ordem + 1}`}`
+  if (!q.id) problemas.push(`${onde}: falta "id"`)
+  else if (idsDiscursivas.has(q.id)) problemas.push(`${onde}: id repetido`)
+  idsDiscursivas.add(q.id)
+  for (const campo of ['titulo', 'assunto', 'enunciado', 'padrao']) if (!String(q[campo] || '').trim()) problemas.push(`${onde}: falta "${campo}"`)
+  if (!['questao', 'peca', 'redacao'].includes(q.tipo)) problemas.push(`${onde}: tipo "${q.tipo}" inválido (questao, peca ou redacao)`)
+  if (!(Number.isInteger(q.linhas) && q.linhas >= 5 && q.linhas <= 120)) problemas.push(`${onde}: "linhas" deve ser um inteiro entre 5 e 120`)
+  if (q.tempo != null && !(Number.isInteger(q.tempo) && q.tempo > 0)) problemas.push(`${onde}: "tempo" deve ser um inteiro em minutos`)
+  if (!Array.isArray(q.quesitos) || !q.quesitos.length) problemas.push(`${onde}: sem quesitos de correção`)
+  for (const [i, x] of (q.quesitos || []).entries()) {
+    if (!String(x.descricao || '').trim()) problemas.push(`${onde}: quesito ${i + 1} sem descrição`)
+    if (!String(x.esperado || '').trim()) problemas.push(`${onde}: quesito ${i + 1} sem o que se espera da resposta`)
+    if (!(Number(x.pontos) > 0)) problemas.push(`${onde}: quesito ${i + 1} sem pontuação`)
+  }
+}
 
 // Provas
 const itensPorId = {}
@@ -52,6 +72,10 @@ for (const p of provas) {
   const itens = itensDaProva(p)
   console.log(`  ${p.titulo} (${p.banca}): ${itens.length} itens, ${itens.filter((i) => i.gabarito === 'X').length} anulados`)
 }
+console.log('Discursivas')
+const discPorMateria = {}
+for (const q of discursivas) discPorMateria[q.disciplina] = (discPorMateria[q.disciplina] || 0) + 1
+for (const [d, n] of Object.entries(discPorMateria)) console.log(`  ${d.padEnd(28)} ${String(n).padStart(3)} questão(ões)`)
 if (problemas.length) {
   console.log(`\n${problemas.length} problema(s):`)
   problemas.forEach((p) => console.log(`  ✕ ${p}`))

@@ -1,12 +1,12 @@
 import { buscar, contar, estatisticas, getDb, porIds, sortear } from '../services/bancoQuestoes.js';
-import { indiceTeoria, itensComProva, listarProvas, provaCompleta, topicoTeoria } from '../services/conteudoEstudos.js';
+import { discursivaPorId, indiceTeoria, itensComProva, listarDiscursivas, listarProvas, provaCompleta, topicoTeoria } from '../services/conteudoEstudos.js';
 import * as contas from '../services/acessoEstudos.js';
 import { ErroAcesso, exigirAcesso, exigirMaster } from '../services/acessoEstudos.js';
 import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstudos.js';
 
 /**
  * Módulo de Estudos: logins, progresso de cada usuário, admin do master e o conteúdo (somente leitura).
- * Questões de data/questoes/, teoria de data/teoria/ e provas anteriores de data/provas/.
+ * Questões de data/questoes/, teoria de data/teoria/, provas anteriores de data/provas/ e discursivas de data/discursivas/.
  *
  * POST /api/estudos-banco { acao, ...dados }
  * Sem token:
@@ -37,6 +37,8 @@ import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstu
  *  provas               provas anteriores disponíveis
  *  prova                itens de uma prova (todas as matérias ou as escolhidas)
  *  prova-itens          itens avulsos pelo id ("prova#numero"), para a revisão de erros
+ *  discursivas          questões discursivas disponíveis (sem o padrão de resposta)
+ *  discursiva           { id } enunciado, quesitos e padrão de resposta de uma discursiva
  */
 
 const idsValidos = (v) => (Array.isArray(v) ? v.slice(0, 5000) : []);
@@ -152,6 +154,16 @@ const acoes = {
   async 'prova-itens'(b) {
     const ids = idsValidos(b.ids).map(String).slice(0, 300);
     return { itens: await itensComProva(await getDb(), ids) };
+  },
+
+  async discursivas() {
+    return listarDiscursivas(await getDb());
+  },
+
+  async discursiva(b) {
+    const discursiva = await discursivaPorId(await getDb(), b.id);
+    if (!discursiva) throw new ErroUso('Questão discursiva não encontrada.');
+    return { discursiva };
   },
 };
 

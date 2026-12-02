@@ -104,6 +104,42 @@ questoes: bb-2023-escriturario#60, bb-2023-escriturario#63, bb-2023-escriturario
 - Escassez + urgência = quantidade limitada por tempo limitado.
 - Abandono = (iniciadas − finalizadas) / iniciadas.
 
+### Técnicas de negociação
+
+#### Método de Harvard (Fisher e Ury, *Como chegar ao sim*)
+
+1. **Separar as pessoas do problema:** tratar a relação com respeito e atacar a questão, não o interlocutor.
+2. **Concentrar-se nos interesses, não nas posições:** a posição é o que a parte pede; o interesse é o porquê.
+3. **Criar opções de ganho mútuo** antes de decidir.
+4. **Usar critérios objetivos** (preço de mercado, tabelas, normas).
+
+#### Conceitos-chave
+
+| Conceito | Significado |
+|---|---|
+| **MAANA / BATNA** | melhor alternativa se não houver acordo; quanto melhor, maior o poder de negociação |
+| **ZOPA** | faixa entre os limites das partes em que o acordo é possível |
+| **Ancoragem** | a primeira proposta vira referência e influencia o resultado |
+
+#### Tipos e estilos
+
+- **Distributiva (ganha-perde):** disputa de um valor fixo.
+- **Integrativa (ganha-ganha):** amplia o valor para os dois lados; indicada para relacionamentos de longo prazo.
+- **Estilos (Thomas-Kilmann):** competição, colaboração, compromisso, evitação e acomodação (ceder para satisfazer o outro).
+
+#### Na prática
+
+- **Preparação:** objetivos, limites, a própria MAANA e informações sobre a outra parte.
+- **Objeção de preço:** mostrar valor e benefícios antes de conceder desconto.
+- **Venda consultiva:** investigar necessidades antes de oferecer.
+- **Cross-selling** (produto complementar) × **up-selling** (versão superior). Condicionar uma venda à outra é **venda casada**.
+
+#### Resumo
+
+- Interesses, não posições.
+- Boa MAANA = mais poder.
+- Longo prazo → ganha-ganha.
+
 ## Ética e direitos do cliente
 
 ### Ética, CDC e atendimento prioritário

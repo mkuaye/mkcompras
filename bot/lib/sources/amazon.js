@@ -126,7 +126,7 @@ export async function buscarOfertasAmazon({ keywordIndex = 0 } = {}) {
 
   const accessKey = process.env.AMAZON_ACCESS_KEY;
   const secretKey = process.env.AMAZON_SECRET_KEY;
-  const partnerTag = process.env.AMAZON_TAG ?? 'mkcompras-20';
+  const partnerTag = process.env.AMAZON_TAG ?? 'mkcompras03-20';
 
   if (!accessKey || !secretKey) {
     console.warn('[Amazon] AMAZON_ACCESS_KEY / AMAZON_SECRET_KEY não configurados — fonte desabilitada.');

@@ -132,3 +132,37 @@ Pagamentos feitos "por fora" (com receita omitida) deixam fornecedores no balan�
 - Passivo fictício: fornecedores × duplicatas.
 - Depreciação: teste preditivo.
 - Integridade dos custos de estoque: analíticos + cutoff.
+
+## Opinião e relatório
+
+### Relatório do auditor (NBC TA 700, 705 e 706)
+
+#### Tipos de opinião
+
+| Situação | Distorção relevante, **não** generalizada | Relevante **e generalizada** |
+|---|---|---|
+| Há distorções (evidência obtida) | **com ressalva** | **adversa** |
+| Não foi possível obter evidência suficiente | **com ressalva** | **abstenção de opinião** |
+
+Sem distorções relevantes: opinião **não modificada** (NBC TA 700).
+
+#### Parágrafos e seções adicionais
+
+- **Parágrafo de ênfase** (NBC TA 706): chama atenção para assunto **adequadamente divulgado** e fundamental para o entendimento; **não modifica** a opinião.
+- **Principais assuntos de auditoria — PAA** (NBC TA 701): obrigatórios para entidades **listadas**; são os assuntos de maior importância na auditoria do período.
+- **Continuidade operacional** (NBC TA 570): incerteza relevante **adequadamente divulgada** → opinião não modificada com seção "Incerteza relevante relacionada com a continuidade operacional"; divulgação inadequada → ressalva ou adversa.
+
+#### Fraude, materialidade e outras normas
+
+- A responsabilidade primária por **prevenir e detectar fraude** é da administração e da governança (NBC TA 240). O auditor **presume** risco de fraude no reconhecimento de receita (presunção refutável) e trata a **burla dos controles pela administração** como risco sempre presente.
+- **Materialidade para execução** < materialidade global (NBC TA 320); o julgamento é quantitativo **e** qualitativo.
+- **Representações formais** (NBC TA 580): carta datada o mais perto possível do relatório, nunca depois; não substituem outras evidências.
+- **Documentação** (NBC TA 230): montagem do arquivo final em até **60 dias** após a data do relatório.
+- **Eventos subsequentes** (NBC TA 560): condição já existente na data do balanço → ajusta; surgida depois → só divulga.
+- O auditor tem **responsabilidade exclusiva** pela opinião, mesmo usando especialista (NBC TA 620) ou auditoria interna (NBC TA 610).
+
+#### Resumo
+
+- Relevante e generalizada: adversa (distorção) ou abstenção (falta de evidência).
+- Ênfase não modifica a opinião.
+- PAA: obrigatório para listadas.
