@@ -25,6 +25,10 @@ for (const q of discursivas) {
     if (!String(x.esperado || '').trim()) problemas.push(`${onde}: quesito ${i + 1} sem o que se espera da resposta`)
     if (!(Number(x.pontos) > 0)) problemas.push(`${onde}: quesito ${i + 1} sem pontuação`)
   }
+  if (q.fontes != null && !Array.isArray(q.fontes)) problemas.push(`${onde}: "fontes" deve ser uma lista`)
+  for (const f of Array.isArray(q.fontes) ? q.fontes : []) {
+    if (!String(f.rotulo || '').trim() || !/^https:\/\//.test(f.url || '')) problemas.push(`${onde}: fonte sem rótulo ou com url inválida`)
+  }
 }
 
 // Provas

@@ -112,7 +112,8 @@ const lerJson = (a) => {
 
 /**
  * Converte um arquivo de data/discursivas na lista de questões discursivas.
- * Formato: { disciplina, banca?, questoes: [{ id, assunto, titulo, tipo?, enunciado, linhas, tempo?, quesitos: [{ descricao, pontos, esperado }], padrao }] }
+ * Formato: { disciplina, banca?, questoes: [{ id, assunto, titulo, tipo?, banca?, enunciado, linhas, tempo?, quesitos: [{ descricao, pontos, esperado }], padrao, fontes? }] }
+ * `fontes` ([{ rotulo, url }]) marca a questão como de prova anterior: caderno e espelho oficiais.
  */
 export function lerArquivoDiscursivas(arquivo, nome = '') {
   if (!arquivo.disciplina) throw new Error(`${nome}: falta "disciplina"`);
@@ -219,6 +220,7 @@ export async function listarDiscursivas(query) {
       tempo: d.tempo || null,
       pontos: d.pontos,
       quesitos: (d.quesitos || []).length,
+      oficial: Boolean(d.fontes?.length),
     })),
   };
 }

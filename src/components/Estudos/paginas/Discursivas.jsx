@@ -153,6 +153,7 @@ function Lista() {
                             {q.assunto} · até {q.linhas} linhas{q.tempo ? ` · ${q.tempo} min` : ''} · {fmt(q.pontos)} pontos
                           </span>
                         </span>
+                        {q.oficial && <Badge cor="var(--accent)">Prova anterior</Badge>}
                         {q.tipo !== 'questao' && <Badge>{TIPOS[q.tipo]}</Badge>}
                         {feito && (
                           <span className="text-xs font-semibold whitespace-nowrap" style={{ color: corNota(feito.melhor) }} title={`${feito.vezes} resposta(s)`}>
@@ -217,6 +218,17 @@ function Enunciado({ q }) {
         Extensão máxima: <strong>{q.linhas} linhas</strong>
         {q.tempo ? <> · tempo sugerido: <strong>{q.tempo} min</strong></> : null} · valor: <strong>{fmt(q.pontos)} pontos</strong>. O que passar do limite de linhas não é corrigido.
       </p>
+      {q.fontes?.length > 0 && (
+        <p className="text-xs text-muted mt-2">
+          Questão de prova anterior:{' '}
+          {q.fontes.map((f, i) => (
+            <span key={f.url}>
+              {i > 0 && ' · '}
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{f.rotulo}</a>
+            </span>
+          ))}
+        </p>
+      )}
     </Card>
   )
 }
