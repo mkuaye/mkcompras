@@ -1,12 +1,12 @@
 /**
  * Confere os arquivos de teoria (data/teoria/*.md), de provas anteriores (data/provas/*.json)
- * e de questões discursivas (data/discursivas/*.json).
+ * de questões discursivas (data/discursivas/*.json) e as trilhas (data/trilhas/*.json).
  * Uso: npm run conteudo:validar
  */
-import { itensDaProva, lerConteudo } from '../src/server/services/conteudoEstudos.js'
+import { itensDaProva, lerConteudo, problemasTrilha } from '../src/server/services/conteudoEstudos.js'
 
 const problemas = []
-const { teoria, provas, discursivas } = await lerConteudo()
+const { teoria, provas, discursivas, trilhas } = await lerConteudo()
 
 // Discursivas
 const idsDiscursivas = new Set()
@@ -62,6 +62,14 @@ for (const t of teoria) {
   for (const ref of t.questoes) if (!itensPorId[ref]) problemas.push(`teoria ${t.id}: questão "${ref}" não existe em data/provas`)
 }
 
+// Trilhas
+const idsTrilhas = new Set()
+for (const t of trilhas) {
+  if (idsTrilhas.has(t.id)) problemas.push(`trilha ${t.id}: id repetido`)
+  idsTrilhas.add(t.id)
+  problemas.push(...problemasTrilha(t, ids))
+}
+
 // Resumo
 const porDisc = {}
 for (const t of teoria) {
@@ -80,6 +88,8 @@ console.log('Discursivas')
 const discPorMateria = {}
 for (const q of discursivas) discPorMateria[q.disciplina] = (discPorMateria[q.disciplina] || 0) + 1
 for (const [d, n] of Object.entries(discPorMateria)) console.log(`  ${d.padEnd(28)} ${String(n).padStart(3)} questão(ões)`)
+console.log('Trilhas')
+for (const t of trilhas) console.log(`  ${t.titulo}: ${t.mundos.length} mundos, ${t.mundos.reduce((a, m) => a + m.licoes.length, 0)} lições`)
 if (problemas.length) {
   console.log(`\n${problemas.length} problema(s):`)
   problemas.forEach((p) => console.log(`  ✕ ${p}`))

@@ -1,5 +1,5 @@
 import { buscar, contar, estatisticas, getDb, porIds, sortear } from '../services/bancoQuestoes.js';
-import { discursivaPorId, indiceTeoria, itensComProva, listarDiscursivas, listarProvas, provaCompleta, topicoTeoria } from '../services/conteudoEstudos.js';
+import { discursivaPorId, indiceTeoria, itensComProva, listarDiscursivas, listarProvas, listarTrilhas, provaCompleta, topicoTeoria, trilhaPorId } from '../services/conteudoEstudos.js';
 import * as contas from '../services/acessoEstudos.js';
 import { ErroAcesso, exigirAcesso, exigirMaster } from '../services/acessoEstudos.js';
 import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstudos.js';
@@ -39,6 +39,8 @@ import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstu
  *  prova-itens          itens avulsos pelo id ("prova#numero"), para a revisão de erros
  *  discursivas          questões discursivas disponíveis (sem o padrão de resposta)
  *  discursiva           { id } enunciado, quesitos e padrão de resposta de uma discursiva
+ *  trilhas              trilhas gamificadas disponíveis
+ *  trilha               { id } mundos e lições de uma trilha, com os tópicos de teoria ligados
  */
 
 const idsValidos = (v) => (Array.isArray(v) ? v.slice(0, 5000) : []);
@@ -158,6 +160,16 @@ const acoes = {
 
   async discursivas() {
     return listarDiscursivas(await getDb());
+  },
+
+  async trilhas() {
+    return listarTrilhas(await getDb());
+  },
+
+  async trilha(b) {
+    const trilha = await trilhaPorId(await getDb(), b.id);
+    if (!trilha) throw new ErroUso('Trilha não encontrada.');
+    return { trilha };
   },
 
   async discursiva(b) {

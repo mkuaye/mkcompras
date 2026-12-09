@@ -13,6 +13,7 @@ import { join } from 'path';
  *     texto do tópico (Markdown; use #### para subtítulos dentro do tópico)
  * - data/provas/*.json: provas reais, com o texto do caderno oficial, o gabarito definitivo e comentários.
  * - data/discursivas/*.json: questões discursivas, com quesitos de correção e padrão de resposta.
+ * - data/trilhas/*.json: trilhas gamificadas (mundos → lições), cada lição ligada a tópicos de teoria e a assuntos do banco.
  *
  * Os arquivos são carregados no banco na primeira conexão e recarregados sempre que mudam.
  */
@@ -45,6 +46,7 @@ export const SCHEMA_CONTEUDO = [
     ordem integer not null,
     dados jsonb not null
   )`,
+  `create table if not exists trilhas (id text primary key, ordem integer not null, dados jsonb not null)`,
 ];
 
 const dirDados = (pasta) => join(process.env.BANCO_CONTEUDO_DIR || join(process.cwd(), 'data'), pasta);
@@ -132,14 +134,16 @@ export async function lerConteudo() {
   const arqTeoria = await lerPasta('teoria', '.md');
   const arqProvas = await lerPasta('provas', '.json');
   const arqDiscursivas = await lerPasta('discursivas', '.json');
-  const todos = [...arqTeoria, ...arqProvas, ...arqDiscursivas];
+  const arqTrilhas = await lerPasta('trilhas', '.json');
+  const todos = [...arqTeoria, ...arqProvas, ...arqDiscursivas, ...arqTrilhas];
   const versao = createHash('sha1');
   todos.forEach((a) => versao.update(`${a.nome}\n${a.texto}\n`));
 
   const teoria = arqTeoria.flatMap((a, i) => lerArquivoTeoria(a.texto, a.nome).map((t, j) => ({ ...t, disciplinaOrdem: i, ordem: j })));
   const provas = arqProvas.map(lerJson);
   const discursivas = arqDiscursivas.flatMap((a, i) => lerArquivoDiscursivas(lerJson(a), a.nome).map((q) => ({ ...q, disciplinaOrdem: i })));
-  return { versao: todos.length ? versao.digest('hex') : '', teoria, provas, discursivas };
+  const trilhas = arqTrilhas.map(lerJson);
+  return { versao: todos.length ? versao.digest('hex') : '', teoria, provas, discursivas, trilhas };
 }
 
 /** Itens de uma prova, já com o enunciado de grupo (texto de apoio, contexto e comando) */
@@ -165,7 +169,7 @@ async function inserirJson(query, sql, linhas) {
 }
 
 export async function semearConteudo(query) {
-  const { versao, teoria, provas, discursivas } = await lerConteudo();
+  const { versao, teoria, provas, discursivas, trilhas } = await lerConteudo();
   const [atual] = await query(`select valor from banco_meta where chave = 'conteudo'`);
   if ((atual?.valor || '') === versao) return;
 
@@ -173,6 +177,12 @@ export async function semearConteudo(query) {
   await query(`delete from provas_itens`);
   await query(`delete from provas`);
   await query(`delete from discursivas`);
+  await query(`delete from trilhas`);
+  await inserirJson(
+    query,
+    `insert into trilhas (id, ordem, dados) select id, ordem, dados from jsonb_to_recordset($1::jsonb) as x(id text, ordem int, dados jsonb)`,
+    trilhas.map((t, ordem) => ({ id: t.id, ordem, dados: t }))
+  );
   await inserirJson(
     query,
     `insert into discursivas (id, disciplina, disciplina_ordem, ordem, dados)
@@ -202,7 +212,7 @@ export async function semearConteudo(query) {
     )
   );
   await query(`insert into banco_meta (chave, valor) values ('conteudo', $1) on conflict (chave) do update set valor = excluded.valor`, [versao]);
-  console.log(`conteúdo de estudos: ${teoria.length} tópicos de teoria, ${provas.length} prova(s) e ${discursivas.length} discursiva(s) carregados`);
+  console.log(`conteúdo de estudos: ${teoria.length} tópicos de teoria, ${provas.length} prova(s), ${discursivas.length} discursiva(s) e ${trilhas.length} trilha(s) carregados`);
 }
 
 /** Questões discursivas, sem o enunciado completo nem o padrão de resposta (para a lista) */
@@ -326,4 +336,87 @@ export async function provaCompleta(query, id, disciplinas = []) {
   );
   const teoria = await teoriaDosItens(query, itens.map((i) => i.dados.id));
   return { ...p.dados, itens: itens.map((i) => ({ ...i.dados, teoria: teoria[i.dados.id] || [] })) };
+}
+
+/* ───────────── Trilhas gamificadas ───────────── */
+
+/**
+ * Problemas de uma trilha (lista vazia = ok). idsTeoria: Set com os ids de tópico de teoria existentes.
+ * Formato: { id, titulo, disciplinas: { COD: { nome, rotulo, dica } }, mundos: [{ id, nome, cor, simulado?, licoes: [...] }] }
+ * Lição: { id, d (código da disciplina), titulo, horas, teoria: [ids], assuntos: [assuntos do banco], topicos?: [extras] }
+ *        ou { id, tipo: 'externa', d, titulo, horas, link: '/estudos/...', descricao }
+ */
+export function problemasTrilha(t, idsTeoria) {
+  const p = [];
+  const onde = `trilha ${t?.id || '?'}`;
+  if (!t?.id || !t.titulo) p.push(`${onde}: falta id ou titulo`);
+  if (!Array.isArray(t?.mundos) || !t.mundos.length) return [...p, `${onde}: sem mundos`];
+  const ids = new Set();
+  for (const m of t.mundos) {
+    if (!m.id || ids.has(m.id)) p.push(`${onde}: mundo sem id ou com id repetido (${m.id})`);
+    ids.add(m.id);
+    if (!/^#[0-9a-f]{6}$/i.test(m.cor || '')) p.push(`${onde} ${m.id}: cor inválida`);
+    for (const l of m.licoes || []) {
+      const ol = `${onde} ${m.id}/${l.id}`;
+      if (!l.id || ids.has(l.id)) p.push(`${ol}: lição sem id ou com id repetido`);
+      ids.add(l.id);
+      if (!t.disciplinas?.[l.d]) p.push(`${ol}: disciplina "${l.d}" não existe em disciplinas`);
+      if (!(Number(l.horas) > 0)) p.push(`${ol}: horas inválidas`);
+      if (l.tipo === 'externa') {
+        if (!/^\/estudos(\/|$)/.test(l.link || '')) p.push(`${ol}: link deve começar com /estudos`);
+        continue;
+      }
+      for (const id of l.teoria || []) if (!idsTeoria.has(id)) p.push(`${ol}: teoria "${id}" não existe em data/teoria`);
+      if (!(l.teoria || []).length && !(l.topicos || []).length) p.push(`${ol}: sem teoria e sem tópicos`);
+    }
+  }
+  return p;
+}
+
+/** Trilhas disponíveis (cabeçalho e contagens) */
+export async function listarTrilhas(query) {
+  const linhas = await query(`select dados from trilhas order by ordem`);
+  return {
+    trilhas: linhas.map(({ dados: t }) => ({
+      id: t.id,
+      titulo: t.titulo,
+      subtitulo: t.subtitulo || '',
+      mundos: t.mundos.length,
+      licoes: t.mundos.reduce((a, m) => a + (m.licoes || []).length, 0),
+    })),
+  };
+}
+
+/** Trilha completa, com título, seção e subtítulos (####) de cada tópico de teoria ligado às lições */
+export async function trilhaPorId(query, id) {
+  const [l] = await query(`select dados from trilhas where id = $1`, [String(id || '')]);
+  if (!l) return null;
+  const t = l.dados;
+  const ids = [...new Set(t.mundos.flatMap((m) => (m.licoes || []).flatMap((x) => x.teoria || [])))];
+  const topicos = ids.length
+    ? await query(
+        `select id, titulo, secao, disciplina, conteudo, jsonb_array_length(questoes)::int as questoes from teoria_topicos where id = any($1::text[])`,
+        [ids]
+      )
+    : [];
+  const porId = Object.fromEntries(
+    topicos.map((x) => [
+      x.id,
+      {
+        id: x.id,
+        titulo: x.titulo,
+        secao: x.secao,
+        disciplina: x.disciplina,
+        questoes: x.questoes,
+        partes: (x.conteudo.match(/^#### .+$/gm) || []).map((s) => s.slice(5).trim()),
+      },
+    ])
+  );
+  return {
+    ...t,
+    mundos: t.mundos.map((m) => ({
+      ...m,
+      licoes: (m.licoes || []).map((x) => ({ ...x, teoriaInfo: (x.teoria || []).map((tid) => porId[tid]).filter(Boolean) })),
+    })),
+  };
 }

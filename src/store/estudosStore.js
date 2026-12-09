@@ -98,6 +98,7 @@ export const situacaoItem = (item, resposta) =>
   item.gabarito === 'X' ? 'anulado' : resposta == null ? 'branco' : resposta === item.gabarito ? 'certo' : 'errado'
 
 const ORIGENS_ITEM = {
+  trilha: 'Trilha de estudos',
   teoria: 'Teoria · itens reais de prova',
   erros: 'Revisão de erros · itens reais de prova',
 }
@@ -198,8 +199,10 @@ export const COLECOES = ['disciplinas', 'topicos', 'sessoes', 'questoes', 'revis
  * itensRevisao:     itens de prova errados, na fila de revisão espaçada
  * questoesOcultas:  ids de questões do banco marcadas com erro (não voltam nas salas nem nos simulados)
  * respostasDiscursivas: respostas escritas às questões discursivas, com a nota da autocorreção
+ * trilha:           progresso das trilhas gamificadas, um registro por id ("<trilha>:cfg", "<trilha>:l:<lição>",
+ *                   "<trilha>:b:<mundo>", "<trilha>:d:<dia>"), para a sincronização juntar item a item
  */
-export const GLOBAIS = ['tentativasProva', 'teoriaLidos', 'itensRevisao', 'questoesOcultas', 'respostasDiscursivas']
+export const GLOBAIS = ['tentativasProva', 'teoriaLidos', 'itensRevisao', 'questoesOcultas', 'respostasDiscursivas', 'trilha']
 
 /** Antes ficavam soltos no localStorage; são trazidos para o store (e para o backup e a conta) uma única vez */
 const LEGADO = { tentativasProva: 'mk_provas_tentativas', teoriaLidos: 'mk_teoria_lidos', questoesOcultas: 'mk_questoes_ocultas' }
@@ -553,6 +556,64 @@ export const useEstudosStore = create(
       },
 
       removerDaFila: (id) => set((s) => ({ itensRevisao: s.itensRevisao.filter((x) => x.id !== id) })),
+
+      /* ───── Trilha gamificada ───── */
+
+      /** Cria ou altera um registro da trilha (patch raso; null apaga o registro) */
+      trilhaSalvar: (id, patch) =>
+        set((s) => {
+          const atual = s.trilha.find((x) => x.id === id)
+          if (patch === null) return { trilha: s.trilha.filter((x) => x.id !== id) }
+          const novo = { ...(atual || { id }), ...(typeof patch === 'function' ? patch(atual || { id }) : patch), atualizadoEm: new Date().toISOString() }
+          return { trilha: atual ? s.trilha.map((x) => (x.id === id ? novo : x)) : [...s.trilha, novo] }
+        }),
+
+      /** Apaga todo o progresso de uma trilha */
+      trilhaZerar: (trilhaId) => set((s) => ({ trilha: s.trilha.filter((x) => x.trilhaId !== trilhaId) })),
+
+      /**
+       * Questão do banco respondida numa lição da trilha: soma no lançamento de questões do dia
+       * (disciplina e tópico do edital do concurso ativo, quando a matéria está nele).
+       * alvo: { disciplina, assunto, teoria: [{ id, titulo }] }
+       */
+      responderQuestaoTrilha: (alvo, acertou) => {
+        const s = get()
+        const v = vinculosDoConcurso(s)
+        if (!v.cid) return
+        const { disciplina, topico } = v.doItem(alvo)
+        if (!disciplina) return
+        const hoje = diaKey()
+        const agora = new Date().toISOString()
+        const topicoId = topico?.id || null
+        const log = s.questoes.find(
+          (q) => q.concursoId === v.cid && q.origem === 'trilha' && q.disciplinaId === disciplina.id && (q.topicoId || null) === topicoId && diaKey(q.data) === hoje
+        )
+        if (log) get().update('questoes', log.id, { total: log.total + 1, acertos: log.acertos + (acertou ? 1 : 0), data: agora })
+        else get().add('questoes', { disciplinaId: disciplina.id, topicoId, total: 1, acertos: acertou ? 1 : 0, fonte: ORIGENS_ITEM.trilha, origem: 'trilha', data: agora })
+        if (topicoId) get().iniciarTopico(topicoId)
+      },
+
+      /** Tempo de uma etapa da trilha vira sessão de estudo (horas, ciclo, meta da semana) */
+      registrarTempoTrilha: (alvo, minutos, tipo = 'teoria') => {
+        if (!(minutos >= 1)) return
+        const v = vinculosDoConcurso(get())
+        if (!v.cid) return
+        const { disciplina, topico } = v.doItem(alvo)
+        if (!disciplina) return
+        get().add('sessoes', { disciplinaId: disciplina.id, topicoId: topico?.id || null, tipo, minutos: Math.round(minutos), data: new Date().toISOString(), obs: `Trilha: ${alvo.assunto}`, origem: 'trilha' })
+      },
+
+      /**
+       * Situação do tópico do edital ligado a uma lição: 'estudando' ao começar a teoria; 'concluido' ao fechar
+       * as três etapas (sem agendar as revisões do edital: a trilha tem a revisão espaçada dela)
+       */
+      marcarEditalTrilha: (alvo, status) => {
+        const v = vinculosDoConcurso(get())
+        if (!v.cid) return
+        const { topico } = v.doItem(alvo)
+        if (!topico || topico.status === 'concluido' || topico.status === status) return
+        get().update('topicos', topico.id, { status, concluidoEm: status === 'concluido' ? new Date().toISOString() : null })
+      },
 
       /**
        * Item real respondido fora de uma prova completa (na teoria ou na revisão de erros):

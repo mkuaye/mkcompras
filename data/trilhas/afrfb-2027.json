@@ -1,0 +1,174 @@
+{
+  "id": "afrfb-2027",
+  "titulo": "Auditor-Fiscal da Receita Federal",
+  "subtitulo": "Do primeiro carimbo à posse",
+  "banca": "FGV",
+  "provaEstimada": "2027-04-18",
+  "descricao": "Trilha montada sobre o conteúdo programático provisório divulgado pela Receita em 27/11/2026. Cada lição usa a teoria e as questões que já estão no sistema: aprender, praticar e revisar. Cada mundo termina num simulado.",
+  "fatos": [
+    "Portaria MGI nº 5.505/2026: 30 vagas de Auditor-Fiscal e 116 de Analista-Tributário.",
+    "Edital previsto para dezembro de 2026; prazo da autorização até 4/1/2027.",
+    "Banca noticiada: FGV. Número de questões, pesos e data da prova só virão no edital.",
+    "Módulo I: Português, Inglês, Lógica e Estatística, Constitucional, Administrativo, Economia, Administração e Fluência em Dados. Módulo II: Contabilidade, Auditoria, Tributário, Previdenciário, Legislação Tributária, Comércio Internacional e Aduaneira."
+  ],
+  "fontes": [
+    { "rotulo": "Comunicado da Receita Federal", "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico" },
+    { "rotulo": "Estratégia Concursos", "url": "https://www.estrategiaconcursos.com.br/blog/concurso-receita-federal/" }
+  ],
+  "disciplinas": {
+    "PT": { "nome": "Língua Portuguesa", "rotulo": "Língua Portuguesa", "dica": "Na FGV o foco é o texto: reescrita, coesão e efeitos de sentido, com pouca nomenclatura." },
+    "EN": { "nome": "Língua Inglesa", "rotulo": "Língua Inglesa", "dica": "Leia as perguntas antes do texto e ache a ideia principal antes de travar em vocabulário." },
+    "RL": { "nome": "Raciocínio Lógico", "rotulo": "Raciocínio Lógico", "dica": "Monte a tabela-verdade ou o diagrama no papel; não resolva lógica de cabeça." },
+    "ES": { "nome": "Estatística", "rotulo": "Estatística", "dica": "A estatística vai até inferência e regressão: faça as contas à mão até ficar rápido." },
+    "DC": { "nome": "Direito Constitucional", "rotulo": "Direito Constitucional", "dica": "Letra da CF somada à jurisprudência do STF; revise com atenção tributação e orçamento." },
+    "DA": { "nome": "Direito Administrativo", "rotulo": "Direito Administrativo", "dica": "Leis secas (8.112, 9.784, 14.133, 8.429) rendem muitos pontos com pouca teoria." },
+    "EC": { "nome": "Economia e Finanças Públicas", "rotulo": "Economia e Finanças", "dica": "Desenhe cada deslocamento de curva em vez de decorar." },
+    "AD": { "nome": "Administração Geral e Pública", "rotulo": "Administração", "dica": "Governança pública (avaliar, direcionar, monitorar) e governo digital são o núcleo novo." },
+    "FD": { "nome": "Fluência de Dados", "rotulo": "Fluência em Dados", "dica": "Disciplina recente: pratique SQL e Python básicos de verdade, não só a teoria." },
+    "CO": { "nome": "Contabilidade Geral", "rotulo": "Contabilidade", "dica": "Faça o lançamento em razonete em toda questão; MEP e DFC exigem treino repetido." },
+    "AU": { "nome": "Auditoria", "rotulo": "Auditoria", "dica": "Pense como fiscal: cada fraude deixa um sinal contábil (caixa credor, passivo fictício)." },
+    "DT": { "nome": "Direito Tributário", "rotulo": "Direito Tributário", "dica": "CTN artigo por artigo; prazos de decadência e prescrição precisam estar na ponta da língua." },
+    "DP": { "nome": "Direito Previdenciário", "rotulo": "Direito Previdenciário", "dica": "A Lei 8.212/91 é o centro: custeio e salário de contribuição pesam mais que benefícios." },
+    "LT": { "nome": "Legislação Tributária", "rotulo": "Legislação Tributária", "dica": "Monte um quadro por tributo: fato gerador, contribuinte, base, alíquota e apuração." },
+    "CI": { "nome": "Comércio Internacional e Legislação Aduaneira", "rotulo": "Comércio Internacional", "dica": "Saiba o objetivo e o gatilho de cada medida da OMC (antidumping × salvaguarda × compensatória)." },
+    "LA": { "nome": "Comércio Internacional e Legislação Aduaneira", "rotulo": "Legislação Aduaneira", "dica": "Monte uma tabela dos regimes especiais com requisitos, prazos e tributos suspensos." },
+    "SI": { "nome": "", "rotulo": "Simulados e revisão", "dica": "Administrar o tempo de prova é uma habilidade: treine sempre em condições reais." }
+  },
+  "mundos": [
+    {
+      "id": "m1", "nome": "Primeiro carimbo", "sub": "Os fundamentos que sustentam toda a prova", "cor": "#3b3fd8",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "dt-tributo", "d": "DT", "titulo": "Tributo e espécies tributárias", "horas": 4, "teoria": ["direito-tributario/conceito-de-tributo-e-especies-tributarias"], "assuntos": ["Conceito e espécies de tributos"] },
+        { "id": "dt-competencia", "d": "DT", "titulo": "Competência tributária", "horas": 3, "teoria": ["direito-tributario/competencia-tributaria-e-reserva-de-lei-complementar"], "assuntos": ["Competência tributária"] },
+        { "id": "dt-limitacoes", "d": "DT", "titulo": "Limitações: legalidade e anterioridade", "horas": 4, "teoria": ["direito-tributario/limitacoes-ao-poder-de-tributar-legalidade-e-anterioridade"], "assuntos": ["Limitações constitucionais ao poder de tributar"] },
+        { "id": "dt-imunidades", "d": "DT", "titulo": "Imunidades tributárias", "horas": 3, "teoria": ["direito-tributario/imunidades-tributarias"], "assuntos": ["Limitações constitucionais ao poder de tributar"] },
+        { "id": "co-patrimonio", "d": "CO", "titulo": "Patrimônio, balanço e PL", "horas": 5, "teoria": ["contabilidade-geral/balanco-patrimonial-e-patrimonio-liquido"], "assuntos": ["Conceitos, patrimônio e equação patrimonial", "Débito, crédito e escrituração"] },
+        { "id": "pt-interpretacao", "d": "PT", "titulo": "Interpretação e tipos de texto", "horas": 3, "teoria": ["lingua-portuguesa/compreensao-e-interpretacao-de-textos", "lingua-portuguesa/tipologia-e-generos-textuais"], "assuntos": ["Interpretação de textos", "Tipologia e gêneros textuais"] },
+        { "id": "dc-teoria", "d": "DC", "titulo": "Teoria da Constituição e princípios", "horas": 4, "teoria": ["direito-constitucional/teoria-da-constituicao-concepcoes-e-classificacoes", "direito-constitucional/principios-fundamentais-da-republica-arts-1-a-4"], "assuntos": ["Teoria da Constituição e classificações", "Princípios fundamentais"] },
+        { "id": "rl-proposicoes", "d": "RL", "titulo": "Proposições e tabela-verdade", "horas": 4, "teoria": ["raciocinio-logico/proposicoes-e-conectivos", "raciocinio-logico/tabela-verdade-tautologia-e-contradicao"], "assuntos": ["Proposições e conectivos"] }
+      ]
+    },
+    {
+      "id": "m2", "nome": "Código Tributário", "sub": "O coração do Módulo II: o CTN de ponta a ponta", "cor": "#0b7fa0",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "dt-obrigacao", "d": "DT", "titulo": "Obrigação e responsabilidade", "horas": 5, "teoria": ["direito-tributario/obrigacao-tributaria-e-responsabilidade"], "assuntos": ["Obrigação e crédito tributário"] },
+        { "id": "dt-lancamento", "d": "DT", "titulo": "Lançamento e decadência", "horas": 4, "teoria": ["direito-tributario/lancamento-tributario-e-decadencia"], "assuntos": ["Obrigação e crédito tributário"] },
+        { "id": "dt-suspensao", "d": "DT", "titulo": "Suspensão, extinção e exclusão", "horas": 5, "teoria": ["direito-tributario/suspensao-extincao-e-exclusao-do-credito"], "assuntos": ["Obrigação e crédito tributário"] },
+        { "id": "dt-garantias", "d": "DT", "titulo": "Garantias, certidões e falência", "horas": 3, "teoria": ["direito-tributario/garantias-certidoes-e-falencia"], "assuntos": ["Administração tributária e dívida ativa"] },
+        { "id": "dt-fiscalizacao", "d": "DT", "titulo": "Fiscalização, dívida ativa e PAF", "horas": 4, "teoria": ["direito-tributario/fiscalizacao-divida-ativa-e-processo-administrativo-fiscal"], "assuntos": ["Administração tributária e dívida ativa", "Legislação tributária"], "topicos": ["Processo Administrativo Fiscal (Decreto 70.235/1972)", "Código de Defesa do Contribuinte (LC 225/2026)"] },
+        { "id": "dt-crimes", "d": "DT", "titulo": "Crimes contra a ordem tributária", "horas": 3, "teoria": ["direito-tributario/crimes-contra-a-ordem-tributaria"], "assuntos": [], "topicos": ["Lei 8.137/1990 e Lei 4.729/1965", "Elisão, evasão e planejamento tributário", "Ação cautelar fiscal (Lei 8.397/1992)"] },
+        { "id": "pt-coesao", "d": "PT", "titulo": "Coesão, referenciação e sentido", "horas": 3, "teoria": ["lingua-portuguesa/coesao-e-referenciacao", "lingua-portuguesa/semantica-sentido-das-palavras"], "assuntos": ["Coesão e coerência", "Semântica: sinônimos, parônimos e homônimos"] },
+        { "id": "dc-direitos", "d": "DC", "titulo": "Direitos fundamentais e remédios", "horas": 5, "teoria": ["direito-constitucional/direitos-e-deveres-individuais-e-coletivos-art-5", "direito-constitucional/remedios-constitucionais"], "assuntos": ["Direitos e garantias fundamentais"] },
+        { "id": "rl-equivalencias", "d": "RL", "titulo": "Equivalências e negações", "horas": 3, "teoria": ["raciocinio-logico/equivalencias-logicas", "raciocinio-logico/negacao-de-proposicoes"], "assuntos": ["Equivalências e negações"] }
+      ]
+    },
+    {
+      "id": "m3", "nome": "Balanço fechado", "sub": "Contabilidade geral e avançada, a matéria que mais separa candidatos", "cor": "#c2366e",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "co-demonstracoes", "d": "CO", "titulo": "DRE, DVA e DFC", "horas": 5, "teoria": ["contabilidade-geral/dre-dva-e-dfc"], "assuntos": ["Balanço Patrimonial e demonstrações", "DRE e resultado"] },
+        { "id": "co-estoques", "d": "CO", "titulo": "Estoques e CMV", "horas": 4, "teoria": ["contabilidade-geral/estoques-cpc-16"], "assuntos": ["Operações com mercadorias e CMV"] },
+        { "id": "co-imobilizado", "d": "CO", "titulo": "Imobilizado, AVP e impairment", "horas": 5, "teoria": ["contabilidade-geral/imobilizado-ajuste-a-valor-presente-e-reducao-ao-valor-recuperavel"], "assuntos": ["Depreciação e ativo imobilizado"] },
+        { "id": "co-mantido-venda", "d": "CO", "titulo": "Mantido para venda e propriedade para investimento", "horas": 3, "teoria": ["contabilidade-geral/ativo-mantido-para-venda-e-propriedade-para-investimento"], "assuntos": ["Balanço Patrimonial e demonstrações"] },
+        { "id": "co-coligadas", "d": "CO", "titulo": "Investimentos, coligadas e MEP", "horas": 5, "teoria": ["contabilidade-geral/investimentos-e-coligadas"], "assuntos": ["Balanço Patrimonial e demonstrações"], "topicos": ["Combinação de negócios e goodwill (NBC TG 15)", "Valor justo (NBC TG 46)"] },
+        { "id": "co-instrumentos", "d": "CO", "titulo": "Instrumentos financeiros e provisões", "horas": 4, "teoria": ["contabilidade-geral/instrumentos-financeiros-debentures-e-custos-de-transacao"], "assuntos": ["Provisões, passivos e PCLD"], "topicos": ["Provisões e contingências (NBC TG 25)", "Arrendamento mercantil (NBC TG 06)"] },
+        { "id": "co-analise", "d": "CO", "titulo": "Análise das demonstrações", "horas": 3, "teoria": [], "assuntos": ["Análise das demonstrações"], "topicos": ["Análise horizontal e vertical", "Índices de liquidez", "Estrutura e endividamento", "Rentabilidade"] },
+        { "id": "rl-argumentos", "d": "RL", "titulo": "Argumentos e quantificadores", "horas": 3, "teoria": ["raciocinio-logico/argumentos-e-validade", "raciocinio-logico/logica-de-argumentacao-com-quantificadores"], "assuntos": ["Argumentação e silogismos"] },
+        { "id": "pt-reescrita", "d": "PT", "titulo": "Reescrita e pontuação", "horas": 3, "teoria": ["lingua-portuguesa/reescrita-de-frases", "lingua-portuguesa/pontuacao"], "assuntos": ["Pontuação"] }
+      ]
+    },
+    {
+      "id": "m4", "nome": "Toca do Leão", "sub": "Legislação tributária federal, já com a reforma do consumo", "cor": "#d4660f",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "lt-reforma", "d": "LT", "titulo": "Tributos federais e a reforma", "horas": 3, "teoria": ["legislacao-tributaria/tributos-federais-e-a-reforma-tributaria"], "assuntos": ["Tributos federais e a reforma tributária"], "topicos": ["CBS: incidência, base, alíquotas e não cumulatividade", "Imposto Seletivo"] },
+        { "id": "lt-irpf", "d": "LT", "titulo": "IRPF", "horas": 5, "teoria": ["legislacao-tributaria/irpf-rendimentos-tributaveis-isentos-e-ganho-de-capital"], "assuntos": ["IRPF: rendimentos tributáveis, isentos e ganho de capital"] },
+        { "id": "lt-irpj", "d": "LT", "titulo": "IRPJ e CSLL", "horas": 6, "teoria": ["legislacao-tributaria/irpj-e-csll-regimes-de-apuracao"], "assuntos": ["IRPJ e CSLL: regimes de apuração"] },
+        { "id": "lt-pis-cofins", "d": "LT", "titulo": "PIS/Pasep e Cofins", "horas": 4, "teoria": ["legislacao-tributaria/pis-pasep-e-cofins"], "assuntos": ["PIS/Pasep e Cofins"] },
+        { "id": "lt-ipi-iof", "d": "LT", "titulo": "IPI e IOF", "horas": 4, "teoria": ["legislacao-tributaria/ipi", "legislacao-tributaria/iof"], "assuntos": ["IPI", "IOF"] },
+        { "id": "lt-itr-cide", "d": "LT", "titulo": "ITR e CIDEs", "horas": 3, "teoria": ["legislacao-tributaria/itr", "legislacao-tributaria/cides"], "assuntos": ["ITR", "CIDEs"] },
+        { "id": "lt-previdenciarias", "d": "LT", "titulo": "Contribuições previdenciárias", "horas": 3, "teoria": ["legislacao-tributaria/contribuicoes-previdenciarias"], "assuntos": ["Contribuições previdenciárias"] },
+        { "id": "lt-simples", "d": "LT", "titulo": "Simples Nacional", "horas": 3, "teoria": [], "assuntos": ["Tributos federais e a reforma tributária"], "topicos": ["ME e EPP: definição, inscrição e baixa", "Vedações e exclusão", "Alíquotas, base de cálculo e recolhimento", "Obrigações acessórias e fiscalização"] },
+        { "id": "pt-concordancia", "d": "PT", "titulo": "Concordância, regência e crase", "horas": 4, "teoria": ["lingua-portuguesa/concordancia-verbal-e-nominal", "lingua-portuguesa/regencia-e-crase"], "assuntos": ["Concordância verbal", "Regência verbal", "Crase"] }
+      ]
+    },
+    {
+      "id": "m5", "nome": "Fiscalização", "sub": "Auditoria e o custeio da seguridade social", "cor": "#6a3fd0",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "au-planejamento", "d": "AU", "titulo": "Planejamento e risco de distorção", "horas": 4, "teoria": ["auditoria/planejamento-e-risco-de-distorcao-relevante"], "assuntos": ["Planejamento e risco de distorção relevante"] },
+        { "id": "au-evidencia", "d": "AU", "titulo": "Evidência e confirmação externa", "horas": 3, "teoria": ["auditoria/evidencia-de-auditoria-e-confirmacao-externa"], "assuntos": ["Evidência de auditoria e confirmação externa"] },
+        { "id": "au-amostragem", "d": "AU", "titulo": "Amostragem e testes de valor", "horas": 3, "teoria": ["auditoria/amostragem-em-auditoria-nbc-ta-530", "auditoria/testes-de-superavaliacao-e-subavaliacao"], "assuntos": ["Amostragem em auditoria (NBC TA 530)", "Testes de superavaliação e subavaliação"] },
+        { "id": "au-contas", "d": "AU", "titulo": "Auditoria de contas específicas", "horas": 4, "teoria": ["auditoria/auditoria-de-contas-especificas"], "assuntos": ["Auditoria de contas específicas"], "topicos": ["Saldo credor de caixa e suprimentos sem comprovação", "Passivos fictícios e omissão de receitas", "Distribuição disfarçada de lucros"] },
+        { "id": "au-relatorio", "d": "AU", "titulo": "Relatório do auditor", "horas": 3, "teoria": ["auditoria/relatorio-do-auditor-nbc-ta-700-705-e-706"], "assuntos": ["Relatório do auditor (NBC TA 700, 705 e 706)"] },
+        { "id": "dp-seguridade", "d": "DP", "titulo": "Seguridade social e segurados", "horas": 4, "teoria": ["direito-previdenciario/organizacao-e-principios-da-seguridade-social", "direito-previdenciario/segurados-do-rgps"], "assuntos": ["Seguridade social", "Regime Geral de Previdência Social: segurados"] },
+        { "id": "dp-salario", "d": "DP", "titulo": "Salário de contribuição", "horas": 4, "teoria": ["direito-previdenciario/salario-de-contribuicao"], "assuntos": ["Custeio"] },
+        { "id": "dp-empresa", "d": "DP", "titulo": "Contribuições da empresa e RAT", "horas": 4, "teoria": ["direito-previdenciario/contribuicoes-da-empresa-e-rat"], "assuntos": ["Custeio"] },
+        { "id": "dp-obrigacoes", "d": "DP", "titulo": "Obrigações acessórias e responsabilidade", "horas": 3, "teoria": ["direito-previdenciario/obrigacoes-acessorias-e-responsabilidade"], "assuntos": ["Custeio"] },
+        { "id": "dp-crimes", "d": "DP", "titulo": "Decadência, processo e crimes", "horas": 3, "teoria": ["direito-previdenciario/processo-administrativo-decadencia-e-cnis", "direito-previdenciario/pensoes-especiais-seguro-defeso-e-crimes-contra-a-seguridade"], "assuntos": ["Prescrição, decadência e disposições gerais"] }
+      ]
+    },
+    {
+      "id": "m6", "nome": "Porto e fronteira", "sub": "Comércio internacional e legislação aduaneira", "cor": "#1668c4",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "ci-integracao", "d": "CI", "titulo": "Integração econômica e Mercosul", "horas": 3, "teoria": ["comercio-internacional-e-legislacao-aduaneira/integracao-economica-e-mercosul"], "assuntos": ["Integração econômica e Mercosul"] },
+        { "id": "ci-omc", "d": "CI", "titulo": "OMC, GATT e defesa comercial", "horas": 5, "teoria": ["comercio-internacional-e-legislacao-aduaneira/omc-gatt-e-defesa-comercial"], "assuntos": ["OMC, GATT e defesa comercial"] },
+        { "id": "ci-cambio", "d": "CI", "titulo": "Balanço de pagamentos, câmbio e transporte", "horas": 3, "teoria": ["comercio-internacional-e-legislacao-aduaneira/balanco-de-pagamentos-cambio-e-transporte"], "assuntos": ["Balanço de pagamentos, câmbio e transporte"] },
+        { "id": "la-territorio", "d": "LA", "titulo": "Território aduaneiro e controle", "horas": 3, "teoria": ["comercio-internacional-e-legislacao-aduaneira/territorio-aduaneiro-e-controle"], "assuntos": ["Território aduaneiro e controle"] },
+        { "id": "la-impostos", "d": "LA", "titulo": "Imposto de importação e de exportação", "horas": 5, "teoria": ["comercio-internacional-e-legislacao-aduaneira/imposto-de-importacao-e-imposto-de-exportacao"], "assuntos": ["Imposto de importação e imposto de exportação"] },
+        { "id": "la-despacho", "d": "LA", "titulo": "Despacho aduaneiro", "horas": 3, "teoria": ["comercio-internacional-e-legislacao-aduaneira/despacho-aduaneiro-e-taxa-siscomex"], "assuntos": ["Despacho aduaneiro e Taxa Siscomex"], "topicos": ["Portal Único de Comércio Exterior", "Auditoria pós-liberação"] },
+        { "id": "la-regimes", "d": "LA", "titulo": "Regimes aduaneiros especiais", "horas": 5, "teoria": ["comercio-internacional-e-legislacao-aduaneira/regimes-aduaneiros-especiais-e-areas-especiais"], "assuntos": ["Regimes aduaneiros especiais e áreas especiais"] },
+        { "id": "la-infracoes", "d": "LA", "titulo": "Infrações e penalidades aduaneiras", "horas": 4, "teoria": ["comercio-internacional-e-legislacao-aduaneira/infracoes-e-penalidades-aduaneiras"], "assuntos": ["Infrações e penalidades aduaneiras"], "topicos": ["Perdimento de mercadoria, veículo e moeda", "OEA e Remessa Conforme"] }
+      ]
+    },
+    {
+      "id": "m7", "nome": "Estado e gestão", "sub": "Constitucional, administrativo, economia e administração", "cor": "#d0413b",
+      "simulado": { "questoes": 24, "horas": 1.5 },
+      "licoes": [
+        { "id": "da-principios", "d": "DA", "titulo": "Princípios e organização administrativa", "horas": 4, "teoria": ["direito-administrativo/principios-da-administracao-publica", "direito-administrativo/organizacao-administrativa"], "assuntos": ["Princípios da Administração Pública", "Organização administrativa"] },
+        { "id": "da-atos", "d": "DA", "titulo": "Poderes e atos administrativos", "horas": 4, "teoria": ["direito-administrativo/poderes-administrativos", "direito-administrativo/atos-administrativos"], "assuntos": ["Poderes administrativos", "Atos administrativos"] },
+        { "id": "da-8112", "d": "DA", "titulo": "Lei 8.112 e PAD", "horas": 4, "teoria": ["direito-administrativo/lei-8-112-1990-provimento-deveres-e-proibicoes", "direito-administrativo/regime-disciplinar-e-processo-administrativo-disciplinar"], "assuntos": ["Agentes públicos e Lei 8.112/1990"] },
+        { "id": "da-leis", "d": "DA", "titulo": "Processo, improbidade e licitações", "horas": 5, "teoria": ["direito-administrativo/processo-administrativo-federal-lei-9-784-1999", "direito-administrativo/improbidade-administrativa-lei-8-429-1992", "direito-administrativo/licitacoes-e-contratos-lei-14-133-2021"], "assuntos": ["Processo administrativo (Lei 9.784/1999)", "Improbidade administrativa (Lei 8.429/1992)", "Licitações e contratos (Lei 14.133/2021)"] },
+        { "id": "da-controle", "d": "DA", "titulo": "Controle e responsabilidade do Estado", "horas": 3, "teoria": ["direito-administrativo/controle-da-administracao-publica", "direito-administrativo/responsabilidade-civil-do-estado"], "assuntos": ["Controle da Administração", "Responsabilidade civil do Estado"] },
+        { "id": "dc-estado", "d": "DC", "titulo": "Organização do Estado e administração", "horas": 4, "teoria": ["direito-constitucional/organizacao-politico-administrativa-e-competencias", "direito-constitucional/administracao-publica-na-constituicao-arts-37-a-41"], "assuntos": ["Organização do Estado", "Administração Pública na Constituição"] },
+        { "id": "dc-poderes", "d": "DC", "titulo": "Poderes da República", "horas": 4, "teoria": ["direito-constitucional/poder-legislativo-e-processo-legislativo", "direito-constitucional/poder-executivo-e-poder-judiciario"], "assuntos": ["Poder Legislativo", "Processo legislativo", "Poder Judiciário"] },
+        { "id": "dc-controle", "d": "DC", "titulo": "Controle de constitucionalidade", "horas": 3, "teoria": ["direito-constitucional/controle-de-constitucionalidade-nocoes"], "assuntos": ["Controle de constitucionalidade"] },
+        { "id": "ec-micro", "d": "EC", "titulo": "Microeconomia", "horas": 5, "teoria": ["economia-e-financas-publicas/preferencias-e-tipos-de-bens", "economia-e-financas-publicas/estruturas-de-mercado-monopolio", "economia-e-financas-publicas/teoria-dos-jogos"], "assuntos": ["Microeconomia"] },
+        { "id": "ec-macro", "d": "EC", "titulo": "Macroeconomia e finanças públicas", "horas": 5, "teoria": ["economia-e-financas-publicas/contas-nacionais", "economia-e-financas-publicas/deficit-publico-e-nfsp", "economia-e-financas-publicas/receita-publica-classificacoes"], "assuntos": ["Macroeconomia", "Economia brasileira e setor público"] },
+        { "id": "ad-geral", "d": "AD", "titulo": "Administração geral", "horas": 4, "teoria": ["administracao-geral-e-publica/processo-administrativo-e-estrutura-organizacional", "administracao-geral-e-publica/comportamento-organizacional-motivacao-e-desempenho", "administracao-geral-e-publica/qualidade-estrategia-e-projetos"], "assuntos": ["Funções administrativas: planejamento, organização, direção e controle", "Gestão de pessoas e comportamento organizacional", "Qualidade e gestão de processos"] },
+        { "id": "ad-publica", "d": "AD", "titulo": "Administração pública e governança", "horas": 4, "teoria": ["administracao-geral-e-publica/modelos-de-administracao-publica", "administracao-geral-e-publica/politicas-publicas-e-accountability", "administracao-geral-e-publica/governanca-riscos-e-integridade"], "assuntos": ["Modelos de administração pública", "Governança, accountability e orçamento", "Gestão pública contemporânea e inovação"] }
+      ]
+    },
+    {
+      "id": "m8", "nome": "Dados e números", "sub": "Fluência em Dados, estatística, lógica e inglês", "cor": "#0f766e",
+      "simulado": { "questoes": 20, "horas": 1.5 },
+      "licoes": [
+        { "id": "fd-analise", "d": "FD", "titulo": "Análise de dados e modelos", "horas": 4, "teoria": ["fluencia-de-dados/tipos-de-analise-e-tecnicas-de-aprendizado", "fluencia-de-dados/avaliacao-de-modelos-de-classificacao"], "assuntos": ["Tipos de análise e técnicas de aprendizado", "Avaliação de modelos de classificação"] },
+        { "id": "fd-ia", "d": "FD", "titulo": "IA responsável e PLN", "horas": 3, "teoria": ["fluencia-de-dados/ia-responsavel-e-processamento-de-linguagem-natural"], "assuntos": ["IA responsável e processamento de linguagem natural"], "topicos": ["LLMs, alucinação e engenharia de prompts", "Política de IA da RFB (Portaria RFB 647/2026)"] },
+        { "id": "fd-bigdata", "d": "FD", "titulo": "Big Data, nuvem, Python e R", "horas": 4, "teoria": ["fluencia-de-dados/big-data-e-computacao-em-nuvem", "fluencia-de-dados/programacao-em-python-e-r"], "assuntos": ["Big Data e computação em nuvem", "Programação em Python e R"] },
+        { "id": "fd-sql", "d": "FD", "titulo": "SQL e bancos NoSQL", "horas": 4, "teoria": ["fluencia-de-dados/sql-null-subconsultas-e-divisao-relacional", "fluencia-de-dados/triggers-nosql-e-teorema-cap"], "assuntos": ["SQL: NULL, subconsultas e divisão relacional", "Triggers, NoSQL e teorema CAP"] },
+        { "id": "es-descritiva", "d": "ES", "titulo": "Estatística descritiva", "horas": 3, "teoria": ["estatistica/medidas-de-posicao-e-de-dispersao"], "assuntos": ["Medidas de tendência central", "Medidas de dispersão"] },
+        { "id": "es-probabilidade", "d": "ES", "titulo": "Probabilidade e distribuições", "horas": 4, "teoria": ["estatistica/probabilidade-probabilidade-condicional-e-probabilidade-total", "estatistica/variaveis-aleatorias-e-distribuicoes"], "assuntos": ["Distribuição de frequências"] },
+        { "id": "es-inferencia", "d": "ES", "titulo": "Inferência e regressão", "horas": 4, "teoria": ["estatistica/distribuicoes-amostrais-intervalos-de-confianca-e-testes", "estatistica/correlacao-e-regressao-linear"], "assuntos": [] },
+        { "id": "rl-contagem", "d": "RL", "titulo": "Contagem e probabilidade", "horas": 4, "teoria": ["raciocinio-logico/principio-fundamental-da-contagem-e-arranjos", "raciocinio-logico/combinacoes-e-permutacoes", "raciocinio-logico/probabilidade"], "assuntos": ["Análise combinatória", "Probabilidade"] },
+        { "id": "rl-conjuntos", "d": "RL", "titulo": "Conjuntos e sequências", "horas": 3, "teoria": ["raciocinio-logico/teoria-dos-conjuntos", "raciocinio-logico/sequencias-progressoes-e-proporcionalidade"], "assuntos": ["Conjuntos", "Sequências e padrões", "Problemas aritméticos"] },
+        { "id": "en-leitura", "d": "EN", "titulo": "Reading e coesão em inglês", "horas": 3, "teoria": ["lingua-inglesa/estrategias-de-leitura-em-prova", "lingua-inglesa/referencia-conectivos-e-coesao"], "assuntos": ["Vocabulário e falsos cognatos"] },
+        { "id": "en-gramatica", "d": "EN", "titulo": "Gramática e vocabulário em inglês", "horas": 3, "teoria": ["lingua-inglesa/tempos-verbais", "lingua-inglesa/verbos-modais", "lingua-inglesa/vocabulario-em-contexto-e-phrasal-verbs"], "assuntos": ["Gramática", "Vocabulário e falsos cognatos"] }
+      ]
+    },
+    {
+      "id": "m9", "nome": "Reta final", "sub": "Provas anteriores, discursiva e simulados até o dia da prova", "cor": "#2a2f7a",
+      "simulado": { "questoes": 40, "horas": 2.5 },
+      "licoes": [
+        { "id": "sf-prova-p1", "tipo": "externa", "d": "SI", "titulo": "Prova anterior: Auditor RFB, prova 1", "horas": 4, "link": "/estudos/provas", "descricao": "Faça a prova 1 de Auditor-Fiscal da Receita em Provas anteriores, no tempo real. Os erros entram sozinhos na revisão de erros." },
+        { "id": "sf-prova-p2", "tipo": "externa", "d": "SI", "titulo": "Prova anterior: Auditor RFB, prova 2", "horas": 4, "link": "/estudos/provas", "descricao": "Faça a prova 2 de Auditor-Fiscal da Receita em Provas anteriores e compare com a prova 1." },
+        { "id": "sf-discursiva", "tipo": "externa", "d": "SI", "titulo": "Discursivas de Tributário e Administrativo", "horas": 3, "link": "/estudos/discursivas", "descricao": "Escreva ao menos duas discursivas no tempo de prova e corrija pelo espelho em Discursivas." },
+        { "id": "sf-erros", "tipo": "externa", "d": "SI", "titulo": "Revisão dos erros de provas", "horas": 3, "link": "/estudos/provas/erros", "descricao": "Refaça todos os itens da fila de revisão de erros até zerar a fila de hoje." },
+        { "id": "sf-checklist", "tipo": "externa", "d": "SI", "titulo": "Checklist do dia da prova", "horas": 1, "link": "/estudos/edital", "descricao": "Confira local, documento e horário; revise o edital verticalizado e durma cedo na véspera." }
+      ]
+    }
+  ]
+}
