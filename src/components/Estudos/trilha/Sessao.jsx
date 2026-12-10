@@ -188,16 +188,149 @@ const avaliacao = (pct) =>
       ? { estado: 'atencao', titulo: `Bom! ${pct}% de acerto`, texto: 'Perto da meta. As questões erradas voltam na revisão.' }
       : { estado: 'ruim', titulo: `${pct}% de acerto`, texto: 'Abaixo da meta: releia a teoria dos erros. Elas voltam na revisão para você refazer.' }
 
+/* ───────────── Teoria em cartões (aprender e consultar) ───────────── */
+
+/** Cartões de teoria de uma lição: { cartoes, erro, carregando } */
+function useCartoes(no) {
+  const [teorias, setTeorias] = useState(null)
+  const [erro, setErro] = useState(false)
+  useEffect(() => {
+    let vivo = true
+    Promise.all((no.teoriaInfo || []).map((t) => lerTeoria(t.id)))
+      .then((ts) => vivo && setTeorias(ts))
+      .catch(() => vivo && setErro(true))
+    return () => {
+      vivo = false
+    }
+  }, [no])
+  const cartoes = useMemo(() => (teorias ? cartoesDaTeoria(teorias, no) : []), [teorias, no])
+  return { cartoes, erro, carregando: !teorias && !erro }
+}
+
+function CartaoTeoria({ card, no }) {
+  if (!card)
+    return (
+      <div className="ts-card">
+        <p style={{ margin: 0 }}>Esta lição ainda não tem teoria no sistema. Estude pelo seu material.</p>
+      </div>
+    )
+  if (card.tipo === 'topicos')
+    return (
+      <div className="ts-card">
+        <h4 style={{ font: '600 20px Fredoka, sans-serif', margin: '0 0 8px' }}>{card.topico}</h4>
+        <p className="t-mut">Estes itens do edital não estão na teoria do sistema. Estude pelo seu material (PDF, aula ou lei seca):</p>
+        <ul className="ts-tc">
+          {no.topicos.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    )
+  return (
+    <>
+      <div className="ts-fonte">
+        {card.secao ? `${card.secao} · ` : ''}
+        {card.topico} ·{' '}
+        <a href={`/estudos/teoria/${card.id}`} target="_blank" rel="noreferrer" style={{ color: 'var(--t-brand)' }}>
+          abrir na Teoria ↗
+        </a>
+      </div>
+      <div className="ts-card">
+        <Markdown className="ts-md">{card.md}</Markdown>
+      </div>
+    </>
+  )
+}
+
+/** Índice dos cartões: um ponto por cartão, clicável para voltar (ou pular) a qualquer um */
+function IndiceCartoes({ total, atual, onIr }) {
+  if (total < 2) return null
+  return (
+    <nav className="ts-idx" aria-label="Cartões da teoria">
+      {Array.from({ length: total }, (_, k) => (
+        <button key={k} type="button" className={k === atual ? 'on' : k < atual ? 'vis' : ''} aria-current={k === atual ? 'step' : undefined} aria-label={`Cartão ${k + 1}`} onClick={() => onIr(k)} />
+      ))}
+    </nav>
+  )
+}
+
+/** Consulta à teoria da lição por cima da sessão, sem perder o ponto em que você estava */
+function LeitorTeoria({ trilha, no, onFechar }) {
+  const { cartoes, erro, carregando } = useCartoes(no)
+  const [c, setC] = useState(0)
+  useEffect(() => {
+    // captura: as teclas não chegam ao questionário nem fecham a sessão
+    const tecla = (e) => {
+      if (e.key === 'Escape') onFechar()
+      else if (e.key === 'ArrowLeft') setC((x) => Math.max(0, x - 1))
+      else if (e.key === 'ArrowRight') setC((x) => Math.min(cartoes.length - 1, x + 1))
+      else if (e.key !== 'Enter' && !/^[1-6]$/.test(e.key)) return
+      e.stopPropagation()
+      if (e.key === 'Enter' && !e.target.closest?.('button, a')) e.preventDefault()
+    }
+    window.addEventListener('keydown', tecla, true)
+    return () => window.removeEventListener('keydown', tecla, true)
+  }, [onFechar, cartoes.length])
+
+  return (
+    <div className="ts-leitor" role="dialog" aria-modal="true" aria-label={`Teoria: ${no.titulo}`}>
+      <div className="ts-h">
+        <button type="button" className="t-x" onClick={onFechar} aria-label="Fechar a teoria e voltar à questão">
+          ×
+        </button>
+        <span className="ts-kk" style={{ flex: 1 }}>
+          Teoria · {trilha.disciplinas[no.d]?.rotulo || ''} · {no.titulo}
+        </span>
+      </div>
+      <Corpo>
+        {carregando && <p className="t-mut">Abrindo a teoria…</p>}
+        {erro && <p className="t-mut">Não deu para carregar a teoria agora.</p>}
+        {!carregando && !erro && (
+          <>
+            <IndiceCartoes total={cartoes.length} atual={c} onIr={setC} />
+            <CartaoTeoria card={cartoes[c]} no={no} />
+          </>
+        )}
+      </Corpo>
+      <Rodape titulo={cartoes.length > 1 ? <span className="ts-clk">Cartão {c + 1} de {cartoes.length}</span> : null}>
+        <button type="button" className="t-btn ghost" disabled={c === 0} onClick={() => setC(c - 1)}>
+          Anterior
+        </button>
+        {c < cartoes.length - 1 ? (
+          <button type="button" className="t-btn ghost" onClick={() => setC(c + 1)}>
+            Próximo
+          </button>
+        ) : null}
+        <button type="button" className="t-btn" onClick={onFechar} autoFocus>
+          Voltar à questão
+        </button>
+      </Rodape>
+    </div>
+  )
+}
+
 /* ───────────── Questionário (uma questão por tela) ───────────── */
 
-function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso }) {
+/**
+ * Questões uma a uma. Dá para voltar às anteriores (só para ver: a resposta dada não muda)
+ * e, se onTeoria vier, consultar a teoria da lição.
+ */
+function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teoriaAposVerificar = false }) {
   const [i, setI] = useState(0)
   const [sel, setSel] = useState(null)
   const [verificado, setVerificado] = useState(false)
   const [seguidas, setSeguidas] = useState(0)
+  const [hist, setHist] = useState([]) // por questão: { sel, ok } (sel null = pulada)
+  const [ver, setVer] = useState(null) // índice de uma questão anterior em revisão
   const res = useRef({ acertos: 0, total: 0, erradas: [], certas: [] })
   const q = questoes[i]
-  const acertou = verificado && sel === q.correta
+
+  const marcar = (k, v) =>
+    setHist((h) => {
+      const n = [...h]
+      n[k] = v
+      return n
+    })
 
   const verificar = useCallback(() => {
     if (sel == null || verificado) return
@@ -210,38 +343,77 @@ function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso }) {
     } else r.erradas.push(q.chave)
     setSeguidas((s) => (ok ? s + 1 : 0))
     setVerificado(true)
+    marcar(i, { sel, ok })
     onResponder?.(q, sel, ok)
-  }, [sel, verificado, q, onResponder])
+  }, [sel, verificado, q, i, onResponder])
 
   const continuar = useCallback(() => {
+    if (!verificado) marcar(i, { sel: null, ok: null })
     if (i + 1 < questoes.length) {
       setI(i + 1)
       setSel(null)
       setVerificado(false)
       onProgresso?.((i + 1) / questoes.length)
     } else onFim(res.current)
-  }, [i, questoes.length, onFim, onProgresso])
+  }, [i, verificado, questoes.length, onFim, onProgresso])
+
+  const voltar = useCallback(() => setVer((v) => (v == null ? (i > 0 ? i - 1 : null) : Math.max(0, v - 1))), [i])
+  const avancarRevisao = useCallback(() => setVer((v) => (v == null || v + 1 >= i ? null : v + 1)), [i])
 
   useEffect(() => {
     const tecla = (e) => {
       if (e.target.closest?.('input, textarea, select')) return
-      if (e.key === 'Enter') {
+      if (e.key === 'ArrowLeft') voltar()
+      else if (ver != null) {
+        if (e.key === 'Enter' || e.key === 'ArrowRight') {
+          e.preventDefault()
+          avancarRevisao()
+        }
+      } else if (e.key === 'Enter') {
         e.preventDefault()
         verificado ? continuar() : verificar()
       } else if (!verificado && /^[1-6]$/.test(e.key) && q.opcoes[Number(e.key) - 1]) setSel(q.opcoes[Number(e.key) - 1].valor)
     }
     window.addEventListener('keydown', tecla)
     return () => window.removeEventListener('keydown', tecla)
-  }, [verificado, verificar, continuar, q])
+  }, [ver, verificado, verificar, continuar, voltar, avancarRevisao, q])
 
-  const apoio = q.apoio
+  // Questão mostrada: a atual ou uma anterior em revisão
+  const idx = ver ?? i
+  const atual = questoes[idx]
+  const revendo = ver != null
+  const h = revendo ? hist[ver] || { sel: null, ok: null } : null
+  const escolha = revendo ? h.sel : sel
+  const mostrarGabarito = revendo || verificado
+  const podeTeoria = onTeoria && (!teoriaAposVerificar || mostrarGabarito)
+  const apoio = atual.apoio
+
   return (
     <>
       <Corpo>
         <div className="ts-kk">
-          {rotulo} · questão {i + 1} de {questoes.length}
+          {rotulo} · {revendo ? `revendo a questão ${idx + 1}` : `questão ${i + 1} de ${questoes.length}`}
         </div>
-        <div className="ts-fonte">{q.fonte}</div>
+        {(i > 0 || podeTeoria) && (
+          <div className="ts-nav">
+            {(revendo ? ver > 0 : i > 0) && (
+              <button type="button" onClick={voltar}>
+                ‹ Questão anterior
+              </button>
+            )}
+            {revendo && (
+              <button type="button" onClick={() => setVer(null)}>
+                Ir para a questão atual ({i + 1}) ›
+              </button>
+            )}
+            {podeTeoria && (
+              <button type="button" onClick={onTeoria}>
+                Rever a teoria
+              </button>
+            )}
+          </div>
+        )}
+        <div className="ts-fonte">{atual.fonte}</div>
         {apoio?.textoApoio && (
           <details className="ts-apoio">
             <summary style={{ cursor: 'pointer', fontWeight: 800 }}>Texto de apoio</summary>
@@ -254,23 +426,33 @@ function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso }) {
           </div>
         )}
         {apoio?.comando && <p className="t-mut" style={{ fontStyle: 'italic' }}>{apoio.comando}</p>}
-        <Markdown className="ts-md">{q.enunciado}</Markdown>
-        <div className={`ts-opts ${q.ce ? 'ce' : ''}`} role="radiogroup" aria-label="Alternativas">
-          {q.opcoes.map((o, k) => {
-            const classe = verificado ? (o.valor === q.correta ? 'certa' : o.valor === sel ? 'errada' : '') : o.valor === sel ? 'sel' : ''
+        <Markdown className="ts-md">{atual.enunciado}</Markdown>
+        <div className={`ts-opts ${atual.ce ? 'ce' : ''}`} role="radiogroup" aria-label="Alternativas">
+          {atual.opcoes.map((o, k) => {
+            const classe = mostrarGabarito ? (o.valor === atual.correta ? 'certa' : o.valor === escolha ? 'errada' : '') : o.valor === escolha ? 'sel' : ''
             return (
-              <button key={k} type="button" role="radio" aria-checked={o.valor === sel} className={`t-opt ${classe}`} disabled={verificado} onClick={() => setSel(o.valor)}>
-                <span className="t-lt">{q.ce ? k + 1 : LETRA(o.valor)}</span>
+              <button key={k} type="button" role="radio" aria-checked={o.valor === escolha} className={`t-opt ${classe}`} disabled={mostrarGabarito} onClick={() => setSel(o.valor)}>
+                <span className="t-lt">{atual.ce ? k + 1 : LETRA(o.valor)}</span>
                 <span>{o.texto}</span>
               </button>
             )
           })}
         </div>
       </Corpo>
-      {verificado ? (
+      {revendo ? (
         <Rodape
-          estado={acertou ? 'ok' : 'ruim'}
-          titulo={acertou ? (seguidas >= 3 ? `Correto! ${seguidas} seguidas` : 'Correto!') : `Resposta: ${nomeResposta(q, q.correta)}`}
+          estado={h.ok == null ? 'atencao' : h.ok ? 'ok' : 'ruim'}
+          titulo={h.ok == null ? `Pulada · resposta: ${nomeResposta(atual, atual.correta)}` : h.ok ? 'Você acertou' : `Você errou · resposta: ${nomeResposta(atual, atual.correta)}`}
+          detalhe={atual.explicacao}
+        >
+          <button type="button" className="t-btn" onClick={avancarRevisao} autoFocus>
+            {ver + 1 < i ? 'Próxima' : `Voltar à questão ${i + 1}`}
+          </button>
+        </Rodape>
+      ) : verificado ? (
+        <Rodape
+          estado={sel === q.correta ? 'ok' : 'ruim'}
+          titulo={sel === q.correta ? (seguidas >= 3 ? `Correto! ${seguidas} seguidas` : 'Correto!') : `Resposta: ${nomeResposta(q, q.correta)}`}
           detalhe={q.explicacao}
         >
           <button type="button" className="t-btn" onClick={continuar} autoFocus>
@@ -314,10 +496,12 @@ function Resultado({ res, onContinuar, extra }) {
 
 /* ───────────── Etapas ───────────── */
 
-/** Aprender: a teoria do sistema em cartões, com cronômetro; dá para parar no meio e retomar */
-function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso }) {
-  const [teorias, setTeorias] = useState(null)
-  const [erro, setErro] = useState(false)
+/**
+ * Aprender: a teoria do sistema em cartões, com cronômetro; dá para parar no meio e retomar.
+ * leitura: só reler (lição já estudada) — não mexe nas etapas nem dá XP, só conta o tempo como revisão.
+ */
+function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leitura = false }) {
+  const { cartoes, erro, carregando } = useCartoes(no)
   const [c, setC] = useState(0)
   const inicio = useRef(Date.now())
   const marcarTeoriaLida = useEstudosStore((s) => s.marcarTeoriaLida)
@@ -327,30 +511,33 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso }) {
   useRelogio()
 
   useEffect(() => {
-    let vivo = true
-    Promise.all((no.teoriaInfo || []).map((t) => lerTeoria(t.id)))
-      .then((ts) => vivo && setTeorias(ts))
-      .catch(() => vivo && setErro(true))
-    return () => {
-      vivo = false
-    }
-  }, [no])
-
-  const cartoes = useMemo(() => (teorias ? cartoesDaTeoria(teorias, no) : []), [teorias, no])
-  useEffect(() => {
-    if (cartoes.length) setC(Math.min(rec.part?.c || 0, cartoes.length - 1))
+    if (cartoes.length && !leitura) setC(Math.min(rec.part?.c || 0, cartoes.length - 1))
     // só ao carregar
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartoes.length])
   useEffect(() => {
     if (cartoes.length) onProgresso((c + 1) / cartoes.length)
   }, [c, cartoes.length, onProgresso])
+  useEffect(() => {
+    const tecla = (e) => {
+      if (e.target.closest?.('input, textarea, select')) return
+      if (e.key === 'ArrowLeft') setC((x) => Math.max(0, x - 1))
+      else if (e.key === 'ArrowRight') setC((x) => Math.min(Math.max(0, cartoes.length - 1), x + 1))
+    }
+    window.addEventListener('keydown', tecla)
+    return () => window.removeEventListener('keydown', tecla)
+  }, [cartoes.length])
 
   const minutos = () => Math.max(1, Math.round((Date.now() - inicio.current) / 60000))
   const T = diaKey()
 
   const concluir = () => {
     const m = minutos()
+    if (leitura) {
+      registrarTempoTrilha(alvo, m, 'revisao')
+      onFim({ min: m })
+      return
+    }
     salvarLicao((r) => ({ t: r.t || T, part: null }))
     ;(no.teoriaInfo || []).forEach((t) => marcarTeoriaLida(t.id, true))
     marcarEditalTrilha(alvo, 'estudando')
@@ -380,47 +567,19 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso }) {
         </Rodape>
       </>
     )
-  if (!teorias) return <Aguarde texto="Abrindo a teoria…" />
+  if (carregando) return <Aguarde texto="Abrindo a teoria…" />
 
   const ultimo = c >= cartoes.length - 1
-  const card = cartoes[c]
+  const jaEstudada = !leitura && rec.t
   return (
     <>
       <Corpo>
         <div className="ts-kk">
-          Aprender · {trilha.disciplinas[no.d]?.rotulo || ''} · cartão {Math.min(c + 1, cartoes.length || 1)} de {cartoes.length || 1}
+          {leitura ? 'Reler a teoria' : 'Aprender'} · {trilha.disciplinas[no.d]?.rotulo || ''} · cartão {Math.min(c + 1, cartoes.length || 1)} de {cartoes.length || 1}
         </div>
         <h2>{no.titulo}</h2>
-        {!card && (
-          <div className="ts-card">
-            <p>Esta lição ainda não tem teoria no sistema. Estude pelo seu material e conclua quando terminar.</p>
-          </div>
-        )}
-        {card?.tipo === 'topicos' && (
-          <div className="ts-card">
-            <h4 style={{ font: '600 20px Fredoka', margin: '0 0 8px' }}>{card.topico}</h4>
-            <p className="t-mut">Estes itens do edital não estão na teoria do sistema. Estude pelo seu material (PDF, aula ou lei seca):</p>
-            <ul className="ts-tc">
-              {no.topicos.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {card && !card.tipo && (
-          <>
-            <div className="ts-fonte">
-              {card.secao ? `${card.secao} · ` : ''}
-              {card.topico} ·{' '}
-              <a href={`/estudos/teoria/${card.id}`} target="_blank" rel="noreferrer" style={{ color: 'var(--t-brand)' }}>
-                abrir na Teoria ↗
-              </a>
-            </div>
-            <div className="ts-card">
-              <Markdown className="ts-md">{card.md}</Markdown>
-            </div>
-          </>
-        )}
+        <IndiceCartoes total={cartoes.length} atual={c} onIr={setC} />
+        <CartaoTeoria card={cartoes[c]} no={no} />
       </Corpo>
       <Rodape titulo={<span className="ts-clk">⏱ {mmss(Date.now() - inicio.current)}</span>}>
         {c > 0 && (
@@ -428,14 +587,14 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso }) {
             Anterior
           </button>
         )}
-        {!ultimo && (
+        {!ultimo && !leitura && !jaEstudada && (
           <button type="button" className="t-btn ghost" onClick={pararAqui} title="Guarda o tempo e a posição; a próxima parte continua daqui">
             Parar aqui
           </button>
         )}
         {ultimo ? (
           <button type="button" className="t-btn" onClick={concluir}>
-            Concluir teoria
+            {leitura || jaEstudada ? 'Terminar' : 'Concluir teoria'}
           </button>
         ) : (
           <button type="button" className="t-btn" onClick={() => setC(c + 1)}>
@@ -450,9 +609,11 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso }) {
 /** Praticar (10 questões), revisão de 24 h (5) e revisão espaçada (3): erradas antes, depois novas */
 function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgresso }) {
   const k = tarefa.k
-  const quantas = k === 'q' ? 10 : k === 'r' ? 5 : 3
-  const revisao = k !== 'q'
+  // e = refazer só as que você errou nesta lição
+  const quantas = k === 'q' ? 10 : k === 'r' ? 5 : k === 'e' ? Math.min(10, Math.max(1, (rec.erradas || []).length)) : 3
+  const revisao = k === 'r' || k === 's'
   const [fase, setFase] = useState(revisao ? 'lembrar' : 'quiz')
+  const [leitor, setLeitor] = useState(false)
   const [questoes, setQuestoes] = useState(null)
   const [res, setRes] = useState(null)
   const inicio = useRef(Date.now())
@@ -499,11 +660,11 @@ function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgres
       return patch
     })
     if (k === 's') trilhaSalvar(ids.dia(trilha.id, T), (x) => ({ tipo: 'dia', trilhaId: trilha.id, dia: T, rv: (x.rv || 0) + 1 }))
-    registrarTempoTrilha(alvo, m, revisao ? 'revisao' : 'questoes')
+    registrarTempoTrilha(alvo, m, k === 'q' ? 'questoes' : 'revisao')
     onFim({ min: m, acertos: r.acertos, total: r.total })
   }
 
-  const rotulo = { q: 'Praticar', r: 'Revisão de 24h', s: 'Revisão espaçada' }[k]
+  const rotulo = { q: 'Praticar', r: 'Revisão de 24h', s: 'Revisão espaçada', e: 'Refazer as erradas' }[k]
   const partes = (no.teoriaInfo || []).flatMap((t) => (t.partes?.length ? t.partes : [t.titulo]))
   const pontos = partes.length ? partes : no.topicos || []
 
@@ -570,17 +731,22 @@ function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgres
 
   if (fase === 'quiz')
     return (
-      <Quiz
-        questoes={questoes}
-        rotulo={rotulo}
-        onResponder={responder}
-        onProgresso={onProgresso}
-        onFim={(r) => {
-          setRes(r)
-          setFase('fim')
-          onProgresso(1)
-        }}
-      />
+      <>
+        <Quiz
+          questoes={questoes}
+          rotulo={rotulo}
+          onResponder={responder}
+          onProgresso={onProgresso}
+          onTeoria={() => setLeitor(true)}
+          teoriaAposVerificar={revisao}
+          onFim={(r) => {
+            setRes(r)
+            setFase('fim')
+            onProgresso(1)
+          }}
+        />
+        {leitor && <LeitorTeoria trilha={trilha} no={no} onFechar={() => setLeitor(false)} />}
+      </>
     )
 
   return <Resultado res={res} onContinuar={() => fechar(res)} />
@@ -827,10 +993,8 @@ export default function Sessao({ trilha, nos, tarefas, onFechar }) {
     setI((x) => x + 1)
   }
 
-  const abrir = (link) => {
-    onFechar()
-    navigate(link)
-  }
+  // sai da trilha para a página da atividade (o progresso já está salvo)
+  const abrir = (link) => navigate(link)
 
   const pctBarra = tarefas.length ? Math.round((100 * (Math.max(0, i) + (fim ? 0 : sub))) / tarefas.length) : 100
   const ganho = D.xp - xp0.current
@@ -894,7 +1058,7 @@ export default function Sessao({ trilha, nos, tarefas, onFechar }) {
         </Corpo>
         <Rodape estado="ok">
           <button type="button" className="t-btn" onClick={onFechar} autoFocus>
-            Voltar à trilha
+            Continuar
           </button>
         </Rodape>
       </>
@@ -911,7 +1075,7 @@ export default function Sessao({ trilha, nos, tarefas, onFechar }) {
         trilhaSalvar(ids.licao(trilha.id, no.id), (r) => ({ tipo: 'licao', trilhaId: trilha.id, licaoId: no.id, ...(typeof patch === 'function' ? patch(r) : patch) }))
       const props = { trilha, no, tarefa: t, rec, alvo, salvarLicao, onProgresso, onFim: (r) => avancar(t, r) }
       conteudo =
-        t.k === 't' ? <Aprender key={i} {...props} /> : t.k === 'b' ? <Simulado key={i} {...props} /> : t.k === 'f' ? <Atividade key={i} {...props} onAbrir={abrir} /> : <Questoes key={i} {...props} />
+        t.k === 't' || t.k === 'l' ? <Aprender key={i} {...props} leitura={t.k === 'l'} /> : t.k === 'b' ? <Simulado key={i} {...props} /> : t.k === 'f' ? <Atividade key={i} {...props} onAbrir={abrir} /> : <Questoes key={i} {...props} />
     }
   }
 

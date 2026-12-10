@@ -183,3 +183,17 @@
 .t-toast { position: fixed; left: 50%; bottom: 104px; transform: translate(-50%, 16px); opacity: 0; visibility: hidden; background: var(--t-ink, #eceeff); color: #10112a; padding: 12px 20px; border-radius: 16px; font: 800 16px 'Nunito Sans', sans-serif; z-index: 90; transition: transform 0.25s, opacity 0.25s, visibility 0.25s; max-width: calc(100vw - 28px); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
 .t-toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .t-toast, .ts-p i { transition: none; } }
+
+/* Voltar: questões anteriores, índice dos cartões, consulta à teoria e "rever" na lição */
+.ts-nav { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 10px; }
+.ts-nav button { background: none; border: 2px solid var(--t-line); color: var(--t-ink); border-radius: 999px; padding: 6px 14px; font: 800 14px 'Nunito Sans', sans-serif; min-height: 40px; cursor: pointer; }
+.ts-nav button:hover { border-color: var(--t-brand); color: var(--t-brand); }
+.ts-nav button:focus-visible, .ts-idx button:focus-visible { outline: 3px solid var(--t-brand); outline-offset: 3px; }
+.ts-idx { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.ts-idx button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ts-idx button::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--t-line); }
+.ts-idx button.vis::after { background: color-mix(in srgb, var(--c, var(--t-brand)) 55%, var(--t-line)); }
+.ts-idx button.on::after { width: 16px; height: 16px; background: var(--c, var(--t-brand)); filter: brightness(1.3); }
+.ts-leitor { position: fixed; inset: 0; z-index: 80; background: var(--t-sheet, #10112a); display: flex; flex-direction: column; }
+.t-rever { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--t-line); }
+.t-rever h4 { font: 600 17px Fredoka, sans-serif; margin: 0 0 8px; }

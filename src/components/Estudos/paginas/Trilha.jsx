@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { diaKey, keyParaData, somaDias, useConcurso, useEstudosStore } from '../../../store/estudosStore'
 import { acharDisciplina } from '../../../store/vinculos'
 import { banco } from '../banco'
@@ -123,6 +123,44 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
 
   const [aberto, setAberto] = useState(null) // nó da janela de lição
   const [sessao, setSessao] = useState(null) // tarefas da sessão em tela cheia
+
+  /*
+   * Janela da lição e sessão são camadas no histórico (?c=licao, ?c=sessao): o botão voltar do navegador
+   * ou do celular fecha a camada de cima (sessão → lição → trilha) em vez de sair da página.
+   */
+  const location = useLocation()
+  const navigate = useNavigate()
+  const camada = params.get('c')
+  const abrirCamada = (tipo) => {
+    const n = new URLSearchParams(params)
+    n.set('c', tipo)
+    setParams(n, { state: { camada: tipo } })
+  }
+  const fecharCamada = useCallback(
+    (tipo) => {
+      if (location.state?.camada === tipo) navigate(-1)
+      else {
+        const n = new URLSearchParams(window.location.search)
+        n.delete('c')
+        setParams(n, { replace: true })
+      }
+    },
+    [location.state, navigate, setParams]
+  )
+  useEffect(() => {
+    if (camada !== 'sessao' && sessao) setSessao(null)
+    if (camada !== 'licao' && camada !== 'sessao' && aberto) setAberto(null)
+    // camada no endereço sem o conteúdo (recarregou a página ou avançou no histórico): limpa
+    if ((camada === 'sessao' && !sessao) || (camada === 'licao' && !aberto)) {
+      const n = new URLSearchParams(window.location.search)
+      n.delete('c')
+      setParams(n, { replace: true })
+    }
+  }, [camada, sessao, aberto, setParams])
+  const abrirLicao = (no) => {
+    setAberto(no)
+    abrirCamada('licao')
+  }
   const visao = params.get('v') === 'cronograma' ? 'cron' : 'trilha'
   const setVisao = (v) => {
     const n = new URLSearchParams(params)
@@ -169,13 +207,18 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
   }
   const comecarHoje = () => {
     const t = tarefasDeHoje()
-    if (t.length) setSessao(t)
+    if (t.length) {
+      setSessao(t)
+      abrirCamada('sessao')
+    }
   }
+  // a partir da janela da lição: voltar da sessão reabre a lição
   const comecarEtapa = (k, no) => {
-    setAberto(null)
     setSessao([{ k, key: no.id }])
+    abrirCamada('sessao')
   }
-  const fecharSessao = useCallback(() => setSessao(null), [])
+  const fecharSessao = useCallback(() => fecharCamada('sessao'), [fecharCamada])
+  const fecharLicao = useCallback(() => fecharCamada('licao'), [fecharCamada])
 
   const diasProva = p.cfg.exam ? diasAte(p.cfg.exam) : null
 
@@ -241,7 +284,7 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
           {visao === 'cron' ? (
             <Cronograma trilha={trilha} nos={nos} plano={plano} proj={proj} onComecar={comecarHoje} />
           ) : (
-            <Caminho trilha={trilha} nos={nos} p={p} plano={plano} proximo={proximo} onAbrir={setAberto} />
+            <Caminho trilha={trilha} nos={nos} p={p} plano={plano} proximo={proximo} onAbrir={abrirLicao} />
           )}
         </div>
 
@@ -330,8 +373,8 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
         </aside>
       </div>
 
-      {aberto && <JanelaLicao trilha={trilha} no={aberto} p={p} onFechar={() => setAberto(null)} onEtapa={comecarEtapa} />}
-      {sessao && <Sessao trilha={trilha} nos={nos} tarefas={sessao} onFechar={fecharSessao} />}
+      {aberto && camada === 'licao' && <JanelaLicao trilha={trilha} no={aberto} p={p} onFechar={fecharLicao} onEtapa={comecarEtapa} />}
+      {sessao && camada === 'sessao' && <Sessao trilha={trilha} nos={nos} tarefas={sessao} onFechar={fecharSessao} />}
       <div className={`t-toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">
         {toast}
       </div>
@@ -739,13 +782,28 @@ function JanelaLicao({ trilha, no, p, onFechar, onEtapa }) {
               <small>
                 {e.desc(no)}
                 {e.k === 't' && !rec.t && rec.part ? ` · ${hm(rec.part.m / 60)} já estudados` : ''}
-                {rec[e.k] ? ` · feito em ${fmtDia(rec[e.k])}` : ''}
+                {rec[e.k] ? ` · feito em ${fmtDia(rec[e.k])} · toque para refazer` : ''}
                 {e.k === 'q' && rec.qa?.n ? ` · ${rec.qa.a}/${rec.qa.n} acertos` : ''}
               </small>
             </span>
             <span className="t-xp">+{XPS[e.k]} XP</span>
           </button>
         ))}
+        {(rec.t || rec.q || rec.part) && (
+          <div className="t-rever">
+            <h4>Rever o que você já estudou</h4>
+            <div className="t-row">
+              <button type="button" className="t-btn ghost" onClick={() => onEtapa('l', no)} title="Releitura livre: não muda as etapas nem conta XP">
+                Reler a teoria
+              </button>
+              {rec.erradas?.length > 0 && (
+                <button type="button" className="t-btn ghost" onClick={() => onEtapa('e', no)}>
+                  Refazer {rec.erradas.length === 1 ? 'a errada' : `as ${Math.min(10, rec.erradas.length)} erradas`}
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {rec.card?.due && <p className="t-mut">Próxima revisão espaçada: {fmtDia(rec.card.due)}</p>}
         {rec.erradas?.length > 0 && <p className="t-mut">{rec.erradas.length} {rec.erradas.length === 1 ? 'questão errada volta' : 'questões erradas voltam'} na próxima revisão.</p>}
       </>
