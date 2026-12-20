@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useEstudosStore, CORES, diaKey, diasEntre, formatDia, formatMinutos, progressoTopicos } from '../../../store/estudosStore'
 import { carregarIndiceTeoria, itensDaTeoria, materiasDaDisciplina } from '../integracao'
-import { Badge, Barra, Botao, Campo, Card, Input, Modal, PageHeader, Vazio, confirmar, cx } from '../ui'
+import { Badge, Barra, Botao, Campo, Card, Input, Modal, PageHeader, Select, Vazio, confirmar, cx } from '../ui'
+import { planoModelo } from '../modeloEdital'
 
 const MODELOS = [
   { nome: 'Personalizado', disciplinas: [] },
@@ -27,8 +28,32 @@ const MODELOS = [
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Tributário', 'Direito Constitucional', 'Direito Administrativo', 'Contabilidade Geral', 'Auditoria', 'Legislação Tributária', 'Economia', 'Administração Pública'],
   },
   {
-    nome: 'Receita Federal — Auditor-Fiscal',
-    disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico', 'Estatística', 'Economia e Finanças Públicas', 'Administração Geral e Pública', 'Auditoria', 'Contabilidade Geral e Pública', 'Fluência de Dados', 'Direito Administrativo', 'Direito Constitucional', 'Direito Previdenciário', 'Direito Tributário', 'Legislação Tributária', 'Comércio Internacional', 'Legislação Aduaneira'],
+    // Edital nº 1/2026 (FGV, 18/12/2026): 60 básicas valendo 1 ponto e 80 específicas valendo 2
+    nome: 'Receita Federal — Auditor-Fiscal (edital 2026)',
+    dataProva: '2027-03-21',
+    banca: 'FGV',
+    orgao: 'Receita Federal',
+    cargo: 'Auditor-Fiscal',
+    // 50% dos pontos nas básicas e nas específicas, e nenhuma matéria zerada
+    notaMinimaBloco: 50,
+    eliminaZerada: true,
+    disciplinas: [
+      { nome: 'Língua Portuguesa', peso: 1, qtdQuestoes: 10 },
+      { nome: 'Fluência de Dados', peso: 1, qtdQuestoes: 10 },
+      { nome: 'Direito Constitucional', peso: 1, qtdQuestoes: 8 },
+      { nome: 'Direito Administrativo', peso: 1, qtdQuestoes: 8 },
+      { nome: 'Língua Inglesa', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Raciocínio Lógico e Estatística', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Economia e Finanças Públicas', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Administração Geral e Pública', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Contabilidade Geral e Avançada', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Direito Tributário', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Legislação Tributária', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Comércio Internacional', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Legislação Aduaneira', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Auditoria', peso: 2, qtdQuestoes: 10 },
+      { nome: 'Direito Previdenciário', peso: 2, qtdQuestoes: 10 },
+    ],
   },
   {
     nome: 'Receita Federal — Analista-Tributário',
@@ -44,9 +69,69 @@ const MODELOS = [
   },
 ]
 
-const vazio = { nome: '', orgao: '', banca: '', cargo: '', dataProva: '', metaHorasSemana: 20, metaQuestoesSemana: 200, cor: CORES[0] }
+const vazio = { nome: '', orgao: '', banca: '', cargo: '', dataProva: '', metaHorasSemana: 20, metaQuestoesSemana: 200, notaMinimaBloco: 0, eliminaZerada: false, cor: CORES[0] }
 
-function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
+// Dados do concurso que um modelo com edital publicado traz
+const CAMPOS_MODELO = ['orgao', 'banca', 'cargo', 'dataProva', 'notaMinimaBloco', 'eliminaZerada']
+const MODELOS_COM_EDITAL = MODELOS.filter((m) => m.disciplinas.some((d) => typeof d === 'object'))
+
+/** Aplica o peso e o número de questões de um modelo a um concurso que já existe, sem perder o que foi estudado */
+function AtualizarPeloModelo({ concurso, onAplicar }) {
+  const disciplinas = useEstudosStore((s) => s.disciplinas)
+  const [escolhido, setEscolhido] = useState(0)
+  const [aberto, setAberto] = useState(false)
+  if (!MODELOS_COM_EDITAL.length || !concurso?.id) return null
+  const modelo = MODELOS_COM_EDITAL[escolhido]
+  const existentes = disciplinas.filter((d) => d.concursoId === concurso.id)
+  const plano = planoModelo(modelo.disciplinas.filter((d) => typeof d === 'object'), existentes)
+
+  return (
+    <div className="border border-border rounded-xl p-3 flex flex-col gap-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-sm font-semibold flex-1">Atualizar pesos e questões pelo edital</span>
+        <Botao tamanho="sm" variante="secundario" onClick={() => setAberto(!aberto)}>
+          {aberto ? 'Fechar' : 'Ver mudanças'}
+        </Botao>
+      </div>
+      {aberto && (
+        <>
+          {MODELOS_COM_EDITAL.length > 1 && (
+            <Select value={escolhido} onChange={(e) => setEscolhido(Number(e.target.value))}>
+              {MODELOS_COM_EDITAL.map((m, i) => (
+                <option key={m.nome} value={i}>{m.nome}</option>
+              ))}
+            </Select>
+          )}
+          <p className="text-[11px] text-muted">
+            Muda só o peso e o número de questões de cada disciplina{modelo.dataProva ? `, a data da prova (${formatDia(modelo.dataProva)})` : ''} e as regras de nota mínima. Tópicos, tempo, questões e simulados ficam como estão.
+          </p>
+          <div className="flex flex-col gap-1 text-xs">
+            {plano.itens.map((it) => (
+              <div key={it.modelo.nome} className="flex items-center gap-2">
+                <span className="flex-1 truncate">
+                  {it.criar ? <span className="text-accent">+ criar {it.modelo.nome}</span> : it.alvos.map((a) => `${a.disciplina.nome} (${a.qtdQuestoes})`).join(' + ')}
+                </span>
+                <span className="text-muted whitespace-nowrap">
+                  {it.modelo.qtdQuestoes} questões · peso {it.modelo.peso}
+                </span>
+              </div>
+            ))}
+            {plano.sobras.length > 0 && (
+              <p className="text-muted mt-1">Ficam como estão: {plano.sobras.map((d) => d.nome).join(', ')}.</p>
+            )}
+          </div>
+          <div className="flex justify-end">
+            <Botao tamanho="sm" onClick={() => onAplicar(concurso, modelo, plano)}>
+              Aplicar ao concurso
+            </Botao>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function FormConcurso({ inicial, onSalvar, onCancelar, comModelo, onAplicarModelo }) {
   const [f, setF] = useState({ ...vazio, ...inicial })
   const [modelo, setModelo] = useState(0)
   const [comTeoria, setComTeoria] = useState(true)
@@ -56,7 +141,14 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
     e.preventDefault()
     if (!f.nome.trim()) return
     onSalvar(
-      { ...f, nome: f.nome.trim(), metaHorasSemana: Number(f.metaHorasSemana) || 0, metaQuestoesSemana: Number(f.metaQuestoesSemana) || 0 },
+      {
+        ...f,
+        nome: f.nome.trim(),
+        metaHorasSemana: Number(f.metaHorasSemana) || 0,
+        metaQuestoesSemana: Number(f.metaQuestoesSemana) || 0,
+        notaMinimaBloco: Math.min(100, Math.max(0, Number(f.notaMinimaBloco) || 0)),
+        eliminaZerada: !!f.eliminaZerada,
+      },
       MODELOS[modelo].disciplinas,
       comTeoria
     )
@@ -89,6 +181,17 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
           <Input type="number" min="0" value={f.metaQuestoesSemana} onChange={set('metaQuestoesSemana')} />
         </Campo>
       </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Campo label="Nota mínima por bloco de peso (%)">
+          <Input type="number" min="0" max="100" value={f.notaMinimaBloco} onChange={set('notaMinimaBloco')} placeholder="0 = sem mínimo" />
+        </Campo>
+        <label className="flex items-center gap-2 text-sm sm:pt-6">
+          <input type="checkbox" checked={!!f.eliminaZerada} onChange={(e) => setF({ ...f, eliminaZerada: e.target.checked })} className="w-4 h-4 accent-[var(--accent)]" />
+          Zerar uma disciplina elimina
+        </label>
+      </div>
+      <p className="text-[11px] text-muted -mt-2">Usadas na correção dos simulados: a nota de cada bloco de peso (ex.: básicas e específicas) é comparada com o mínimo.</p>
+      {!comModelo && <AtualizarPeloModelo concurso={inicial} onAplicar={onAplicarModelo} />}
       <Campo label="Cor">
         <div className="flex gap-2 flex-wrap">
           {CORES.map((c) => (
@@ -110,7 +213,12 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
               <button
                 type="button"
                 key={m.nome}
-                onClick={() => setModelo(i)}
+                onClick={() => {
+                  setModelo(i)
+                  // Modelos com edital publicado preenchem banca, cargo e data que ainda estiverem em branco
+                  const extra = Object.fromEntries(CAMPOS_MODELO.filter((k) => m[k] && !f[k]).map((k) => [k, m[k]]))
+                  if (Object.keys(extra).length) setF({ ...f, ...extra })
+                }}
                 className={cx('text-left text-sm px-3 py-2 rounded-xl border', modelo === i ? 'border-accent text-text' : 'border-border text-muted hover:text-text')}
               >
                 <div className="font-semibold">{m.nome}</div>
@@ -162,7 +270,8 @@ export default function Concursos() {
   const salvar = (dados, disciplinasModelo, comTeoria) => {
     if (editando === 'novo') {
       const concurso = addConcurso(dados)
-      const criadas = disciplinasModelo.map((nome) => addDisciplina({ nome }))
+      // Um modelo pode trazer só o nome ou também peso e número de questões do edital
+      const criadas = disciplinasModelo.map((d) => addDisciplina(typeof d === 'string' ? { nome: d } : d))
       fechar()
       navigate('/estudos/edital')
       // Tópicos prontos da Teoria (ligados por teoriaId); se a teoria não carregar, o edital fica só com as disciplinas
@@ -180,6 +289,32 @@ export default function Concursos() {
     } else {
       updateConcurso(editando.id, dados)
       fechar()
+    }
+  }
+
+  const aplicarModelo = (concurso, modelo, plano) => {
+    const criadas = []
+    plano.itens.forEach((it) => {
+      const { nome, peso, qtdQuestoes } = it.modelo
+      if (it.criar) {
+        const qtd = store.disciplinas.filter((d) => d.concursoId === concurso.id).length + criadas.length
+        criadas.push(store.add('disciplinas', { nome, peso, qtdQuestoes, dificuldade: 2, cor: CORES[qtd % CORES.length], concursoId: concurso.id }))
+      } else {
+        it.alvos.forEach((a) => store.update('disciplinas', a.disciplina.id, { peso, qtdQuestoes: a.qtdQuestoes }))
+      }
+    })
+    updateConcurso(concurso.id, Object.fromEntries(CAMPOS_MODELO.filter((k) => modelo[k] != null && modelo[k] !== '').map((k) => [k, modelo[k]])))
+    fechar()
+    // Os tópicos da Teoria entram no concurso ativo, então só quando é ele que está sendo atualizado
+    if (criadas.length && useEstudosStore.getState().concursoAtivoId === concurso.id) {
+      carregarIndiceTeoria()
+        .then((indice) =>
+          criadas.forEach((d) => {
+            const itens = itensDaTeoria(materiasDaDisciplina(d.nome, indice))
+            if (itens.length) store.importarTopicos(d.id, itens)
+          })
+        )
+        .catch(() => {})
     }
   }
 
@@ -283,7 +418,7 @@ export default function Concursos() {
 
       <Modal aberto={!!editando} onFechar={fechar} titulo={editando === 'novo' ? 'Novo concurso' : 'Editar concurso'} largura="max-w-2xl">
         {editando && (
-          <FormConcurso inicial={editando === 'novo' ? {} : editando} comModelo={editando === 'novo'} onSalvar={salvar} onCancelar={fechar} />
+          <FormConcurso inicial={editando === 'novo' ? {} : editando} comModelo={editando === 'novo'} onSalvar={salvar} onCancelar={fechar} onAplicarModelo={aplicarModelo} />
         )}
       </Modal>
     </div>

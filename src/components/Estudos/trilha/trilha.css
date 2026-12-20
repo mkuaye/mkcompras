@@ -80,6 +80,7 @@
 .t-card h3 { font-size: 20px; margin-bottom: 10px; }
 .t-card p { margin: 6px 0; }
 .t-mut { color: var(--t-mut); font-size: 14px; }
+.t-link { background: none; border: 0; padding: 0; color: var(--t-sun); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 .t-tg { display: flex; gap: 14px; align-items: center; }
 .t-tg svg { width: 74px; height: 74px; flex: none; }
 .t-tg h3 { margin-bottom: 2px; }

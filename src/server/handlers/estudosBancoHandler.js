@@ -112,14 +112,18 @@ const acoes = {
     const itens = (Array.isArray(b.itens) ? b.itens : []).slice(0, 40);
     if (!itens.length) throw new ErroUso('Escolha ao menos uma disciplina.');
     const resultado = [];
+    // Duas disciplinas do edital podem puxar do mesmo arquivo (ex.: Comércio Internacional e Legislação Aduaneira):
+    // a mesma questão não entra duas vezes no simulado
+    const usadas = [];
     for (const it of itens) {
       const questoes = await sortear({
         disciplina: it.disciplina,
         estilo: b.estilo,
         quantidade: it.quantidade,
         evitar: idsValidos(b.evitar),
-        excluir: idsValidos(b.excluir),
+        excluir: [...idsValidos(b.excluir), ...usadas],
       });
+      usadas.push(...questoes.map((q) => q.id));
       resultado.push({ disciplinaId: it.disciplinaId, disciplina: it.disciplina, pedidas: Number(it.quantidade) || 0, questoes });
     }
     return { itens: resultado };
