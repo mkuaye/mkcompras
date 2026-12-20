@@ -40,7 +40,10 @@ function Ciclo() {
 
   const gerar = () => {
     if (ciclo.itens.length && !confirmar('Substituir o ciclo atual por um gerado automaticamente?')) return
-    const pesos = disciplinas.map((d) => (Number(d.peso) || 1) * (Number(d.dificuldade) || 2))
+    // Com o número de questões de todas as disciplinas, o peso vira os pontos que cada uma vale na prova
+    const comQuestoes = disciplinas.length > 0 && disciplinas.every((d) => Number(d.qtdQuestoes) > 0)
+    const pontos = (d) => (Number(d.peso) || 1) * (comQuestoes ? Number(d.qtdQuestoes) : 1)
+    const pesos = disciplinas.map((d) => pontos(d) * (Number(d.dificuldade) || 2))
     const soma = pesos.reduce((a, b) => a + b, 0) || 1
     const totalMin = Number(horas) * 60
     const itens = disciplinas.map((d, i) => ({
@@ -139,7 +142,7 @@ function Ciclo() {
       <div className="flex flex-col gap-4">
         <Card className="p-5">
           <CardTitulo>Gerar automaticamente</CardTitulo>
-          <p className="text-xs text-muted mb-3">Distribui o tempo pelo peso de cada disciplina na prova × sua dificuldade.</p>
+          <p className="text-xs text-muted mb-3">Distribui o tempo pelos pontos de cada disciplina na prova (peso × número de questões, quando todas têm o número preenchido no edital) × sua dificuldade.</p>
           <Campo label="Horas por volta">
             <Input type="number" min="1" value={horas} onChange={(e) => setHoras(e.target.value)} />
           </Campo>

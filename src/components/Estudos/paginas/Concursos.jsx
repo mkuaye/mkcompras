@@ -27,8 +27,29 @@ const MODELOS = [
     disciplinas: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Tributário', 'Direito Constitucional', 'Direito Administrativo', 'Contabilidade Geral', 'Auditoria', 'Legislação Tributária', 'Economia', 'Administração Pública'],
   },
   {
-    nome: 'Receita Federal — Auditor-Fiscal',
-    disciplinas: ['Língua Portuguesa', 'Língua Inglesa', 'Raciocínio Lógico', 'Estatística', 'Economia e Finanças Públicas', 'Administração Geral e Pública', 'Auditoria', 'Contabilidade Geral e Pública', 'Fluência de Dados', 'Direito Administrativo', 'Direito Constitucional', 'Direito Previdenciário', 'Direito Tributário', 'Legislação Tributária', 'Comércio Internacional', 'Legislação Aduaneira'],
+    // Edital nº 1/2026 (FGV, 18/12/2026): 60 básicas valendo 1 ponto e 80 específicas valendo 2
+    nome: 'Receita Federal — Auditor-Fiscal (edital 2026)',
+    dataProva: '2027-03-21',
+    banca: 'FGV',
+    orgao: 'Receita Federal',
+    cargo: 'Auditor-Fiscal',
+    disciplinas: [
+      { nome: 'Língua Portuguesa', peso: 1, qtdQuestoes: 10 },
+      { nome: 'Fluência de Dados', peso: 1, qtdQuestoes: 10 },
+      { nome: 'Direito Constitucional', peso: 1, qtdQuestoes: 8 },
+      { nome: 'Direito Administrativo', peso: 1, qtdQuestoes: 8 },
+      { nome: 'Língua Inglesa', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Raciocínio Lógico e Estatística', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Economia e Finanças Públicas', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Administração Geral e Pública', peso: 1, qtdQuestoes: 6 },
+      { nome: 'Contabilidade Geral e Avançada', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Direito Tributário', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Legislação Tributária', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Comércio Internacional', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Legislação Aduaneira', peso: 2, qtdQuestoes: 12 },
+      { nome: 'Auditoria', peso: 2, qtdQuestoes: 10 },
+      { nome: 'Direito Previdenciário', peso: 2, qtdQuestoes: 10 },
+    ],
   },
   {
     nome: 'Receita Federal — Analista-Tributário',
@@ -110,7 +131,12 @@ function FormConcurso({ inicial, onSalvar, onCancelar, comModelo }) {
               <button
                 type="button"
                 key={m.nome}
-                onClick={() => setModelo(i)}
+                onClick={() => {
+                  setModelo(i)
+                  // Modelos com edital publicado preenchem banca, cargo e data que ainda estiverem em branco
+                  const extra = Object.fromEntries(['orgao', 'banca', 'cargo', 'dataProva'].filter((k) => m[k] && !f[k]).map((k) => [k, m[k]]))
+                  if (Object.keys(extra).length) setF({ ...f, ...extra })
+                }}
                 className={cx('text-left text-sm px-3 py-2 rounded-xl border', modelo === i ? 'border-accent text-text' : 'border-border text-muted hover:text-text')}
               >
                 <div className="font-semibold">{m.nome}</div>
@@ -162,7 +188,8 @@ export default function Concursos() {
   const salvar = (dados, disciplinasModelo, comTeoria) => {
     if (editando === 'novo') {
       const concurso = addConcurso(dados)
-      const criadas = disciplinasModelo.map((nome) => addDisciplina({ nome }))
+      // Um modelo pode trazer só o nome ou também peso e número de questões do edital
+      const criadas = disciplinasModelo.map((d) => addDisciplina(typeof d === 'string' ? { nome: d } : d))
       fechar()
       navigate('/estudos/edital')
       // Tópicos prontos da Teoria (ligados por teoriaId); se a teoria não carregar, o edital fica só com as disciplinas

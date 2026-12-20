@@ -349,7 +349,15 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
               </div>
             </div>
             {trilha.provaEstimada && p.cfg.exam === trilha.provaEstimada && (
-              <p className="t-mut">{fmtDia(trilha.provaEstimada)} é uma estimativa. Troque pela data oficial quando o edital sair.</p>
+              <p className="t-mut">{fmtDia(trilha.provaEstimada)} é a data provável que o edital indica. Ajuste se a banca confirmar outra.</p>
+            )}
+            {trilha.provaEstimada && p.cfg.exam && p.cfg.exam !== trilha.provaEstimada && (
+              <p className="t-mut">
+                O edital indica {fmtDia(trilha.provaEstimada)} como data provável da prova.{' '}
+                <button type="button" className="t-link" onClick={() => salvarCfg('exam', trilha.provaEstimada)}>
+                  Usar essa data
+                </button>
+              </p>
             )}
           </div>
 

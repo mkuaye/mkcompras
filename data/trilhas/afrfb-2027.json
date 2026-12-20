@@ -3,16 +3,19 @@
   "titulo": "Auditor-Fiscal da Receita Federal",
   "subtitulo": "Do primeiro carimbo à posse",
   "banca": "FGV",
-  "provaEstimada": "2027-04-18",
-  "descricao": "Trilha montada sobre o conteúdo programático provisório divulgado pela Receita em 27/11/2026. Cada lição usa a teoria e as questões que já estão no sistema: aprender, praticar e revisar. Cada mundo termina num simulado.",
+  "provaEstimada": "2027-03-21",
+  "descricao": "Trilha ajustada ao Edital nº 1/2026 da FGV, publicado em 18/12/2026, com prova provável em 21/03/2027. As lições seguem o conteúdo programático divulgado pela Receita em 27/11/2026. Cada lição usa a teoria e as questões que já estão no sistema: aprender, praticar e revisar. Cada mundo termina num simulado.",
   "fatos": [
-    "Portaria MGI nº 5.505/2026: 30 vagas de Auditor-Fiscal e 116 de Analista-Tributário.",
-    "Edital previsto para dezembro de 2026; prazo da autorização até 4/1/2027.",
-    "Banca noticiada: FGV. Número de questões, pesos e data da prova só virão no edital.",
-    "Módulo I: Português, Inglês, Lógica e Estatística, Constitucional, Administrativo, Economia, Administração e Fluência em Dados. Módulo II: Contabilidade, Auditoria, Tributário, Previdenciário, Legislação Tributária, Comércio Internacional e Aduaneira."
+    "Edital nº 1/2026 (FGV), de 18/12/2026: 30 vagas de Auditor-Fiscal. Inscrições de 21/12/2026 (16h) a 04/02/2027 (16h); prova provável em 21/03/2027, nas capitais.",
+    "Manhã, das 8h às 12h: 60 questões básicas valendo 1 ponto cada e 2 discursivas, uma de Direito Tributário e uma de Legislação Aduaneira, de 20 a 30 linhas e 30 pontos cada.",
+    "Tarde, das 15h às 19h: 80 questões específicas valendo 2 pontos cada. As específicas somam 160 dos 220 pontos da objetiva.",
+    "Para seguir no concurso: 50% dos pontos nas básicas, 50% nas específicas, nenhuma matéria zerada e 50% na discursiva. Só são corrigidas as discursivas de até 4 vezes o número de vagas.",
+    "Básicas: Português 10, Fluência em Dados 10, Constitucional 8, Administrativo 8, Inglês 6, Raciocínio Lógico e Estatística 6, Economia e Finanças Públicas 6, Administração Geral e Pública 6.",
+    "Específicas: Contabilidade Geral e Avançada 12, Direito Tributário 12, Legislação Tributária 12, Comércio Internacional 12, Legislação Aduaneira 12, Auditoria 10, Direito Previdenciário 10."
   ],
   "fontes": [
-    { "rotulo": "Comunicado da Receita Federal", "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico" },
+    { "rotulo": "Edital nº 1/2026 (FGV)", "url": "https://conhecimento.fgv.br/sites/default/files/concursos/rfb_concuro_edital_2026_minuta_rev_mw_17_12_26-1-1_0.pdf" },
+    { "rotulo": "Conteúdo programático da Receita (27/11/2026)", "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico" },
     { "rotulo": "Estratégia Concursos", "url": "https://www.estrategiaconcursos.com.br/blog/concurso-receita-federal/" }
   ],
   "disciplinas": {
@@ -165,9 +168,9 @@
       "licoes": [
         { "id": "sf-prova-p1", "tipo": "externa", "d": "SI", "titulo": "Prova anterior: Auditor RFB, prova 1", "horas": 4, "link": "/estudos/provas", "descricao": "Faça a prova 1 de Auditor-Fiscal da Receita em Provas anteriores, no tempo real. Os erros entram sozinhos na revisão de erros." },
         { "id": "sf-prova-p2", "tipo": "externa", "d": "SI", "titulo": "Prova anterior: Auditor RFB, prova 2", "horas": 4, "link": "/estudos/provas", "descricao": "Faça a prova 2 de Auditor-Fiscal da Receita em Provas anteriores e compare com a prova 1." },
-        { "id": "sf-discursiva", "tipo": "externa", "d": "SI", "titulo": "Discursivas de Tributário e Administrativo", "horas": 3, "link": "/estudos/discursivas", "descricao": "Escreva ao menos duas discursivas no tempo de prova e corrija pelo espelho em Discursivas." },
+        { "id": "sf-discursiva", "tipo": "externa", "d": "SI", "titulo": "Discursivas de Tributário e Aduaneira", "horas": 4, "link": "/estudos/discursivas", "descricao": "A prova tem uma discursiva de Direito Tributário e uma de Legislação Aduaneira, de 20 a 30 linhas e 30 pontos cada, feitas na manhã junto com as 60 básicas. Escreva uma de cada à mão, com no máximo 40 minutos por texto, e corrija pelo espelho em Discursivas." },
         { "id": "sf-erros", "tipo": "externa", "d": "SI", "titulo": "Revisão dos erros de provas", "horas": 3, "link": "/estudos/provas/erros", "descricao": "Refaça todos os itens da fila de revisão de erros até zerar a fila de hoje." },
-        { "id": "sf-checklist", "tipo": "externa", "d": "SI", "titulo": "Checklist do dia da prova", "horas": 1, "link": "/estudos/edital", "descricao": "Confira local, documento e horário; revise o edital verticalizado e durma cedo na véspera." }
+        { "id": "sf-checklist", "tipo": "externa", "d": "SI", "titulo": "Checklist do dia da prova", "horas": 1, "link": "/estudos/edital", "descricao": "Os locais saem em 15/03. Os portões fecham 30 minutos antes, e só dá para sair depois de 3 horas. Confira local, documento e horário, revise o edital verticalizado e durma cedo na véspera." }
       ]
     }
   ]
