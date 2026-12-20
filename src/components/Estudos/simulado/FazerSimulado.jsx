@@ -7,6 +7,7 @@ import { Abas, Badge, Barra, Botao, Card, CardTitulo, Input, PageHeader, Ponto, 
 import { Carregando, salvarNoCaderno } from '../sala/comum'
 import { notaSimulado } from '../paginas/Simulados'
 import { formatRelogio } from '../useTimer'
+import { avaliarPelaRegra, blocosComQuestoes } from './regraProva'
 
 const CHAVE_ANDAMENTO = 'mk_simulado_andamento'
 const LETRAS = 'ABCDEF'
@@ -41,6 +42,16 @@ function Configurar({ onComecar, onCancelar }) {
   const [erro, setErro] = useState(null)
 
   const escolhidas = disciplinas.filter((d) => marcadas[d.id] && Number(qtd[d.id]) > 0)
+  // Com peso e número de questões do edital, dá para montar a prova inteira ou só um dos períodos
+  const blocos = blocosComQuestoes(disciplinas)
+  const comoNaProva = (bloco) => {
+    const ids = new Set((bloco ? bloco.disciplinas : disciplinas).map((d) => d.id))
+    setMarcadas(Object.fromEntries(disciplinas.map((d) => [d.id, ids.has(d.id)])))
+    setQtd(Object.fromEntries(disciplinas.map((d) => [d.id, Number(d.qtdQuestoes) || 10])))
+    setEstilo('multipla')
+    setMinPorQuestao(3)
+    setNome(`${bloco ? `${bloco.nome} · ` : ''}como na prova · ${simulados.length + 1}`)
+  }
   const totalPedido = escolhidas.reduce((a, d) => a + Number(qtd[d.id]), 0)
 
   // Questões que você já fez (na sala ou em simulados) vão para o fim da fila
@@ -106,6 +117,22 @@ function Configurar({ onComecar, onCancelar }) {
 
   return (
     <Card className="p-6 flex flex-col gap-5 max-w-2xl">
+      {blocos && (
+        <div className="flex flex-col gap-2 border border-border rounded-xl p-3 bg-bg">
+          <span className="text-xs font-semibold text-muted">Montar como na prova do edital</span>
+          <div className="flex flex-wrap gap-2">
+            <Botao tamanho="sm" variante="secundario" onClick={() => comoNaProva(null)}>
+              Prova completa ({blocos.reduce((a, b) => a + b.questoes, 0)} questões)
+            </Botao>
+            {blocos.map((b) => (
+              <Botao key={b.peso} tamanho="sm" variante="secundario" onClick={() => comoNaProva(b)}>
+                Só {b.nome.toLowerCase()} ({b.questoes})
+              </Botao>
+            ))}
+          </div>
+          <span className="text-[11px] text-muted">Usa o número de questões e o peso de cada disciplina do edital, em múltipla escolha, com 3 minutos por questão.</span>
+        </div>
+      )}
       <div className="grid sm:grid-cols-2 gap-3">
         <label className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold text-muted">Nome</span>
@@ -289,6 +316,46 @@ function QuestaoCorrigida({ q, numero, onCaderno, noCaderno, onReportar }) {
   )
 }
 
+function ResultadoPelaRegra({ simulado }) {
+  const { concurso, disciplinas, disciplinaPorId } = useConcurso()
+  const r = avaliarPelaRegra(concurso, disciplinas, simulado.resultados || [])
+  if (!r) return null
+  return (
+    <Card className={cx('p-5 flex flex-col gap-3', r.temRegra && (r.eliminado ? 'border-error' : 'border-success'))}>
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted">Pelas regras do edital</span>
+        <span className="ml-auto font-inter text-lg font-bold">
+          {r.pontos} de {r.max} pontos
+        </span>
+      </div>
+      {r.blocos.map((b) => (
+        <div key={b.peso} className="flex items-center gap-3 text-xs">
+          <span className="w-44 truncate">
+            {b.nome} <span className="text-muted">· {b.peso} {b.peso === 1 ? 'ponto' : 'pontos'} por questão</span>
+          </span>
+          <Barra pct={b.pct} cor={b.abaixo ? 'var(--error)' : corDesempenho(b.pct)} />
+          <span className={cx('w-24 text-right', b.abaixo ? 'text-error font-semibold' : 'text-muted')}>
+            {b.pontos}/{b.max} · {b.pct}%
+          </span>
+        </div>
+      ))}
+      {r.temRegra && (
+        <p className={cx('text-sm', r.eliminado ? 'text-error' : 'text-success')}>
+          {r.eliminado
+            ? [
+                r.blocos.some((b) => b.abaixo) && `Abaixo dos ${r.minimo}% em ${r.blocos.filter((b) => b.abaixo).map((b) => b.nome.toLowerCase()).join(' e ')}.`,
+                r.zeradas.length > 0 && `Zerou ${r.zeradas.map((id) => disciplinaPorId[id]?.nome || 'uma disciplina').join(', ')}.`,
+                'Na prova, isso eliminaria.',
+              ]
+                .filter(Boolean)
+                .join(' ')
+            : `Acima do mínimo${r.minimo ? ` de ${r.minimo}% em cada bloco` : ''}${concurso?.eliminaZerada ? ' e sem matéria zerada' : ''}.`}
+        </p>
+      )}
+    </Card>
+  )
+}
+
 export function CorrecaoSimulado({ simulado, questoesIniciais }) {
   const { disciplinaPorId } = useConcurso()
   const { add, update } = useEstudosStore()
@@ -353,6 +420,8 @@ export function CorrecaoSimulado({ simulado, questoesIniciais }) {
         <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Erros</div><div className="font-inter text-2xl font-bold mt-1 text-error">{nota.erros}</div></Card>
         <Card className="p-4"><div className="text-[11px] uppercase tracking-widest text-muted font-semibold">Em branco</div><div className="font-inter text-2xl font-bold mt-1">{nota.brancos}</div></Card>
       </div>
+
+      <ResultadoPelaRegra simulado={simulado} />
 
       <Card className="p-5 flex flex-col gap-2">
         {simulado.resultados.map((r) => {
