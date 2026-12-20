@@ -1,0 +1,30 @@
+{
+  "disciplina": "Contabilidade Geral",
+  "banca": "FGV",
+  "assuntos": {
+    "Operações com mercadorias e CMV": [
+      ["Uma empresa tinha 100 unidades em estoque a R$ 10,00 cada, comprou 200 unidades a R$ 13,00 cada e depois vendeu 150 unidades. Pelo método PEPS, o custo das mercadorias vendidas foi de:", ["R$ 1.500,00", "R$ 1.800,00", "R$ 1.950,00", "R$ 1.650,00", "R$ 2.000,00"], "D", "PEPS: saem primeiro as 100 unidades a R$ 10,00 (R$ 1.000,00) e depois 50 a R$ 13,00 (R$ 650,00). Pela média ponderada móvel, o CMV seria R$ 1.800,00 (150 × R$ 12,00).", "f"],
+      ["Segundo o CPC 16, os estoques devem ser mensurados:", ["pelo valor de custo ou pelo valor realizável líquido, dos dois o menor", "pelo valor justo, com variações no patrimônio líquido", "pelo custo de reposição na data do balanço", "pelo maior entre o custo e o valor realizável líquido", "pelo método UEPS, quando os preços estiverem em alta"], "A", "CPC 16, item 9. O UEPS não é permitido.", "f"]
+    ],
+    "Depreciação e ativo imobilizado": [
+      ["Uma máquina foi comprada e posta em uso em 1º de abril de X1 por R$ 120.000,00, com valor residual de R$ 20.000,00 e vida útil de 5 anos, depreciada pelo método linear. Em 31/12/X1, seu valor contábil era de:", ["R$ 96.000,00", "R$ 100.000,00", "R$ 105.000,00", "R$ 108.000,00", "R$ 120.000,00"], "C", "Base depreciável de R$ 100.000,00 ÷ 5 anos = R$ 20.000,00 por ano. De abril a dezembro são 9 meses: R$ 15.000,00. Valor contábil: R$ 120.000,00 − R$ 15.000,00.", "m"],
+      ["Um ativo tem valor contábil de R$ 500.000,00, valor justo líquido de despesas de venda de R$ 420.000,00 e valor em uso de R$ 460.000,00. Segundo o CPC 01, a perda por redução ao valor recuperável é de:", ["zero", "R$ 60.000,00", "R$ 80.000,00", "R$ 500.000,00", "R$ 40.000,00"], "E", "O valor recuperável é o maior entre o valor justo líquido e o valor em uso: R$ 460.000,00. Perda: R$ 500.000,00 − R$ 460.000,00.", "m"]
+    ],
+    "Balanço Patrimonial e demonstrações": [
+      ["A Cia. Beta detém 30% de uma coligada que apurou lucro de R$ 200.000,00 e distribuiu R$ 80.000,00 de dividendos. Pelo método da equivalência patrimonial, a Beta reconhece no resultado uma receita de:", ["R$ 24.000,00", "R$ 60.000,00", "R$ 36.000,00", "R$ 80.000,00", "R$ 84.000,00"], "B", "A receita de equivalência é 30% do lucro. Os dividendos (R$ 24.000,00) reduzem o investimento e não passam pelo resultado; o investimento aumenta, ao todo, R$ 36.000,00.", "m"],
+      ["Na demonstração dos fluxos de caixa (CPC 03), é classificado como atividade de investimento:", ["o recebimento de clientes por vendas a prazo", "o pagamento de salários", "a captação de empréstimo bancário", "o pagamento pela aquisição de máquinas para a produção", "o pagamento de fornecedores de mercadorias"], "D", "Aquisição de ativo de longo prazo é investimento; empréstimos captados são financiamento; clientes, salários e fornecedores são operacionais.", "f"],
+      ["Uma propriedade para investimento mensurada pelo método do valor justo (CPC 28) teve aumento de valor justo no período. Esse ganho deve ser reconhecido:", ["em ajuste de avaliação patrimonial, no patrimônio líquido", "em reserva de reavaliação", "no resultado do período em que ocorrer", "somente quando o imóvel for vendido", "como redução da depreciação acumulada"], "C", "CPC 28, item 35. No método do valor justo a propriedade não é depreciada.", "m"],
+      ["Um ativo não circulante classificado como mantido para venda (CPC 31) deve ser:", ["mensurado pelo valor justo, com ganhos no resultado, e depreciado normalmente", "mantido pelo custo histórico, sem teste de recuperabilidade", "baixado do balanço até a efetiva venda", "reclassificado para estoques, pelo custo de aquisição", "mensurado pelo menor entre o valor contábil e o valor justo menos as despesas de venda, e não depreciado enquanto assim classificado"], "E", "CPC 31, itens 15 e 25.", "m"],
+      ["A Cia. Gama comprou 100% de outra empresa por R$ 900.000,00. O valor justo líquido dos ativos identificáveis adquiridos e dos passivos assumidos era de R$ 1.000.000,00. Após revisar os valores, a Gama deve reconhecer:", ["ágio por expectativa de rentabilidade futura de R$ 100.000,00", "ganho de R$ 100.000,00 diretamente no patrimônio líquido", "redução proporcional do valor dos ativos adquiridos, sem ganho", "ganho por compra vantajosa de R$ 100.000,00 no resultado", "passivo diferido de R$ 100.000,00, amortizado em 5 anos"], "D", "CPC 15, itens 34 a 36. O goodwill só surge quando a contraprestação supera o valor justo líquido.", "d"]
+    ],
+    "Provisões, passivos e PCLD": [
+      ["Segundo o CPC 25, uma obrigação presente cuja saída de recursos é apenas possível deve ser:", ["divulgada em nota explicativa como passivo contingente, sem reconhecimento no balanço", "reconhecida como provisão pelo valor máximo estimado", "reconhecida como provisão pelo valor médio estimado", "ignorada, sem reconhecimento nem divulgação", "reconhecida diretamente no patrimônio líquido"], "A", "Provável: provisão; possível: só divulgação; remota: nada. O ativo contingente provável é divulgado, não reconhecido.", "f"]
+    ],
+    "Análise das demonstrações": [
+      ["Uma empresa tem ativo circulante de R$ 300.000,00, dos quais R$ 100.000,00 em estoques, e passivo circulante de R$ 200.000,00. Seu índice de liquidez seca é:", ["0,50", "1,00", "1,50", "2,00", "3,00"], "B", "Liquidez seca = (AC − estoques) ÷ PC = 200.000 ÷ 200.000. A liquidez corrente seria 1,50.", "f"]
+    ],
+    "DRE e resultado": [
+      ["A Lei 6.404/1976 exige a elaboração da Demonstração do Valor Adicionado (DVA):", ["pelas companhias abertas", "por todas as sociedades anônimas, abertas ou fechadas", "somente pelas instituições financeiras", "pelas sociedades de grande porte, inclusive as limitadas", "somente pelas companhias com patrimônio líquido acima de R$ 2 milhões"], "A", "Art. 176, V, da Lei 6.404/1976.", "m"]
+    ]
+  }
+}
