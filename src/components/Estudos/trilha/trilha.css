@@ -198,3 +198,15 @@
 .ts-leitor { position: fixed; inset: 0; z-index: 80; background: var(--t-sheet, #10112a); display: flex; flex-direction: column; }
 .t-rever { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--t-line); }
 .t-rever h4 { font: 600 17px Fredoka, sans-serif; margin: 0 0 8px; }
+
+/* Teoria: teste rápido entre os cartões e atalhos para a lei */
+.ts-teste { border: 2px dashed var(--t-line); border-radius: 22px; padding: 16px 18px; margin-top: 14px; }
+.ts-teste .ts-opts { margin-top: 10px; }
+.ts-teste-r { margin-top: 12px; border-left: 4px solid var(--t-line); padding: 6px 0 6px 12px; }
+.ts-teste-r.ok { border-left-color: var(--t-ok); } .ts-teste-r.ok b { color: var(--t-ok); }
+.ts-teste-r.ruim { border-left-color: var(--t-hot); } .ts-teste-r.ruim b { color: #ff8a95; }
+.ts-teste-r .ts-exp { font: 600 15px/1.5 'Nunito Sans', sans-serif; margin-top: 6px; }
+.ts-leis { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--t-line); }
+.ts-lei { border: 2px solid var(--t-line); border-radius: 999px; padding: 4px 12px; font: 700 13px 'Nunito Sans', sans-serif; color: var(--t-brand); text-decoration: none; }
+.ts-lei:hover { border-color: var(--t-brand); }
+.ts-md a { color: var(--t-brand); }

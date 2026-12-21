@@ -5,6 +5,7 @@ import { acharDisciplina } from '../../../store/vinculos'
 import { banco } from '../banco'
 import { useFilaErros, useVinculoEdital } from '../integracao'
 import Markdown from '../Markdown'
+import { leiPrincipal, leisCitadas, linkarLeis, separarPerguntas } from '../teoriaExtras'
 import { AcoesDoItem } from '../provas/AcoesDoItem'
 import { ItemProvaAvulso } from '../provas/ItemProva'
 import { Abas, Barra, Botao, Card, CardTitulo, PageHeader, Ponto, Vazio, cx } from '../ui'
@@ -247,6 +248,9 @@ function Topico() {
   if (erro) return <Vazio titulo="Tópico não encontrado" texto={erro} acao={<Link to="/estudos/teoria"><Botao>Voltar à teoria</Botao></Link>} />
   if (!topico) return <Card className="p-8"><Carregando texto="Abrindo o tópico…" /></Card>
   const lido = lidos.has(topico.id)
+  const { md: textoLimpo, perguntas } = separarPerguntas(topico.conteudo)
+  const texto = linkarLeis(textoLimpo, leiPrincipal(textoLimpo))
+  const leis = leisCitadas(texto)
 
   return (
     <div className="max-w-3xl">
@@ -261,8 +265,32 @@ function Topico() {
       <NoEdital topico={topico} vinculo={vinculo} />
 
       <Card className="p-6 sm:p-8">
-        <Markdown className="text-[15px]">{topico.conteudo}</Markdown>
+        <Markdown className="text-[15px]">{texto}</Markdown>
+        {leis.length > 0 && (
+          <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-semibold mr-1">Ler na lei:</span>
+            {leis.map((l) => (
+              <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="px-2.5 py-1 rounded-full border border-border text-accent hover:border-accent">
+                {l.rotulo} ↗
+              </a>
+            ))}
+          </div>
+        )}
       </Card>
+
+      {perguntas.length > 0 && (
+        <>
+          <h2 className="font-inter text-xl font-bold mt-8 mb-1">Teste rápido</h2>
+          <p className="text-sm text-muted mb-4">Perguntas curtas sobre este texto, escritas para fixar. Não contam nas estatísticas.</p>
+          <div className="flex flex-col gap-4">
+            {perguntas.map((q, k) => (
+              <Card key={k} className="p-5 sm:p-6">
+                <PerguntaRapida q={q} n={k + 1} />
+              </Card>
+            ))}
+          </div>
+        </>
+      )}
 
       <h2 className="font-inter text-xl font-bold mt-8 mb-1">Como caiu em concurso</h2>
       {topico.questoes.length ? (
@@ -320,5 +348,34 @@ export default function Teoria() {
       <Route index element={<Indice />} />
       <Route path="*" element={<Topico />} />
     </Routes>
+  )
+}
+
+/** Pergunta curta escrita junto com a teoria (bloco ```pergunta): confere na hora, sem contar nas estatísticas */
+function PerguntaRapida({ q, n }) {
+  const [esc, setEsc] = useState(null)
+  const respondeu = esc != null
+  return (
+    <div>
+      <div className="text-xs text-muted mb-1">Pergunta {n}</div>
+      <Markdown className="text-[15px] font-semibold">{q.enunciado}</Markdown>
+      <div className="flex flex-col gap-2 mt-3">
+        {q.opcoes.map((o) => {
+          const cor = respondeu ? (o.valor === q.correta ? 'border-success text-success' : o.valor === esc ? 'border-error text-error' : 'border-border') : 'border-border hover:border-accent'
+          return (
+            <button key={o.valor} type="button" disabled={respondeu} onClick={() => setEsc(o.valor)} className={cx('text-left rounded-lg border px-3 py-2 text-sm', cor)}>
+              <b className="mr-2">{'ABCDEF'[o.valor]})</b>
+              {o.texto}
+            </button>
+          )
+        })}
+      </div>
+      {respondeu && (
+        <div className="mt-3 text-sm">
+          <b className={esc === q.correta ? 'text-success' : 'text-error'}>{esc === q.correta ? 'Isso!' : `Não: a resposta é ${'ABCDEF'[q.correta]}.`}</b>
+          {q.explicacao && <Markdown className="mt-1 text-sm">{q.explicacao}</Markdown>}
+        </div>
+      )}
+    </div>
   )
 }
