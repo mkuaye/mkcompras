@@ -50,8 +50,15 @@ export const LEIS = [
   { nome: 'CTN', re: 'CTN', url: `${P}/leis/l5172compilado.htm` },
   { nome: 'CF', re: 'CF(?:/88)?', url: `${P}/constituicao/constituicaocompilado.htm` },
   { nome: 'CP', re: 'CP|Código Penal', url: `${P}/decreto-lei/del2848compilado.htm` },
+  { nome: 'CLT', re: 'CLT', url: `${P}/decreto-lei/del5452.htm` },
+  { nome: 'Lei 8.742/1993', re: `${norma('Lei', '8.742', '1993')}|LOAS`, url: `${P}/leis/l8742.htm` },
   { nome: 'Lei 8.137/1990', re: norma('Lei', '8.137', '1990'), url: `${P}/leis/l8137.htm` },
   { nome: 'Lei 8.212/1991', re: norma('Lei', '8.212', '1991'), url: `${P}/leis/l8212cons.htm` },
+  { nome: 'Lei 8.213/1991', re: norma('Lei', '8.213', '1991'), url: `${P}/leis/l8213cons.htm` },
+  { nome: 'Decreto 3.048/1999', re: norma('Decreto', '3.048', '1999'), url: `${P}/decreto/d3048.htm` },
+  { nome: 'Lei 9.784/1999', re: norma('Lei', '9.784', '1999'), url: `${P}/leis/l9784.htm` },
+  { nome: 'Lei 10.666/2003', re: norma('Lei', '10.666', '2003'), url: `${P}/leis/2003/l10.666.htm` },
+  { nome: 'Lei 10.779/2003', re: norma('Lei', '10.779', '2003'), url: `${P}/leis/2003/l10.779.htm` },
   { nome: 'Lei 6.830/1980', re: `${norma('Lei', '6.830', '1980')}|LEF`, url: `${P}/leis/l6830.htm` },
   { nome: 'Lei 9.430/1996', re: norma('Lei', '9.430', '1996'), url: `${P}/leis/l9430.htm` },
   { nome: 'Lei 9.532/1997', re: norma('Lei', '9.532', '1997'), url: `${P}/leis/l9532.htm` },
@@ -117,7 +124,7 @@ const CITACAO = new RegExp(
   `(?<lei1>${NOMES}),? ${ART.replace('(\\d+)', '(?<art1>\\d+)')}` +
     `|${ART.replace('(\\d+)', '(?<art2>\\d+)')}(?:[^\\n()\\[\\]]{0,40}?),? d[oa] (?<lei2>${NOMES})` +
     // os códigos sozinhos ("o CTN", "a CF") não viram link: só quando citam artigo
-    `|(?<lei3>(?<![\\wÀ-ú])(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
+    `|(?<lei3>(?<![\\wÀ-ú])(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP', 'CLT', 'Lei 8.742/1993'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
     `|(?<art3>${ART.replace('(\\d+)', '\\d+')})`,
   'g'
 )
