@@ -51,12 +51,21 @@ export const LEIS = [
   { nome: 'CF', re: 'CF(?:/88)?', url: `${P}/constituicao/constituicaocompilado.htm` },
   { nome: 'CP', re: 'CP|Código Penal', url: `${P}/decreto-lei/del2848compilado.htm` },
   { nome: 'CLT', re: 'CLT', url: `${P}/decreto-lei/del5452.htm` },
+  { nome: 'LINDB', re: 'LINDB', url: `${P}/decreto-lei/del4657compilado.htm` },
   { nome: 'Lei 8.742/1993', re: `${norma('Lei', '8.742', '1993')}|LOAS`, url: `${P}/leis/l8742.htm` },
   { nome: 'Lei 8.137/1990', re: norma('Lei', '8.137', '1990'), url: `${P}/leis/l8137.htm` },
   { nome: 'Lei 8.212/1991', re: norma('Lei', '8.212', '1991'), url: `${P}/leis/l8212cons.htm` },
   { nome: 'Lei 8.213/1991', re: norma('Lei', '8.213', '1991'), url: `${P}/leis/l8213cons.htm` },
   { nome: 'Decreto 3.048/1999', re: norma('Decreto', '3.048', '1999'), url: `${P}/decreto/d3048.htm` },
+  { nome: 'Lei 4.320/1964', re: norma('Lei', '4.320', '1964'), url: `${P}/leis/l4320.htm` },
   { nome: 'Lei 9.784/1999', re: norma('Lei', '9.784', '1999'), url: `${P}/leis/l9784.htm` },
+  { nome: 'Lei 8.112/1990', re: norma('Lei', '8.112', '1990'), url: `${P}/leis/l8112cons.htm` },
+  { nome: 'Lei 8.429/1992', re: norma('Lei', '8.429', '1992'), url: `${P}/leis/l8429.htm` },
+  { nome: 'Lei 14.133/2021', re: norma('Lei', '14.133', '2021'), url: `${P}/_ato2019-2022/2021/lei/l14133.htm` },
+  { nome: 'Lei 13.709/2018', re: `${norma('Lei', '13.709', '2018')}|LGPD`, url: `${P}/_ato2015-2018/2018/lei/l13709.htm` },
+  { nome: 'Lei 12.846/2013', re: norma('Lei', '12.846', '2013'), url: `${P}/_ato2011-2014/2013/lei/l12846.htm` },
+  { nome: 'Lei 13.303/2016', re: norma('Lei', '13.303', '2016'), url: `${P}/_ato2015-2018/2016/lei/l13303.htm` },
+  { nome: 'DL 200/1967', re: `${norma('Decreto-Lei', '200', '1967')}|${norma('DL', '200', '1967')}`, url: `${P}/decreto-lei/del0200.htm` },
   { nome: 'Lei 10.666/2003', re: norma('Lei', '10.666', '2003'), url: `${P}/leis/2003/l10.666.htm` },
   { nome: 'Lei 10.779/2003', re: norma('Lei', '10.779', '2003'), url: `${P}/leis/2003/l10.779.htm` },
   { nome: 'Lei 6.830/1980', re: `${norma('Lei', '6.830', '1980')}|LEF`, url: `${P}/leis/l6830.htm` },
@@ -110,9 +119,9 @@ export const LEIS = [
   { nome: 'RIR/2018', re: `${norma('Decreto', '9.580', '2018')}|RIR(?:/2018)?`, url: `${P}/_ato2015-2018/2018/decreto/d9580.htm` },
   { nome: 'EC 132/2023', re: norma('EC', '132', '2023'), url: `${P}/constituicao/emendas/emc/emc132.htm` },
   // leis complementares: o Planalto usa sempre o mesmo caminho
-  ...[['101', '2000'], ['104', '2001'], ['105', '2001'], ['116', '2003'], ['118', '2005'], ['123', '2006'], ['187', '2021'], ['214', '2025']].map(([n, ano]) => ({
+  ...[['101', '2000'], ['104', '2001'], ['105', '2001'], ['116', '2003'], ['118', '2005'], ['123', '2006'], ['187', '2021'], ['200', '2023'], ['214', '2025']].map(([n, ano]) => ({
     nome: `LC ${n}/${ano}`,
-    re: norma('LC', n, ano),
+    re: n === '101' ? `${norma('LC', n, ano)}|LRF` : norma('LC', n, ano),
     url: `${P}/leis/lcp/lcp${n}.htm`,
   })),
 ]
@@ -124,7 +133,7 @@ const CITACAO = new RegExp(
   `(?<lei1>${NOMES}),? ${ART.replace('(\\d+)', '(?<art1>\\d+)')}` +
     `|${ART.replace('(\\d+)', '(?<art2>\\d+)')}(?:[^\\n()\\[\\]]{0,40}?),? d[oa] (?<lei2>${NOMES})` +
     // os códigos sozinhos ("o CTN", "a CF") não viram link: só quando citam artigo
-    `|(?<lei3>(?<![\\wÀ-ú])(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP', 'CLT', 'Lei 8.742/1993'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
+    `|(?<lei3>(?<![\\wÀ-ú])(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP', 'CLT', 'LINDB', 'Lei 8.742/1993'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
     `|(?<art3>${ART.replace('(\\d+)', '\\d+')})`,
   'g'
 )
