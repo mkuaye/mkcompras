@@ -5,7 +5,7 @@ import { diaKey, keyParaData, somaDias } from '../../../store/estudosStore'
  *
  * O progresso fica no store (coleção global `trilha`), um registro por id, para a sincronização com a conta
  * juntar item a item:
- *   "<trilha>:cfg"            { tipo: 'cfg', exam, hpd, off, goal }
+ *   "<trilha>:cfg"            { tipo: 'cfg', exam, hpd, off, goal, ordem ('pontos' | 'mundos') }
  *   "<trilha>:l:<lição>"      { tipo: 'licao', t, q, r, f (datas YYYY-MM-DD), qa: { n, a }, erradas: [chave], card: { lv, due }, part: { m, last, d } }
  *   "<trilha>:b:<mundo>"      { tipo: 'boss', s (% de acerto), d }
  *   "<trilha>:d:<dia>"        { tipo: 'dia', rv (revisões espaçadas), px (partes de teoria), sess (sessões completas) }
@@ -63,12 +63,79 @@ export function montarNos(trilha) {
   return nos
 }
 
+/** A trilha traz os pontos de cada disciplina na prova (peso × questões do edital)? */
+export const temPontos = (trilha) => Object.values(trilha.disciplinas || {}).some((d) => Number(d.pontos) > 0)
+
+/**
+ * Ordem de estudo das lições.
+ * - 'mundos': a ordem do caminho, mundo a mundo.
+ * - 'pontos': em duas voltas. Na primeira, todas as disciplinas cobrem a base (cerca de 40% das horas de cada uma),
+ *   avançando num ritmo proporcional aos pontos que valem na prova, para nenhuma ficar zerada. Na segunda, o resto
+ *   avança priorizando com força as disciplinas que rendem mais pontos por hora de estudo (peso ao cubo, ainda
+ *   intercalando): se o tempo não der, o que fica para depois da prova são as lições que rendem menos pontos por hora. Dentro de cada disciplina a ordem do caminho se mantém; o simulado
+ *   de cada mundo vem depois da última lição dele; as atividades da reta final, no fim.
+ */
+export function ordemDeEstudo(trilha, nos, modo = 'mundos') {
+  if (modo !== 'pontos' || !temPontos(trilha)) return nos
+  const licoes = nos.filter((n) => n.tipo === 'licao')
+  const filas = {}
+  licoes.forEach((n) => (filas[n.d] ||= []).push(n))
+  const horasDe = Object.fromEntries(Object.entries(filas).map(([c, f]) => [c, f.reduce((a, n) => a + n.horas, 0)]))
+  const comPontos = Object.keys(filas).map((c) => Number(trilha.disciplinas[c]?.pontos) || 0).filter((x) => x > 0).sort((a, b) => a - b)
+  const mediana = comPontos[Math.floor(comPontos.length / 2)] || 1
+  const pontosDe = (c) => Number(trilha.disciplinas[c]?.pontos) || mediana
+
+  // divide cada disciplina em base (primeiros ~40% das horas, ao menos uma lição) e resto
+  const base = {}
+  const resto = {}
+  for (const [c, f] of Object.entries(filas)) {
+    let h = 0
+    base[c] = []
+    resto[c] = []
+    for (const n of f) {
+      if (!base[c].length || h + n.horas / 2 <= horasDe[c] * 0.4) {
+        base[c].push(n)
+        h += n.horas
+      } else resto[c].push(n)
+    }
+  }
+
+  // "stride scheduling": cada disciplina anda horas/peso a cada lição; a de menor passo estuda a seguir
+  const intercalar = (grupos, peso) => {
+    const passo = Object.fromEntries(Object.keys(grupos).map((c) => [c, 0]))
+    const saida = []
+    for (;;) {
+      const c = Object.keys(grupos)
+        .filter((x) => grupos[x].length)
+        .sort((a, b) => passo[a] - passo[b] || peso(b) - peso(a))[0]
+      if (!c) return saida
+      const n = grupos[c].shift()
+      passo[c] += n.horas / peso(c)
+      saida.push(n)
+    }
+  }
+  const sequencia = [...intercalar(base, pontosDe), ...intercalar(resto, (c) => (pontosDe(c) / horasDe[c]) ** 3)]
+
+  const ordem = []
+  const restantesNoMundo = {}
+  licoes.forEach((n) => (restantesNoMundo[n.mi] = (restantesNoMundo[n.mi] || 0) + 1))
+  const bossDo = Object.fromEntries(nos.filter((n) => n.tipo === 'boss').map((n) => [n.mi, n]))
+  for (const n of sequencia) {
+    ordem.push(n)
+    if (--restantesNoMundo[n.mi] === 0 && bossDo[n.mi]) ordem.push(bossDo[n.mi])
+  }
+  // mundos sem lição comum (só atividades) e as atividades externas ficam no fim, na ordem do caminho
+  const usados = new Set(ordem)
+  nos.filter((n) => !usados.has(n)).forEach((n) => ordem.push(n))
+  return ordem.map((n, o) => ({ ...n, o }))
+}
+
 /** Registros do store → progresso da trilha */
 export function lerProgresso(registros, trilha) {
-  const p = { cfg: { exam: trilha.provaEstimada || '', ...CFG_PADRAO }, licoes: {}, boss: {}, dias: {} }
+  const p = { cfg: { exam: trilha.provaEstimada || '', ...CFG_PADRAO, ordem: temPontos(trilha) ? 'pontos' : 'mundos' }, licoes: {}, boss: {}, dias: {} }
   for (const r of registros || []) {
     if (r.trilhaId !== trilha.id) continue
-    if (r.tipo === 'cfg') Object.assign(p.cfg, Object.fromEntries(Object.entries(r).filter(([k, v]) => ['exam', 'hpd', 'off', 'goal'].includes(k) && v != null)))
+    if (r.tipo === 'cfg') Object.assign(p.cfg, Object.fromEntries(Object.entries(r).filter(([k, v]) => ['exam', 'hpd', 'off', 'goal', 'ordem'].includes(k) && v != null)))
     else if (r.tipo === 'licao') p.licoes[r.licaoId] = r
     else if (r.tipo === 'boss') p.boss[r.mundoId] = r
     else if (r.tipo === 'dia') p.dias[r.dia] = r
@@ -118,17 +185,22 @@ export function derivar(p, nos) {
   }
   for (const [d, r] of Object.entries(p.dias)) somar(d, 5 * ((r.rv || 0) + (r.px || 0)))
   const hoje = diaKey()
+  // O dia de folga semanal sem estudo não interrompe a ofensiva (e, estudado, conta como os outros)
+  const off = Number(p.cfg?.off)
+  const folga = (k) => off >= 0 && keyParaData(k).getDay() === off
   let streak = 0
   let d = dias[hoje] ? hoje : somaDias(hoje, -1)
-  while (dias[d]) {
-    streak++
+  for (;;) {
+    if (dias[d]) streak++
+    else if (!folga(d)) break
     d = somaDias(d, -1)
   }
   let best = 0
   let run = 0
   let prev = null
   for (const k of Object.keys(dias).sort()) {
-    run = prev && somaDias(prev, 1) === k ? run + 1 : 1
+    const seguido = prev && (somaDias(prev, 1) === k || (folga(somaDias(prev, 1)) && somaDias(prev, 2) === k))
+    run = seguido ? run + 1 : 1
     best = Math.max(best, run)
     prev = k
   }
@@ -261,6 +333,25 @@ export function projecao(p, nos, plano) {
   }
   const quando = gap > 0 ? `${gap} dias antes` : gap === 0 ? 'no dia' : `${-gap} dias depois`
   return { titulo: fmtDia(f), texto: `Com ${cfg}, você termina a trilha ${quando} da prova (${fmtDia(p.cfg.exam)}).${precisa}`, nivel: gap >= 7 ? 'ok' : gap >= 0 ? 'atencao' : 'ruim' }
+}
+
+/** Lições cuja etapa de aprender ou praticar só cabe depois da prova, com as horas e as disciplinas delas */
+export function foraDoPrazo(p, nos, plano, trilha) {
+  if (!p.cfg.exam) return null
+  const porId = Object.fromEntries(nos.map((n) => [n.id, n]))
+  const ids = new Set()
+  for (const d of plano.dias) {
+    if (d.date < p.cfg.exam) continue
+    for (const t of d.tasks) if (!t.done && (t.k === 't' || t.k === 'q') && porId[t.key]) ids.add(t.key)
+  }
+  if (!ids.size) return null
+  const lista = [...ids].map((id) => porId[id])
+  const porDisc = {}
+  lista.forEach((n) => (porDisc[n.d] = (porDisc[n.d] || 0) + n.horas))
+  const disciplinas = Object.entries(porDisc)
+    .sort((a, b) => b[1] - a[1])
+    .map(([c]) => trilha.disciplinas[c]?.rotulo || c)
+  return { licoes: lista.length, horas: lista.reduce((a, n) => a + n.horas, 0), disciplinas }
 }
 
 /** Lições com revisão espaçada vencida (hoje ou antes) */
