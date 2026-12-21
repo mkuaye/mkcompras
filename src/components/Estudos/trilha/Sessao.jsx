@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { diaKey, somaDias, useConcurso, useEstudosStore } from '../../../store/estudosStore'
 import { acharDisciplina } from '../../../store/vinculos'
-import { banco } from '../banco'
+import { banco, estiloPadrao } from '../banco'
 import Markdown from '../Markdown'
 import { opcoesDoItem, rotuloFonte } from '../provas/ItemProva'
 import { Chama, Moeda } from './icones'
@@ -75,6 +75,8 @@ const itemValido = (it) => it?.gabarito && it.gabarito !== 'X'
  */
 async function questoesDaLicao(trilha, n, quantas, priorizar = []) {
   const nome = trilha.disciplinas[n.d]?.nome
+  // Banca de múltipla escolha (FGV): questões de A a E primeiro; certo ou errado só para completar
+  const soAE = estiloPadrao(trilha.banca) === 'multipla'
   const lista = []
   const vistas = new Set()
   const por = (q) => {
@@ -92,7 +94,9 @@ async function questoesDaLicao(trilha, n, quantas, priorizar = []) {
   ])
   embaralhar([...pb.map(deBanco), ...pp.filter(itemValido).map(deProva)]).forEach(por)
 
-  const reais = embaralhar(teorias.flatMap((t) => t?.questoes || []).filter(itemValido)).map(deProva)
+  const reais = embaralhar(teorias.flatMap((t) => t?.questoes || []).filter(itemValido))
+    .map(deProva)
+    .sort((a, b) => (soAE ? a.ce - b.ce : 0))
   const limiteReais = lista.length + Math.ceil((quantas - lista.length) * 0.4)
   for (const q of reais) if (lista.length < limiteReais) por(q)
 
@@ -101,15 +105,22 @@ async function questoesDaLicao(trilha, n, quantas, priorizar = []) {
     const assuntos = (n.assuntos || []).slice(0, 6)
     if (assuntos.length) {
       const cada = Math.max(3, Math.ceil(falta() / assuntos.length) + 1)
-      const filas = await Promise.all(assuntos.map((a) => banco('buscar', { disciplina: nome, caminho: [a], quantidade: cada }).then((r) => r.questoes).catch(() => [])))
+      const buscar = (estilo) =>
+        Promise.all(assuntos.map((a) => banco('buscar', { disciplina: nome, caminho: [a], quantidade: cada, estilo }).then((r) => r.questoes).catch(() => [])))
       // intercala os assuntos para a prática não ficar toda num só
-      while (falta() > 0 && filas.some((f) => f.length)) for (const f of filas) if (f.length) por(deBanco(f.shift()))
+      const intercalar = (filas) => {
+        while (falta() > 0 && filas.some((f) => f.length)) for (const f of filas) if (f.length) por(deBanco(f.shift()))
+      }
+      intercalar(await buscar(soAE ? 'multipla' : undefined))
+      if (soAE && falta() > 0) intercalar(await buscar(undefined))
     }
     if (falta() > 0) {
       // sorteio na disciplina inteira (buscar exige assunto); as já escolhidas vão para o fim do sorteio
       const evitar = [...vistas].filter((k) => k.startsWith('b:')).map((k) => Number(k.slice(2)))
-      const r = await banco('simulado', { evitar, itens: [{ disciplinaId: nome, disciplina: nome, quantidade: falta() + evitar.length }] }).catch(() => ({ itens: [] }))
-      ;(r.itens[0]?.questoes || []).map(deBanco).forEach(por)
+      const sortear = (estilo) =>
+        banco('simulado', { estilo, evitar, itens: [{ disciplinaId: nome, disciplina: nome, quantidade: falta() + evitar.length }] }).catch(() => ({ itens: [] }))
+      ;((await sortear(soAE ? 'multipla' : undefined)).itens[0]?.questoes || []).map(deBanco).forEach(por)
+      if (soAE && falta() > 0) ((await sortear(undefined)).itens[0]?.questoes || []).map(deBanco).forEach(por)
     }
   }
   reais.forEach(por)
@@ -127,6 +138,10 @@ function cartoesDaTeoria(teorias, n) {
   if (n.topicos?.length) cartoes.push({ tipo: 'topicos', topico: 'Pontos do edital para estudar por fora' })
   return cartoes
 }
+
+/** Ritmo de prova da FGV usado na trilha: 3 minutos por questão */
+const MIN_POR_QUESTAO = 3
+const hmTempo = (min) => (min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}` : `${min} min`)
 
 const LETRA = (v) => (typeof v === 'number' ? 'ABCDEF'[v] : v)
 const nomeResposta = (q, v) => (q.ce ? (v === 0 || v === 'C' ? 'Certo' : 'Errado') : LETRA(v))
@@ -315,7 +330,11 @@ function LeitorTeoria({ trilha, no, onFechar }) {
  * Questões uma a uma. Dá para voltar às anteriores (só para ver: a resposta dada não muda)
  * e, se onTeoria vier, consultar a teoria da lição.
  */
-function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teoriaAposVerificar = false }) {
+/**
+ * relogio: { inicio, minPorQuestao, limite } mostra o tempo no ritmo da prova; com limite, a sessão
+ * termina quando o tempo acaba e as questões não respondidas contam como em branco.
+ */
+function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teoriaAposVerificar = false, relogio = null }) {
   const [i, setI] = useState(0)
   const [sel, setSel] = useState(null)
   const [verificado, setVerificado] = useState(false)
@@ -324,6 +343,17 @@ function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teo
   const [ver, setVer] = useState(null) // índice de uma questão anterior em revisão
   const res = useRef({ acertos: 0, total: 0, erradas: [], certas: [] })
   const q = questoes[i]
+  const [agora, setAgora] = useState(Date.now())
+  useEffect(() => {
+    if (!relogio) return
+    const t = setInterval(() => setAgora(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [relogio])
+  const decorrido = relogio ? agora - relogio.inicio : 0
+  const prazo = relogio ? questoes.length * relogio.minPorQuestao * 60000 : 0
+  // no ritmo da prova até a questão atual (contando a que está na tela)
+  const ritmo = relogio ? (i + 1) * relogio.minPorQuestao * 60000 : 0
+  const encerrado = useRef(false)
 
   const marcar = (k, v) =>
     setHist((h) => {
@@ -356,6 +386,15 @@ function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teo
       onProgresso?.((i + 1) / questoes.length)
     } else onFim(res.current)
   }, [i, verificado, questoes.length, onFim, onProgresso])
+
+  // Tempo esgotado no simulado: o que não foi respondido conta como em branco
+  useEffect(() => {
+    if (!relogio?.limite || encerrado.current || decorrido < prazo) return
+    encerrado.current = true
+    const r = res.current
+    const emBranco = questoes.length - i - (verificado ? 1 : 0)
+    onFim({ ...r, total: r.total + emBranco, emBranco, esgotado: true })
+  }, [relogio, decorrido, prazo, questoes.length, i, verificado, onFim])
 
   const voltar = useCallback(() => setVer((v) => (v == null ? (i > 0 ? i - 1 : null) : Math.max(0, v - 1))), [i])
   const avancarRevisao = useCallback(() => setVer((v) => (v == null || v + 1 >= i ? null : v + 1)), [i])
@@ -393,6 +432,15 @@ function Quiz({ questoes, rotulo, onResponder, onFim, onProgresso, onTeoria, teo
       <Corpo>
         <div className="ts-kk">
           {rotulo} · {revendo ? `revendo a questão ${idx + 1}` : `questão ${i + 1} de ${questoes.length}`}
+          {relogio && (
+            <span
+              className={decorrido > ritmo ? 't-atencao' : 't-ok'}
+              title={`Ritmo de prova: ${relogio.minPorQuestao} min por questão`}
+              style={{ marginLeft: 8, fontVariantNumeric: 'tabular-nums' }}
+            >
+              · ⏱ {relogio.limite ? `faltam ${mmss(prazo - decorrido)}` : `${mmss(decorrido)} de ${mmss(ritmo)} no ritmo da prova`}
+            </span>
+          )}
         </div>
         {(i > 0 || podeTeoria) && (
           <div className="ts-nav">
@@ -665,6 +713,13 @@ function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgres
   }
 
   const rotulo = { q: 'Praticar', r: 'Revisão de 24h', s: 'Revisão espaçada', e: 'Refazer as erradas' }[k]
+  // Em banca de múltipla escolha, a prática mostra o tempo no ritmo da prova (3 min por questão), sem cortar
+  const relogioRef = useRef(null)
+  const relogioPratica = () => {
+    if (estiloPadrao(trilha.banca) !== 'multipla') return null
+    if (!relogioRef.current) relogioRef.current = { inicio: Date.now(), minPorQuestao: MIN_POR_QUESTAO, limite: false }
+    return relogioRef.current
+  }
   const partes = (no.teoriaInfo || []).flatMap((t) => (t.partes?.length ? t.partes : [t.titulo]))
   const pontos = partes.length ? partes : no.topicos || []
 
@@ -735,6 +790,7 @@ function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgres
         <Quiz
           questoes={questoes}
           rotulo={rotulo}
+          relogio={relogioPratica()}
           onResponder={responder}
           onProgresso={onProgresso}
           onTeoria={() => setLeitor(true)}
@@ -760,6 +816,8 @@ function Simulado({ trilha, no, onFim, onProgresso }) {
   const inicio = useRef(null)
   const respostas = useRef([])
   const { concurso, disciplinas: discEdital } = useConcurso()
+  // Tempo de prova: 3 min por questão; quando acaba, o que faltar conta em branco
+  const relogioSim = useMemo(() => (fase === 'quiz' ? { inicio: inicio.current, minPorQuestao: MIN_POR_QUESTAO, limite: true } : null), [fase])
   const registrarSimulado = useEstudosStore((s) => s.registrarSimulado)
   const trilhaSalvar = useEstudosStore((s) => s.trilhaSalvar)
   useRelogio()
@@ -840,6 +898,7 @@ function Simulado({ trilha, no, onFim, onProgresso }) {
           <div className="ts-card">
             <p style={{ marginTop: 0 }}>
               <b>{no.questoes} questões</b> de múltipla escolha, sorteadas do banco nas matérias deste mundo, com correção a cada questão. Meta: <b>75%</b> (vale +25 XP).
+              {' '}Tempo de prova: <b>{hmTempo((no.questoes || 20) * MIN_POR_QUESTAO)}</b>, {MIN_POR_QUESTAO} minutos por questão, como na prova da FGV. Quando o tempo acaba, as que faltarem contam em branco.
             </p>
             <ul className="ts-tc">
               {discs.map((d) => (
@@ -882,7 +941,8 @@ function Simulado({ trilha, no, onFim, onProgresso }) {
     return (
       <Quiz
         questoes={questoes}
-        rotulo={`Simulado · ${mmss(Date.now() - inicio.current)}`}
+        rotulo="Simulado"
+        relogio={relogioSim}
         onResponder={(q, valor) => respostas.current.push({ q, valor })}
         onProgresso={onProgresso}
         onFim={(r) => {
@@ -893,7 +953,17 @@ function Simulado({ trilha, no, onFim, onProgresso }) {
       />
     )
 
-  return <Resultado res={res} onContinuar={fechar} extra={<p className="t-mut">Tempo: {mmss(Date.now() - inicio.current)}</p>} />
+  return (
+    <Resultado
+      res={res}
+      onContinuar={fechar}
+      extra={
+        <p className="t-mut">
+          {res.esgotado ? `Tempo esgotado: ${res.emBranco} ${res.emBranco === 1 ? 'questão ficou' : 'questões ficaram'} em branco.` : `Tempo: ${mmss(Date.now() - inicio.current)}`}
+        </p>
+      }
+    />
+  )
 }
 
 /** Atividade externa (prova anterior, discursiva, revisão de erros…): abre a página certa e marca como feita */

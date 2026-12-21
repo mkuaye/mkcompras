@@ -14,16 +14,19 @@ import {
   etapasFeitas,
   feito,
   fmtDia,
+  foraDoPrazo,
   hm,
   ids,
   lerProgresso,
   minutos,
   montarNos,
   nomeEtapa,
+  ordemDeEstudo,
   planejar,
   projecao,
   recDe,
   revisoesVencidas,
+  temPontos,
   totalHoras,
 } from '../trilha/motor'
 import Sessao from '../trilha/Sessao'
@@ -114,12 +117,15 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
   const nos = useMemo(() => montarNos(trilha), [trilha])
   const p = useMemo(() => lerProgresso(registros, trilha), [registros, trilha])
   const D = useMemo(() => derivar(p, nos), [p, nos])
-  const plano = useMemo(() => planejar(p, nos), [p, nos])
+  // Ordem do cronograma: pelos pontos de cada disciplina na prova ou mundo a mundo (o caminho continua o mesmo)
+  const nosPlano = useMemo(() => ordemDeEstudo(trilha, nos, p.cfg.ordem), [trilha, nos, p.cfg.ordem])
+  const plano = useMemo(() => planejar(p, nosPlano), [p, nosPlano])
+  const fora = useMemo(() => foraDoPrazo(p, nosPlano, plano, trilha), [p, nosPlano, plano, trilha])
   const vencidas = useMemo(() => revisoesVencidas(p, nos), [p, nos])
   const badges = useMemo(() => conquistas(p, nos, D), [p, nos, D])
-  const proj = useMemo(() => projecao(p, nos, plano), [p, nos, plano])
+  const proj = useMemo(() => projecao(p, nosPlano, plano), [p, nosPlano, plano])
   const TOTAL = useMemo(() => totalHoras(nos), [nos])
-  const proximo = nos.find((n) => !feito(p, n))
+  const proximo = nosPlano.find((n) => !feito(p, n))
 
   const [aberto, setAberto] = useState(null) // nó da janela de lição
   const [sessao, setSessao] = useState(null) // tarefas da sessão em tela cheia
@@ -246,7 +252,7 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
         ) : (
           <span className="t-nome">Trilha {trilha.banca ? `· ${trilha.banca}` : ''}</span>
         )}
-        <span className="t-stat" title="Ofensiva: dias seguidos com XP">
+        <span className="t-stat" title="Ofensiva: dias seguidos com XP (o dia de folga não interrompe)">
           <Chama />
           {D.streak}
         </span>
@@ -282,7 +288,7 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
             </button>
           </nav>
           {visao === 'cron' ? (
-            <Cronograma trilha={trilha} nos={nos} plano={plano} proj={proj} onComecar={comecarHoje} />
+            <Cronograma trilha={trilha} nos={nosPlano} plano={plano} proj={proj} onComecar={comecarHoje} />
           ) : (
             <Caminho trilha={trilha} nos={nos} p={p} plano={plano} proximo={proximo} onAbrir={abrirLicao} />
           )}
@@ -298,6 +304,12 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
             <small className="t-mut">Término previsto</small>
             <p className="t-big">{proj.titulo}</p>
             <p className={`t-${proj.nivel}`}>{proj.texto}</p>
+            {fora && (
+              <p className="t-mut">
+                Ficam para depois da prova {fora.licoes} {fora.licoes === 1 ? 'lição' : 'lições'} (~{hm(fora.horas)}), sobretudo de {fora.disciplinas.slice(0, 3).join(', ')}.
+                {p.cfg.ordem === 'pontos' ? ' São as que valem menos pontos por hora de estudo.' : ' Na ordem por pontos, o que fica de fora vale menos na prova.'}
+              </p>
+            )}
             <div className="t-bar" style={{ margin: '14px 0 8px' }}>
               <i style={{ width: `${Math.min(100, (100 * D.h) / TOTAL).toFixed(1)}%` }} />
             </div>
@@ -348,6 +360,19 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
                 </select>
               </div>
             </div>
+            {temPontos(trilha) && (
+              <div className="t-row">
+                <div>
+                  <label className="t-lb" htmlFor="t-ordem">
+                    Ordem do cronograma
+                  </label>
+                  <select id="t-ordem" value={p.cfg.ordem} onChange={(e) => salvarCfg('ordem', e.target.value)}>
+                    <option value="pontos">Mais pontos na prova primeiro</option>
+                    <option value="mundos">Mundo a mundo, como no caminho</option>
+                  </select>
+                </div>
+              </div>
+            )}
             {trilha.provaEstimada && p.cfg.exam === trilha.provaEstimada && (
               <p className="t-mut">{fmtDia(trilha.provaEstimada)} é a data provável que o edital indica. Ajuste se a banca confirmar outra.</p>
             )}
@@ -421,7 +446,7 @@ function Caminho({ trilha, nos, p, plano, proximo, onAbrir }) {
         <div className="t-nodes">
           {doMundo.map((n, i) => {
             const c = etapasFeitas(p, n)
-            const estado = n === proximo ? 'cur' : feito(p, n) ? 'done' : c ? 'part' : 'todo'
+            const estado = proximo && n.id === proximo.id && n.tipo === proximo.tipo ? 'cur' : feito(p, n) ? 'done' : c ? 'part' : 'todo'
             const bolha = estado === 'cur' && <span className="t-bubble">{n.tipo === 'boss' ? 'Simulado!' : c || recDe(p, n).part ? 'Continuar' : 'Começar'}</span>
             if (n.tipo === 'boss') {
               const b = p.boss[n.id]
