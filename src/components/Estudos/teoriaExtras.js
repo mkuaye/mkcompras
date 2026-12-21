@@ -63,6 +63,20 @@ export const LEIS = [
   { nome: 'Lei 13.988/2020', re: norma('Lei', '13.988', '2020'), url: `${P}/_ato2019-2022/2020/lei/l13988.htm` },
   { nome: 'Lei 14.689/2023', re: norma('Lei', '14.689', '2023'), url: `${P}/_ato2023-2026/2023/lei/l14689.htm` },
   { nome: 'Decreto 70.235/1972', re: norma('Decreto', '70.235', '1972'), url: `${P}/decreto/d70235cons.htm` },
+  { nome: 'Regulamento Aduaneiro', re: `${norma('Decreto', '6.759', '2009')}|RA`, url: `${P}/_ato2007-2010/2009/decreto/d6759.htm` },
+  { nome: 'DL 37/1966', re: norma('(?:DL|Decreto-Lei)', '37', '1966'), url: `${P}/decreto-lei/del0037.htm` },
+  { nome: 'DL 1.455/1976', re: norma('(?:DL|Decreto-Lei)', '1.455', '1976'), url: `${P}/decreto-lei/del1455.htm` },
+  { nome: 'DL 1.578/1977', re: norma('(?:DL|Decreto-Lei)', '1.578', '1977'), url: `${P}/decreto-lei/del1578.htm` },
+  { nome: 'DL 288/1967', re: norma('(?:DL|Decreto-Lei)', '288', '1967'), url: `${P}/decreto-lei/del0288.htm` },
+  { nome: 'Lei 9.611/1998', re: norma('Lei', '9.611', '1998'), url: `${P}/leis/l9611.htm` },
+  { nome: 'Lei 9.716/1998', re: norma('Lei', '9.716', '1998'), url: `${P}/leis/l9716.htm` },
+  { nome: 'Lei 9.019/1995', re: norma('Lei', '9.019', '1995'), url: `${P}/leis/l9019.htm` },
+  { nome: 'Lei 10.833/2003', re: norma('Lei', '10.833', '2003'), url: `${P}/leis/2003/l10.833.htm` },
+  { nome: 'Lei 10.865/2004', re: norma('Lei', '10.865', '2004'), url: `${P}/_ato2004-2006/2004/lei/l10.865.htm` },
+  { nome: 'Lei 11.033/2004', re: norma('Lei', '11.033', '2004'), url: `${P}/_ato2004-2006/2004/lei/l11033.htm` },
+  { nome: 'Lei 11.488/2007', re: norma('Lei', '11.488', '2007'), url: `${P}/_ato2007-2010/2007/lei/l11488.htm` },
+  { nome: 'Lei 11.508/2007', re: norma('Lei', '11.508', '2007'), url: `${P}/_ato2007-2010/2007/lei/l11508.htm` },
+  { nome: 'MP 2.158-35/2001', re: norma('MP', '2.158-35', '2001'), url: `${P}/mpv/2158-35.htm` },
   { nome: 'EC 132/2023', re: norma('EC', '132', '2023'), url: `${P}/constituicao/emendas/emc/emc132.htm` },
   // leis complementares: o Planalto usa sempre o mesmo caminho
   ...[['101', '2000'], ['104', '2001'], ['105', '2001'], ['116', '2003'], ['118', '2005'], ['123', '2006'], ['187', '2021'], ['214', '2025']].map(([n, ano]) => ({
@@ -72,14 +86,14 @@ export const LEIS = [
   })),
 ]
 
-const NOMES = `(?:${LEIS.map((l) => l.re).join('|')})(?![\\wÀ-ú])`
+const NOMES = `(?<![\\wÀ-ú])(?:${LEIS.map((l) => l.re).join('|')})(?![\\wÀ-ú])`
 const ART = String.raw`arts?\. (\d+)[º°]?(?:-[A-Z](?![\wÀ-ú]))?`
 // citação completa: "CTN, art. 142" | "art. 150, § 4º, do CTN" | "Lei 8.137/1990" (sozinha)
 const CITACAO = new RegExp(
   `(?<lei1>${NOMES}),? ${ART.replace('(\\d+)', '(?<art1>\\d+)')}` +
     `|${ART.replace('(\\d+)', '(?<art2>\\d+)')}(?:[^\\n()\\[\\]]{0,40}?),? d[oa] (?<lei2>${NOMES})` +
     // os códigos sozinhos ("o CTN", "a CF") não viram link: só quando citam artigo
-    `|(?<lei3>(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
+    `|(?<lei3>(?<![\\wÀ-ú])(?:${LEIS.filter((l) => !['CTN', 'CF', 'CP'].includes(l.nome)).map((l) => l.re).join('|')})(?![\\wÀ-ú]))` +
     `|(?<art3>${ART.replace('(\\d+)', '\\d+')})`,
   'g'
 )
@@ -90,7 +104,7 @@ const ancora = (texto) => {
   return m ? `${m[1]}${(m[2] || '').toLowerCase()}` : null
 }
 // "Lei 8.009/1990, art. 3º" de uma lei fora da lista: o artigo não é da lei do contexto
-const OUTRA_NORMA = /(?:Lei|LC|Decreto|Decreto-Lei|EC|Código|CPC|CC|Resolução|Portaria|IN|Súmula|Tema)[^()[\]\n]{0,25},? $/
+const OUTRA_NORMA = /(?:Lei|LC|Decreto|Decreto-Lei|DL|MP|EC|ADCT|Código|CPC|CC|Resolução|Portaria|IN|Súmula|Tema)[^()[\]\n]{0,25},? $/
 
 const leiDe = (texto) => LEIS.find((l) => new RegExp(`^(?:${l.re})$`).test(texto))
 const urlDe = (lei, texto) => {
