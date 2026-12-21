@@ -5,6 +5,7 @@ import { acharDisciplina } from '../../../store/vinculos'
 import { banco, estiloPadrao } from '../banco'
 import Markdown from '../Markdown'
 import { opcoesDoItem, rotuloFonte } from '../provas/ItemProva'
+import { leiPrincipal, leisCitadas, linkarLeis, separarPerguntas } from '../teoriaExtras'
 import { Chama, Moeda } from './icones'
 import { LAD, derivar, feito, ids, lerProgresso, nomeEtapa } from './motor'
 
@@ -127,13 +128,21 @@ async function questoesDaLicao(trilha, n, quantas, priorizar = []) {
   return embaralhar(lista)
 }
 
-/** Cartões de estudo de uma lição: cada subtítulo (####) da teoria vira um cartão */
+/**
+ * Cartões de estudo de uma lição: cada subtítulo (####) da teoria vira um cartão, com as citações de lei
+ * em link e a pergunta rápida escrita para aquele trecho (bloco ```pergunta), se houver.
+ */
 function cartoesDaTeoria(teorias, n) {
   const cartoes = []
   for (const t of teorias) {
     if (!t) continue
     const pedacos = String(t.conteudo || '').split(/^(?=#### )/m).map((s) => s.trim()).filter(Boolean)
-    pedacos.forEach((md) => cartoes.push({ id: t.id, topico: t.titulo, secao: t.secao, md }))
+    const padrao = leiPrincipal(t.conteudo)
+    pedacos.forEach((bruto) => {
+      const { md: limpo, perguntas } = separarPerguntas(bruto)
+      const md = linkarLeis(limpo, padrao)
+      if (md) cartoes.push({ id: t.id, topico: t.titulo, secao: t.secao, md, pergunta: perguntas[0] || null, leis: leisCitadas(md) })
+    })
   }
   if (n.topicos?.length) cartoes.push({ tipo: 'topicos', topico: 'Pontos do edital para estudar por fora' })
   return cartoes
@@ -205,8 +214,11 @@ const avaliacao = (pct) =>
 
 /* ───────────── Teoria em cartões (aprender e consultar) ───────────── */
 
-/** Cartões de teoria de uma lição: { cartoes, erro, carregando } */
-function useCartoes(no) {
+/**
+ * Cartões de teoria de uma lição: { cartoes, erro, carregando }. Com trilha, o cartão sem pergunta escrita
+ * recebe uma questão da lição (de A a E primeiro) para o teste rápido.
+ */
+function useCartoes(no, trilha = null) {
   const [teorias, setTeorias] = useState(null)
   const [erro, setErro] = useState(false)
   useEffect(() => {
@@ -218,11 +230,79 @@ function useCartoes(no) {
       vivo = false
     }
   }, [no])
-  const cartoes = useMemo(() => (teorias ? cartoesDaTeoria(teorias, no) : []), [teorias, no])
+  const base = useMemo(() => (teorias ? cartoesDaTeoria(teorias, no) : []), [teorias, no])
+  const [extras, setExtras] = useState([])
+  // o resumo e a questão comentada já são revisão: não ganham pergunta do banco
+  const semTeste = (c) => /^#### (Resumo|Questão comentada)/i.test(c.md || '')
+  const faltam = base.filter((c) => c.md && !c.pergunta && !semTeste(c)).length
+  useEffect(() => {
+    setExtras([])
+    if (!trilha || !faltam) return
+    let vivo = true
+    questoesDaLicao(trilha, no, faltam + 4)
+      .then((qs) => vivo && setExtras(qs.filter((q) => !q.apoio?.textoApoio && !q.apoio?.contexto && !q.apoio?.comando)))
+      .catch(() => {})
+    return () => {
+      vivo = false
+    }
+  }, [trilha, no, faltam])
+  const cartoes = useMemo(() => {
+    let k = 0
+    return base.map((c) => (c.md && !c.pergunta && !semTeste(c) && extras[k] ? { ...c, pergunta: extras[k++] } : c))
+  }, [base, extras])
   return { cartoes, erro, carregando: !teorias && !erro }
 }
 
-function CartaoTeoria({ card, no }) {
+/** Pergunta rápida depois do cartão: não vale ponto nem trava o avanço, só confere se o trecho ficou */
+function TesteRapido({ q }) {
+  const [esc, setEsc] = useState(null)
+  useEffect(() => setEsc(null), [q])
+  if (!q?.opcoes?.length) return null
+  const respondeu = esc != null
+  const acertou = esc === q.correta
+  return (
+    <div className="ts-teste">
+      <div className="ts-kk">
+        Teste rápido{q.autoral ? '' : ` · ${q.fonte || 'questão da lição'}`} · não vale ponto
+      </div>
+      <Markdown className="ts-md">{q.enunciado}</Markdown>
+      <div className={`ts-opts ${q.ce ? 'ce' : ''}`} role="radiogroup" aria-label="Alternativas do teste rápido">
+        {q.opcoes.map((o, k) => {
+          const classe = respondeu ? (o.valor === q.correta ? 'certa' : o.valor === esc ? 'errada' : '') : ''
+          return (
+            <button key={k} type="button" role="radio" aria-checked={o.valor === esc} className={`t-opt ${classe}`} disabled={respondeu} onClick={() => setEsc(o.valor)}>
+              <span className="t-lt">{q.ce ? k + 1 : LETRA(o.valor)}</span>
+              <span>{o.texto}</span>
+            </button>
+          )
+        })}
+      </div>
+      {respondeu && (
+        <div className={`ts-teste-r ${acertou ? 'ok' : 'ruim'}`} aria-live="polite">
+          <b>{acertou ? 'Isso!' : `Não: a resposta é ${nomeResposta(q, q.correta)}.`}</b>
+          {q.explicacao && <Markdown className="ts-exp">{q.explicacao}</Markdown>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Atalhos para o texto da lei citada no cartão */
+function LerALei({ leis }) {
+  if (!leis?.length) return null
+  return (
+    <div className="ts-leis">
+      <span className="ts-kk">Ler na lei</span>
+      {leis.slice(0, 6).map((l) => (
+        <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="ts-lei">
+          {l.rotulo} ↗
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function CartaoTeoria({ card, no, teste = false }) {
   if (!card)
     return (
       <div className="ts-card">
@@ -252,7 +332,9 @@ function CartaoTeoria({ card, no }) {
       </div>
       <div className="ts-card">
         <Markdown className="ts-md">{card.md}</Markdown>
+        <LerALei leis={card.leis} />
       </div>
+      {teste && <TesteRapido q={card.pergunta} />}
     </>
   )
 }
@@ -549,7 +631,7 @@ function Resultado({ res, onContinuar, extra }) {
  * leitura: só reler (lição já estudada) — não mexe nas etapas nem dá XP, só conta o tempo como revisão.
  */
 function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leitura = false }) {
-  const { cartoes, erro, carregando } = useCartoes(no)
+  const { cartoes, erro, carregando } = useCartoes(no, trilha)
   const [c, setC] = useState(0)
   const inicio = useRef(Date.now())
   const marcarTeoriaLida = useEstudosStore((s) => s.marcarTeoriaLida)
@@ -627,7 +709,7 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
         </div>
         <h2>{no.titulo}</h2>
         <IndiceCartoes total={cartoes.length} atual={c} onIr={setC} />
-        <CartaoTeoria card={cartoes[c]} no={no} />
+        <CartaoTeoria key={c} card={cartoes[c]} no={no} teste />
       </Corpo>
       <Rodape titulo={<span className="ts-clk">⏱ {mmss(Date.now() - inicio.current)}</span>}>
         {c > 0 && (
