@@ -62,6 +62,7 @@ export const LEIS = [
   { nome: 'Lei 8.112/1990', re: norma('Lei', '8.112', '1990'), url: `${P}/leis/l8112cons.htm` },
   { nome: 'Lei 8.429/1992', re: norma('Lei', '8.429', '1992'), url: `${P}/leis/l8429.htm` },
   { nome: 'Lei 14.133/2021', re: norma('Lei', '14.133', '2021'), url: `${P}/_ato2019-2022/2021/lei/l14133.htm` },
+  { nome: 'Lei 13.709/2018', re: `${norma('Lei', '13.709', '2018')}|LGPD`, url: `${P}/_ato2015-2018/2018/lei/l13709.htm` },
   { nome: 'Lei 12.846/2013', re: norma('Lei', '12.846', '2013'), url: `${P}/_ato2011-2014/2013/lei/l12846.htm` },
   { nome: 'Lei 13.303/2016', re: norma('Lei', '13.303', '2016'), url: `${P}/_ato2015-2018/2016/lei/l13303.htm` },
   { nome: 'DL 200/1967', re: `${norma('Decreto-Lei', '200', '1967')}|${norma('DL', '200', '1967')}`, url: `${P}/decreto-lei/del0200.htm` },
