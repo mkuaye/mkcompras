@@ -57,6 +57,7 @@ export const LEIS = [
   { nome: 'Lei 8.212/1991', re: norma('Lei', '8.212', '1991'), url: `${P}/leis/l8212cons.htm` },
   { nome: 'Lei 8.213/1991', re: norma('Lei', '8.213', '1991'), url: `${P}/leis/l8213cons.htm` },
   { nome: 'Decreto 3.048/1999', re: norma('Decreto', '3.048', '1999'), url: `${P}/decreto/d3048.htm` },
+  { nome: 'Lei 4.320/1964', re: norma('Lei', '4.320', '1964'), url: `${P}/leis/l4320.htm` },
   { nome: 'Lei 9.784/1999', re: norma('Lei', '9.784', '1999'), url: `${P}/leis/l9784.htm` },
   { nome: 'Lei 8.112/1990', re: norma('Lei', '8.112', '1990'), url: `${P}/leis/l8112cons.htm` },
   { nome: 'Lei 8.429/1992', re: norma('Lei', '8.429', '1992'), url: `${P}/leis/l8429.htm` },
@@ -117,9 +118,9 @@ export const LEIS = [
   { nome: 'RIR/2018', re: `${norma('Decreto', '9.580', '2018')}|RIR(?:/2018)?`, url: `${P}/_ato2015-2018/2018/decreto/d9580.htm` },
   { nome: 'EC 132/2023', re: norma('EC', '132', '2023'), url: `${P}/constituicao/emendas/emc/emc132.htm` },
   // leis complementares: o Planalto usa sempre o mesmo caminho
-  ...[['101', '2000'], ['104', '2001'], ['105', '2001'], ['116', '2003'], ['118', '2005'], ['123', '2006'], ['187', '2021'], ['214', '2025']].map(([n, ano]) => ({
+  ...[['101', '2000'], ['104', '2001'], ['105', '2001'], ['116', '2003'], ['118', '2005'], ['123', '2006'], ['187', '2021'], ['200', '2023'], ['214', '2025']].map(([n, ano]) => ({
     nome: `LC ${n}/${ano}`,
-    re: norma('LC', n, ano),
+    re: n === '101' ? `${norma('LC', n, ano)}|LRF` : norma('LC', n, ano),
     url: `${P}/leis/lcp/lcp${n}.htm`,
   })),
 ]
