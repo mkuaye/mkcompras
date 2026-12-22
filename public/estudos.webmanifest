@@ -1,0 +1,17 @@
+{
+  "id": "/estudos",
+  "name": "MK Estudos",
+  "short_name": "Estudos",
+  "description": "Trilha de estudos para concursos: aulas, teste rápido, questões e simulados.",
+  "lang": "pt-BR",
+  "start_url": "/estudos/trilha",
+  "scope": "/estudos",
+  "display": "standalone",
+  "background_color": "#0d0f14",
+  "theme_color": "#0d0f14",
+  "icons": [
+    { "src": "/icons/estudos-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/estudos-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/estudos-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
