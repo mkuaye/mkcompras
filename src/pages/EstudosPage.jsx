@@ -8,6 +8,8 @@ import { iniciar, parar, useNuvem } from '../components/Estudos/nuvem'
 import { CarregandoConta, EscolhaDados, FalhaConta, StatusConta } from '../components/Estudos/ContaEstudos'
 import { useFilaErros } from '../components/Estudos/integracao'
 import TelaLogin from '../components/Estudos/TelaLogin'
+import ConviteApp from '../components/Estudos/ConviteApp'
+import { prepararApp } from '../components/Estudos/appEstudos'
 import Painel from '../components/Estudos/paginas/Painel'
 import Concursos from '../components/Estudos/paginas/Concursos'
 import Edital from '../components/Estudos/paginas/Edital'
@@ -166,6 +168,9 @@ export default function EstudosPage() {
     }
   }, [])
 
+  // Ícone, nome e tela cheia do app na tela de início (só enquanto está em /estudos)
+  useEffect(() => prepararApp(), [])
+
   if (!sessao) return <TelaLogin />
   return <PortaoConta sessao={sessao} />
 }
@@ -244,6 +249,7 @@ function AreaEstudos({ sessao }) {
       </aside>
 
       <section className="flex-1 min-w-0">
+        {/^\/estudos(\/trilha)?\/?$/.test(location.pathname) && <ConviteApp />}
         <Routes>
           {todas.map(({ to, Componente }) =>
             to ? <Route key={to} path={`${to}/*`} element={<Componente />} /> : <Route key="index" index element={<Componente />} />
