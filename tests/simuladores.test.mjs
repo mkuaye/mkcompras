@@ -207,7 +207,7 @@ test('Rescisão: pedido de demissão, justa causa e acordo', () => {
   assert.equal(pedido.multaFgts, 0)
   assert.equal(pedido.saqueFgts, 0)
   assert.ok(pedido.descontos.some((d) => d.nome === 'Aviso prévio não cumprido' && d.valor === 3000))
-  assert.ok(pedido.verbas.some((v) => v.nome.startsWith('13º proporcional (6/12)')))
+  assert.ok(pedido.verbas.some((v) => v.nome.startsWith('13º proporcional (6/12 de 2026)')))
 
   const justa = calcularRescisao({ ...base, tipo: 'justa_causa', periodosFeriasVencidas: 1 })
   assert.deepEqual(
@@ -219,6 +219,15 @@ test('Rescisão: pedido de demissão, justa causa e acordo', () => {
   assert.ok(acordo.verbas.some((v) => v.nome === 'Aviso prévio indenizado (18 dias)'))
   assert.equal(acordo.pctMulta, 0.2)
   assert.equal(acordo.pctSaque, 0.8)
+})
+
+test('Rescisão com aviso que passa para o ano seguinte', () => {
+  const r = calcularRescisao({ salario: 3000, admissao: '2024-03-01', saida: '2026-12-15', saldoFgts: 7000 })
+  assert.equal(r.fimProjetado, '2027-01-20')
+  const nomes = r.verbas.map((v) => v.nome)
+  assert.ok(nomes.includes('13º proporcional (12/12 de 2026)'))
+  assert.ok(nomes.includes('13º proporcional (1/12 de 2027)'))
+  assert.ok(nomes.includes('Férias proporcionais (11/12)'))
 })
 
 test('Avos de férias: fração de 15 dias conta', () => {

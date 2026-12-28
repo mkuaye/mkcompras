@@ -198,9 +198,11 @@ export function calcularRescisao({
   const decimo = (salario * avos13) / 12
   // Se a projeção do aviso passar para o ano seguinte, os avos do ano da saída também contam
   let decimoAnoAnterior = 0
+  let avos13Anterior = 0
   if (temProporcionais && fimProjetado.getUTCFullYear() > fim.getUTCFullYear()) {
     const fimAno = new Date(Date.UTC(fim.getUTCFullYear(), 11, 31))
-    decimoAnoAnterior = (salario * avosDecimo(ini, fimAno)) / 12
+    avos13Anterior = avosDecimo(ini, fimAno)
+    decimoAnoAnterior = (salario * avos13Anterior) / 12
   }
   const decimoTotal = decimo + decimoAnoAnterior
 
@@ -225,9 +227,13 @@ export function calcularRescisao({
   const verbas = [
     { nome: `Saldo de salário (${diasSaldo} dias)`, valor: arred(saldoSalario) },
     avisoIndenizado > 0 && { nome: `Aviso prévio indenizado (${diasAvisoIndenizado} dias)`, valor: arred(avisoIndenizado) },
-    decimoTotal > 0 && {
-      nome: `13º proporcional (${avos13}/12${decimoAnoAnterior > 0 ? ' + ano anterior' : ''})`,
-      valor: arred(decimoTotal),
+    decimoAnoAnterior > 0 && {
+      nome: `13º proporcional (${avos13Anterior}/12 de ${fim.getUTCFullYear()})`,
+      valor: arred(decimoAnoAnterior),
+    },
+    decimo > 0 && {
+      nome: `13º proporcional (${avos13}/12 de ${fimProjetado.getUTCFullYear()})`,
+      valor: arred(decimo),
     },
     feriasVenc > 0 && { nome: `Férias vencidas (${periodosFeriasVencidas} período${periodosFeriasVencidas > 1 ? 's' : ''})`, valor: arred(feriasVenc) },
     feriasVenc > 0 && { nome: '1/3 das férias vencidas', valor: arred(tercoVenc) },
