@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   root: 'src',
@@ -7,6 +8,14 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
+    rollupOptions: {
+      // Duas entradas: o app React (index.html) e o molde das páginas de simuladores,
+      // que scripts/gerar-simuladores.mjs transforma em uma página estática por simulador.
+      input: {
+        main: fileURLToPath(new URL('./src/index.html', import.meta.url)),
+        simuladores: fileURLToPath(new URL('./src/simuladores.html', import.meta.url)),
+      },
+    },
   },
   plugins: [react()],
   server: {
