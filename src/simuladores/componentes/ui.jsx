@@ -1,9 +1,15 @@
-import { useId, useState } from 'react'
+import { createContext, useContext, useId, useState } from 'react'
 import { lerNumero, reais } from '../formato.js'
+
+// Valores iniciais vindos da página (as páginas de variação, como "rescisão por pedido de demissão",
+// abrem a calculadora já preenchida para aquele caso).
+export const PresetContext = createContext({})
+export const usePreset = () => useContext(PresetContext)
 
 // Guarda os campos como texto (para a pessoa digitar "1.234,56" à vontade) e dá os números prontos.
 export function useCampos(iniciais) {
-  const [texto, setTexto] = useState(iniciais)
+  const preset = usePreset()
+  const [texto, setTexto] = useState(() => ({ ...iniciais, ...(preset.campos || {}) }))
   const set = (nome) => (v) => setTexto((t) => ({ ...t, [nome]: v }))
   const n = Object.fromEntries(Object.entries(texto).map(([k, v]) => [k, typeof v === 'string' ? lerNumero(v) : v]))
   return { texto, set, n }

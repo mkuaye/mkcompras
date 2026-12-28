@@ -236,3 +236,27 @@ test('Avos de férias: fração de 15 dias conta', () => {
   assert.equal(avosFerias(lerData('2025-01-10'), lerData('2025-02-20')).avos, 1) // 1 mês + 11 dias
   assert.equal(avosFerias(lerData('2025-01-10'), lerData('2026-01-09')).avos, 12)
 })
+
+test('páginas de casos específicos e exemplos com números', async () => {
+  const { VARIACOES } = await import('../src/simuladores/variacoes.js')
+  const { SIMULADORES, porSlug } = await import('../src/simuladores/conteudo.js')
+  const { EXEMPLOS, respostaDe } = await import('../src/simuladores/exemplos.js')
+  const { FONTES } = await import('../src/simuladores/tabelas.js')
+  const slugs = [...SIMULADORES, ...VARIACOES].map((p) => p.slug)
+  assert.equal(new Set(slugs).size, slugs.length, 'endereços repetidos')
+  const semNaN = (e) => e.linhas.flat().forEach((c) => assert.ok(!/NaN|undefined|Infinity/.test(String(c)), `${e.titulo}: ${c}`))
+  for (const s of SIMULADORES) {
+    assert.ok(EXEMPLOS[s.slug], `sem exemplo: ${s.slug}`)
+    EXEMPLOS[s.slug]().forEach(semNaN)
+    assert.ok(respostaDe(s.slug).length > 80, `sem resposta rápida: ${s.slug}`)
+  }
+  for (const v of VARIACOES) {
+    assert.ok(porSlug[v.pai], `pai inexistente: ${v.slug}`)
+    v.exemplos().forEach(semNaN)
+    v.fontes.forEach((f) => assert.ok(FONTES[f], `fonte inexistente: ${f}`))
+    v.relacionados.forEach((r) => assert.ok(slugs.includes(r), `relacionado inexistente: ${r}`))
+  }
+  // A página de pedido de demissão mostra o mesmo valor que a calculadora abre
+  const pedido = VARIACOES.find((v) => v.slug === 'rescisao-pedido-de-demissao').exemplos()[0]
+  perto(pedido.resultado.liquido, 5972.23)
+})

@@ -1,7 +1,8 @@
 // Roda depois do `vite build`: usa dist/simuladores.html como molde e gera uma página
-// estática por simulador (dist/simuladores/<slug>.html), a lista (dist/simuladores/index.html)
-// e o dist/sitemap.xml. O texto fica no HTML para o Google ler; a calculadora é montada
-// pelo React dentro de <div id="calc">.
+// estática por simulador (dist/simuladores/<slug>.html), as páginas de casos específicos
+// (src/simuladores/variacoes.js), a lista (dist/simuladores/index.html), o dist/sitemap.xml
+// e o dist/llms.txt. O texto fica no HTML para o Google e as ferramentas de IA lerem;
+// a calculadora é montada pelo React dentro de <div id="calc">.
 //
 // Uso: node scripts/gerar-simuladores.mjs [pasta-dist]
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -9,6 +10,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SIMULADORES, HUB, SITE, porSlug } from '../src/simuladores/conteudo.js'
 import { FONTES, ATUALIZADO_EM, ANO } from '../src/simuladores/tabelas.js'
+import { EXEMPLOS, respostaDe } from '../src/simuladores/exemplos.js'
+import { VARIACOES, variacoesDe } from '../src/simuladores/variacoes.js'
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.resolve(process.argv[2] || path.join(raiz, 'dist'))
@@ -17,6 +20,68 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c')
 const urlDe = (slug) => `${SITE.url}/simuladores${slug ? `/${slug}` : ''}`
+// "28/12/2026" -> "2026-12-28"
+const DATA_ISO = ATUALIZADO_EM.split('/').reverse().join('-')
+const todasPaginas = [...SIMULADORES, ...VARIACOES]
+const paginaPorSlug = Object.fromEntries(todasPaginas.map((p) => [p.slug, p]))
+
+const ORGANIZACAO = { '@type': 'Organization', name: 'MKcompras', url: SITE.url + '/' }
+
+function jsonLdPagina(p, trilha) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trilha.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.nome, item: t.url })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: p.titulo,
+      url: urlDe(p.slug),
+      description: p.descricao,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Qualquer navegador',
+      inLanguage: 'pt-BR',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+      publisher: ORGANIZACAO,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: p.tituloSeo,
+      url: urlDe(p.slug),
+      inLanguage: 'pt-BR',
+      dateModified: DATA_ISO,
+      isPartOf: { '@type': 'WebSite', name: SITE.nome, url: urlDe() },
+      publisher: ORGANIZACAO,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+    },
+  ]
+}
+
+function exemploHtml(e) {
+  const colunas = e.colunas || ['Item', 'Valor']
+  return `<section class="sim-exemplo">
+        <h2>${esc(e.titulo)}</h2>
+        <p>${esc(e.intro)}</p>
+        <div class="sim-tabela"><table>
+          <thead><tr>${colunas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>
+${e.linhas.map((l) => `            <tr>${l.map((c, j) => (j === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('\n')}
+          </tbody>
+        </table></div>
+        <p>${esc(e.conclusao)}</p>
+      </section>`
+}
+
+const atualizado = `<p class="sim-atualizado">Atualizado em <time datetime="${DATA_ISO}">${esc(ATUALIZADO_EM)}</time>, com as tabelas de ${ANO}.</p>`
+const resposta = (texto) => (texto ? `<p class="sim-resposta"><strong>Resposta rápida:</strong> ${esc(texto)}</p>` : '')
 
 function cabecalho({ titulo, descricao, canonica, jsonLd }) {
   return [
@@ -29,6 +94,8 @@ function cabecalho({ titulo, descricao, canonica, jsonLd }) {
     `<meta property="og:title" content="${esc(titulo)}" />`,
     `<meta property="og:description" content="${esc(descricao)}" />`,
     `<meta property="og:url" content="${esc(canonica)}" />`,
+    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />`,
     ...jsonLd.map((o) => `<script type="application/ld+json">${json(o)}</script>`),
   ].join('\n    ')
 }
@@ -65,39 +132,32 @@ function secaoHtml(sec) {
       </section>`
 }
 
-function paginaSimulador(s) {
-  const fontes = s.fontes.map((k) => FONTES[k]).filter(Boolean)
-  const relacionados = s.relacionados.map((r) => porSlug[r]).filter(Boolean)
-  const outros = SIMULADORES.filter((o) => o.slug !== s.slug && !s.relacionados.includes(o.slug))
-  const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Simuladores', item: urlDe() },
-        { '@type': 'ListItem', position: 2, name: s.nome, item: urlDe(s.slug) },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
-    },
-  ]
-  const head = cabecalho({ titulo: s.tituloSeo, descricao: s.descricao, canonica: urlDe(s.slug), jsonLd })
-  const body = `${topo(s.slug)}
+function corpoPagina(p, { trilhaHtml, exemplos, resp, relacionados, casos, outros }) {
+  const fontes = p.fontes.map((k) => FONTES[k]).filter(Boolean)
+  return `${topo(p.slug)}
     <main class="sim-pagina">
-      <nav class="sim-trilha" aria-label="Você está em"><a href="/simuladores">Simuladores</a> › ${esc(s.nome)}</nav>
-      <h1>${esc(s.titulo)}</h1>
-      <p class="sim-intro">${esc(s.intro)}</p>
+      <nav class="sim-trilha" aria-label="Você está em">${trilhaHtml}</nav>
+      <h1>${esc(p.titulo)}</h1>
+      ${atualizado}
+      ${resposta(resp)}
+      <p class="sim-intro">${esc(p.intro || 'A calculadora abaixo já vem preenchida para este caso. Troque os valores pelos seus.')}</p>
       <div id="calc" class="sim-calc"><noscript>Ative o JavaScript do navegador para usar a calculadora.</noscript></div>
       ${anuncio('apos-calculadora')}
       <article class="sim-artigo">
-      ${s.secoes.map(secaoHtml).join('\n      ')}
+      ${exemplos.map(exemploHtml).join('\n      ')}
+      ${p.secoes.map(secaoHtml).join('\n      ')}
       <section class="sim-faq">
         <h2>Perguntas frequentes</h2>
-        ${s.faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n        ')}
+        ${p.faq.map((f) => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join('\n        ')}
       </section>
+      ${
+        casos.length
+          ? `<section>
+        <h2>Casos específicos</h2>
+        ${cartoes(casos)}
+      </section>`
+          : ''
+      }
       ${
         relacionados.length
           ? `<section>
@@ -123,7 +183,48 @@ function paginaSimulador(s) {
       </section>
     </main>
     ${rodape}`
-  return { head, body }
+}
+
+function paginaSimulador(s) {
+  const relacionados = s.relacionados.map((r) => paginaPorSlug[r]).filter(Boolean)
+  const outros = SIMULADORES.filter((o) => o.slug !== s.slug && !s.relacionados.includes(o.slug))
+  const trilha = [
+    { nome: 'Simuladores', url: urlDe() },
+    { nome: s.nome, url: urlDe(s.slug) },
+  ]
+  const head = cabecalho({ titulo: s.tituloSeo, descricao: s.descricao, canonica: urlDe(s.slug), jsonLd: jsonLdPagina(s, trilha) })
+  const body = corpoPagina(s, {
+    trilhaHtml: `<a href="/simuladores">Simuladores</a> › ${esc(s.nome)}`,
+    exemplos: EXEMPLOS[s.slug] ? EXEMPLOS[s.slug]() : [],
+    resp: respostaDe(s.slug),
+    relacionados,
+    casos: variacoesDe(s.slug),
+    outros,
+  })
+  return { head, body, calc: s.slug, preset: null }
+}
+
+function paginaVariacao(v) {
+  const pai = porSlug[v.pai]
+  if (!pai) throw new Error(`Variação ${v.slug} aponta para simulador inexistente: ${v.pai}`)
+  const relacionados = v.relacionados.map((r) => paginaPorSlug[r]).filter(Boolean)
+  const irmaos = VARIACOES.filter((o) => o.pai === v.pai && o.slug !== v.slug && !v.relacionados.includes(o.slug))
+  const outros = SIMULADORES.filter((o) => o.slug !== v.pai && !v.relacionados.includes(o.slug))
+  const trilha = [
+    { nome: 'Simuladores', url: urlDe() },
+    { nome: pai.nome, url: urlDe(pai.slug) },
+    { nome: v.nome, url: urlDe(v.slug) },
+  ]
+  const head = cabecalho({ titulo: v.tituloSeo, descricao: v.descricao, canonica: urlDe(v.slug), jsonLd: jsonLdPagina(v, trilha) })
+  const body = corpoPagina(v, {
+    trilhaHtml: `<a href="/simuladores">Simuladores</a> › <a href="/simuladores/${pai.slug}">${esc(pai.nome)}</a> › ${esc(v.nome)}`,
+    exemplos: v.exemplos(),
+    resp: v.resposta,
+    relacionados,
+    casos: irmaos,
+    outros,
+  })
+  return { head, body, calc: v.pai, preset: v.preset || {} }
 }
 
 function paginaHub() {
@@ -131,7 +232,7 @@ function paginaHub() {
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: SIMULADORES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.nome, url: urlDe(s.slug) })),
+      itemListElement: todasPaginas.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.nome, url: urlDe(s.slug) })),
     },
   ]
   const head = cabecalho({ titulo: HUB.tituloSeo, descricao: HUB.descricao, canonica: urlDe(), jsonLd })
@@ -140,45 +241,83 @@ function paginaHub() {
   const body = `${topo('hub')}
     <main class="sim-pagina">
       <h1>${esc(HUB.titulo)}</h1>
+      ${atualizado}
       <p class="sim-intro">${esc(HUB.intro)}</p>
       <h2>Trabalho e salário</h2>
       ${cartoes(trabalho)}
       ${anuncio('meio-da-lista')}
       <h2>Dinheiro e investimentos</h2>
       ${cartoes(financas)}
+      <h2>Tabelas e casos específicos</h2>
+      ${cartoes(VARIACOES)}
       <p class="sim-aviso">${esc(SITE.aviso)}</p>
     </main>
     ${rodape}`
-  return { head, body }
+  return { head, body, calc: '', preset: null }
 }
 
-function montar(molde, { head, body }, slug) {
+function montar(molde, { head, body, calc, preset }) {
   if (!molde.includes('<!--SIM_HEAD-->') || !molde.includes('<!--SIM_BODY-->')) {
     throw new Error('Molde sem os marcadores <!--SIM_HEAD--> e <!--SIM_BODY-->')
   }
   return molde
     .replace('<!--SIM_HEAD-->', head)
     .replace('<!--SIM_BODY-->', body)
-    .replace('data-simulador=""', `data-simulador="${esc(slug)}"`)
+    .replace(
+      'data-simulador=""',
+      `data-simulador="${esc(calc)}"${preset && Object.keys(preset).length ? ` data-preset="${esc(JSON.stringify(preset))}"` : ''}`
+    )
 }
 
 function sitemap() {
-  const hoje = new Date().toISOString().slice(0, 10)
-  const urls = [SITE.url + '/', urlDe(), ...SIMULADORES.map((s) => urlDe(s.slug))]
+  // lastmod = data em que as tabelas e os textos mudaram (não a data do build), para o Google confiar nela.
+  const urls = [SITE.url + '/', urlDe(), ...todasPaginas.map((s) => urlDe(s.slug))]
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${DATA_ISO}</lastmod></url>`).join('\n')}
 </urlset>
+`
+}
+
+// llms.txt (llmstxt.org): resumo do site em Markdown para ferramentas de IA. O Google diz que não
+// usa; outras ferramentas podem ler. Não atrapalha nada.
+function llmsTxt() {
+  const linha = (p) => `- [${p.nome}](${urlDe(p.slug)}): ${respostaDe(p.slug) || p.resposta || p.descricao}`
+  return `# ${SITE.nome}
+
+> Calculadoras grátis, em português, de rescisão trabalhista, salário líquido, férias, 13º, horas extras, FGTS, financiamento, juros compostos, investimentos e Imposto de Renda, com as tabelas oficiais de ${ANO} (INSS, IRRF com a isenção até R$ 5 mil da Lei 15.270/2025, Selic). Atualizado em ${ATUALIZADO_EM}. Cada página explica a regra, cita a lei ou a fonte oficial e traz exemplos com números.
+
+Os resultados são estimativas para orientação e não substituem o cálculo oficial da empresa, do banco, do contador ou da Receita Federal.
+
+## Trabalho e salário
+
+${SIMULADORES.filter((s) => s.grupo === 'trabalho').map(linha).join('\n')}
+
+## Dinheiro e investimentos
+
+${SIMULADORES.filter((s) => s.grupo === 'financas').map(linha).join('\n')}
+
+## Tabelas e casos específicos
+
+${VARIACOES.map(linha).join('\n')}
 `
 }
 
 const arquivoMolde = path.join(dist, 'simuladores.html')
 const molde = await readFile(arquivoMolde, 'utf8')
 await mkdir(path.join(dist, 'simuladores'), { recursive: true })
-await writeFile(path.join(dist, 'simuladores', 'index.html'), montar(molde, paginaHub(), ''))
+const repetidos = todasPaginas.map((p) => p.slug).filter((slug, i, a) => a.indexOf(slug) !== i)
+if (repetidos.length) throw new Error(`Endereços repetidos: ${repetidos.join(', ')}`)
+await writeFile(path.join(dist, 'simuladores', 'index.html'), montar(molde, paginaHub()))
 for (const s of SIMULADORES) {
-  await writeFile(path.join(dist, 'simuladores', `${s.slug}.html`), montar(molde, paginaSimulador(s), s.slug))
+  await writeFile(path.join(dist, 'simuladores', `${s.slug}.html`), montar(molde, paginaSimulador(s)))
+}
+for (const v of VARIACOES) {
+  await writeFile(path.join(dist, 'simuladores', `${v.slug}.html`), montar(molde, paginaVariacao(v)))
 }
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap())
+await writeFile(path.join(dist, 'llms.txt'), llmsTxt())
 await rm(arquivoMolde)
-console.log(`Simuladores: ${SIMULADORES.length} páginas + lista geradas em ${path.relative(raiz, dist) || dist}`)
+console.log(
+  `Simuladores: ${SIMULADORES.length} páginas + ${VARIACOES.length} casos específicos + lista geradas em ${path.relative(raiz, dist) || dist}`
+)
