@@ -364,7 +364,12 @@ export function revisoesVencidas(p, nos, limite = 6) {
     .map((n) => ({ k: 's', key: n.id, m: 6 }))
 }
 
-export const nomeEtapa = (t) => ({ t: 'Aprender', q: 'Praticar', r: 'Revisão de 24h', s: 'Revisão espaçada', b: 'Simulado', f: 'Atividade', l: 'Reler a teoria', e: 'Refazer as erradas' })[t.k] + (t.part ? ' (parte)' : '')
+export const nomeEtapa = (t) =>
+  ({ t: 'Aprender', q: 'Praticar', r: 'Revisão de 24h', s: 'Revisão espaçada', b: 'Simulado', f: 'Atividade', l: 'Reler a teoria', e: 'Refazer as erradas' })[t.k] +
+  (t.bloco || t.curta ? ' (10 min)' : t.part ? ' (parte)' : '')
+
+// Sessão de 10 minutos (funções puras, sem o store, para os testes rodarem no Node)
+export { PALAVRAS_10MIN, QUESTOES_CURTA, fimDoBloco, tarefaDe10Min } from './sessao10.js'
 
 /** Conquistas: [sigla, nome, conquistada] */
 export function conquistas(p, nos, D) {

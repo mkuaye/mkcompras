@@ -26,6 +26,7 @@ import {
   projecao,
   recDe,
   revisoesVencidas,
+  tarefaDe10Min,
   temPontos,
   totalHoras,
 } from '../trilha/motor'
@@ -218,6 +219,13 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
       abrirCamada('sessao')
     }
   }
+  // Só 10 minutos: a primeira etapa que cabe, encurtada (bloco de cartões ou 5 questões)
+  const tarefa10 = tarefaDe10Min(tarefasDeHoje())
+  const comecar10 = () => {
+    if (!tarefa10) return
+    setSessao([tarefa10])
+    abrirCamada('sessao')
+  }
   // a partir da janela da lição: voltar da sessão reabre a lição
   const comecarEtapa = (k, no) => {
     setSessao([{ k, key: no.id }])
@@ -295,7 +303,7 @@ function TrilhaAberta({ trilha, lista, params, setParams }) {
         </div>
 
         <div className="t-today">
-          <Hoje p={p} D={D} plano={plano} vencidas={vencidas} nos={nos} onComecar={comecarHoje} />
+          <Hoje p={p} D={D} plano={plano} vencidas={vencidas} nos={nos} onComecar={comecarHoje} onComecar10={tarefa10 ? comecar10 : null} />
         </div>
 
         <aside className="t-side">
@@ -555,7 +563,7 @@ function Cronograma({ trilha, nos, plano, proj, onComecar }) {
 
 /* ───────────── Meta e sessão de hoje ───────────── */
 
-function Hoje({ p, D, plano, vencidas, nos, onComecar }) {
+function Hoje({ p, D, plano, vencidas, nos, onComecar, onComecar10 }) {
   const meta = Number(p.cfg.goal) || 30
   const porId = useMemo(() => Object.fromEntries(nos.map((x) => [x.tipo === 'boss' ? `b:${x.id}` : x.id, x])), [nos])
   const noDe = (t) => porId[t.k === 'b' ? `b:${t.key}` : t.key]
@@ -646,6 +654,11 @@ function Hoje({ p, D, plano, vencidas, nos, onComecar }) {
             <button type="button" className="t-btn" onClick={onComecar}>
               {feitas ? 'Continuar sessão' : 'Começar sessão'}
             </button>
+            {onComecar10 && (
+              <button type="button" className="t-btn ghost" style={{ marginTop: 8 }} onClick={onComecar10}>
+                Só tenho 10 minutos
+              </button>
+            )}
           </>
         )}
       </div>

@@ -7,7 +7,7 @@ import Markdown from '../Markdown'
 import { opcoesDoItem, rotuloFonte } from '../provas/ItemProva'
 import { leiPrincipal, leisCitadas, linkarLeis, separarPerguntas } from '../teoriaExtras'
 import { Chama, Moeda } from './icones'
-import { LAD, derivar, feito, ids, lerProgresso, nomeEtapa } from './motor'
+import { LAD, QUESTOES_CURTA, derivar, feito, fimDoBloco, ids, lerProgresso, nomeEtapa } from './motor'
 
 /* ───────────── Conteúdo: teoria e questões ───────────── */
 
@@ -630,9 +630,13 @@ function Resultado({ res, onContinuar, extra }) {
  * Aprender: a teoria do sistema em cartões, com cronômetro; dá para parar no meio e retomar.
  * leitura: só reler (lição já estudada) — não mexe nas etapas nem dá XP, só conta o tempo como revisão.
  */
-function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leitura = false }) {
+function Aprender({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgresso, leitura = false }) {
   const { cartoes, erro, carregando } = useCartoes(no, trilha)
   const [c, setC] = useState(0)
+  // Sessão de 10 minutos: um bloco de cartões a partir de onde parou; dá para seguir além dele
+  const [bloco, setBloco] = useState(!!tarefa?.bloco && !leitura)
+  const inicioBloco = Math.min(rec.part?.c || 0, Math.max(0, cartoes.length - 1))
+  const fimBloco = bloco && cartoes.length ? fimDoBloco(cartoes, inicioBloco) : cartoes.length - 1
   const inicio = useRef(Date.now())
   const marcarTeoriaLida = useEstudosStore((s) => s.marcarTeoriaLida)
   const marcarEditalTrilha = useEstudosStore((s) => s.marcarEditalTrilha)
@@ -646,8 +650,10 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartoes.length])
   useEffect(() => {
-    if (cartoes.length) onProgresso((c + 1) / cartoes.length)
-  }, [c, cartoes.length, onProgresso])
+    if (!cartoes.length) return
+    if (bloco) onProgresso(Math.min(1, (c - inicioBloco + 1) / (fimBloco - inicioBloco + 1)))
+    else onProgresso((c + 1) / cartoes.length)
+  }, [c, cartoes.length, onProgresso, bloco, inicioBloco, fimBloco])
   useEffect(() => {
     const tecla = (e) => {
       if (e.target.closest?.('input, textarea, select')) return
@@ -674,9 +680,10 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
     registrarTempoTrilha(alvo, m, 'teoria')
     onFim({ min: m })
   }
-  const pararAqui = () => {
+  // proximo: cartão por onde recomeçar (no fim de um bloco de 10 min, o seguinte ao último lido)
+  const pararAqui = (proximo = c) => {
     const m = Math.max(5, minutos())
-    salvarLicao((r) => ({ part: { m: (r.part?.m || 0) + m, last: m, d: T, c } }))
+    salvarLicao((r) => ({ part: { m: (r.part?.m || 0) + m, last: m, d: T, c: proximo } }))
     trilhaSalvar(ids.dia(trilha.id, T), (r) => ({ tipo: 'dia', trilhaId: trilha.id, dia: T, px: (r.px || 0) + 1 }))
     marcarEditalTrilha(alvo, 'estudando')
     registrarTempoTrilha(alvo, m, 'teoria')
@@ -705,7 +712,7 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
     <>
       <Corpo>
         <div className="ts-kk">
-          {leitura ? 'Reler a teoria' : 'Aprender'} · {trilha.disciplinas[no.d]?.rotulo || ''} · cartão {Math.min(c + 1, cartoes.length || 1)} de {cartoes.length || 1}
+          {leitura ? 'Reler a teoria' : bloco ? 'Aprender em 10 min' : 'Aprender'} · {trilha.disciplinas[no.d]?.rotulo || ''} · cartão {Math.min(c + 1, cartoes.length || 1)} de {cartoes.length || 1}
         </div>
         <h2>{no.titulo}</h2>
         <IndiceCartoes total={cartoes.length} atual={c} onIr={setC} />
@@ -717,8 +724,8 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
             Anterior
           </button>
         )}
-        {!ultimo && !leitura && !jaEstudada && (
-          <button type="button" className="t-btn ghost" onClick={pararAqui} title="Guarda o tempo e a posição; a próxima parte continua daqui">
+        {!ultimo && !leitura && !jaEstudada && !(bloco && c >= fimBloco) && (
+          <button type="button" className="t-btn ghost" onClick={() => pararAqui()} title="Guarda o tempo e a posição; a próxima parte continua daqui">
             Parar aqui
           </button>
         )}
@@ -726,6 +733,15 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
           <button type="button" className="t-btn" onClick={concluir}>
             {leitura || jaEstudada ? 'Terminar' : 'Concluir teoria'}
           </button>
+        ) : bloco && c >= fimBloco ? (
+          <>
+            <button type="button" className="t-btn ghost" onClick={() => setBloco(false)}>
+              Continuar a lição
+            </button>
+            <button type="button" className="t-btn" onClick={() => pararAqui(c + 1)}>
+              Terminar os 10 min
+            </button>
+          </>
         ) : (
           <button type="button" className="t-btn" onClick={() => setC(c + 1)}>
             Próximo
@@ -740,7 +756,9 @@ function Aprender({ trilha, no, rec, alvo, salvarLicao, onFim, onProgresso, leit
 function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgresso }) {
   const k = tarefa.k
   // e = refazer só as que você errou nesta lição
-  const quantas = k === 'q' ? 10 : k === 'r' ? 5 : k === 'e' ? Math.min(10, Math.max(1, (rec.erradas || []).length)) : 3
+  // curta: prática de 10 minutos (5 questões); a etapa fecha quando a lição soma 10 questões praticadas
+  const curta = k === 'q' && !!tarefa.curta
+  const quantas = k === 'q' ? (curta ? QUESTOES_CURTA : 10) : k === 'r' ? 5 : k === 'e' ? Math.min(10, Math.max(1, (rec.erradas || []).length)) : 3
   const revisao = k === 'r' || k === 's'
   const [fase, setFase] = useState(revisao ? 'lembrar' : 'quiz')
   const [leitor, setLeitor] = useState(false)
@@ -779,7 +797,10 @@ function Questoes({ trilha, no, tarefa, rec, alvo, salvarLicao, onFim, onProgres
     salvarLicao((x) => {
       const erradas = [...new Set([...(x.erradas || []).filter((e) => !r.certas.includes(e)), ...r.erradas])].slice(-40)
       const patch = r.manual ? {} : { qa: { n: (x.qa?.n || 0) + r.total, a: (x.qa?.a || 0) + r.acertos }, erradas }
-      if (k === 'q') patch.q = x.q || T
+      if (k === 'q' && curta) {
+        patch.qp = (x.qp || 0) + r.total
+        if (patch.qp >= 10 || r.manual) patch.q = x.q || T
+      } else if (k === 'q') patch.q = x.q || T
       if (k === 'r') patch.r = x.r || T
       if (k === 's') {
         // revisão espaçada: sobe de nível se foi bem, repete o intervalo se foi médio, volta ao início se foi mal
@@ -1191,7 +1212,7 @@ export default function Sessao({ trilha, nos, tarefas, onFechar }) {
         <Corpo>
           <div className="ts-end">
             <Chama />
-            <h2>{tarefas.length > 1 ? 'Sessão concluída!' : 'Etapa concluída!'}</h2>
+            <h2>{tarefas.length > 1 ? 'Sessão concluída!' : tarefas[0]?.bloco || tarefas[0]?.curta ? '10 minutos feitos!' : 'Etapa concluída!'}</h2>
             <p>
               Ofensiva de <b>{D.streak}</b> {D.streak === 1 ? 'dia' : 'dias'}. {D.tx >= meta ? 'Meta do dia batida.' : `Faltam ${meta - D.tx} XP para a meta do dia.`}
             </p>
