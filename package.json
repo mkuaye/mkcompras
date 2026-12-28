@@ -12,7 +12,8 @@
     "questoes:gerar-calculo": "node scripts/gerar-questoes-calculo.mjs",
     "conteudo:validar": "node scripts/validar-conteudo.mjs",
     "pdf:texto": "node scripts/pdf-texto.mjs",
-    "prova:montar": "node scripts/montar-prova.mjs"
+    "prova:montar": "node scripts/montar-prova.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

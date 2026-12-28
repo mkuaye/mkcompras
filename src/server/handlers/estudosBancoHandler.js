@@ -1,7 +1,7 @@
 import { buscar, contar, estatisticas, getDb, porIds, sortear } from '../services/bancoQuestoes.js';
 import { discursivaPorId, indiceTeoria, itensComProva, listarDiscursivas, listarProvas, listarTrilhas, provaCompleta, topicoTeoria, trilhaPorId } from '../services/conteudoEstudos.js';
 import * as contas from '../services/acessoEstudos.js';
-import { ErroAcesso, exigirAcesso, exigirMaster } from '../services/acessoEstudos.js';
+import { ErroAcesso, exigirAcesso, exigirAssinatura, exigirMaster } from '../services/acessoEstudos.js';
 import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstudos.js';
 
 /**
@@ -10,7 +10,8 @@ import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstu
  *
  * POST /api/estudos-banco { acao, ...dados }
  * Sem token:
- *  situacao                                     { precisaConfigurar } (true enquanto não houver nenhum login)
+ *  situacao                                     { precisaConfigurar, cadastroAberto, diasTeste, checkoutUrl }
+ *  cadastrar { nome, email, senha }             conta nova com dias de teste (só com ESTUDOS_CADASTRO_ABERTO=1)
  *  configurar-master { nome, email, senha, codigo }   cria o master (uma única vez) e devolve { token, expira, usuario }
  *  entrar { email, senha }                      devolve { token, expira, usuario }
  * Só o master:
@@ -19,8 +20,9 @@ import { detalheProgresso, diaDe, resumoProgresso } from '../services/painelEstu
  *  admin-criar          { nome, email, senha }
  *  admin-atualizar      { id, nome?, email?, senha?, ativo? }
  *  admin-excluir        { id }
- * As demais exigem Authorization: Bearer <token>:
- *  eu                   dados da conta
+ * As demais exigem Authorization: Bearer <token>. As de conteúdo (de contar em diante) também exigem o teste
+ * ou a assinatura em dia: vencidos, respondem 402. A conta e o progresso continuam funcionando.
+ *  eu                   dados da conta (relê o prazo de acesso no banco, por exemplo depois de pagar)
  *  trocar-senha         { atual, nova } → token novo (as sessões em outros aparelhos caem)
  *  progresso-versao     só a versão salva (para saber se outro aparelho salvou)
  *  progresso-baixar     { dados, versao, atualizadoEm }
@@ -61,6 +63,7 @@ const acoesPublicas = {
   situacao: (q) => contas.situacao(q),
   'configurar-master': (q, b) => contas.configurarMaster(q, b),
   entrar: (q, b) => contas.entrar(q, b),
+  cadastrar: (q, b) => contas.cadastrar(q, b),
 };
 
 // Só o master: recebem (query, master, corpo)
@@ -209,7 +212,7 @@ export default async function estudosBancoHandler(req, res) {
 
     const acao = Object.hasOwn(acoes, corpo.acao) ? acoes[corpo.acao] : null;
     if (!acao) return res.status(400).json({ error: 'Ação inválida.' });
-    await exigirAcesso(await getDb(), req);
+    exigirAssinatura(await exigirAcesso(await getDb(), req));
     return res.status(200).json(await acao(corpo));
   } catch (err) {
     if (err instanceof ErroAcesso) return res.status(err.status).json({ error: err.message });
