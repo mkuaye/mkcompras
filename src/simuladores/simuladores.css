@@ -213,3 +213,15 @@ h3 { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
   .sim-comparar.tres { grid-template-columns: 1fr; }
   .sim-cartoes { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+/* Data de atualização, resposta rápida e exemplos com números (gerados no build) */
+.sim-atualizado { color: var(--muted); font-size: 0.85rem; margin: -0.5rem 0 0.75rem; }
+.sim-resposta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  margin: 0 0 1rem;
+}
+.sim-exemplo .sim-tabela th[scope='row'] { color: var(--text); font-weight: 500; white-space: normal; }

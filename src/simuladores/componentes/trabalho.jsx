@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Campo, Formulario, Linhas, Marcar, Nota, Resultado, Selecao, useCampos } from './ui.jsx'
+import { Campo, Formulario, Linhas, Marcar, Nota, Resultado, Selecao, useCampos, usePreset } from './ui.jsx'
 import { reais, pct, dataBr } from '../formato.js'
 import { JORNADA_MENSAL_PADRAO } from '../tabelas.js'
 import { calcularSalarioLiquido, calcularDecimoTerceiro, calcularFerias, calcularHorasExtras, calcularRescisao } from '../calc/trabalho.js'
@@ -207,8 +207,9 @@ export function Rescisao() {
     saldoFgts: '',
     dependentes: '0',
   })
-  const [tipo, setTipo] = useState('sem_justa_causa')
-  const [aviso, setAviso] = useState('indenizado')
+  const preset = usePreset()
+  const [tipo, setTipo] = useState(preset.tipo || 'sem_justa_causa')
+  const [aviso, setAviso] = useState(preset.aviso || 'indenizado')
   const [recebeu13, setRecebeu13] = useState(true)
 
   const opcoesAviso =

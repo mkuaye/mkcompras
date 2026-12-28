@@ -129,6 +129,14 @@ export const FONTES = {
     nome: 'Lei 13.932/2019 — tabela do saque-aniversário (Câmara dos Deputados)',
     url: 'https://www2.camara.leg.br/legin/fed/lei/2019/lei-13932-11-dezembro-2019-789556-normaatualizada-pl.html',
   },
+  seguro: {
+    nome: 'Lei 7.998/1990 (seguro-desemprego)',
+    url: 'https://www.planalto.gov.br/ccivil_03/leis/l7998.htm',
+  },
+  lei5889: {
+    nome: 'Lei 5.889/1973 (trabalho rural)',
+    url: 'https://www.planalto.gov.br/ccivil_03/leis/l5889.htm',
+  },
   dsr: {
     nome: 'Lei 605/1949 (descanso semanal remunerado)',
     url: 'https://www.planalto.gov.br/ccivil_03/leis/l0605.htm',

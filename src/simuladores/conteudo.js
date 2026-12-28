@@ -22,7 +22,7 @@ export const SIMULADORES = [
     titulo: `Calculadora de rescisão trabalhista ${ANO}`,
     tituloSeo: `Calculadora de Rescisão Trabalhista ${ANO}: quanto vou receber`,
     descricao:
-      'Calcule quanto recebe ao sair do emprego: saldo de salário, aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS e descontos. Demissão sem justa causa, pedido de demissão, acordo e justa causa.',
+      `Calcule quanto recebe ao sair do emprego em ${ANO}: saldo, aviso prévio, 13º, férias, multa de 40% do FGTS e descontos. Sem justa causa, pedido, acordo e justa causa.`,
     resumo: 'Quanto você recebe ao sair, por tipo de demissão.',
     grupo: 'trabalho',
     intro:
