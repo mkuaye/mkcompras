@@ -62,6 +62,17 @@ export default function Header() {
           >
             Simuladores
           </Button>
+          <Button
+            component="a"
+            href="/calculadoras"
+            size="small"
+            sx={{
+              color: 'text.secondary',
+              '&:hover': { bgcolor: 'background.paper', color: 'text.primary' },
+            }}
+          >
+            Calculadoras
+          </Button>
         </Box>
       </Toolbar>
     </AppBar>

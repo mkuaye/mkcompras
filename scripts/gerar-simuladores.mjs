@@ -104,6 +104,7 @@ const topo = (atual) => `<header class="sim-topo">
       <a class="sim-logo" href="/">MKcompras</a>
       <nav aria-label="Principal">
         <a href="/simuladores"${atual === 'hub' ? ' aria-current="page"' : ''}>Simuladores</a>
+        <a href="/calculadoras">Calculadoras</a>
         <a href="/">Converter link</a>
         <a href="/loja">Loja</a>
       </nav>
@@ -111,7 +112,7 @@ const topo = (atual) => `<header class="sim-topo">
 
 const rodape = `<footer class="sim-rodape">
       <p>MKcompras — simuladores grátis com as regras de ${ANO}.</p>
-      <a href="/simuladores">Todos os simuladores</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
+      <a href="/simuladores">Todos os simuladores</a><a href="/calculadoras">Calculadoras escolares</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
     </footer>`
 
 const anuncio = (posicao) => `<div class="sim-anuncio" data-posicao="${posicao}" hidden></div>`

@@ -14,6 +14,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./src/index.html', import.meta.url)),
         simuladores: fileURLToPath(new URL('./src/simuladores.html', import.meta.url)),
+        // Molde das calculadoras escolares (scripts/gerar-calculadoras.mjs).
+        calculadoras: fileURLToPath(new URL('./src/calculadoras.html', import.meta.url)),
       },
     },
   },
