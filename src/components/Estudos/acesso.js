@@ -69,6 +69,8 @@ export async function apiEstudos(acao, dados = {}, { signal, keepalive } = {}) {
     /* resposta sem JSON */
   }
   if (resp.status === 401 && acao !== 'entrar') sairEstudos()
+  // Teste ou assinatura vencidos: relê a conta para a página mostrar a tela de assinatura
+  if (resp.status === 402) atualizarConta().catch(() => {})
   if (!resp.ok) throw new ErroApi(corpo.error || `Erro ${resp.status}`, resp.status, corpo)
   return corpo
 }
@@ -80,7 +82,34 @@ export async function entrarConta(email, senha) {
   iniciarSessao(await apiEstudos('entrar', { email, senha }))
 }
 
-/** { precisaConfigurar }: true enquanto o master não foi criado */
+/** Conta nova pelo cadastro aberto (com os dias de teste) */
+export async function cadastrarConta({ nome, email, senha }) {
+  iniciarSessao(await apiEstudos('cadastrar', { nome, email, senha }))
+}
+
+/** Relê a conta no servidor (prazo de acesso e plano) e atualiza a sessão guardada */
+export async function atualizarConta() {
+  const atual = valida()
+  if (!atual) return null
+  const { usuario } = await apiEstudos('eu')
+  if (valida()?.token === atual.token) guardar({ ...atual, usuario })
+  return usuario
+}
+
+/** true se o teste ou a assinatura venceram (o master e os logins de convite não vencem) */
+export const acessoVencido = (sessao) => {
+  const u = sessao?.usuario
+  return !!u?.acessoAte && u.papel !== 'master' && new Date(u.acessoAte).getTime() < Date.now()
+}
+
+/** Dias inteiros que faltam até o fim do acesso (null se não vence) */
+export const diasRestantes = (sessao) => {
+  const ate = sessao?.usuario?.acessoAte
+  if (!ate || sessao.usuario.papel === 'master') return null
+  return Math.max(0, Math.ceil((new Date(ate).getTime() - Date.now()) / 86400000))
+}
+
+/** { precisaConfigurar, cadastroAberto, diasTeste, checkoutUrl } */
 export const situacaoLogin = () => apiEstudos('situacao')
 
 /** Cria o usuário master (só funciona uma vez, com o código de acesso) */

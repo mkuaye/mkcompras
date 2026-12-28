@@ -11,6 +11,7 @@ import convertHandler   from './src/server/handlers/convertHandler.js'
 import previewHandler   from './src/server/handlers/previewHandler.js'
 import analyticsHandler from './src/server/handlers/analyticsHandler.js'
 import estudosBancoHandler from './src/server/handlers/estudosBancoHandler.js'
+import estudosPagamentoHandler from './src/server/handlers/estudosPagamentoHandler.js'
 
 const ROUTES = {
   '/api/products':   productsHandler,
@@ -18,6 +19,7 @@ const ROUTES = {
   '/api/preview':    previewHandler,
   '/api/analytics':  analyticsHandler,
   '/api/estudos-banco': estudosBancoHandler,
+  '/api/estudos-pagamento': estudosPagamentoHandler,
 }
 
 function parseQuery(search) {
@@ -31,7 +33,8 @@ function readBody(req) {
     const partes = []
     req.on('data', (chunk) => { partes.push(chunk) })
     req.on('end', () => {
-      try { resolve(JSON.parse(Buffer.concat(partes).toString('utf8'))) } catch { resolve({}) }
+      const raw = Buffer.concat(partes)
+      try { resolve({ raw, json: JSON.parse(raw.toString('utf8')) }) } catch { resolve({ raw, json: {} }) }
     })
   })
 }
@@ -59,12 +62,13 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
-  const body = await readBody(req)
+  const { raw, json } = await readBody(req)
   const fakeReq = {
     method: req.method,
     headers: req.headers,
     query: parseQuery(parsed.search),
-    body,
+    body: json,
+    rawBody: raw, // o webhook de pagamento confere a assinatura sobre os bytes originais
   }
 
   await handler(fakeReq, buildRes(res))

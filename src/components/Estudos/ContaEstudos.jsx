@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { formatDataHora } from '../../store/estudosStore'
 import { sairDaConta, recarregar, useNuvem } from './nuvem'
+import { atualizarConta, diasRestantes, situacaoLogin } from './acesso'
 import { Botao, Card, cx } from './ui'
 
 const centro = 'w-full flex-1 flex items-center justify-center px-4 py-16'
@@ -41,6 +42,97 @@ const Resumo = ({ titulo, r, sub }) => (
     </ul>
   </div>
 )
+
+/** Link do checkout (Kiwify), lido do servidor; null enquanto não há assinatura à venda */
+function useCheckout() {
+  const [url, setUrl] = useState(null)
+  useEffect(() => {
+    situacaoLogin()
+      .then((r) => setUrl(typeof r.checkoutUrl === 'string' && r.checkoutUrl.startsWith('https://') ? r.checkoutUrl : null))
+      .catch(() => {})
+  }, [])
+  return url
+}
+
+/** Teste grátis ou assinatura vencidos: o progresso continua salvo, mas o conteúdo fica fechado até pagar */
+export function TelaAssinatura({ sessao }) {
+  const checkout = useCheckout()
+  const [conferindo, setConferindo] = useState(false)
+  const [aviso, setAviso] = useState('')
+  const teste = sessao.usuario.plano !== 'assinante'
+
+  const conferir = async () => {
+    setConferindo(true)
+    setAviso('')
+    try {
+      const u = await atualizarConta()
+      if (u?.acessoAte && new Date(u.acessoAte).getTime() < Date.now()) {
+        setAviso('Ainda não recebemos o pagamento. Ele pode levar alguns minutos para chegar; confira se usou o mesmo e-mail da conta.')
+      }
+    } catch (e) {
+      setAviso(e?.message || 'Não foi possível conferir agora.')
+    }
+    setConferindo(false)
+  }
+
+  return (
+    <div className={centro}>
+      <Card className="w-full max-w-sm p-6 flex flex-col gap-3">
+        <h1 className="font-inter text-lg font-bold">{teste ? 'Seu teste grátis acabou' : 'Sua assinatura venceu'}</h1>
+        <p className="text-sm text-muted">
+          Seu progresso, a ofensiva e as revisões continuam salvos. Assine para continuar a trilha de onde parou.
+        </p>
+        <p className="text-sm text-muted">
+          No pagamento, use o e-mail <strong className="text-text">{sessao.usuario.email}</strong>. O acesso volta sozinho em poucos minutos.
+        </p>
+        {checkout ? (
+          <a
+            href={checkout}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl font-semibold text-center px-4 py-2.5 text-sm text-white bg-gradient-to-r from-accent to-accent2 hover:opacity-90"
+          >
+            Assinar
+          </a>
+        ) : (
+          <p className="text-sm text-muted">A assinatura abre em breve.</p>
+        )}
+        <Botao variante="secundario" onClick={conferir} disabled={conferindo}>
+          {conferindo ? 'Conferindo…' : 'Já paguei: conferir'}
+        </Botao>
+        {aviso && (
+          <p role="status" className="text-sm text-muted">
+            {aviso}
+          </p>
+        )}
+        <Botao variante="fantasma" onClick={sairDaConta}>
+          Sair
+        </Botao>
+      </Card>
+    </div>
+  )
+}
+
+/** Faixa do teste grátis na barra lateral: dias que faltam e o link para assinar */
+function FaixaTeste({ sessao }) {
+  const dias = diasRestantes(sessao)
+  if (dias === null || sessao.usuario.plano !== 'teste') return null
+  return <AvisoTeste dias={dias} />
+}
+
+function AvisoTeste({ dias }) {
+  const checkout = useCheckout()
+  return (
+    <div className="text-xs border border-border rounded-xl px-3 py-2 flex flex-col gap-1">
+      <span>{dias === 0 ? 'Último dia do teste grátis' : `Teste grátis: ${dias === 1 ? 'falta 1 dia' : `faltam ${dias} dias`}`}</span>
+      {checkout && (
+        <a href={checkout} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
+          Assinar agora
+        </a>
+      )}
+    </div>
+  )
+}
 
 /** Primeiro login neste navegador, com dados aqui e na conta */
 export function EscolhaDados({ escolha }) {
@@ -91,6 +183,7 @@ export function StatusConta({ sessao }) {
       <div className="font-semibold truncate max-w-full" title={sessao.usuario.email}>
         {nome}
       </div>
+      <FaixaTeste sessao={sessao} />
       <div className={cx('flex items-center gap-1.5 min-w-0', r.cor)} title={[erro, salvoEm && `Último salvamento: ${formatDataHora(salvoEm)}`].filter(Boolean).join('\n')}>
         <span>{r.icone}</span>
         <span className="truncate">{r.texto}</span>

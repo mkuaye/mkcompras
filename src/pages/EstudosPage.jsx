@@ -3,9 +3,9 @@ import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'reac
 import { useConcurso, useEstudosStore, diaKey } from '../store/estudosStore'
 import { useTimer, formatRelogio } from '../components/Estudos/useTimer'
 import { cx } from '../components/Estudos/ui'
-import { ehMaster, useSessaoEstudos } from '../components/Estudos/acesso'
+import { acessoVencido, atualizarConta, ehMaster, useSessaoEstudos } from '../components/Estudos/acesso'
 import { iniciar, parar, useNuvem } from '../components/Estudos/nuvem'
-import { CarregandoConta, EscolhaDados, FalhaConta, StatusConta } from '../components/Estudos/ContaEstudos'
+import { CarregandoConta, EscolhaDados, FalhaConta, StatusConta, TelaAssinatura } from '../components/Estudos/ContaEstudos'
 import { useFilaErros } from '../components/Estudos/integracao'
 import TelaLogin from '../components/Estudos/TelaLogin'
 import ConviteApp from '../components/Estudos/ConviteApp'
@@ -154,6 +154,11 @@ export default function EstudosPage() {
     else parar()
   }, [usuarioId])
 
+  // Relê o prazo de acesso ao abrir (o pagamento pode ter chegado em outro aparelho)
+  useEffect(() => {
+    if (usuarioId) atualizarConta().catch(() => {})
+  }, [usuarioId])
+
   // Página oculta: fora dos buscadores e com título próprio
   useEffect(() => {
     const tituloAnterior = document.title
@@ -181,6 +186,7 @@ function PortaoConta({ sessao }) {
   if (escolha) return <EscolhaDados escolha={escolha} />
   if (fase === 'falhou') return <FalhaConta sessao={sessao} />
   if (fase !== 'pronto') return <CarregandoConta />
+  if (acessoVencido(sessao)) return <TelaAssinatura sessao={sessao} />
   return <AreaEstudos sessao={sessao} />
 }
 

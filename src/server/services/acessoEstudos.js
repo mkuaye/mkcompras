@@ -4,7 +4,10 @@ import { promisify } from 'util';
 /**
  * Logins da página de Estudos e o progresso de cada um no Postgres.
  *
- * - Não há cadastro aberto: os logins são criados pelo usuário master (papel 'master'), na página de admin.
+ * - Logins de convite são criados pelo usuário master (papel 'master'), na página de admin, e não vencem.
+ * - Cadastro aberto (só com ESTUDOS_CADASTRO_ABERTO=1): a pessoa cria a própria conta com ESTUDOS_DIAS_TESTE dias
+ *   de teste (7 por padrão). Depois disso o acesso vale até a data paga (ver pagamentosEstudos.js). Uma conta
+ *   vencida ainda entra e sincroniza o progresso, mas o conteúdo (trilha, questões, teoria...) responde 402.
  * - O master é criado uma única vez, quando ainda não existe nenhum login, por quem souber o código de acesso
  *   (a senha antiga da página: ESTUDOS_SENHA, ou ADMIN_PASSWORD na falta dela). Depois disso não dá para criar outro.
  * - A senha é guardada como hash scrypt com sal.
@@ -39,6 +42,12 @@ export const SCHEMA_CONTAS = [
   `alter table estudos_usuarios add column if not exists ativo boolean not null default true`,
   `alter table estudos_usuarios add column if not exists geracao integer not null default 0`,
   `alter table estudos_usuarios add column if not exists criado_por integer`,
+  // null = sem vencimento (logins de convite e o master)
+  `alter table estudos_usuarios add column if not exists acesso_ate timestamptz`,
+  // 'convite' (criado pelo master) ou 'cadastro' (a própria pessoa criou)
+  `alter table estudos_usuarios add column if not exists origem text not null default 'convite'`,
+  // null (convite), 'teste' ou 'assinante'
+  `alter table estudos_usuarios add column if not exists plano text`,
   `create table if not exists estudos_progresso (
     usuario_id integer primary key references estudos_usuarios(id) on delete cascade,
     dados jsonb not null,
@@ -86,7 +95,19 @@ async function segredo(query) {
 const assinar = (chave, usuarioId, geracao, expira) =>
   createHmac('sha256', chave).update(`estudos:v3:${usuarioId}:${geracao}:${expira}`).digest('base64url');
 
-const publico = (u) => ({ id: u.id, email: u.email, nome: u.nome, papel: u.papel || 'aluno' });
+const comoIso = (v) => (v ? new Date(v).toISOString() : null);
+
+const publico = (u) => ({
+  id: u.id,
+  email: u.email,
+  nome: u.nome,
+  papel: u.papel || 'aluno',
+  acessoAte: comoIso(u.acesso_ate),
+  plano: u.plano || null,
+});
+
+/** true se a conta tem prazo e ele já passou (o master e os convites não vencem) */
+export const acessoVencido = (u) => !!u?.acessoAte && u.papel !== 'master' && new Date(u.acessoAte).getTime() < Date.now();
 
 async function emitirToken(query, usuario) {
   const expira = Date.now() + VALIDADE_MS;
@@ -114,12 +135,17 @@ export async function exigirAcesso(query, req) {
   }
   let u = cacheLogins.get(Number(id));
   if (!u || u.em < Date.now() - CACHE_MS) {
-    const [linha] = await query(`select id, email, nome, papel, ativo, geracao from estudos_usuarios where id = $1`, [Number(id)]);
+    const [linha] = await query(`select id, email, nome, papel, ativo, geracao, acesso_ate, plano from estudos_usuarios where id = $1`, [Number(id)]);
     u = linha ? { ...linha, em: Date.now() } : null;
     if (u) cacheLogins.set(u.id, u);
   }
   if (!u || !u.ativo || u.geracao !== Number(geracao)) throw new ErroAcesso('Seu acesso foi alterado pelo administrador. Entre de novo.');
   return publico(u);
+}
+
+/** Conteúdo pago: com o teste ou a assinatura vencidos, responde 402 (a tela mostra como assinar) */
+export function exigirAssinatura(usuario) {
+  if (acessoVencido(usuario)) throw new ErroAcesso('Seu período de acesso terminou. Assine para continuar estudando.', 402);
 }
 
 export function exigirMaster(usuario) {
@@ -157,7 +183,71 @@ const codigoAcesso = () => process.env.ESTUDOS_SENHA || process.env.ADMIN_PASSWO
 /** Sem nenhum login no banco, a tela de entrada mostra a configuração do master */
 export async function situacao(query) {
   const [{ n }] = await query(`select count(*)::int as n from estudos_usuarios`);
-  return { precisaConfigurar: n === 0 };
+  return {
+    precisaConfigurar: n === 0,
+    cadastroAberto: cadastroAberto(),
+    diasTeste: diasTeste(),
+    checkoutUrl: checkoutUrl(),
+  };
+}
+
+/* ───────────── Cadastro aberto ───────────── */
+
+export const cadastroAberto = () => process.env.ESTUDOS_CADASTRO_ABERTO === '1';
+
+export const diasTeste = () => {
+  const d = Number(process.env.ESTUDOS_DIAS_TESTE);
+  return Number.isInteger(d) && d >= 0 && d <= 60 ? d : 7;
+};
+
+/** Link do checkout (Kiwify); só aceita https, para a tela nunca mandar a pessoa para outro lugar */
+export const checkoutUrl = () => {
+  const url = process.env.ESTUDOS_CHECKOUT_URL || '';
+  return /^https:\/\/[^\s]+$/.test(url) ? url : null;
+};
+
+/**
+ * A pessoa cria a própria conta (aluno, origem 'cadastro') com os dias de teste.
+ * Se ela já pagou com este e-mail antes de se cadastrar, a data paga vale desde já.
+ */
+export async function cadastrar(query, { nome, email, senha }) {
+  if (!cadastroAberto()) throw new ErroAcesso('O cadastro ainda não está aberto.', 403);
+  const e = normalizarEmail(email);
+  if (!emailValido(e)) throw new ErroAcesso('Digite um e-mail válido.', 400);
+  validarSenhaNova(senha);
+  const fimTeste = new Date(Date.now() + diasTeste() * 86400000).toISOString();
+  const [novo] = await query(
+    `insert into estudos_usuarios (email, nome, senha_hash, papel, origem, plano, acesso_ate, ultimo_acesso)
+     values ($1, $2, $3, 'aluno', 'cadastro', 'teste', $4, now())
+     on conflict (email) do nothing
+     returning id, email, nome, papel, geracao, acesso_ate, plano`,
+    [e, nomeValido(nome), await hashSenha(senha), fimTeste]
+  );
+  if (!novo) {
+    await esperar(600);
+    throw new ErroAcesso('Já existe uma conta com este e-mail. Entre com a sua senha.', 409);
+  }
+  const pago = await pagamentoPendente(query, e);
+  if (pago) {
+    const [atualizado] = await query(
+      `update estudos_usuarios set acesso_ate = $2, plano = $3 where id = $1 returning id, email, nome, papel, geracao, acesso_ate, plano`,
+      [novo.id, pago.acessoAte, pago.plano]
+    );
+    return emitirToken(query, atualizado);
+  }
+  return emitirToken(query, novo);
+}
+
+/** Último pagamento recebido para o e-mail antes de a conta existir: { acessoAte, plano } ou null */
+async function pagamentoPendente(query, email) {
+  const [p] = await query(
+    `select acesso_ate, revogado from estudos_pagamentos where email = $1 and acesso_ate is not null
+     order by recebido_em desc, id desc limit 1`,
+    [email]
+  );
+  // Reembolso, chargeback ou prazo já passado: fica só o teste normal
+  if (!p || p.revogado || new Date(p.acesso_ate).getTime() < Date.now()) return null;
+  return { acessoAte: comoIso(p.acesso_ate), plano: 'assinante' };
 }
 
 /** Cria o usuário master — só enquanto não existe nenhum login, e exige o código de acesso */
@@ -186,7 +276,7 @@ export async function entrar(query, { email, senha }) {
   const e = normalizarEmail(email);
   if (!e || typeof senha !== 'string' || !senha) throw new ErroAcesso('Digite o e-mail e a senha.', 400);
   const [u] = await query(
-    `select id, email, nome, papel, ativo, geracao, senha_hash, falhas, bloqueado_ate from estudos_usuarios where email = $1`,
+    `select id, email, nome, papel, ativo, geracao, acesso_ate, plano, senha_hash, falhas, bloqueado_ate from estudos_usuarios where email = $1`,
     [e]
   );
   if (u?.bloqueado_ate && new Date(u.bloqueado_ate) > new Date()) {
@@ -211,8 +301,9 @@ export async function entrar(query, { email, senha }) {
 }
 
 export async function eu(query, usuarioId) {
-  const [u] = await query(`select id, email, nome, papel from estudos_usuarios where id = $1`, [usuarioId]);
+  const [u] = await query(`select id, email, nome, papel, acesso_ate, plano from estudos_usuarios where id = $1`, [usuarioId]);
   if (!u) throw new ErroAcesso('Conta não encontrada. Entre de novo.');
+  esquecerLogin(usuarioId);
   return { usuario: publico(u) };
 }
 
@@ -226,7 +317,7 @@ export async function trocarSenha(query, usuarioId, { atual, nova }) {
   }
   validarSenhaNova(nova);
   const [atualizado] = await query(
-    `update estudos_usuarios set senha_hash = $2, geracao = geracao + 1 where id = $1 returning id, email, nome, papel, geracao`,
+    `update estudos_usuarios set senha_hash = $2, geracao = geracao + 1 where id = $1 returning id, email, nome, papel, geracao, acesso_ate, plano`,
     [usuarioId, await hashSenha(nova)]
   );
   esquecerLogin(usuarioId);
