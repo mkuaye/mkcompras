@@ -25,7 +25,7 @@ const MARCAS = [
   ['meta', { name: 'theme-color', content: '#0d0f14' }],
   ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
   ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
-  ['meta', { name: 'apple-mobile-web-app-title', content: 'Estudos' }],
+  ['meta', { name: 'apple-mobile-web-app-title', content: 'Concursin' }],
   ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }],
 ]
 

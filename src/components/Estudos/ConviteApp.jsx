@@ -1,6 +1,6 @@
 import { useConviteApp } from './appEstudos'
 
-/** Faixa discreta que ensina a instalar os Estudos como app na tela de início */
+/** Faixa discreta que ensina a instalar o Concursin como app na tela de início */
 export default function ConviteApp() {
   const { tipo, instalar, dispensar } = useConviteApp()
   if (!tipo) return null
@@ -18,7 +18,7 @@ export default function ConviteApp() {
             <strong className="text-text">Adicionar à Tela de Início</strong>. O ícone abre direto na trilha, em tela cheia, com o mesmo login.
           </p>
         ) : (
-          <p className="text-muted mt-0.5">Instale os Estudos no celular: o ícone abre direto na trilha, em tela cheia, com o mesmo login.</p>
+          <p className="text-muted mt-0.5">Instale o Concursin no celular: o ícone abre direto na trilha, em tela cheia, com o mesmo login.</p>
         )}
         {tipo === 'botao' && (
           <button onClick={instalar} className="mt-2 px-3 py-1.5 rounded-xl bg-accent text-white text-sm font-semibold">

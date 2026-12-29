@@ -1,0 +1,37 @@
+/*
+ * Marca Concursin na área de Estudos.
+ * As cores valem só dentro de .marca-concursin, para o resto do mkcompras continuar como está.
+ * Amarelo-lápis #F7C948 · Azul-tinta #1E4FD8 (clareado para #4A74F0 no fundo escuro) · Grafite #2A2A2A
+ */
+.marca-concursin {
+  --accent: #4a74f0;
+  --accent2: #1e4fd8;
+  --cz-amarelo: #f7c948;
+}
+
+.cz-marca { display: flex; align-items: center; gap: 10px; }
+.cz-lapisin { flex: none; width: 26px; height: auto; }
+.cz-lg .cz-lapisin { width: 40px; }
+
+.cz-wordmark {
+  font-family: 'Nunito Sans', 'Inter', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+  font-size: 22px;
+}
+.cz-lg .cz-wordmark { font-size: 32px; }
+.cz-i { position: relative; display: inline-block; }
+.cz-i::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.04em;
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: var(--cz-amarelo, #f7c948);
+  transform: translateX(-50%);
+}
+.cz-slogan { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
