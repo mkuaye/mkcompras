@@ -13,8 +13,14 @@
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/estudos", "destination": "/index.html" },
     { "source": "/estudos/(.*)", "destination": "/index.html" },
+    { "source": "/simuladores", "destination": "/simuladores/index.html" },
+    { "source": "/simuladores/:slug", "destination": "/simuladores/:slug.html" },
+    { "source": "/calculadoras", "destination": "/calculadoras/index.html" },
+    { "source": "/calculadoras/:slug", "destination": "/calculadoras/:slug.html" },
     { "source": "/termos", "destination": "/termos.html" },
     { "source": "/privacidade", "destination": "/privacidade.html" },
+    { "source": "/sobre", "destination": "/sobre.html" },
+    { "source": "/contato", "destination": "/contato.html" },
     { "source": "/api/(.*)", "destination": "/api/$1" }
   ],
   "headers": [

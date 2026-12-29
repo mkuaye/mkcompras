@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "api": "node --env-file=.env.local dev-server.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/gerar-simuladores.mjs && node scripts/gerar-calculadoras.mjs",
+    "test:simuladores": "node --test tests/simuladores.test.mjs",
+    "test:calculadoras": "node --test tests/calculadoras.test.mjs",
     "preview": "vite preview",
     "questoes:validar": "node scripts/validar-questoes.mjs",
     "questoes:gerar-calculo": "node scripts/gerar-questoes-calculo.mjs",

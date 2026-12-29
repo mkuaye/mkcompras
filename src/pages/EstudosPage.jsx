@@ -10,6 +10,7 @@ import { useFilaErros } from '../components/Estudos/integracao'
 import TelaLogin from '../components/Estudos/TelaLogin'
 import ConviteApp from '../components/Estudos/ConviteApp'
 import { prepararApp } from '../components/Estudos/appEstudos'
+import { MarcaConcursin, NOME_APP, SLOGAN } from '../components/Estudos/marca'
 import Painel from '../components/Estudos/paginas/Painel'
 import Concursos from '../components/Estudos/paginas/Concursos'
 import Edital from '../components/Estudos/paginas/Edital'
@@ -162,7 +163,7 @@ export default function EstudosPage() {
   // Página oculta: fora dos buscadores e com título próprio
   useEffect(() => {
     const tituloAnterior = document.title
-    document.title = 'Estudos — Concursos Públicos'
+    document.title = `${NOME_APP} · ${SLOGAN.replace(/\.$/, '')}`
     const meta = document.createElement('meta')
     meta.name = 'robots'
     meta.content = 'noindex, nofollow'
@@ -176,8 +177,11 @@ export default function EstudosPage() {
   // Ícone, nome e tela cheia do app na tela de início (só enquanto está em /estudos)
   useEffect(() => prepararApp(), [])
 
-  if (!sessao) return <TelaLogin />
-  return <PortaoConta sessao={sessao} />
+  return (
+    <div className="marca-concursin w-full flex-1 self-stretch flex flex-col items-center">
+      {sessao ? <PortaoConta sessao={sessao} /> : <TelaLogin />}
+    </div>
+  )
 }
 
 /** Só mostra a área depois que os dados da conta chegaram (ou, sem conexão, com os deste navegador) */
@@ -236,9 +240,12 @@ function AreaEstudos({ sessao }) {
   )
 
   return (
-    <div className="w-full max-w-7xl self-stretch px-4 sm:px-5 py-6 md:py-10 flex flex-col md:flex-row gap-6">
+    <div className="marca-concursin w-full max-w-7xl self-stretch px-4 sm:px-5 py-6 md:py-10 flex flex-col md:flex-row gap-6">
       {/* Desktop: o menu fixo tem altura da tela e rola sozinho (sem depender do fim do conteúdo) */}
       <aside className="md:w-60 flex-shrink-0 flex flex-col gap-4 md:sticky md:top-6 md:self-start md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto md:overscroll-contain md:pr-1 menu-estudos">
+        <div className="px-1">
+          <MarcaConcursin />
+        </div>
         {!semConcurso && <SeletorConcurso />}
         {/* Mobile: navegação horizontal */}
         <nav className="md:hidden flex gap-1 overflow-x-auto pb-1 -mx-1 px-1">{todas.map(renderLink)}</nav>

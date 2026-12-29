@@ -1,0 +1,36 @@
+# Buscadores e ferramentas de IA podem ler o site inteiro (menos o painel e a API).
+# Os grupos abaixo deixam explícito que os robôs de busca de IA são bem-vindos.
+
+User-agent: *
+Disallow: /admin
+Disallow: /api/
+
+# Busca do ChatGPT (OpenAI)
+User-agent: OAI-SearchBot
+Disallow: /admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Disallow: /admin
+Disallow: /api/
+
+# Perplexity
+User-agent: PerplexityBot
+Disallow: /admin
+Disallow: /api/
+
+# Claude (Anthropic)
+User-agent: Claude-SearchBot
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-User
+Disallow: /admin
+Disallow: /api/
+
+# Bing (alimenta o Copilot e parte das buscas de IA)
+User-agent: bingbot
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://mkcompras.com.br/sitemap.xml

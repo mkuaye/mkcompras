@@ -1,0 +1,60 @@
+/* Complementos das calculadoras escolares (o resto vem de simuladores.css). */
+.calc-lista { display: grid; gap: 0.6rem; }
+.calc-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.calc-linha legend { font-size: 0.8rem; color: var(--muted); padding: 0 0.3rem; }
+.calc-linha .sim-campo:has(input[type='text']:not([inputmode])) { grid-column: 1 / -1; }
+.calc-par { display: grid; grid-template-columns: 2fr 1fr; gap: 0.6rem; }
+.calc-adicionar, .calc-remover {
+  font: inherit;
+  font-size: 0.9rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+}
+.calc-adicionar { background: transparent; color: var(--accent); border: 1px dashed var(--accent); }
+.calc-remover {
+  grid-column: 1 / -1;
+  justify-self: end;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+.calc-equacao {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-weight: 600;
+}
+.calc-texto {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.7rem 0.75rem;
+  resize: vertical;
+  color-scheme: dark;
+}
+.calc-texto:focus { outline: none; border-color: var(--accent); }
+.calc-dois { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.calc-dois .sim-principal { margin-bottom: 0.25rem; }
+@media (min-width: 900px) {
+  .sim-calc .sim-form .calc-linha { grid-template-columns: 1fr 1fr; }
+}

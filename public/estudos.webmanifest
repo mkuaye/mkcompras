@@ -1,8 +1,8 @@
 {
   "id": "/estudos",
-  "name": "MK Estudos",
-  "short_name": "Estudos",
-  "description": "Trilha de estudos para concursos: aulas, teste rápido, questões e simulados.",
+  "name": "Concursin",
+  "short_name": "Concursin",
+  "description": "Um pouquin de concurso todo dia: trilha curta, revisão no tempo certo, questões e simulados.",
   "lang": "pt-BR",
   "start_url": "/estudos/trilha",
   "scope": "/estudos",
