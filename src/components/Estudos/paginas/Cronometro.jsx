@@ -153,7 +153,7 @@ export default function Cronometro() {
   useEffect(() => {
     if (!rodando) return
     const anterior = document.title
-    document.title = `${formatRelogio(segundos)} · Estudos`
+    document.title = `${formatRelogio(segundos)} · Concursin`
     return () => { document.title = anterior }
   }, [rodando, segundos])
 

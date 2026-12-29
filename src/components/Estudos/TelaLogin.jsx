@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { configurarMaster, entrarConta, situacaoLogin } from './acesso'
 import { Botao, Campo, Card, Input } from './ui'
+import { MarcaConcursin } from './marca'
 
 /**
  * Entrada da página de Estudos. Não há cadastro: os logins são criados pelo master.
@@ -71,7 +72,13 @@ export default function TelaLogin() {
       <Card className="w-full max-w-sm p-6 sm:p-8">
         <form onSubmit={enviar} className="flex flex-col gap-4">
           <div>
-            <h1 className="font-inter text-xl font-bold">{configurar ? 'Configurar o master' : 'Estudos'}</h1>
+            {configurar ? (
+              <h1 className="font-inter text-xl font-bold">Configurar o master</h1>
+            ) : (
+              <h1>
+                <MarcaConcursin tamanho="lg" slogan />
+              </h1>
+            )}
             <p className="text-sm text-muted mt-1">
               {configurar
                 ? 'Ainda não existe nenhum login. Crie o seu usuário master: com ele você cria os outros logins e acompanha o progresso de todos.'
