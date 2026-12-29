@@ -19,6 +19,8 @@
     { "source": "/calculadoras/:slug", "destination": "/calculadoras/:slug.html" },
     { "source": "/termos", "destination": "/termos.html" },
     { "source": "/privacidade", "destination": "/privacidade.html" },
+    { "source": "/sobre", "destination": "/sobre.html" },
+    { "source": "/contato", "destination": "/contato.html" },
     { "source": "/api/(.*)", "destination": "/api/$1" }
   ],
   "headers": [

@@ -84,6 +84,9 @@ export default function CatalogPage() {
           <p className="text-muted text-lg">
             Clique e compre pelo link de afiliado — mesmo produto, mesmo preço, sem custo extra pra você.
           </p>
+          <p className="text-muted text-sm mt-3 leading-relaxed">
+            Reunimos aqui ofertas da Shopee, do Mercado Livre e da Amazon. Ao comprar por um destes links, a loja pode pagar uma comissão ao MKcompras, e isso ajuda a manter os <a href="/simuladores" className="text-accent">simuladores</a> e as <a href="/calculadoras" className="text-accent">calculadoras</a> gratuitos. Preço, frete e estoque são da loja e podem mudar, então confira na página do produto antes de comprar.
+          </p>
         </div>
 
         <div ref={topRef} className="scroll-mt-24">
