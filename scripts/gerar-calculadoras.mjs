@@ -90,7 +90,7 @@ const topo = (atual) => `<header class="sim-topo">
 
 const rodape = `<footer class="sim-rodape">
       <p>MKcompras — calculadoras grátis para escola e faculdade.</p>
-      <a href="/calculadoras">Todas as calculadoras</a><a href="/simuladores">Simuladores</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
+      <a href="/calculadoras">Todas as calculadoras</a><a href="/simuladores">Simuladores</a><a href="/sobre">Sobre</a><a href="/contato">Contato</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
     </footer>`
 
 const anuncio = (posicao) => `<div class="sim-anuncio" data-posicao="${posicao}" hidden></div>`

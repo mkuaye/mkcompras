@@ -9,7 +9,19 @@ export default function Footer() {
         <Typography variant="caption" color="text.secondary">
           Ao converter seus links por aqui, você me ajuda. Obrigado! 💙
         </Typography>
-        <Box sx={{ mt: 1, display: 'flex', justifyContent: 'center', gap: 2 }}>
+        <Box sx={{ mt: 1, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: 2, rowGap: 0.5 }}>
+          <Link href="/simuladores" variant="caption" color="text.secondary" underline="hover">
+            Simuladores
+          </Link>
+          <Link href="/calculadoras" variant="caption" color="text.secondary" underline="hover">
+            Calculadoras
+          </Link>
+          <Link href="/sobre" variant="caption" color="text.secondary" underline="hover">
+            Sobre
+          </Link>
+          <Link href="/contato" variant="caption" color="text.secondary" underline="hover">
+            Contato
+          </Link>
           <Link href="/termos" variant="caption" color="text.secondary" underline="hover">
             Termos de Uso
           </Link>

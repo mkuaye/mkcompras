@@ -112,7 +112,7 @@ const topo = (atual) => `<header class="sim-topo">
 
 const rodape = `<footer class="sim-rodape">
       <p>MKcompras — simuladores grátis com as regras de ${ANO}.</p>
-      <a href="/simuladores">Todos os simuladores</a><a href="/calculadoras">Calculadoras escolares</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
+      <a href="/simuladores">Todos os simuladores</a><a href="/calculadoras">Calculadoras escolares</a><a href="/sobre">Sobre</a><a href="/contato">Contato</a><a href="/termos">Termos de Uso</a><a href="/privacidade">Privacidade</a>
     </footer>`
 
 const anuncio = (posicao) => `<div class="sim-anuncio" data-posicao="${posicao}" hidden></div>`
@@ -272,7 +272,7 @@ function montar(molde, { head, body, calc, preset }) {
 
 function sitemap() {
   // lastmod = data em que as tabelas e os textos mudaram (não a data do build), para o Google confiar nela.
-  const urls = [SITE.url + '/', urlDe(), ...todasPaginas.map((s) => urlDe(s.slug))]
+  const urls = [SITE.url + '/', urlDe(), ...todasPaginas.map((s) => urlDe(s.slug)), SITE.url + '/sobre', SITE.url + '/contato']
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${DATA_ISO}</lastmod></url>`).join('\n')}

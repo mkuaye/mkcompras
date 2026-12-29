@@ -82,6 +82,36 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+
+      <div className="mt-14">
+        <h2 className="font-syne text-sm font-bold uppercase tracking-widest text-muted mb-5">
+          Ferramentas grátis
+        </h2>
+        <p className="text-muted text-sm mb-5 leading-relaxed">
+          Além do conversor, o MKcompras tem simuladores e calculadoras gratuitos, sem cadastro, que explicam a regra e mostram um exemplo com números.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {FERRAMENTAS.map((f) => (
+            <a
+              key={f.href}
+              href={f.href}
+              className="block bg-surface border border-border rounded-2xl p-5 no-underline hover:border-accent transition-colors"
+            >
+              <strong className="text-base">{f.titulo}</strong>
+              <p className="text-muted text-sm mt-1 leading-relaxed">{f.desc}</p>
+            </a>
+          ))}
+        </div>
+        <p className="text-muted text-sm mt-6 leading-relaxed">
+          Quer saber quem faz o site e como ele se mantém? Veja a página <a href="/sobre" className="text-accent">Sobre</a> ou fale com a gente pelo <a href="/contato" className="text-accent">contato</a>.
+        </p>
+      </div>
     </div>
   )
 }
+
+const FERRAMENTAS = [
+  { href: '/simuladores', titulo: 'Simuladores de dinheiro e trabalho', desc: 'Rescisão, salário líquido, férias, 13º, horas extras, FGTS, financiamento, juros compostos, investimentos e Imposto de Renda.' },
+  { href: '/calculadoras', titulo: 'Calculadoras para escola e faculdade', desc: 'Média de notas, quanto preciso tirar, faltas permitidas, nota do SISU, regra de três, porcentagem, Bhaskara e unidades.' },
+  { href: '/loja', titulo: 'Loja de ofertas', desc: 'Produtos da Shopee, do Mercado Livre e da Amazon com links de afiliado. O preço é o mesmo para você.' },
+]
